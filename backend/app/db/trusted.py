@@ -14,6 +14,11 @@ from backend.app.core.settings import required_setting
 from backend.app.db.client import UserSession, database_call
 
 RPCS = {
+    "app_preview_meal",
+    "catalog_set_favorite",
+    "catalog_list_favorites",
+    "catalog_favorite_v2",
+    "catalog_favorites_v2",
     "app_reserve_deletion_attempt",
     "app_initialize_user",
     "app_save_meal",

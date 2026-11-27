@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import type { DraftItem, Food, Meal } from "../../lib/meal-facts";
-export type MealDraft={simulationMealId?:string;mode:string;query:string;code:string;recipe:string;items:DraftItem[];foods:Food[];ingredients:{name:string;quantity:number;unit:string;needs_review:boolean}[];name:string;servings:number;portion:number;at:string;consumedAt:string;state:"planned"|"logged";meal?:Meal;requestKey:string;mealType:string};
+export type MealDraft={customizedItems?:import('../../lib/discovery').CustomizedDraft[];catalogItems?:import('../../lib/catalog').CatalogDraft[];simulationMealId?:string;mode:string;query:string;code:string;recipe:string;items:DraftItem[];foods:Food[];ingredients:{name:string;quantity:number;unit:string;needs_review:boolean}[];name:string;servings:number;portion:number;at:string;consumedAt:string;state:"planned"|"logged";meal?:Meal;requestKey:string;mealType:string};
 type Store={read:(key:string)=>MealDraft|undefined;write:(key:string,draft:MealDraft)=>void;clear:(key:string)=>void};
 const Context=createContext<Store|null>(null);
 export function MealDrafts({children}:{children:ReactNode}) {

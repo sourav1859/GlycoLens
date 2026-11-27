@@ -1,2 +1,6 @@
 import { MealComposer } from "../../../../features/meal/MealComposer";
-export default async function Page({searchParams}:{searchParams:Promise<{copy?:string}>}) { const {copy}=await searchParams;return <MealComposer copyId={copy}/>; }
+import { initialCatalog, type CatalogParams } from "../../../../features/catalog/CatalogSearchPage";
+export default async function Page({searchParams}:{searchParams:Promise<CatalogParams>}) {
+ const params=await searchParams,initial=initialCatalog(params);
+ return <MealComposer copyId={params.copy} initialMode={initial?"catalog":"search"} initialCatalog={initial}/>;
+}

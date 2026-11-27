@@ -11,6 +11,7 @@ async function fixture(page:Page) {
    const path=new URL(route.request().url()).pathname;
    if(path==="/api/v1/home"||path==="/api/v1/nutrition"){await route.fulfill({json:summary});return;}
    if(path==="/api/v1/foods/search"){await route.fulfill({json:{foods:[food],candidates:[]}});return;}
+   if(path==="/api/v1/meals/preview"){const grams=route.request().postDataJSON().items[0].grams;await route.fulfill({json:{totals:{calories:grams*1.8,carbs_g:grams*.3,protein_g:grams*.06,fat_g:grams*.04,fiber_g:null}}});return;}
    if(path==="/api/v1/meals"&&route.request().method()==="POST"){
      saved=route.request().postDataJSON();Object.assign(meal,saved,{revision:1});
      const grams=(saved!.items as {grams:number}[])[0].grams;
@@ -34,7 +35,7 @@ test("common composer reviews fractional yield and preserves unknown nutrients",
  await nav.getByRole("link",{name:"Search",exact:true}).click();await nav.getByRole("link",{name:"Meal log",exact:true}).click();
  await page.locator(".page-intro").getByRole("link",{name:"Add a meal",exact:true}).click();
  await expect(page.getByLabel("Ingredient grams in recipe")).toHaveValue("125");await expect(page.getByLabel("Servings in this meal")).toHaveValue("0.5");
- await expect(page.locator("dd").filter({hasText:/^Unknown/})).toBeVisible();await page.getByRole("checkbox").check();
+ await expect(page.locator("dd").filter({hasText:/^Unknown/})).toBeVisible();await page.getByRole("button",{name:"Calculate totals for review"}).click();await page.getByRole("checkbox").check();
  await page.getByRole("button",{name:"Save reviewed meal"}).click();await expect(page).toHaveURL(new RegExp(`/meals/${f.meal.id}$`));
  expect(f.saved()?.items).toMatchObject([{food_id:"20000000-0000-4000-8000-000000000001",grams:31.25}]);expect(f.saved()?.state).toBe("planned");expect(f.saved()?.consumed_at).toBeNull();
  await expect(page.getByText("This meal is excluded from eaten totals.",{exact:false})).toBeVisible();

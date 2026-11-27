@@ -1,0 +1,302 @@
+{
+  "date": "2026-11-23",
+  "source_snapshot_id": "df474e00-61a9-44d1-b504-eb56156d82f3",
+  "source_snapshot_utc": "2026-11-23 21:44:40.638428+00:00",
+  "source_postgres": "16.15",
+  "source_read_only": "on",
+  "source_tls": true,
+  "source_write_capable_account_exception": true,
+  "package_fingerprint": "9504bcc3e7c9123ffd4d04e714d7a2008e9f8887c74bd640dc12ecd666ebe5d3",
+  "datasets": {
+    "recipes": {
+      "rows": 33194,
+      "raw_bytes": 31595588,
+      "compressed_bytes": 7350030,
+      "sha256": "4ae540c065634ffd40601833fcf456109bd8dbbcf75e821c62f97c2ad964240d",
+      "raw_sha256": "4bc3c16ee08bcc2ecf114a34b53b8548911a03af5ee392347589e17b5714567e"
+    },
+    "recipe_ingredients": {
+      "rows": 264631,
+      "raw_bytes": 99631893,
+      "compressed_bytes": 19274070,
+      "sha256": "e3454e0dac2062c69707acf24d3f8e1d80f3129b82bde92b456d2f91db5012ab",
+      "raw_sha256": "3abef69b24f6a6eaf5a3772683725f85e97cd09acc4e8c6aab73295cef9ff254"
+    },
+    "recipe_nutrition_profiles": {
+      "rows": 33194,
+      "raw_bytes": 11789231,
+      "compressed_bytes": 2422896,
+      "sha256": "52f50b2a403c3dacad86821b56b0c51e44bd5b88dabe3e42965f6e477152e527",
+      "raw_sha256": "abf7d012b793155e766605b6d36f9a1eba4c70d07fbc9032288c773390adc281"
+    },
+    "ingredients": {
+      "rows": 5429,
+      "raw_bytes": 1780768,
+      "compressed_bytes": 280378,
+      "sha256": "f82131dcb46a9aa3ac87d7cdb00d4e23d5b1d2f7be9ad4a2ea83442803575405",
+      "raw_sha256": "39ef33d054dc9c64a088951f19781ae35b3ff5ed284449cd3f100ca67538ec00"
+    },
+    "products": {
+      "rows": 11397,
+      "raw_bytes": 7917203,
+      "compressed_bytes": 1608165,
+      "sha256": "d36877883fa887fef2784926bca4239e016e996661f1992308c33424295ef480",
+      "raw_sha256": "1de1c41d02377e003b6f264de6ac8ab58ca15c417b667ff0d77b2bdf4a6c3564"
+    },
+    "product_ingredients": {
+      "rows": 105862,
+      "raw_bytes": 35786737,
+      "compressed_bytes": 6701196,
+      "sha256": "959d9818f3f898cff0f1534a953954d2156db72219c443d1199b679493c68bc5",
+      "raw_sha256": "dcbef519e9aac7a5fb1af8e4f96a7381da18183b1907245c86e739804ff69102"
+    },
+    "nutrition_facts": {
+      "rows": 238988,
+      "raw_bytes": 91378372,
+      "compressed_bytes": 14566072,
+      "sha256": "401adb6206ea988e298f0ae2dafff452b68e1d94d8fd3ea98ad4d82688e8da33",
+      "raw_sha256": "24b44221ed7b04237f94fbf37c96ed624783979369cb2bbbab83baa40b72f28e"
+    },
+    "data_lineage": {
+      "rows": 70541,
+      "raw_bytes": 17623527,
+      "compressed_bytes": 4145072,
+      "sha256": "08c7bf63f0222120ca6df4c029f710ca8c0b4ec1d0fd6c54b5cde13b55790059",
+      "raw_sha256": "19db181a6a5dc1257e3fbf20716d27fdb500ba6d1703d13a0fd86e8cc4e32984"
+    },
+    "cuisines": {
+      "rows": 25,
+      "raw_bytes": 3859,
+      "compressed_bytes": 1004,
+      "sha256": "cfb7d56cc074bdf06be9da4fdb9bdb27df21d1a9fb09bf645eda07aea49adb24",
+      "raw_sha256": "426556b24ee9439d76c84f2d05872828925cc0af9dc0cb930d10a81b31bf4a05"
+    },
+    "nutrition_definitions": {
+      "rows": 122,
+      "raw_bytes": 18274,
+      "compressed_bytes": 5073,
+      "sha256": "32d2cfc9f992f5f053bfbe7ac654b4f5550dc7babf03635cab538880db72851c",
+      "raw_sha256": "91f4b7831d9e9b69072a8fae1026c75300321df390c03da2735b75ac950a3ce7"
+    },
+    "product_categories": {
+      "rows": 16,
+      "raw_bytes": 4986,
+      "compressed_bytes": 2151,
+      "sha256": "ba731496ba336fa8095c4c0234a6ac7c82c962e147a6e028552f837b5cbb29c0",
+      "raw_sha256": "de3b111076db22364526ddafccc5d59c72772212a3b84b13f4e3b08d7d451ca2"
+    },
+    "product_category_mapping": {
+      "rows": 11397,
+      "raw_bytes": 2238226,
+      "compressed_bytes": 278220,
+      "sha256": "1d5141c11c322a180ce7f18ea857ee6b019a36b2ac97396adc1ff377a9d6ed75",
+      "raw_sha256": "004e2fdd0a7b3ac1eddc535c1af88e99979258680a6c7e6ca8724730c4c7167e"
+    },
+    "unit_conversions": {
+      "rows": 26,
+      "raw_bytes": 6094,
+      "compressed_bytes": 1394,
+      "sha256": "bde008630b8e078a2a6bc8448cc8b51eacf6b27bbe10e0b3521a8cf872a169a6",
+      "raw_sha256": "58594e611e75f36150d1566e5d944e0b3d005af3d3323c78cb113940658930be"
+    },
+    "ingredient_measures": {
+      "rows": 77,
+      "raw_bytes": 24077,
+      "compressed_bytes": 4033,
+      "sha256": "54eba63474959a7cc31c1028261b77ec9b94d70f9d0b3a1e916522beaae53ec9",
+      "raw_sha256": "1a66ea7de76061cc0f804302d067f2ae29cad64b96e8478dd7d788d2867427d4"
+    }
+  },
+  "assessment": {
+    "recipe": {
+      "candidates": 33194,
+      "structural_pass": 16399,
+      "reason_counts": {
+        "SOURCE_REQUIRES_REVIEW": 14088,
+        "ENERGY_REQUIRES_REVIEW": 1203,
+        "YIELD_CONFLICT": 299,
+        "NUTRIENT_MISSING": 1343,
+        "FIBER_EXCEEDS_CARBS": 20
+      }
+    },
+    "ingredient": {
+      "candidates": 5429,
+      "structural_pass": 2820,
+      "reason_counts": {
+        "NUTRIENT_MISSING": 2567,
+        "ENERGY_REQUIRES_REVIEW": 34,
+        "NUTRIENT_INVALID": 6,
+        "FIBER_EXCEEDS_CARBS": 8
+      }
+    },
+    "product": {
+      "candidates": 11397,
+      "structural_pass": 6922,
+      "reason_counts": {
+        "ENERGY_REQUIRES_REVIEW": 1138,
+        "INVALID_GTIN": 1706,
+        "SERVING_MASS_INVALID": 1625,
+        "NUTRIENT_MISSING": 657,
+        "FIBER_EXCEEDS_CARBS": 35
+      }
+    }
+  },
+  "relationships": "PASS",
+  "rows": 774899,
+  "rehearsal": {
+    "release_id": "df474e00-61a9-44d1-b504-eb56156d82f3",
+    "package_fingerprint": "9504bcc3e7c9123ffd4d04e714d7a2008e9f8887c74bd640dc12ecd666ebe5d3",
+    "rows": 774899,
+    "relationships": "PASS",
+    "publication_approved": false,
+    "checks": [
+      {
+        "case": "empty_release_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "begin_release",
+        "result": "PASS"
+      },
+      {
+        "case": "begin_idempotent",
+        "result": "PASS"
+      },
+      {
+        "case": "release_identity_conflict",
+        "result": "PASS"
+      },
+      {
+        "case": "draft_invisible",
+        "result": "PASS"
+      },
+      {
+        "case": "premature_seal_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "premature_activation_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "missing_nutrients_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "nonfinite_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "batch_import",
+        "result": "PASS"
+      },
+      {
+        "case": "batch_retry_idempotent",
+        "result": "PASS"
+      },
+      {
+        "case": "changed_retry_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "seal_reconciles_digest",
+        "result": "PASS"
+      },
+      {
+        "case": "sealed_mutation_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "activate",
+        "result": "PASS"
+      },
+      {
+        "case": "only_active_release_and_redacted_evidence",
+        "result": "PASS"
+      },
+      {
+        "case": "atomic_refresh",
+        "result": "PASS"
+      },
+      {
+        "case": "rollback",
+        "result": "PASS"
+      },
+      {
+        "case": "anon_direct_access_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "authenticated_direct_access_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "service_role_direct_access_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "anon_rpc_access_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "authenticated_rpc_access_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "server_read_permitted",
+        "result": "PASS"
+      }
+    ],
+    "raw_archive_restore": "PASS",
+    "database_bytes": 518461107,
+    "raw_archive_relation_bytes": 510443520,
+    "raw_archive_index_bytes": 108806144,
+    "postgres_version": "17.12",
+    "layout": "raw JSONB evidence archive; not measured canonical serving catalog"
+  },
+  "target": {
+    "project": "ecynkzptuslkuhjikzfc",
+    "postgres": "17.11",
+    "migration": "20261123215145_catalog_release_foundation",
+    "baseline_database_bytes": 15455923,
+    "after_foundation_database_bytes": 15586995,
+    "final_observed_database_bytes": 15652531,
+    "cloud_synthetic_acceptance": "PASS_ROLLED_BACK",
+    "remaining_releases": 0,
+    "remaining_entries": 0,
+    "active_releases": 0,
+    "rls_enabled_all_catalog_tables": true,
+    "server_rest_read": "PASS",
+    "anonymous_rest_denied": "PASS"
+  },
+  "tests": {
+    "pytest": {
+      "passed": 75,
+      "failed": 0,
+      "catalog_cases": 40,
+      "existing_regressions": 35,
+      "warning": "Starlette httpx TestClient deprecation"
+    },
+    "plain_postgres_rehearsal": {
+      "passed": 24,
+      "failed": 0
+    },
+    "native_typescript": {
+      "passed": 12,
+      "failed": 0,
+      "vitest_executed": false
+    },
+    "ruff": "PASS",
+    "empty_review_import": "BLOCKED_BEFORE_CLOUD_ACCESS"
+  },
+  "publication": {
+    "approved_records": 0,
+    "published": false,
+    "source_candidates_loaded_to_cloud": 0,
+    "blockers": [
+      "Independent identity, reuse rights, basis and nutrient review",
+      "Exact canonical serving subset restore and peak disk/capacity",
+      "Typed meal integration and catalog UI/forecast acceptance"
+    ]
+  }
+}

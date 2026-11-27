@@ -1,2 +1,8 @@
-import Link from "next/link";
-export default function Page(){return <section className="surface"><h1>Recipe catalog pending</h1><p>Recipe details cannot be loaded until the corrected catalog release is validated. No nutrition or serving facts are inferred from this URL.</p><Link className="button" href="/recipes/analyze">Review your own recipe</Link></section>;}
+import { PageIntro } from "../../../../components/layout/PageIntro";
+import { CatalogBrowser } from "../../../../features/catalog/CatalogBrowser";
+export default async function Page({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{release?:string}>}) {
+ const {id}=await params,{release}=await searchParams;
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ const initial=release&&uuid.test(id)&&uuid.test(release)?{release,kind:"recipe" as const,source:id}:undefined;
+ return <><PageIntro title="Recipe details" description="Review the source recipe and its nutrient basis. For an older link, search the current catalog."/><section className="surface"><CatalogBrowser initial={initial}/></section></>;
+}

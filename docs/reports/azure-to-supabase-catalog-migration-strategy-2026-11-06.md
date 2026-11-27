@@ -1,5 +1,31 @@
 # Azure to Supabase catalog migration strategy
 
+Current retention update: the [complete cloud archive](catalog-full-cloud-archive-2026-11-23.md)
+contains all 774,899 exported catalog rows, including all 33,194 recipes, 5,429
+ingredients and 11,397 products. Older local-only/no-import statements below are
+historical. The validated application serving subset remains separate.
+
+## November 23 completed continuation
+
+After the user confirmed current-source readiness, the validated serving subset is
+loaded and active: 78 recipes / 2,098 ingredients / 3,370 products. [Completion evidence](catalog-migration-completion-2026-11-23.md)
+records strict source/fact/closure exclusions, actual 8,839,168-byte indexed cloud
+catalog, typed meal/UI integration and real Auth/Chronos acceptance. Full raw
+candidates stay private; the 510 MB raw JSONB layout is not copied. Source remains
+read-only. Earlier zero-entry/pending statements and CSV sizing below are historical.
+
+## November 23 execution update
+
+The user approved implementation. [Plan 20](../planning/GlycoLens_20_Azure_Catalog_Migration.md)
+and [actual validation](catalog-migration-validation-2026-11-23.md) supersede earlier
+execution status and provisional CSV sizing below. The consistent JSONL package
+is exported/validated (774,899 rows; 56,639,754 bytes gzip). Raw JSONB restore is
+510,443,520 bytes including indexes and exceeds the project operating budget;
+retain evidence privately and admit only a reviewed canonical serving subset.
+The empty cloud catalog foundation is applied. No source candidates are loaded
+or active. Independent field/rights review, canonical capacity and typed meal/UI
+acceptance remain open. The dated November 14/6 sections below remain historical.
+
 **Latest review: November 14, 2026, America/New_York.** This current strategy supersedes the November 6 sizing and all-whole-recipe assumptions below. It is based on the [updated assessment](azure-nutrition-catalog-assessment-2026-11-06.md) and [aggregate evidence](azure-gold-catalog-audit-2026-11-14.json). No complete export, restore, cloud data import or activation has run.
 
 ## November 14 recommendation

@@ -1,5 +1,13 @@
 # Architecture Decision Records
 
+- [0027 - Product serving quality guard](0027-product-serving-quality-guard.md)
+
+- [0026 - Full catalog discovery and separate action eligibility (ACCEPTED)](0026-full-catalog-discovery-and-action-eligibility.md)
+
+- [0025 - Complete private cloud catalog archive](0025-complete-private-cloud-catalog-archive.md)
+
+- [0024 - Reviewed catalog releases and private candidate archive](0024-reviewed-catalog-release-boundary.md)
+
 Use this directory for concise records of important technical decisions. Name records sequentially, for example `0001-forecast-adapter-interface.md`.
 
 - [0001 - Repository agent skills and knowledge graph](0001-repository-agent-skills-and-knowledge-graph.md)

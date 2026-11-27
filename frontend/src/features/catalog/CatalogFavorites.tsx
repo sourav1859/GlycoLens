@@ -1,0 +1,13 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { api } from "../../lib/application-api";
+import { DiscoveryFavorites } from "./DiscoveryFavorites";
+type Favorite={kind:string;source_id:string;release_id:string;name:string;available:boolean};
+export function CanonicalCatalogFavorites(){const [rows,setRows]=useState<Favorite[]>([]),[error,setError]=useState(""),[busy,setBusy]=useState(false),[more,setMore]=useState(false);
+ async function load(after?:string){setBusy(true);setError("");try{const value=await api(`/catalog/favorites${after?`?after=${after}`:""}`);if(!Array.isArray(value.favorites))throw new Error("Favorites failed validation");setRows(prior=>after?[...prior,...value.favorites]:value.favorites);setMore(value.favorites.length===25);}catch(e){setError(e instanceof Error?e.message:"Favorites unavailable");}finally{setBusy(false);}}
+ useEffect(()=>{let live=true;void api("/catalog/favorites").then(value=>{if(!Array.isArray(value.favorites))throw new Error("Favorites failed validation");if(live){setRows(value.favorites);setMore(value.favorites.length===25);}}).catch(e=>{if(live)setError(e.message);});return()=>{live=false;};},[]);
+ return <section className="surface">{error&&<p role="alert" className="error-message">{error}</p>}<p role="status">{busy?"Loading favorites…":!rows.length?"No saved favorites yet. Find recipes and products in Search.":"Your saved catalog references"}</p>{rows.map(row=><article className="food-result" key={`${row.kind}:${row.source_id}`}><div><strong>{row.name??"Catalog item"}</strong>{!row.available&&<p>This catalog version is unavailable. Search again for current facts.</p>}</div>{row.available&&<Link className="button secondary compact" href={`/meals/new?catalog_release=${row.release_id}&catalog_kind=${row.kind}&catalog_source=${row.source_id}`}>Use in a meal</Link>}<button className="button secondary compact" disabled={busy} onClick={()=>{setBusy(true);void api("/catalog/favorites",{method:"POST",body:JSON.stringify({release_id:row.release_id,kind:row.kind,source_id:row.source_id,enabled:false})}).then(()=>load()).catch(e=>{setError(e.message);setBusy(false);});}}>Remove favorite</button></article>)}{more&&<button className="button secondary" disabled={busy} onClick={()=>void load(rows[rows.length-1].source_id)}>Load more favorites</button>}</section>;
+}
+
+export function CatalogFavorites(){const [enabled,setEnabled]=useState(false);useEffect(()=>{let live=true;void api("/catalog/status").then(s=>{if(live)setEnabled(s.enabled===true);}).catch(()=>{});return()=>{live=false;};},[]);return enabled?<DiscoveryFavorites/>:<CanonicalCatalogFavorites/>;}

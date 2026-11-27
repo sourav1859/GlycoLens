@@ -1,0 +1,1177 @@
+{
+  "schema_version": 1,
+  "plan": "../planning/GlycoLens_21_Full_Catalog_App_Integration.md",
+  "designed_on": "2026-11-24",
+  "status": "PARTIAL",
+  "implementation_status": "IMPLEMENTED_ACTIVE_DEVELOPMENT_ACCEPTANCE_PARTIAL",
+  "summary": {
+    "total": 48,
+    "NOT_RUN": 0,
+    "RUNNING": 0,
+    "PASS": 45,
+    "PARTIAL": 3,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "WAIVED": 0
+  },
+  "planning_observations": {
+    "not_acceptance_test_results": true,
+    "baseline_observed_at": "2026-11-24T22:55:12.483772+00:00",
+    "project_ref": "ecynkzptuslkuhjikzfc",
+    "source_snapshot": "7572632e-aac2-4647-8588-cd7dd878e5a3",
+    "package_fingerprint": "acedbc9ff3312ab3de51f1b55be68789502bcb4048169c4aedabd1ead8e0bdf9",
+    "archive_status": "complete",
+    "full_counts": {
+      "recipe": 33194,
+      "product": 11397,
+      "ingredient": 5429
+    },
+    "active_release": "e3832799-16e1-522e-98c1-470aded6ba31",
+    "active_counts": {
+      "recipe": 78,
+      "product": 3370,
+      "ingredient": 2098
+    },
+    "prior_read_only_candidate_analysis": {
+      "method": "Existing source fact, yield, lineage and plausibility checks; recipe composition evaluated separately; product barcode validity evaluated separately. All 16,376 profile-only recipes passed existing canonical compilation in memory.",
+      "candidate_counts": {
+        "recipe": 16376,
+        "product": 3782,
+        "ingredient": 2098
+      },
+      "independently_verified_nutrition": false,
+      "activated": false,
+      "recipes_basis": "per_recipe",
+      "recipe_serialized_payload_bytes_before_postgres_indexes": 25194427
+    },
+    "database_bytes": 235247283,
+    "growth_reserve_bytes": 100000000,
+    "operating_gate_bytes": 400000000,
+    "remaining_increment_budget_bytes": 64752717,
+    "archive_or_app_mutations_this_drafting_turn": 0
+  },
+  "cases": [
+    {
+      "id": "FC01",
+      "requirement": "R1",
+      "priority": "P0",
+      "layer": "Data",
+      "fixture": "Frozen approved snapshot; wrong-target negative case",
+      "expected": "Reconcile 33,194 recipes, 11,397 products and 5,429 ingredients; refuse target/snapshot drift before dispatch",
+      "implementation_location": "scripts/catalog/ (proposed discovery baseline runner)",
+      "status": "PASS",
+      "actual": "Frozen package validated; exact source counts and snapshot reconciled in full-size replay and cloud sealing. Wrong-project rejection covered by guarded archive client tests.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC02",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "Unit/data",
+      "fixture": "Frozen snapshot; profile-only recipe evaluation",
+      "expected": "Reproduce 16,376 profile-only recipe candidates, including existing admitted recipes; explain any drift",
+      "implementation_location": "tests/quality/test_catalog_selection.py",
+      "status": "PASS",
+      "actual": "Compiler and full-size SQL/live readback reproduce 16,376 recipe entries; original 78 payloads retained unchanged.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC03",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "Unit/data",
+      "fixture": "Frozen products plus synthetic valid/invalid/colliding GTINs",
+      "expected": "Reproduce 3,782 nutrition candidates and 412 additional name-only products; no invalid/ambiguous barcode enables lookup",
+      "implementation_location": "tests/quality/test_catalog_selection.py",
+      "status": "PASS",
+      "actual": "Full compilation/readback reproduces 3,782 products including 412 additional name-only entries. Synthetic checksum/duplicate barcode compiler cases ensure ambiguous identifiers cannot enable lookup.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC04",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "Unit/data",
+      "fixture": "Frozen ingredients; missing/negative/conflicting facts",
+      "expected": "Reproduce 2,098 admitted ingredients without changing underlying fact rules",
+      "implementation_location": "tests/quality/test_catalog_selection.py",
+      "status": "PASS",
+      "actual": "Full compilation/readback reproduces 2,098 ingredients. Added selector fixtures reject missing, negative, nonfinite, duplicate, conflicting and unsupported fact values without changing source data.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC05",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "Unit",
+      "fixture": "Synthetic missing/zero nutrients with overlapping flags",
+      "expected": "Keep unknown distinct from zero and report overlapping reasons without treating missing density inputs as proven physical impossibility",
+      "implementation_location": "tests/quality/ (proposed eligibility tests)",
+      "status": "PASS",
+      "actual": "Synthetic zero values remain zero and are admitted when supported; missing/nonfinite facts remain excluded. Overlapping reason codes persist. UI renders Unknown and neutral failed/unassessable-check wording, never an assertion of physical impossibility from missing data.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC06",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "Unit",
+      "fixture": "Synthetic duplicate/missing/conflicting fact records",
+      "expected": "Require explicit fact authority and agreement; do not choose an arbitrary duplicate or summary value",
+      "implementation_location": "tests/quality/ (proposed eligibility tests)",
+      "status": "PASS",
+      "actual": "Synthetic selector matrix verifies duplicate/missing authority, conflicting values, unsupported units/basis, generated lineage and yield conflicts; no arbitrary fact is selected.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC07",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "Unit",
+      "fixture": "Synthetic unsupported units/basis, nonfinite values and conflicting yield",
+      "expected": "Reject unsupported conversions, invalid values and conflicting yields; verify kcal/g and supported normalization once",
+      "implementation_location": "tests/quality/test_catalog_contracts.py",
+      "status": "PASS",
+      "actual": "Contract/portion tests reject nonfinite/negative/unsupported values and incompatible units; supported fractional recipe oracle passes. Full-size source selector validates yield agreement.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC08",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "Unit/UI",
+      "fixture": "Synthetic generated/estimated lineage and valid reported fields",
+      "expected": "Show source/provenance status; no independent-verification claim or automatic calculation admission",
+      "implementation_location": "frontend/src/features/catalog/ (proposed discovery tests)",
+      "status": "PASS",
+      "actual": "Generated-lineage selector and UI fixtures pass: estimated/generated source status remains visible, calculation unavailable where unsupported, no independent-verification or medical-safe label.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC09",
+      "requirement": "R1",
+      "priority": "P0",
+      "layer": "SQL/data",
+      "fixture": "Full frozen source restored in disposable PostgreSQL",
+      "expected": "All 50,020 typed source identities appear exactly once in discovery; no ghost canonical references",
+      "implementation_location": "tests/sql/ (proposed discovery coverage acceptance)",
+      "status": "PASS",
+      "actual": "Full-source PostgreSQL replay and cloud seal compare exact source identities; 50,020 unique typed entries, no ghost references.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC10",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "SQL",
+      "fixture": "Tagged synthetic partial/interrupted load",
+      "expected": "Identical retry resumes; changed payload/snapshot fails; partial discovery releases remain hidden",
+      "implementation_location": "tests/sql/ (proposed discovery import acceptance)",
+      "status": "PASS",
+      "actual": "SQL checks cover identical retry, changed retry, hidden partial index, incomplete seal and activation rejection.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC11",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "SQL",
+      "fixture": "Synthetic complete/incomplete releases and receipts",
+      "expected": "Recompute exact count/digest before sealing; sealed discovery/canonical payloads reject mutation",
+      "implementation_location": "tests/sql/ (proposed discovery release acceptance)",
+      "status": "PASS",
+      "actual": "Rehearsal recomputes full counts/digest; sealed discovery and canonical import mutation checks pass; cloud seal/readback reconciles counts.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC12",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "SQL concurrency",
+      "fixture": "Two sealed bundle pairs; concurrent reader/cutover; induced failure",
+      "expected": "Activation and rollback change both pointers atomically; legacy activation cannot mismatch the active bundle; no mixed-release read/save",
+      "implementation_location": "tests/sql/ (proposed bundle concurrency acceptance)",
+      "status": "PASS",
+      "actual": "Concurrent paired switches/readers remain consistent; cutover waits on the meal pointer lock; incomplete bundle and legacy mismatch are rejected; rollback restores the old pair.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC13",
+      "requirement": "R1",
+      "priority": "P1",
+      "layer": "SQL/API",
+      "fixture": "Synthetic names, aliases, brands and identical names across kinds",
+      "expected": "Search and supported filters resolve expected results; stable pages have no duplicates/skips under a fixed release",
+      "implementation_location": "tests/quality/ (proposed discovery API tests)",
+      "status": "PASS",
+      "actual": "Full-size SQL checks match independently ordered first/second pages for all three kinds, validate cuisine/category membership and resolve a product brand keyword. Ingredient common-name values are absent in this snapshot; synthetic compiler aliases are retained/tested. Stable source-ID tie ordering and kind identity remain distinct.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC14",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "API",
+      "fixture": "Malformed/oversized query and cursor; wildcard/SQL-like strings",
+      "expected": "Enforce bounds, query/filter/release-bound cursors and parameterized reads; reject stale/tampered cursors without data leakage",
+      "implementation_location": "tests/quality/ (proposed discovery API tests)",
+      "status": "PASS",
+      "actual": "Malformed/oversized query tests reject before dispatch; signed cursor tests cover tampering, changed context and stale release; SQL-like query remains literal.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py"
+      ]
+    },
+    {
+      "id": "FC15",
+      "requirement": "R1/R6",
+      "priority": "P1",
+      "layer": "API",
+      "fixture": "Synthetic long instructions, many components and unsafe source links",
+      "expected": "Return allowlisted fields and explicit bounded component pages; sanitize links, render text, omit internal review/evidence and credentials",
+      "implementation_location": "tests/quality/ (proposed discovery API tests)",
+      "status": "PASS",
+      "actual": "Long HTML-like instruction fixture renders as escaped literal text; bounded component API pages bind to source/release and hide offsets. Full-size longest composition is paged to exact source-order IDs without truncation. SQL detail allowlists plus unsafe-link unit cases keep raw review/credentials private.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC16",
+      "requirement": "R9",
+      "priority": "P1",
+      "layer": "SQL performance",
+      "fixture": "Full-size restored index; fixed representative query set",
+      "expected": "Record query plans and warm SQL p95 <=250 ms across >=100 probes; index correctness verified separately from wall-time noise",
+      "implementation_location": "scripts/catalog/ (proposed discovery rehearsal)",
+      "status": "PASS",
+      "actual": "Full-size matrix passes: 228.20580 ms p95 over 120 warm probe sets, including 12 filtered reads, 18 details and 60 subsequent-page reads with duplicate checks; 4 ANALYZE/BUFFERS query plans captured. Budget 250 ms. No disk-cache-cold claim.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC17",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "Cloud HTTP/SQL",
+      "fixture": "Anonymous requests to every new read/write/admin RPC",
+      "expected": "Anonymous access denied; importer/seal/activation privileges remain operator-only",
+      "implementation_location": "tests/cloud/ or guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Full-size SQL checks deny all new RPCs to browser roles; real managed HTTP denies anonymous/authenticated representative read/import/activation operations and anonymous application API.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC18",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "Cloud HTTP/UI",
+      "fixture": "Authenticated direct raw-schema calls; inspected browser responses",
+      "expected": "Browser cannot read archive/discovery tables or obtain server credentials; only intended authenticated API responses succeed",
+      "implementation_location": "tests/cloud/ or guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Real managed requests deny both raw schemas; trusted reads succeed only through authenticated backend. Public artifact/server-key checks provide additional evidence.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC19",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "API",
+      "fixture": "Signed-in user submits arbitrary RPC name, owner ID or capabilities",
+      "expected": "Session derives owner; allowlist blocks operator dispatch; supplied capabilities never authorize meals",
+      "implementation_location": "tests/quality/ (proposed discovery API tests)",
+      "status": "PASS",
+      "actual": "Strict bodies reject owner/capability fields; trusted RPC module injects independently verified owner and rejects arbitrary dispatch; meal facts validate source identity and capabilities server-side.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py"
+      ]
+    },
+    {
+      "id": "FC20",
+      "requirement": "R5/R6",
+      "priority": "P0",
+      "layer": "Cloud SQL/API",
+      "fixture": "Two disposable owners with separate favorites",
+      "expected": "Owner A cannot read/change owner B favorites through any endpoint or direct table path",
+      "implementation_location": "tests/cloud/ or guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Two real disposable owners: other-owner favorite mutation denied; direct RLS table reads isolated. PostgreSQL owner checks also pass.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC21",
+      "requirement": "R5",
+      "priority": "P1",
+      "layer": "SQL/API",
+      "fixture": "Duplicate favorites, 1,000-limit boundary and same UUID across kinds",
+      "expected": "Idempotent upsert, bounded total and complete composite-cursor paging; no duplicate user/kind/source references",
+      "implementation_location": "tests/sql/ (proposed favorite compatibility acceptance)",
+      "status": "PASS",
+      "actual": "SQL upsert idempotency, 1,000-limit boundary and complete composite paging pass; legacy/discovery keys stay typed.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC22",
+      "requirement": "R5/R8",
+      "priority": "P0",
+      "layer": "SQL/UI",
+      "fixture": "Legacy canonical favorite; browsing-only favorite; bundle rollback",
+      "expected": "Original reference remains unchanged; browse/log availability explicit; old UI tolerates new target shapes and data survives rollback",
+      "implementation_location": "tests/sql/ and frontend/src/features/catalog/",
+      "status": "PASS",
+      "actual": "Full-size SQL verifies canonical/discovery favorites retain their typed references through paired rollback/reactivation; legacy listing hides discovery targets and returns the canonical shape. Existing canonical browser fixtures and modern personal/demo favorite navigation pass.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC23",
+      "requirement": "R5/R6",
+      "priority": "P0",
+      "layer": "Cloud API",
+      "fixture": "Run-owned disposable account with both favorite target types",
+      "expected": "Account deletion cascades owned favorites and test cleanup removes only recorded run-owned fixtures",
+      "implementation_location": "tests/cloud/ or guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Real password-confirmed deletion removes the owned account and favorites; original canonical cascade and new discovery cascade covered in replay. Both live stages cleaned only two recorded run-owned users, zero cleanup errors.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC24",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "Cloud/UI",
+      "fixture": "Revoked session plus account switch/logout with drafts",
+      "expected": "Stale sessions denied; private draft/favorite state does not cross identities or workspaces",
+      "implementation_location": "frontend/e2e/ (proposed full catalog journey)",
+      "status": "PASS",
+      "actual": "Real deleted-account token denied. Desktop/mobile logout and different-account journeys show no inherited structured custom draft or favorite display; personal/demo routes remain separate. Existing multi-tab logout/back-navigation regressions also pass.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC25",
+      "requirement": "R1/R2",
+      "priority": "P0",
+      "layer": "UI",
+      "fixture": "Complete, missing and conflicting discovery nutrients",
+      "expected": "Every fixture can be viewed; missing stays Unknown; unsupported meal/customize actions disabled with useful explanations",
+      "implementation_location": "frontend/src/features/catalog/ (proposed discovery tests)",
+      "status": "PASS",
+      "actual": "Frontend source-detail fixtures show Unknown, disabled calculation actions and reasons; all kinds browsable in real managed API.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC26",
+      "requirement": "R2/R6",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture": "Browsing-only source submitted as canonical or customized meal",
+      "expected": "Server rejects forged reference, false capability and source-snapshot-as-serving-release attempts",
+      "implementation_location": "backend/tests/test_catalog_meals.py and tests/sql/",
+      "status": "PASS",
+      "actual": "Strict meal requests and SQL identity checks reject unsupported source/parent/component references; source rows do not grant canonical authority.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC27",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "Unit/SQL",
+      "fixture": "Recipe: 800 kcal whole recipe, yield 4, consumed 1.5 servings",
+      "expected": "Independent oracle yields 300 kcal; saved portion and provenance match; no second division",
+      "implementation_location": "tests/quality/test_catalog_contracts.py and tests/sql/",
+      "status": "PASS",
+      "actual": "Independent synthetic 800 kcal / 4 * 1.5 = 300 kcal oracle passes pure contract and typed SQL acceptance; real profile-only fractional oracle passed.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC28",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "Unit/API",
+      "fixture": "Whole/per-serving recipes with grams/cups and unknown mass",
+      "expected": "Reject incompatible units and guessed mass; preserve supported serving fractions",
+      "implementation_location": "tests/quality/test_catalog_contracts.py",
+      "status": "PASS",
+      "actual": "Contracts reject recipe grams/cups and preserve serving fractions; real wrong-unit and stale-fingerprint requests rejected.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC29",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "Unit/SQL",
+      "fixture": "Product: 200 kcal per 40-g serving; consume 30 g",
+      "expected": "Normalize to 500 kcal/100 g once and save 150 kcal; nullable barcode does not alter calculation",
+      "implementation_location": "tests/quality/test_catalog_contracts.py and tests/sql/",
+      "status": "PASS",
+      "actual": "Normalization and actual name-only product gram oracle pass; canonical nutrition is normalized to 100 g once; nullable GTIN does not enter portion arithmetic.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC30",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "API/UI",
+      "fixture": "Product without positive mass; global approximate measure",
+      "expected": "Browse remains available; unsupported gram/cup/piece logging blocked; generic conversions do not override missing evidence",
+      "implementation_location": "tests/quality/ and frontend/src/features/catalog/",
+      "status": "PASS",
+      "actual": "Positive gram mass required by selector/contract; browse-only source detail has no canonical payload and disabled meal action; global approximate conversions do not enter these contracts.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py"
+      ]
+    },
+    {
+      "id": "FC31",
+      "requirement": "R4",
+      "priority": "P0",
+      "layer": "Unit/SQL",
+      "fixture": "Customized batch: 40-g component, yield 4, consume 1.5; ingredient 200 kcal/100 g",
+      "expected": "Expand to 15 g and 30 kcal; server validates batch state and freezes resolved component facts and parent provenance",
+      "implementation_location": "backend/tests/test_catalog_meals.py and tests/sql/",
+      "status": "PASS",
+      "actual": "SQL independent oracle and headless 40 g / 4 * 1.5 = 15 g = 30 kcal pass; server freezes parent/line provenance; actual custom batch save/export tested.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC32",
+      "requirement": "R4",
+      "priority": "P0",
+      "layer": "Unit/UI/SQL",
+      "fixture": "Custom recipe optional line removed; altered grams; unresolved/product component",
+      "expected": "Recalculate only included eligible ingredients; no inherited original-profile nutrients; unsupported composition prevents customization",
+      "implementation_location": "frontend/src/features/catalog/ and tests/sql/",
+      "status": "PASS",
+      "actual": "Full-size independent oracle proves excluded component nutrients are removed and only remaining ingredients count. Changed grams and inclusion decisions persist; false/missing component identities reject. Synthetic unresolved ingredient authority disables editing while preserving supported recipe profile logging.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_selection.py",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC33",
+      "requirement": "R3/R4",
+      "priority": "P0",
+      "layer": "SQL",
+      "fixture": "Mixed provider, direct catalog and customized ingredients; fractional decimals",
+      "expected": "Independent summed oracle matches final three-decimal totals; scale each input exactly once; preserve snapshot types and unknown behavior",
+      "implementation_location": "tests/sql/ (extend typed meal acceptance)",
+      "status": "PASS",
+      "actual": "One combined provider + direct canonical + customized request passes the independent decimal-sum oracle, unknown-fiber propagation and distinct snapshot types in full-size PostgreSQL.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py"
+      ]
+    },
+    {
+      "id": "FC34",
+      "requirement": "R3/R8",
+      "priority": "P0",
+      "layer": "SQL/API",
+      "fixture": "New draft from inactive release and existing meal frozen snapshot",
+      "expected": "Reject new stale reference; preserve permitted revisions from that meal's prior server snapshot; no historical re-resolution",
+      "implementation_location": "tests/sql/ and backend/tests/test_catalog_meals.py",
+      "status": "PASS",
+      "actual": "Typed SQL replay rejects new inactive references, preserves prior meal snapshot facts and restores rollback availability; real stale fingerprints/revisions rejected.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC35",
+      "requirement": "R3/R8",
+      "priority": "P0",
+      "layer": "API/UI concurrency",
+      "fixture": "Draft changes or bundle switches after preview",
+      "expected": "Invalidate review on quantity/yield/input changes; stale preview/save returns review-required conflict; never silently save new facts",
+      "implementation_location": "frontend/e2e/ and tests/sql/",
+      "status": "PASS",
+      "actual": "Portion and component edit invalidate review; SQL stale release/fingerprint/save-total conflict and cutover pointer-lock tests pass; preview cannot silently acquire new facts.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC36",
+      "requirement": "R3/R6",
+      "priority": "P0",
+      "layer": "SQL/API",
+      "fixture": "Run-owned meal retries, stale revisions, cancel/copy, planned/eaten states",
+      "expected": "Preserve idempotency, revision ownership and workspace; copies/plans/cancellations do not add duplicate eaten nutrition",
+      "implementation_location": "backend/tests/test_catalog_meals.py and tests/sql/",
+      "status": "PASS",
+      "actual": "Real custom save retry, stale revision, owner isolation, revision/export/cancellation pass. Additional live nutrition checks prove planned=excluded, eaten=counted exactly once with exact nutrient totals, cancelled=excluded. Desktop/mobile copy restores batch choices without duplicate expanded rows.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC37",
+      "requirement": "R7",
+      "priority": "P1",
+      "layer": "Browser/manual",
+      "fixture": "320/390/1280-pixel layouts and keyboard-only interaction",
+      "expected": "No overflow/hiding quantities; clear units/status/actions; labeled inputs, focus recovery and accessible navigation",
+      "implementation_location": "frontend/e2e/ and recorded manual browser protocol",
+      "status": "PARTIAL",
+      "actual": "Headless checks fit 320/390/1280 widths; labeled inputs, focus and screenshots inspected. Human system Chrome/full keyboard/screen-reader review unavailable, so manual acceptance remains open.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC38",
+      "requirement": "R7",
+      "priority": "P1",
+      "layer": "UI",
+      "fixture": "Slow/out-of-order search, no match, RPC error and retry",
+      "expected": "No stale result replaces current query; distinct loading/empty/error states; retries retain context without duplicate actions",
+      "implementation_location": "frontend/src/features/catalog/ (proposed discovery tests)",
+      "status": "PASS",
+      "actual": "Frontend delayed search/detail/deep-link responses are discarded after query/type changes; empty/error/retry states and no fabricated results checked.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC39",
+      "requirement": "R7",
+      "priority": "P0",
+      "layer": "API/UI",
+      "fixture": "Valid catalog barcode with usable/browsing-only product; invalid code; genuine no match",
+      "expected": "Catalog first; found product status retained; invalid code rejected; only genuine absence offers labeled provider fallback",
+      "implementation_location": "frontend/src/features/meal/MealComposer.test.tsx and API tests",
+      "status": "PASS",
+      "actual": "Desktop/mobile usable and browsing-only catalog barcode matches preserve their status and make zero automatic provider calls. Invalid checksums and genuine absence remain distinct; only explicit provider fallback runs the provider fixture.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC40",
+      "requirement": "R7",
+      "priority": "P1",
+      "layer": "API/UI",
+      "fixture": "Catalog/provider outages, unsupported barcode and bounded provider fixtures",
+      "expected": "Do not disguise outage as 404 or overwrite source facts; explicit recoverable fallback; no new paid live calls required",
+      "implementation_location": "frontend/e2e/ and provider adapter fixtures",
+      "status": "PASS",
+      "actual": "Four final desktop/mobile outage cases pass for both status and lookup failures: visible 503, zero automatic provider calls, explicit labeled provider request. Provider source remains distinct.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC41",
+      "requirement": "R7/R6",
+      "priority": "P0",
+      "layer": "Browser",
+      "fixture": "Personal and /demo search/favorite/detail/deep-link paths",
+      "expected": "Open matching workspace composer and draft; no source borrowing, personal/synthetic crossover or accidental timestamp rewriting",
+      "implementation_location": "frontend/e2e/ (proposed full catalog journey)",
+      "status": "PASS",
+      "actual": "Personal browse/favorite/detail/composer and demo search/favorite/detail deep links pass on desktop/mobile. Account/workspace draft isolation and real personal connector/model partition remain intact; copy does not borrow a simulation timestamp.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC42",
+      "requirement": "R1/R7",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture": "Kind/cuisine/category changes and stale pagination cursor",
+      "expected": "Reset invalid filter/page state; preserve supported query context; prevent cross-kind or cross-release result mixing",
+      "implementation_location": "frontend/e2e/ (proposed full catalog journey)",
+      "status": "PASS",
+      "actual": "Frontend filter/page fixture resets cuisine, category and cursor on kind changes; stale search/detail/deep-link responses are discarded. Source-bound and kind/filter-bound signed cursor API tests reject cross-context reuse.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../tests/quality/test_catalog_discovery_api.py",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC43",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "Cloud readback",
+      "fixture": "Pre-existing users/meals/forecasts identities and snapshot digests",
+      "expected": "After scoped tests/cleanup, original records and relevant digests unchanged; archive sealed/hash identity unchanged",
+      "implementation_location": "guarded scripts/catalog/ acceptance and sanitized report",
+      "status": "PASS",
+      "actual": "Post-cutover original counts remain 1 user / 4 meals / 4 forecasts; all baseline identity/full-row digests match. Source snapshot remains complete with the original package fingerprint.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC44",
+      "requirement": "R3/R6",
+      "priority": "P0",
+      "layer": "Cloud API/model transport",
+      "fixture": "Run-owned simulated catalog/custom meal; personal meal without connector",
+      "expected": "Persist exact nutrients and run bounded existing model transport in simulation; personal connector restriction remains; no accuracy/retraining claim",
+      "implementation_location": "guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Actual custom meal saved in simulation and passed through real Chronos transport; personal forecast without connector denied. No accuracy/training claim.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC45",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "SQL/cloud/UI",
+      "fixture": "Interrupted load, failed post-cutover check and feature flag off",
+      "expected": "Restore prior bundle/serving pointer and prior UI; preserve archive, saved meals and owned new favorites; no destructive rollback",
+      "implementation_location": "tests/sql/ and guarded scripts/catalog/ acceptance",
+      "status": "PASS",
+      "actual": "Real guarded acceptance intentionally failed a locally injected counts check after scoped Auth/bootstrap. Its finally restored both prior pointers and deleted only its two accounts, zero cleanup errors. Readback verified old bundle/5,546 entries; guarded importer restored expanded bundle. SQL partial loads/rollback/favorite preservation and feature-flag-off API/legacy UI fixtures pass.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    },
+    {
+      "id": "FC46",
+      "requirement": "R2/R7",
+      "priority": "P1",
+      "layer": "UI/manual",
+      "fixture": "Generated/incomplete source, unsupported actions and forecast context",
+      "expected": "Explain source and missingness in plain language; no medical-safe label or independent-verification claim; retain model limitations",
+      "implementation_location": "frontend/e2e/ and recorded manual browser protocol",
+      "status": "PARTIAL",
+      "actual": "Source/missingness/research limitations rendered and agent screenshot inspection completed. Human wording/usability/forecast-context review remains unexecuted.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../frontend/e2e/catalog-full.spec.ts",
+        "../../frontend/src/features/catalog/DiscoveryCatalogBrowser.test.tsx"
+      ]
+    },
+    {
+      "id": "FC47",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "Static/privacy",
+      "fixture": "Public candidate file list, generated contracts and container exclusions",
+      "expected": "No source food rows, health data or credentials in public artifacts; private fixtures stay ignored; server key never enters frontend bundle",
+      "implementation_location": "existing scripts/quality/ public-file checks",
+      "status": "PASS",
+      "actual": "Final repository privacy scan checks 706 candidate files, zero findings and complete Docker exclusions. Actual running browser static bundle scanned in-container against both configured server credentials: 36 files, zero matches. Private artifacts/receipts/screenshots remain ignored.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md"
+      ]
+    },
+    {
+      "id": "FC48",
+      "requirement": "R9/R8",
+      "priority": "P0",
+      "layer": "Rehearsal/cloud observation",
+      "fixture": "Exact full layout with retained prior release; >=100 controlled API probes",
+      "expected": "Logical DB plus 100 MB reserve <=400 MB; measure old/new indexes/metadata, API p95 <=1.5 s and provider physical/WAL headroom; record limitations",
+      "implementation_location": "scripts/catalog/ rehearsal and guarded acceptance",
+      "status": "PARTIAL",
+      "actual": "Exact final full-size replay increment 58,892,288 bytes; four query plans, retained prior release, and full source retained. Actual cloud 293,975,731 + 100,000,000 reserve <400,000,000. SQL p95 228.20580 ms over 120 warm sets; live API p95 1,352.09512 ms over 100 probes. Provider physical disk/WAL peak headroom unavailable; logical size is not peak evidence.",
+      "run_at": "2026-11-25T00:41:10.720258+00:00",
+      "environment": "Windows local tests; disposable PostgreSQL 17; workspace headless Chromium; dedicated managed Supabase development project",
+      "revision": "Uncommitted working tree; migration SHA256 38616f3d5683d59d4c0099d1428ddf5c34bb682da8f4b830342cf9433fed4d16",
+      "migrations": [
+        "20261124235828_full_catalog_discovery"
+      ],
+      "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+      "evidence": [
+        "../reports/catalog-full-app-integration-2026-11-24.md",
+        "../../scripts/catalog/discovery_checks.py",
+        "../../scripts/catalog/rehearse_discovery.py",
+        "../../scripts/catalog/accept_discovery.py"
+      ]
+    }
+  ],
+  "updated_at": "2026-11-25T00:41:10.720258+00:00",
+  "execution_report": "../reports/catalog-full-app-integration-2026-11-24.md",
+  "active_bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+  "active_serving_release": "a0d66e1e-5ac6-5a14-a3d4-66d77d312795",
+  "execution_summary": {
+    "python_passed": 220,
+    "vitest_passed": 58,
+    "headless_cases_passed_across_scoped_runs": 30,
+    "sql_checks_passed": 60,
+    "live_browse_checks_passed": 28,
+    "live_expanded_checks_passed": 43,
+    "live_cleanup_errors": 0,
+    "complete_acceptance": false,
+    "live_expanded_distinct_checks_across_runs": 46,
+    "live_production_browser_checks": 6
+  }
+}

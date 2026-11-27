@@ -1,5 +1,73 @@
 # GlycoLens phased web application implementation plan
 
+## November 27: product review messages and server guard
+
+Specific nutrient-evidence messages, unconfirmed-value markers and gram serving
+display are implemented. The cloud serving-conflict guard is active; local web
+and API are rebuilt. Effective logging covers 3,738 products while discovery
+remains complete. Focused Python/UI checks, full schema replay and direct bypass
+tests pass; saved-meal baseline hashes match. Current evidence is recorded in the
+[quality report](../reports/catalog-serving-quality-2026-11-27.md), separately
+from prior milestone acceptance.
+
+## November 27: local recovery implementation checkpoint
+
+The reset request UI is enabled independently from deferred signup verification
+through a separate public build flag. Focused auth tests (14), lint, typecheck,
+production build and actual served-form checks pass. A synthetic cloud probe
+confirmed the port-3001 callback and cleaned up its disposable account. No real
+reset email was sent or password changed. End-to-end inbox/recovery acceptance
+and public release remain open. [Detailed results](../reports/password-recovery-enablement-2026-11-27.md).
+
+Follow-up: dashboard-link compatibility is implemented. Three regression tests
+first reproduced the PKCE/implicit mismatch; all 28 focused auth tests now pass.
+Lint, typecheck and production build pass. Five real browser checks against
+scoped cloud recovery sessions pass; cleanup is confirmed. The user separately
+reported inbox delivery. Hosted default Site URL correction and the user's
+actual new-password completion remain open; no milestone closure is implied.
+The shared-provider regression suite passes all 77 frontend tests.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 completion: catalog engineering integrated
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) now delivers an active 5,546-entry
+validated catalog, search/details/barcode, owned favorites, ingredient customization,
+typed meal snapshots, review invalidation and authoritative preview/save totals.
+[Completion results](../reports/catalog-migration-completion-2026-11-23.md): 138 Python,
+45 Vitest, 12 headless desktop/mobile and 30 real Auth/API checks, including actual
+catalog-to-Chronos transport. The original 146-case ledger is not overwritten or
+automatically closed by these tests. Independent data/clinical accuracy, human
+system-Chrome and public release acceptance remain separate; the older foundation
+P07-blocked notes below are historical.
+
+## November 23: migration foundation does not close P07
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) and its
+[actual tests](../testing/catalog-migration-test-cases.md) add private export,
+reviewed release controls, an empty cloud schema and authenticated preview APIs.
+Food-basis validation is tightened. No source data is active; catalog UI/favorites/
+editing and typed meal persistence remain unfinished, with source/rights review and
+canonical capacity also open. Do not mark original P07 cases passed from package
+or SQL checks, or replace historical 146-case outcomes.
+
 ## November 14: P07 catalog admission evidence updated
 
 The [source-ready reassessment](../reports/azure-nutrition-catalog-assessment-2026-11-06.md)

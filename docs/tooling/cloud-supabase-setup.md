@@ -1,5 +1,50 @@
 # Cloud Supabase setup and prerequisite handoff
 
+## November 27 follow-up: dashboard recovery redirect
+
+The user-observed dashboard recovery redirect still targeted `localhost:3000`,
+which is an unrelated local app. In the dedicated GlycoLens project's
+[Auth URL Configuration](https://supabase.com/dashboard/project/ecynkzptuslkuhjikzfc/auth/url-configuration),
+set **Site URL** to `http://localhost:3001`. Preserve existing legitimate redirect
+entries and ensure these exact callback URLs are allowed:
+
+- `http://localhost:3001/auth/callback`
+- `http://127.0.0.1:3001/auth/callback`
+
+The default Site URL is used when no explicit redirect is supplied. The app form
+supplies its own origin plus `/auth/callback`; the dashboard may use the default
+root instead. See [Supabase redirect configuration](https://supabase.com/docs/guides/auth/redirect-urls).
+Local config.toml changes do not update hosted Auth; do not push the entire local
+configuration to fix a single URL. The connected tools do not expose this hosted
+setting, so this change remains manual and has not been claimed as applied.
+
+The rebuilt local app now supports dashboard recovery fragments at root and
+callback while retaining PKCE on normal entry. Real scoped cloud/browser checks
+passed at both localhost and loopback port 3001, and the SDK removed successful
+session fragments. The user confirmed email arrival; their actual password
+change is still unverified. Invalidate any exposed recovery session and request
+a fresh email after configuration; never copy a token URL into public files.
+
+## November 27: local password reset configuration
+
+The current Compose app is at `http://127.0.0.1:3001`. Set
+`NEXT_PUBLIC_AUTH_PASSWORD_RESET_ENABLED=true` in ignored root `.env`, then run
+`docker compose build web` and `docker compose up -d --no-deps web`. For direct
+frontend development, set the same flag in ignored `frontend/.env.local` and
+restart the dev process. These public browser values are embedded at build time.
+Leave `NEXT_PUBLIC_AUTH_EMAIL_DELIVERY_ENABLED=false` while signup verification
+is deferred; enabling reset does not enable verification.
+
+The current cloud project already accepts
+`http://127.0.0.1:3001/auth/callback`; a scoped synthetic probe verified this
+without changing hosted settings or sending email. Use the same origin/browser
+for requesting and opening a recovery link. Real inbox delivery is unverified.
+[Supabase default SMTP](https://supabase.com/docs/guides/auth/auth-smtp) limits
+recipients to project-team addresses and applies low sending limits; general
+users require custom SMTP. No provider or domain was purchased/configured here.
+See [actual results](../reports/password-recovery-enablement-2026-11-27.md).
+Earlier dated setup checkpoints below are historical.
+
 ## Applied cloud development checkpoint
 
 The initially empty schema described below now has 14 canonical migrations and 18 public RLS tables. Test users/foods were scoped and cleaned; no user records remain from validation. Use the new guarded runners, never local reset helpers. Scratch replay is deferred and changes remain local for review. See [evidence](../reports/webapp-implementation-checkpoint-2026-11-11.md).

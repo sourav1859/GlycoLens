@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "project_ref": "ecynkzptuslkuhjikzfc",
+  "scope": "All 14 exported gold projections and five core nutrient fact types; not an entire Azure database clone",
+  "snapshot_id": "7572632e-aac2-4647-8588-cd7dd878e5a3",
+  "package_fingerprint": "acedbc9ff3312ab3de51f1b55be68789502bcb4048169c4aedabd1ead8e0bdf9",
+  "hosted_migration": "20261124032443_catalog_complete_source_archive",
+  "full_row_count": 774899,
+  "full_download_verification": {
+    "cuisines": {
+      "rows": 25,
+      "raw_bytes": 3859,
+      "raw_sha256": "426556b24ee9439d76c84f2d05872828925cc0af9dc0cb930d10a81b31bf4a05"
+    },
+    "nutrition_definitions": {
+      "rows": 122,
+      "raw_bytes": 18274,
+      "raw_sha256": "91f4b7831d9e9b69072a8fae1026c75300321df390c03da2735b75ac950a3ce7"
+    },
+    "product_categories": {
+      "rows": 16,
+      "raw_bytes": 4986,
+      "raw_sha256": "de3b111076db22364526ddafccc5d59c72772212a3b84b13f4e3b08d7d451ca2"
+    },
+    "ingredients": {
+      "rows": 5429,
+      "raw_bytes": 1780768,
+      "raw_sha256": "39ef33d054dc9c64a088951f19781ae35b3ff5ed284449cd3f100ca67538ec00"
+    },
+    "products": {
+      "rows": 11397,
+      "raw_bytes": 7917203,
+      "raw_sha256": "1de1c41d02377e003b6f264de6ac8ab58ca15c417b667ff0d77b2bdf4a6c3564"
+    },
+    "recipes": {
+      "rows": 33194,
+      "raw_bytes": 31595588,
+      "raw_sha256": "4bc3c16ee08bcc2ecf114a34b53b8548911a03af5ee392347589e17b5714567e"
+    },
+    "recipe_nutrition_profiles": {
+      "rows": 33194,
+      "raw_bytes": 11789231,
+      "raw_sha256": "abf7d012b793155e766605b6d36f9a1eba4c70d07fbc9032288c773390adc281"
+    },
+    "recipe_ingredients": {
+      "rows": 264631,
+      "raw_bytes": 99631893,
+      "raw_sha256": "3abef69b24f6a6eaf5a3772683725f85e97cd09acc4e8c6aab73295cef9ff254"
+    },
+    "product_ingredients": {
+      "rows": 105862,
+      "raw_bytes": 35786737,
+      "raw_sha256": "dcbef519e9aac7a5fb1af8e4f96a7381da18183b1907245c86e739804ff69102"
+    },
+    "nutrition_facts": {
+      "rows": 238988,
+      "raw_bytes": 91378372,
+      "raw_sha256": "24b44221ed7b04237f94fbf37c96ed624783979369cb2bbbab83baa40b72f28e"
+    },
+    "data_lineage": {
+      "rows": 70541,
+      "raw_bytes": 17623527,
+      "raw_sha256": "19db181a6a5dc1257e3fbf20716d27fdb500ba6d1703d13a0fd86e8cc4e32984"
+    },
+    "product_category_mapping": {
+      "rows": 11397,
+      "raw_bytes": 2238226,
+      "raw_sha256": "004e2fdd0a7b3ac1eddc535c1af88e99979258680a6c7e6ca8724730c4c7167e"
+    },
+    "unit_conversions": {
+      "rows": 26,
+      "raw_bytes": 6094,
+      "raw_sha256": "58594e611e75f36150d1566e5d944e0b3d005af3d3323c78cb113940658930be"
+    },
+    "ingredient_measures": {
+      "rows": 77,
+      "raw_bytes": 24077,
+      "raw_sha256": "1a66ea7de76061cc0f804302d067f2ae29cad64b96e8478dd7d788d2867427d4"
+    }
+  },
+  "hosted_state": {
+    "meals": 4,
+    "users": 1,
+    "counts": {
+      "recipes": 33194,
+      "cuisines": 25,
+      "products": 11397,
+      "ingredients": 5429,
+      "data_lineage": 70541,
+      "nutrition_facts": 238988,
+      "unit_conversions": 26,
+      "product_categories": 16,
+      "recipe_ingredients": 264631,
+      "ingredient_measures": 77,
+      "product_ingredients": 105862,
+      "nutrition_definitions": 122,
+      "product_category_mapping": 11397,
+      "recipe_nutrition_profiles": 33194
+    },
+    "forecasts": 4,
+    "completed_at": "2026-11-24T03:36:08.293216+00:00",
+    "active_release": "e3832799-16e1-522e-98c1-470aded6ba31",
+    "archive_status": "complete",
+    "database_bytes": 235230899,
+    "serving_counts": {
+      "recipe": 78,
+      "product": 3370,
+      "ingredient": 2098
+    },
+    "serving_digest": "a925553e598aa0739e6cb65972ec271b50cff7c9782c816cc970193a046dacf3",
+    "all_archive_rls": true,
+    "browser_rpc_denied": true,
+    "server_rpc_allowed": true,
+    "browser_schema_denied": true,
+    "archive_relation_bytes": 210132992,
+    "all_foreign_keys_validated": true
+  },
+  "rehearsal": {
+    "relation_bytes": 212107264,
+    "database_increment_bytes": 212434944,
+    "postgres_version": "17.12",
+    "schema_sha256": "9852a8b94dd810d1b225baeb7e8f7764cd0586c044ffcf7091e61788300a0fd7",
+    "checks": [
+      {
+        "case": "invalid_manifest_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "begin_snapshot",
+        "result": "PASS"
+      },
+      {
+        "case": "incomplete_seal_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "ordinal_gap_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "duplicate_ordinal_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "extra_column_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "missing_column_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "first_batch",
+        "result": "PASS"
+      },
+      {
+        "case": "identical_retry",
+        "result": "PASS"
+      },
+      {
+        "case": "conflicting_retry_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "exact_decimal_null_array_unicode_roundtrip",
+        "result": "PASS"
+      },
+      {
+        "case": "unknown_dataset_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "unbounded_read_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "changed_checksum_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "anon_table_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "anon_rpc_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "authenticated_table_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "authenticated_rpc_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "server_rpc_allowed",
+        "result": "PASS"
+      },
+      {
+        "case": "seal_complete_snapshot",
+        "result": "PASS"
+      },
+      {
+        "case": "sealed_batch_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "sealed_direct_update_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "sealed_direct_delete_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "sealed_direct_insert_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "identical_seal_retry",
+        "result": "PASS"
+      },
+      {
+        "case": "replacement_snapshot_denied",
+        "result": "PASS"
+      }
+    ]
+  },
+  "test_results": {
+    "python_new_cases": 10,
+    "python_relevant_total": 39,
+    "isolated_database": 26,
+    "real_http_access": 6,
+    "ruff": "PASS",
+    "format": "PASS",
+    "dry_run": "PASS",
+    "public_file_scan": "PASS"
+  },
+  "source_writes": 0,
+  "application_activation_changed": false,
+  "physical_disk_wal_peak_measured": false,
+  "provider_backup_restore_tested": false
+}

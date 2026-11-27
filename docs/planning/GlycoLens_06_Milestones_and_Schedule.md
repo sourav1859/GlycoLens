@@ -1,5 +1,62 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 full cloud archive completion
+
+The complete exported gold catalog is now in private cloud `catalog_source` tables:
+**33,194 recipes, 5,429 ingredients and 11,397 products**, plus all exported
+relationships/evidence/lookups: **774,899 rows across 14 datasets**. Every cloud row
+was read back and all 14 original JSONL SHA-256/byte counts matched before sealing.
+This resolves the earlier local-export-only retention boundary. The app's validated
+78/2,098/3,370 serving subset remains separate and unchanged. No additional foods
+were activated, no Azure writes occurred, and original users/meals/forecasts remain
+1/4/4. Whole cloud database is 235,230,899 bytes; indexed archive is 210,132,992 bytes.
+[Full-cloud report](../reports/catalog-full-cloud-archive-2026-11-23.md),
+[actual ledger](../testing/catalog-full-cloud-archive-results.json) and
+[ADR 0025](../decisions/0025-complete-private-cloud-catalog-archive.md) define the
+scope and evidence. Earlier checkpoint-only size/retention statements are historical.
+
+## November 23 completion: controlled catalog migration delivered
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) is implemented for the validated
+serving subset after the owner's latest-source confirmation: 78 recipes, 2,098
+ingredients and 3,370 products active. Exact restore/capacity, schema/load/seal,
+typed meal/UI integration, real Auth/ownership/totals/Chronos transport and scoped
+cleanup pass. [Actual results](../reports/catalog-migration-completion-2026-11-23.md)
+do not close independent nutrition/clinical accuracy, human Chrome, off-device
+restore or public-hosting/M3 release gates. Recipe expansion depends on additional
+usable ingredient/fact coverage; source-ready counts are not promised usable counts.
+Earlier migration-pending checkpoints below remain historical; course dates stay unchanged.
+
+## November 23: catalog migration checkpoint
+
+The user authorized execution. [Plan 20](GlycoLens_20_Azure_Catalog_Migration.md)
+records completed private export/integrity/raw restore, the applied empty cloud
+foundation and preview engineering. [Validation](../reports/catalog-migration-validation-2026-11-23.md)
+does not close M3/catalog acceptance. Next: reviewed pilot (up to 50 recipes/100
+products plus ingredient closure), exact serving/disk gate, typed meal/UI integration,
+then real cloud/browser/forecast acceptance and activation. Source curation duration
+is unknown; no completion date or usable-food count follows from ready tags.
+Historical course dates remain unchanged. Raw replication is not the serving design.
+
 ## November 16: Milestone 3 presentation deliverables prepared
 
 Prepared the [November 17 PowerPoint](../presentations/GlycoLens_Milestone_3_Presentation_2026-11-17.pptx), [matching 7:30 speaker notes](../reports/GlycoLens_Milestone_3_Presentation_Notes.md) and [advisor report](../reports/GlycoLens_Milestone_3_Advisor_Report_2026-11-16.md). Ten main slides and four hidden backups cover core implementation and analysis since the November 3 presentation. This completes document preparation only; actual rehearsal, presenter review, manual acceptance and remaining core evidence remain open. No course date, model default or scientific outcome changes.

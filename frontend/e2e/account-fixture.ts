@@ -1,7 +1,6 @@
 import type { Page } from "@playwright/test";
 
-export async function mockAccount(page: Page, completed = true) {
-  const id="10000000-0000-4000-8000-000000000001";
+export async function mockAccount(page: Page, completed = true, id="10000000-0000-4000-8000-000000000001") {
   const me={user_id:id,display_name:"GlycoLens member",notice_version:"research-v1",preferences:{user_id:id,timezone:"UTC",glucose_unit:"mg/dL",source_mode:"simulation",revision:0,food_preferences:[] as string[]},onboarding:{user_id:id,flow_version:1,step:completed?"complete":"preferences",completed_steps:completed?["preferences","source","optional"]:[] as string[],revision:0,completed_at:completed?"2026-01-01T00:00:00Z":null,notice_version:completed?"research-v1":null},goals:[]};
   await page.route("**/auth/v1/**",async route=>{
     const path=new URL(route.request().url()).pathname;

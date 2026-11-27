@@ -1,5 +1,78 @@
 # GlycoLens
 
+## November 27: product nutrition and serving review
+
+Catalog details now show gram serving weights and specific missing nutrient
+evidence, marking unsupported source values as unconfirmed. Conflicting serving
+weights block new calculations on the server. All **11,397 products** remain
+browsable; **3,738** currently support logging. Existing meal snapshots retain
+their original facts. [Findings and validation](docs/reports/catalog-serving-quality-2026-11-27.md).
+
+## November 27: local password recovery enabled
+
+Open [Forgot password](http://127.0.0.1:3001/auth/forgot-password) to request a
+recovery link. Password reset is enabled separately from deferred signup email
+verification. The local callback is accepted by cloud Auth; real inbox delivery
+was subsequently confirmed by the user. Dashboard recovery links now work on
+port 3001 with verified sessions; the hosted default Site URL still needs a
+manual change from port 3000. See [checks and delivery limits](docs/reports/password-recovery-enablement-2026-11-27.md).
+
+## November 24: full catalog integration active
+
+[Plan 21](docs/planning/GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](docs/reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](docs/testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## Complete exported catalog in Supabase Cloud
+
+**33,194 recipes, 5,429 ingredients and 11,397 products** are now stored in private
+`catalog_source` tables, with all 14 exported datasets (774,899 rows). Every row was
+read back and verified against the original export hashes. The app now exposes all entities through discovery and separately admits the
+16,376-recipe/2,098-ingredient/3,782-product serving release. The November 23 subset
+below remains a historical checkpoint.
+[Full-cloud migration report](docs/reports/catalog-full-cloud-archive-2026-11-23.md)
+and [actual results](docs/testing/catalog-full-cloud-archive-results.json).
+
+## November 23 checkpoint: original serving subset active
+
+The owner-confirmed latest Azure release has been migrated into the dedicated cloud
+Supabase catalog: **78 recipes, 2,098 ingredients and 3,370 products**. The full raw
+candidate package remains private; excluded records are not published. Search,
+versioned details, barcode, favorites, typed portions, ingredient customization and
+immutable meal saving are integrated. The updated local app runs at
+**http://127.0.0.1:3000**. [Completion findings and limits](docs/reports/catalog-migration-completion-2026-11-23.md),
+[current result ledger](docs/testing/catalog-migration-completion-results.json) and
+[Plan 20](docs/planning/GlycoLens_20_Azure_Catalog_Migration.md): 138 Python tests,
+45 Vitest tests, 12 headless desktop/mobile browser cases and 30 real Auth/API
+checks pass, including catalog-to-Chronos transport. Cloud database is about
+24.57 MB; source stayed read-only. Older foundation-only status below is historical.
+No public deployment or independent nutrition/clinical certification is implied.
+
+## November 23: catalog migration foundation
+
+The approved [Plan 20](docs/planning/GlycoLens_20_Azure_Catalog_Migration.md) now has a
+validated private 774,899-row snapshot, isolated restore/release tests, an applied
+empty cloud catalog foundation and authenticated portion-preview APIs.
+[Actual validation](docs/reports/catalog-migration-validation-2026-11-23.md): 75 Python
+tests, 24 database checks and 12 native TypeScript checks pass. Zero source entries
+are loaded/active. Independent source review, canonical capacity and typed meal/UI
+acceptance remain open. The measured 510 MB indexed raw archive stays private.
+[Operator commands](scripts/catalog/README.md). Earlier dated checkpoints below
+remain historical; this is not completed usable-catalog or public-release acceptance.
+
 ## Milestone 3 presentation and advisor report
 
 Prepared November 16 for the November 17 presentation: [PowerPoint](docs/presentations/GlycoLens_Milestone_3_Presentation_2026-11-17.pptx), [timed speaker notes](docs/reports/GlycoLens_Milestone_3_Presentation_Notes.docx), and [advisor report](docs/reports/GlycoLens_Milestone_3_Advisor_Report_2026-11-16.docx). The deck has ten main slides and four hidden backups, with a 7:30 rehearsal target. The package reports core implementation, qualified test evidence and ongoing Kaggle recipe ingestion; preparation does not close outstanding acceptance or constitute a new model-accuracy study.

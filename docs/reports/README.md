@@ -1,5 +1,17 @@
 # Reports
 
+- [Product serving quality and paneer findings, November 27](catalog-serving-quality-2026-11-27.md): specific evidence/serving display, server guard, 44 product exclusions and preserved historical snapshots.
+
+- [Password recovery enablement, November 27](password-recovery-enablement-2026-11-27.md): independent local reset flag, 14 focused tests, accepted cloud callback and pending real inbox delivery.
+
+- [Full catalog application integration, November 24](catalog-full-app-integration-2026-11-24.md): 50,020 browsable entities, 22,256 logging entries, controlled cloud cutover, actual measurements and qualified acceptance.
+
+- [Complete cloud catalog archive, November 23](catalog-full-cloud-archive-2026-11-23.md): all 774,899 exported rows in private cloud SQL; 33,194 recipes, 5,429 ingredients, 11,397 products; full-download hashes, indexed capacity and access checks. [Actual ledger](../testing/catalog-full-cloud-archive-results.json).
+
+- [Catalog migration completion, November 23](catalog-migration-completion-2026-11-23.md): active validated 78-recipe/2,098-ingredient/3,370-product serving subset, actual cloud footprint, typed meal/UI integration, real Auth/Chronos checks, scoped cleanup and limitations. [Current ledger](../testing/catalog-migration-completion-results.json).
+
+- [November 23 catalog migration foundation and actual validation](catalog-migration-validation-2026-11-23.md): private consistent export, 774,899 validated/restored rows, real size measurements, applied empty cloud foundation, test results and explicit publication/application gates. [Implementation plan](../planning/GlycoLens_20_Azure_Catalog_Migration.md), [test cases](../testing/catalog-migration-test-cases.md) and [actual ledger](../testing/catalog-migration-results.json).
+
 Milestone 3 package prepared November 16, 2026:
 
 - [Advisor report in Word](GlycoLens_Milestone_3_Advisor_Report_2026-11-16.docx) and [Markdown](GlycoLens_Milestone_3_Advisor_Report_2026-11-16.md): core work since the November 3 presentation, M2 carry-forward progress, UI/data connections, food/recipe services, model integration, controlled sensitivity analysis, qualified testing and remaining core priorities.

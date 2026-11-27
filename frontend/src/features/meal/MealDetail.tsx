@@ -31,6 +31,8 @@ export function MealDetail({id}:{id:string}) {
     {meal.state!=="cancelled"&&meal.workspace!=="legacy_unclassified"&&<Link href={`${base}/meals/${id}/edit`} className="button secondary">Edit meal</Link>}{meal.workspace!=="legacy_unclassified"&&<Link href={`${base}/meals/new?copy=${id}`} className="button secondary">Copy as new draft</Link>}</PageIntro>
     {failure&&<p role="alert" className="error-message">{failure}</p>}<section className="surface"><h2>Reviewed nutrition</h2><dl className="nutrition-totals">{nutrientFields.map(f=><div key={f}><dt>{f.replace("_g","")}</dt><dd>{displayNutrient(meal[f])} {f==="calories"?"kcal":"g"}</dd></div>)}</dl>
     {meal.nutrition_provenance.food_snapshots.map((f,i)=><p key={i}>{f.name??"Saved food"} · {f.grams} g · {f.source} · facts per {f.nutrient_basis_g} g</p>)}
+    {(meal.nutrition_provenance.catalog_snapshots??[]).map((s,i)=><p key={`catalog:${i}`}>{s.entry.name} · {s.amount} {s.unit} · source catalog · {s.entry.basis} · saved release {s.release_id.slice(0,8)}</p>)}
+    {(meal.nutrition_provenance.customization_snapshots??[]).map((s,i)=><p key={`custom:${i}`}>{s.parent_entry.name} (customized) · {s.consumed_servings} servings from a {s.batch_yield}-serving batch · nutrition recalculated from the included ingredients.</p>)}
     <p className="muted small">{meal.state==="logged"?"This revision contributes to its workspace’s eaten totals.":"This meal is excluded from eaten totals."} Earlier forecasts retain their original meal revision.</p>
     {meal.workspace==="simulation"&&<><ForecastModelPicker value={modelKey} onChange={value=>{setModelKey(value);forecastKey.current="";}} disabled={busy}/>
     {modelKey==="lightgbm"&&<Link href="/demo">Prepare a 48-hour research source and save a new meal</Link>}

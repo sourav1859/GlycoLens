@@ -6,6 +6,7 @@ import { supabase } from "../../lib/supabase";
 import { api } from "../../lib/application-api";
 import { isAccount, type Account } from "../../lib/account";
 import { AsyncState } from "../../components/ui/AsyncState";
+import { RecoveryRedirect } from "./RecoveryRedirect";
 
 import { MealDrafts } from "../meal/MealDrafts";
 import { WorkspaceProvider } from "../simulation/Workspace";
@@ -68,7 +69,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (failure && after.data.session) throw new Error("Your account was deleted. Close this window and sign out to clear this browser.");
     setAccount(null); setSession(null); setError(""); setRecovery(false);
   }
-  return <Context.Provider value={{ session, account: visibleAccount, initializing, error, recovery, applyAccount, reload, signOut, clearDeletedAccount }}><WorkspaceProvider key={userId??"guest"}><MealDrafts>{children}</MealDrafts></WorkspaceProvider></Context.Provider>;
+  return <Context.Provider value={{ session, account: visibleAccount, initializing, error, recovery, applyAccount, reload, signOut, clearDeletedAccount }}><RecoveryRedirect active={!!session && recovery}/><WorkspaceProvider key={userId??"guest"}><MealDrafts>{children}</MealDrafts></WorkspaceProvider></Context.Provider>;
 }
 
 export function useAccount() { const state = useContext(Context); if (!state) throw new Error("Account provider missing"); return state; }

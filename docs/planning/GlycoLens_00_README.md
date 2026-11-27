@@ -1,5 +1,84 @@
 # GlycoLens Capstone Planning Pack
 
+## November 27: product quality guard active
+
+All 50,020 entities remain browsable. A serving-label conflict guard reduces
+effective product logging from 3,782 to **3,738**; recipe and ingredient counts
+remain 16,376 and 2,098. Source data, sealed releases and saved meal facts are
+preserved. See [ADR 0027](../decisions/0027-product-serving-quality-guard.md) and
+[actual checks](../reports/catalog-serving-quality-2026-11-27.md). Earlier counts
+below are historical checkpoints.
+
+## November 27: local password recovery enabled
+
+The local reset request flow at port 3001 is enabled independently of signup
+email verification. [Implementation and checks](../reports/password-recovery-enablement-2026-11-27.md)
+cover the separate build flag, recovery-session guard and accepted cloud callback.
+Follow-up: the user confirmed inbox delivery and a dashboard link targeting the
+wrong port. Dashboard fragment recovery is now supported and real synthetic
+browser checks pass on port 3001; hosted default Site URL correction remains
+manual. Public-release Auth acceptance and the user's password change remain open.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 full cloud archive completion
+
+The complete exported gold catalog is now in private cloud `catalog_source` tables:
+**33,194 recipes, 5,429 ingredients and 11,397 products**, plus all exported
+relationships/evidence/lookups: **774,899 rows across 14 datasets**. Every cloud row
+was read back and all 14 original JSONL SHA-256/byte counts matched before sealing.
+This resolves the earlier local-export-only retention boundary. The app's validated
+78/2,098/3,370 serving subset remains separate and unchanged. No additional foods
+were activated, no Azure writes occurred, and original users/meals/forecasts remain
+1/4/4. Whole cloud database is 235,230,899 bytes; indexed archive is 210,132,992 bytes.
+[Full-cloud report](../reports/catalog-full-cloud-archive-2026-11-23.md),
+[actual ledger](../testing/catalog-full-cloud-archive-results.json) and
+[ADR 0025](../decisions/0025-complete-private-cloud-catalog-archive.md) define the
+scope and evidence. Earlier checkpoint-only size/retention statements are historical.
+
+## November 23 completion: serving catalog active
+
+The user confirmed that the current database is latest with no corrections pending.
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) is implemented through controlled
+development cutover: 78 recipes, 2,098 ingredients and 3,370 products admitted by
+source-owner authority plus strict exclusions. Raw candidates stay private.
+[Completion evidence](../reports/catalog-migration-completion-2026-11-23.md) and
+[current ledger](../testing/catalog-migration-completion-results.json) record 138
+Python, 45 Vitest, 12 headless browser and 30 real Auth/API checks. Typed saving,
+search/details/barcode/favorites/customization and Chronos transport pass; original
+account/meal/forecast counts are preserved. Local app is healthy on port 3000.
+Human Chrome/public deployment, off-device restore and independent nutrition/
+clinical certification remain separate. Foundation-only status below is historical.
+
+## November 23: approved catalog migration foundation
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) tracks authorized execution through
+explicit phase exits. Private export/integrity/raw-restore work is complete; the
+empty cloud foundation and authenticated preview APIs are implemented.
+[Actual results](../reports/catalog-migration-validation-2026-11-23.md): 774,899 rows,
+75 Python tests, 24 database checks and 12 native TypeScript checks. Zero source
+entries are admitted/active. Source/rights review, exact canonical capacity, typed
+meal saving and UI/forecast acceptance remain gates. The measured raw archive
+exceeds the operating budget and stays private. Earlier CSV estimates and
+no-export/no-schema statements below describe historical checkpoints.
+
 ## November 16: Milestone 3 presentation package prepared
 
 The [November 17 presentation](../presentations/GlycoLens_Milestone_3_Presentation_2026-11-17.pptx), [timed speaker notes](../reports/GlycoLens_Milestone_3_Presentation_Notes.md) and [advisor report](../reports/GlycoLens_Milestone_3_Advisor_Report_2026-11-16.md) consolidate the core implementation and analysis since the November 3 deck. The script targets 7:30 across ten main slides, with four hidden backups. Kaggle recipe ingestion is ongoing author-reported work. Document preparation changes no model default, research result or acceptance status; rehearsal and remaining core checks stay open.

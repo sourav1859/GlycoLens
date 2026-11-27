@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-23",
+  "final_review": {
+    "private_file_scan_candidates":672,
+    "private_file_findings":0,
+    "documentation_broken_links":0,
+    "git_diff_whitespace":"PASS",
+    "backup_canonical_records_verified":5546,
+    "code_graph_refresh":"PASS",
+    "graph_nodes":4125,
+    "graph_edges":8958,
+    "sql_ast":"unavailable; SQL reviewed/executed directly",
+    "semantic_document_extraction":false,
+    "local_web_api_healthy":true
+  },
+  "source_snapshot_id": "7572632e-aac2-4647-8588-cd7dd878e5a3",
+  "source_snapshot_utc": "2026-11-24 01:38:37.033260+00:00",
+  "source_read_only": "on",
+  "source_tls": true,
+  "all_14_dataset_hashes_match_previous_snapshot": true,
+  "source_owner_confirmation": "User confirmed the current database is latest and no corrections are pending; authorized project migration",
+  "selection": {
+    "source_snapshot": "7572632e-aac2-4647-8588-cd7dd878e5a3",
+    "selected": {
+      "ingredient": 2098,
+      "product": 3370,
+      "recipe": 78
+    },
+    "exclusion_reasons": {
+      "ingredient": {
+        "FACT_AUTHORITY_AMBIGUOUS": 2523,
+        "NUTRIENT_MISSING": 2567,
+        "PER_100G_PHYSICAL_BOUND": 2569,
+        "GENERATED_LINEAGE": 1292,
+        "FACT_VALUE_CONFLICT": 43,
+        "FACT_VALUE_INVALID": 114,
+        "ENERGY_REQUIRES_REVIEW": 34,
+        "NUTRIENT_INVALID": 6,
+        "FIBER_EXCEEDS_CARBS": 8
+      },
+      "product": {
+        "ENERGY_REQUIRES_REVIEW": 1138,
+        "FACT_AUTHORITY_AMBIGUOUS": 5104,
+        "INVALID_GTIN": 1706,
+        "SERVING_EXCEEDS_PACKAGE": 247,
+        "SERVING_MASS_INVALID": 1625,
+        "NUTRIENT_MISSING": 657,
+        "FACT_VALUE_CONFLICT": 253,
+        "PER_100G_PHYSICAL_BOUND": 97,
+        "FIBER_EXCEEDS_CARBS": 35
+      },
+      "recipe": {
+        "COMPOSITION_NOT_ADMITTED": 33064,
+        "SOURCE_REQUIRES_REVIEW": 14088,
+        "GENERATED_LINEAGE": 14341,
+        "ENERGY_REQUIRES_REVIEW": 1203,
+        "YIELD_CONFLICT": 299,
+        "FACT_AUTHORITY_AMBIGUOUS": 1325,
+        "NUTRIENT_MISSING": 1343,
+        "FACT_VALUE_CONFLICT": 251,
+        "FACT_VALUE_INVALID": 18,
+        "FIBER_EXCEEDS_CARBS": 20,
+        "COMPONENT_AMOUNT_TOO_LARGE": 1
+      }
+    },
+    "reason_counts_overlap": true,
+    "approval_type": "source_owner_current_release_plus_explicit_automated_exclusions",
+    "products_source_basis": "per_serving; normalized using serving_size_g",
+    "medical_certification": false
+  },
+  "canonical_rehearsal": {
+    "release_id": "e3832799-16e1-522e-98c1-470aded6ba31",
+    "counts": {
+      "recipe": 78,
+      "ingredient": 2098,
+      "product": 3370
+    },
+    "entries": 5546,
+    "entries_digest": "a925553e598aa0739e6cb65972ec271b50cff7c9782c816cc970193a046dacf3",
+    "seal": {
+      "status": "sealed",
+      "entries": 5546,
+      "release_id": "e3832799-16e1-522e-98c1-470aded6ba31",
+      "entries_digest": "a925553e598aa0739e6cb65972ec271b50cff7c9782c816cc970193a046dacf3"
+    },
+    "schema_replay": "PASS",
+    "typed_meal_sql_acceptance": "PASS",
+    "before_database_bytes": 9530515,
+    "after_database_bytes": 18574483,
+    "catalog_relation_bytes": 8806400,
+    "database_increment_bytes": 9043968,
+    "postgres_version": "17.6",
+    "auth_scope": "fixture claims/sessions; not hosted Auth acceptance",
+    "candidate_data_published": false
+  },
+  "live_acceptance": {
+    "release_id": "e3832799-16e1-522e-98c1-470aded6ba31",
+    "checks": [
+      {
+        "case": "correct_local_application",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_recipe",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_recipe",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_recipe",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_recipe",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_recipe",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_ingredient",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_ingredient",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_ingredient",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_ingredient",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_ingredient",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_product",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_product",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_product",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_product",
+        "result": "PASS"
+      },
+      {
+        "case": "cloud_payload_product",
+        "result": "PASS"
+      },
+      {
+        "case": "anonymous_application_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "independent_fractional_oracle",
+        "result": "PASS"
+      },
+      {
+        "case": "stale_fingerprint_rejected",
+        "result": "PASS"
+      },
+      {
+        "case": "favorite_owned",
+        "result": "PASS"
+      },
+      {
+        "case": "favorite_cross_owner_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "live_idempotent_retry",
+        "result": "PASS"
+      },
+      {
+        "case": "display_equals_saved",
+        "result": "PASS"
+      },
+      {
+        "case": "typed_snapshot_without_invented_grams",
+        "result": "PASS"
+      },
+      {
+        "case": "meal_cross_owner_denied",
+        "result": "PASS"
+      },
+      {
+        "case": "catalog_meal_revision",
+        "result": "PASS"
+      },
+      {
+        "case": "typed_cancel",
+        "result": "PASS"
+      },
+      {
+        "case": "live_canonical_barcode",
+        "result": "PASS"
+      },
+      {
+        "case": "live_catalog_to_chronos_transport",
+        "result": "PASS"
+      },
+      {
+        "case": "personal_simulation_partitions",
+        "result": "PASS"
+      }
+    ],
+    "success": true,
+    "accounts_created": 2,
+    "cleanup_errors": 0,
+    "active_after_success": true,
+    "forecast_smoke_requested": true,
+    "external_nutrition_or_clinical_validation": false
+  },
+  "frozen_canonical_manifest": {
+    "format": "glycolens-serving-canonical-v1",
+    "receipt": {
+      "p_release": "e3832799-16e1-522e-98c1-470aded6ba31",
+      "p_package": "acedbc9ff3312ab3de51f1b55be68789502bcb4048169c4aedabd1ead8e0bdf9",
+      "p_digest": "a925553e598aa0739e6cb65972ec271b50cff7c9782c816cc970193a046dacf3",
+      "p_count": 5546,
+      "p_counts": {
+        "recipe": 78,
+        "ingredient": 2098,
+        "product": 3370
+      }
+    },
+    "review_fingerprint": "4a3ee93e6b4c190ae1a41bfb51f18aa6d7694bb8365bdd75bacbc0b35b167dd1",
+    "rows": 5546,
+    "counts": {
+      "recipe": 78,
+      "ingredient": 2098,
+      "product": 3370
+    },
+    "file": "canonical-entries.jsonl.gz",
+    "sha256": "d40df7bca417378e37528456f04620e4e1f258f65b15ae316fadcc1c5d5926fc",
+    "compressed_bytes": 944684,
+    "compiler_sha256": {
+      "backend/app/services/catalog/contracts.py": "bfb834475462f9de9c329ea401f3fcd82fe4f98438cde1cbf6bb062eb3ed001f",
+      "scripts/catalog/select_release.py": "076b2500c4cdb64748dcca67d39f88b46c5e759922a47a882f2a814bec398b2f",
+      "scripts/catalog/validate.py": "bca1d198f00041752992f90c9613c57352b122e9e6ad2a83e50e3c7a56d86489",
+      "scripts/catalog/import_release.py": "795ce30e78222551a28e3632620f09e31a12f3bba5b32d609c3e11b7637f01f0"
+    }
+  },
+  "cloud": {
+    "project": "ecynkzptuslkuhjikzfc",
+    "postgres": "17.11",
+    "foundation_migration": "20261123215145",
+    "integration_migration": "20261124021019",
+    "catalog_entries": 5546,
+    "catalog_relation_bytes": 8839168,
+    "database_bytes_after_import": 24491699,
+    "database_bytes_after_acceptance": 24565427,
+    "active_release": "e3832799-16e1-522e-98c1-470aded6ba31",
+    "status": "sealed",
+    "counts_before": {
+      "users": 1,
+      "meals": 4,
+      "forecasts": 4
+    },
+    "counts_after": {
+      "users": 1,
+      "meals": 4,
+      "forecasts": 4,
+      "favorites": 0
+    },
+    "deletion_cleanup_queue": 0,
+    "anonymous_rpc_denied": true,
+    "security_advisor_new_warnings": 0,
+    "security_advisor_preexisting_warning": "Leaked password protection disabled",
+    "physical_wal_peak_measured": false
+  },
+  "tests": {
+    "python": {
+      "passed": 138,
+      "failed": 0,
+      "scope": "133 relevant backend/regression cases plus 5 source-selection boundary cases"
+    },
+    "vitest": {
+      "passed": 45,
+      "failed": 0
+    },
+    "playwright": {
+      "passed": 12,
+      "failed": 0,
+      "browser": "workspace-local pinned headless Chromium",
+      "viewports": "desktop and mobile, responsive 320/390/1280 checks",
+      "network": "synthetic fixtures"
+    },
+    "system_chrome": "BLOCKED_EACCES_NOT_A_PASS",
+    "full_schema_replay": "PASS with fixture Auth claims/sessions on PostgreSQL 17.6",
+    "hosted_typed_sql": "PASS all synthetic writes rolled back",
+    "ruff": "PASS",
+    "eslint": "PASS",
+    "typescript": "PASS",
+    "production_build": "PASS",
+    "api_contract": "PASS"
+  },
+  "delivery": {
+    "private_raw_rows": 774899,
+    "canonical_rows": 5546,
+    "private_local_backup": "artifacts/catalog/2026-11-23-final",
+    "off_device_backup_verified": false,
+    "local_app": "http://127.0.0.1:3000",
+    "source_writes": 0,
+    "paid_provider_calls": 0,
+    "public_deployment": false,
+    "commit_or_push": false,
+    "independent_external_nutrition_verification": false,
+    "clinical_validation": false
+  }
+}

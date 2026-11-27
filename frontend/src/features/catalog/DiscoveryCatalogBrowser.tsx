@@ -1,0 +1,54 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { api } from "../../lib/application-api";
+import { catalogDraft, type CatalogDraft, type CatalogKind } from "../../lib/catalog";
+import { isDiscoveryDetail, isDiscoverySummary, limitationText, reportedBasisText, nutrientIssueText, type CustomizedDraft, type DiscoveryDetail, type DiscoverySummary } from "../../lib/discovery";
+import { displayNutrient, nutrientFields } from "../../lib/meal-facts";
+
+type Options={counts?:Record<string,number>;eligible_counts?:Record<string,number>;cuisines?:{id:string;name:string}[];categories?:{id:string;name:string}[]};
+type Component={id:string;ingredient_id:string|null;name:string;quantity:string|null;unit:string|null;grams:string|null;is_optional:boolean;preparation_note:string|null};
+export type DiscoveryInitial={release:string;kind:CatalogKind;source:string;target?:"discovery"|"canonical"};
+export function DiscoveryCatalogBrowser({onAdd,onCustom,initial,options={}}:{onAdd?:(draft:CatalogDraft)=>void;onCustom?:(draft:CustomizedDraft)=>void;initial?:DiscoveryInitial;options?:Options}) {
+ const path=usePathname(),base=path?.startsWith("/demo")?"/demo":"";
+ const [q,setQ]=useState(""),[kind,setKind]=useState<CatalogKind>("recipe"),[filter,setFilter]=useState("");
+ const [rows,setRows]=useState<DiscoverySummary[]>([]),[release,setRelease]=useState(""),[next,setNext]=useState<string|null>(null);
+ const [selected,setSelected]=useState<DiscoveryDetail|null>(null),[components,setComponents]=useState<Component[]>([]),[componentNext,setComponentNext]=useState<string|null>(null),[componentLoaded,setComponentLoaded]=useState(false);
+ const [busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
+ const generation=useRef(0),detailHeading=useRef<HTMLHeadingElement>(null);
+ async function run(work:()=>Promise<void>){setBusy(true);setError("");setNotice("");try{await work();}catch(e){setError(e instanceof Error?e.message:"Catalog unavailable");}finally{setBusy(false);}}
+ function choose(value:unknown){if(!isDiscoveryDetail(value))throw new Error("Catalog detail failed validation");setSelected(value);setComponents([]);setComponentNext(null);setComponentLoaded(false);setTimeout(()=>detailHeading.current?.focus(),0);}
+ useEffect(()=>{if(!initial||initial.target!=="discovery")return;let live=true;const ticket=++generation.current;void api(`/catalog/discovery/${initial.release}/${initial.kind}/${initial.source}`).then(value=>{if(live&&ticket===generation.current)choose(value);}).catch(e=>{if(live&&ticket===generation.current)setError(e.message);});return()=>{live=false;};},[initial]);
+ async function openSummary(row:DiscoverySummary){const ticket=++generation.current;const value=await api(`/catalog/discovery/${release}/${row.kind}/${row.source_id}`);if(ticket===generation.current)choose(value);}
+ async function search(append=false){const ticket=++generation.current;const params=new URLSearchParams({kind,q});if(filter)params.set(kind==="recipe"?"cuisine":"category",filter);if(append&&next)params.set("after",next);const result=await api(`/catalog/browse?${params}`);if(ticket!==generation.current)return;if(!Array.isArray(result.entries)||!result.entries.every(isDiscoverySummary)||typeof result.release_id!=="string")throw new Error("Catalog results failed validation");setRows(prior=>append?[...prior,...result.entries]:result.entries);setRelease(result.release_id);setNext(result.next_cursor);setNotice(result.entries.length?"Select an item to review its source and available actions.":"No matching catalog records. Try another name or reset the filters.");}
+ async function loadComponents(append=false){if(!selected)return;const ticket=generation.current;const result=await api(`/catalog/discovery/${selected.discovery_release_id}/${selected.kind}/${selected.source_id}/components${append&&componentNext?`?after=${encodeURIComponent(componentNext)}`:""}`);if(ticket!==generation.current)return;if(!Array.isArray(result.entries))throw new Error("Ingredient list unavailable");setComponents(prior=>append?[...prior,...result.entries]:result.entries);setComponentNext(result.next_cursor);setComponentLoaded(true);}
+ async function customize(){if(!selected?.canonical||!selected.can_customize_draft||!onCustom)return;const ticket=generation.current,parent=selected.canonical;const names=new Map(components.map(c=>[c.ingredient_id,c.name]));let cursor:string|null=null;let pages=0;do{const response=await api(`/catalog/discovery/${selected.discovery_release_id}/recipe/${selected.source_id}/components${cursor?`?after=${encodeURIComponent(cursor)}`:""}`);if(!Array.isArray(response.entries))throw new Error("Recipe ingredient names are unavailable");for(const c of response.entries)names.set(c.ingredient_id,c.name);cursor=response.next_cursor;pages++;if(pages>4&&cursor)throw new Error("Recipe exceeds the supported customization limit");}while(cursor);if(ticket!==generation.current)return;onCustom({release_id:parent.release_id,entry:parent.entry,batch_yield:parent.entry.yield_servings??"1",consumed_servings:"1",components:(parent.entry.components??[]).map((c,line)=>({line,source_id:c.source_id,grams:c.grams,included:true,name:names.get(c.source_id)??`Ingredient ${line+1}`}))});setNotice("Customized batch added. Review ingredient grams, included lines, batch yield and consumed servings, then calculate totals.");}
+ function reset(){generation.current++;setRows([]);setNext(null);setSelected(null);}
+ const choices=kind==="recipe"?options.cuisines:kind==="product"?options.categories:[];
+ return <>
+  <p className="small muted">Full catalog: {options.counts?.recipe?.toLocaleString()??"33,194"} recipes, {options.counts?.product?.toLocaleString()??"11,397"} products and {options.counts?.ingredient?.toLocaleString()??"5,429"} ingredients. Availability for meal calculations varies by item.</p>
+  <form onSubmit={e=>{e.preventDefault();void run(()=>search());}}><div className="form-grid">
+   <label>Catalog type<select value={kind} onChange={e=>{setKind(e.target.value as CatalogKind);setFilter("");reset();}}><option value="recipe">Recipes</option><option value="product">Products</option><option value="ingredient">Ingredients</option></select></label>
+   <label>Food name, brand or keyword<input maxLength={100} value={q} onChange={e=>{setQ(e.target.value);reset();}} placeholder="Search words, or leave blank to browse"/></label>
+   {!!choices?.length&&<label>{kind==="recipe"?"Cuisine":"Product category"}<select value={filter} onChange={e=>{setFilter(e.target.value);reset();}}><option value="">All</option>{choices.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
+  </div><button className="button" disabled={busy||q.trim().length===1}>Search catalog</button></form>
+  {error&&<p role="alert" className="error-message">{error}</p>}<p role="status">{busy?"Loading catalog…":notice}</p>
+  {rows.map(row=><article className="food-result" key={`${row.kind}:${row.source_id}`}><div><strong>{row.name}</strong><p className="small muted">{row.can_log?"Portions available for meal logging":"View details · meal logging needs review"}</p></div><button className="button secondary compact" disabled={busy} onClick={()=>void run(()=>openSummary(row))}>View details</button></article>)}
+  {next&&<button className="button secondary" disabled={busy} onClick={()=>void run(()=>search(true))}>Load more results</button>}
+  {selected&&<section className="surface" aria-label="Full catalog detail"><h2 ref={detailHeading} tabIndex={-1}>{selected.name}</h2>{selected.brand&&<p>{selected.brand}</p>}{selected.description&&<p>{selected.description}</p>}
+   <p className="muted">Source-reported nutrition {reportedBasisText(selected)}. Check the recipe or package for your preparation. This is not an allergy or medical-safety assessment.</p>
+   <dl className="nutrition-totals">{nutrientFields.map(n=><div key={n}><dt>{n.replace("_g","")}</dt><dd>{selected.reported_nutrition[n]===null?"Unknown":displayNutrient(Number(selected.reported_nutrition[n]))} {n==="calories"?"kcal":"g"}{selected.nutrition_issues?.some(i=>i.nutrient===n)&&<small> (unconfirmed)</small>}</dd></div>)}</dl>
+   {limitationText(selected.reason_codes).map(message=><p className="small muted" key={message}>{message}</p>)}
+   {selected.nutrition_issues?.map(issue=><p className="small muted" key={`${issue.nutrient}:${issue.reason}`}>{nutrientIssueText(issue)}</p>)}
+   <p className="small muted">Source: {selected.source_label} {selected.source_url&&<a href={selected.source_url} target="_blank" rel="noreferrer">View source</a>}</p>
+   {!!selected.details&&<dl>{Object.entries(selected.details).map(([name,value])=><div key={name}><dt>{name.replaceAll("_"," ")}</dt><dd>{Array.isArray(value)?value.join(", "):value}</dd></div>)}</dl>}
+   {Array.isArray(selected.instructions)?<ol>{selected.instructions.map((step,i)=><li key={i}>{String(step)}</li>)}</ol>:selected.instructions&&<p>{selected.instructions}</p>}
+   {selected.kind!=="ingredient"&&<><button className="button secondary" disabled={busy} onClick={()=>void run(()=>loadComponents())}>View source ingredients</button>{componentLoaded&&!components.length&&<p>No source ingredient lines available.</p>}{!!components.length&&<ol>{components.map(c=><li key={c.id}>{c.name} · {c.quantity??"Unknown quantity"} {c.unit??""}{c.grams?` (${c.grams} g)`:" · gram amount unknown"}{c.is_optional?" · optional":""}{c.preparation_note?` · ${c.preparation_note}`:""}</li>)}</ol>}{componentNext&&<button className="button secondary" disabled={busy} onClick={()=>void run(()=>loadComponents(true))}>Load more ingredients</button>}</>}
+   <div className="intro-actions">{selected.can_log&&selected.canonical?(onAdd?<button className="button" disabled={busy} onClick={()=>{onAdd(catalogDraft(selected.canonical!));setNotice("Added to your meal draft. Review the portion and calculate totals before saving.");}}>Add to meal draft</button>:<Link className="button" href={`${base}/meals/new?catalog_target=discovery&catalog_release=${selected.discovery_release_id}&catalog_kind=${selected.kind}&catalog_source=${selected.source_id}`}>Use in a meal</Link>):<button className="button" disabled>Meal logging unavailable</button>}
+    {onCustom&&selected.can_customize_draft&&<button className="button secondary" disabled={busy} onClick={()=>void run(customize)}>Customize ingredient amounts</button>}
+    <button className="button secondary" disabled={busy} onClick={()=>void run(async()=>{await api("/catalog/favorites/v2",{method:"POST",body:JSON.stringify({target:"discovery",release_id:selected.discovery_release_id,kind:selected.kind,source_id:selected.source_id,enabled:true})});setNotice("Saved to your favorites.");})}>Save favorite</button>
+   </div>
+  </section>}
+ </>;
+}

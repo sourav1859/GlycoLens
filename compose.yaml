@@ -46,6 +46,8 @@ services:
         NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL:?Set the cloud Supabase URL in .env}
         NEXT_PUBLIC_SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:?Set the publishable Supabase key in .env}
         NEXT_PUBLIC_API_URL: http://127.0.0.1:${GLYCOLENS_API_PORT:-8000}
+        NEXT_PUBLIC_AUTH_EMAIL_DELIVERY_ENABLED: ${NEXT_PUBLIC_AUTH_EMAIL_DELIVERY_ENABLED:-false}
+        NEXT_PUBLIC_AUTH_PASSWORD_RESET_ENABLED: ${NEXT_PUBLIC_AUTH_PASSWORD_RESET_ENABLED:-false}
     depends_on:
       api:
         condition: service_healthy

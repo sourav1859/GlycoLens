@@ -1,5 +1,79 @@
 # GlycoLens App Product Specification and UX
 
+## November 27: explicit nutrition review messages
+
+Browse-only search results now say "meal logging needs review." Detail views
+identify missing/ambiguous supporting nutrient entries, unsupported basis/units
+and conflicting values. An unsupported summary value stays visible with an
+"unconfirmed" marker. A known serving is stated in grams; conflicting label and
+numeric serving weights are shown without selecting either for calculation.
+Both paneer products remain viewable with disabled logging and specific reasons.
+Effective product logging is 3,738. [Validation](../reports/catalog-serving-quality-2026-11-27.md).
+
+## November 27: password recovery available locally
+
+At `http://127.0.0.1:3001`, choose **Forgot password?**, enter the account email,
+and request a link. The response stays generic to avoid revealing account
+existence. Open the email on the same computer/browser used for the request;
+the PKCE callback routes a recovery session to the new-password form. That form
+requires an active recovery session; successful updates sign out and return to
+sign-in. Signup verification remains deferred. Real inbox delivery is not yet
+verified at the initial checkpoint; see [evidence and limits](../reports/password-recovery-enablement-2026-11-27.md).
+
+Follow-up: the user confirmed inbox delivery from the Supabase dashboard. Such
+links carry an implicit recovery session, unlike app-requested PKCE links. The
+app now accepts complete recovery fragments at `/`, `/auth/callback` and
+`/auth/reset-password`; the SDK validates the token with Auth and removes the
+fragment before the verified recovery state routes to password entry. Merely
+visiting the route or adding `type=recovery` does not enable password changes.
+`http://localhost:3001` is supported alongside the existing loopback origin.
+The dashboard's default Site URL must be corrected from port 3000 separately.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 completion: catalog flows and authoritative meal review
+
+Search, versioned recipe/product details, barcode lookup, owned favorites and typed
+catalog meal entry are implemented against the active validated release. Recipe
+servings retain their verified yield; products/ingredients use normalized gram facts.
+Customization copies all admitted ingredient lines (including optional ones) into
+an editable meal draft, recalculating from ingredients instead of keeping the old
+recipe profile. Edits clear review. Calculate authoritative totals, review them and
+save; the database compares displayed/saved totals atomically and freezes source
+release/basis/amount provenance. Existing provider and personal/simulation flows
+remain. [Completion tests](../reports/catalog-migration-completion-2026-11-23.md)
+include 12 desktop/mobile headless Chromium cases and real saved-total/forecast
+transport checks. Human/system-Chrome acceptance is separate; older unfinished
+status below is historical.
+
+## November 23: reviewed catalog preview boundary
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) adds authenticated backend
+search/detail/portion preview over an active reviewed release. Decimal calculations
+respect recipe yield, per-serving values and verified gram bases; stale facts and
+incompatible units are rejected. Frontend food validation now rejects missing or
+nonfinite bases. No catalog is active. Search UI, favorites, recipe editing and
+typed catalog meal saving remain unfinished and require displayed/saved totals,
+snapshot, workspace and Chrome acceptance before activation. Existing gram-only
+saving must not receive recipes with invented gram weights.
+
 ## November 14: catalog candidates and recipe bases
 
 The [Azure reassessment](../reports/azure-nutrition-catalog-assessment-2026-11-06.md)

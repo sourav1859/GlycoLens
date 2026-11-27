@@ -24,6 +24,7 @@ def delete_own_account(body: DeleteAccountRequest, session: UserSession = Depend
 
 
 EXPORT_TABLES = (
+    "catalog_favorites",
     "portion_scenarios",
     "users",
     "user_preferences",
@@ -52,6 +53,7 @@ def export_account(session: UserSession = Depends(user_session)):
         rows = []
         for offset in range(0, 6000, 1000):
             order = {
+                "catalog_favorites": "user_id,kind,source_id",
                 "user_preferences": "user_id",
                 "onboarding_state": "user_id",
                 "notice_acknowledgements": "user_id,notice_version",

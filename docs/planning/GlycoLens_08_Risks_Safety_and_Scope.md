@@ -1,5 +1,99 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## November 27: serving conflicts and unsupported zeroes
+
+A displayed source zero does not establish supporting nutrient evidence. Missing
+fiber evidence remains unconfirmed and cannot be invented to enable a product.
+Explicit gram labels differing from numeric serving mass beyond 1% or 0.01 g
+(whichever is larger) block new product calculations. Other label formats are
+not converted or certified by this check. It quarantines discrepancies without
+selecting a supposedly correct weight; 44 previously eligible products are
+affected. Existing saved nutrition snapshots are preserved. Source verification
+is still needed for Gopi fiber and the Tikka serving conflict. See
+[limits and tests](../reports/catalog-serving-quality-2026-11-27.md).
+
+## November 27: recovery delivery boundary
+
+Local password recovery is enabled with generic request responses and an active
+recovery-session requirement before password update. Signup verification remains
+deferred; reset enablement does not establish email ownership or production Auth
+acceptance. Supabase default SMTP restricts recipients to project-team addresses;
+general delivery needs custom SMTP. The callback probe passed, but real inbox
+delivery remains unverified. Automatic approval review rejected sending a real
+recovery email without explicit authorization for that security-sensitive
+communication; none was sent. [Evidence](../reports/password-recovery-enablement-2026-11-27.md).
+
+Follow-up: the user later confirmed a dashboard email arrived. Its redirect
+targeted a different app on port 3000, and its implicit session format was
+incompatible with the PKCE-only client. Both issues must be addressed: hosted
+Site URL correction remains manual; local recovery-fragment support is verified
+using a disposable account. Tokens are validated by Auth, not trusted from URL
+labels; no recovery state is granted without an SDK event and session. Never
+retain or reuse user-shared token URLs; invalidate an exposed recovery session
+and request a fresh email. Real credentials were not added to repository files.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 full cloud archive completion
+
+The complete exported gold catalog is now in private cloud `catalog_source` tables:
+**33,194 recipes, 5,429 ingredients and 11,397 products**, plus all exported
+relationships/evidence/lookups: **774,899 rows across 14 datasets**. Every cloud row
+was read back and all 14 original JSONL SHA-256/byte counts matched before sealing.
+This resolves the earlier local-export-only retention boundary. The app's validated
+78/2,098/3,370 serving subset remains separate and unchanged. No additional foods
+were activated, no Azure writes occurred, and original users/meals/forecasts remain
+1/4/4. Whole cloud database is 235,230,899 bytes; indexed archive is 210,132,992 bytes.
+[Full-cloud report](../reports/catalog-full-cloud-archive-2026-11-23.md),
+[actual ledger](../testing/catalog-full-cloud-archive-results.json) and
+[ADR 0025](../decisions/0025-complete-private-cloud-catalog-archive.md) define the
+scope and evidence. Earlier checkpoint-only size/retention statements are historical.
+
+## November 23 completion: source authority, exclusion and frozen facts
+
+The user confirmed current-source readiness and authorized completion. Admission is
+source-owner authority plus explicit fact/basis/lineage/closure exclusions, recorded
+separately from independent external nutrition or rights certification. Only 5,546
+validated entries are active; missing/ambiguous/generated/conflicting candidates
+stay private. Source remains read-only. Product facts declared per serving are
+normalized once using positive gram mass and physical bounds. Typed catalog facts
+are server-calculated/frozen; recipe grams are not inferred; edits require review;
+old meals retain their snapshots. Owner/session/RLS, account deletion and workspace
+separation passed real checks. [Completion report](../reports/catalog-migration-completion-2026-11-23.md)
+records an unchanged pre-existing Auth warning, uninstrumented physical WAL peak,
+off-device backup/restore limits and headless-versus-Chrome distinction. Migration
+and Chronos transport do not establish clinical or representative model accuracy.
+
+## November 23: implemented quarantine and release controls
+
+[Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) enforces TLS/read-only source
+export and private evidence storage. The provided write-capable account required
+an explicit verified read-only-session exception; future SELECT-only access is
+preferred. Ready tags/heuristics cannot establish identity, rights, nutrition or
+serving basis. Review forms start unapproved and bind exact fingerprints; no real
+record is admitted. Cloud tables deny browser access; server RPCs import/seal/activate.
+Capacity brakes preserve growth reserve, but physical disk/WAL and canonical size
+remain gates. Recipe closure/quantities and authoritative facts require review before
+saving/activation. Local `.cache` needs controlled backup/retention before release.
+Existing owner/workspace, medical and model-safety boundaries remain unchanged.
+
 ## November 14: source readiness is not nutrition verification
 
 The [gold-only audit](../reports/azure-nutrition-catalog-assessment-2026-11-06.md)

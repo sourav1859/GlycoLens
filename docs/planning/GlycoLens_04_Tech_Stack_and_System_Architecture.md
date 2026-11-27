@@ -1,5 +1,96 @@
 # GlycoLens Tech Stack and System Architecture
 
+## November 27: versioned product quality guard
+
+Migration 20261127195155 introduces private invoker helpers and updates existing
+service-only RPCs to reject conflicting explicit gram serving labels on new
+reads/calculations. Details expose bounded nutrient-issue metadata. Existing
+definer permissions/search paths remain constrained. Prior meal snapshots keep
+their facts; sealed source/canonical rows and bundle pointers are unchanged.
+The effective guard is `serving-label-grams-v1`; future compilation uses
+`full_catalog_v2`. This avoids duplicating a release within about 6 MB of the
+operating limit. [ADR 0027](../decisions/0027-product-serving-quality-guard.md).
+
+## November 27: independent reset build flag
+
+`NEXT_PUBLIC_AUTH_PASSWORD_RESET_ENABLED=true` now enables recovery independently
+of `NEXT_PUBLIC_AUTH_EMAIL_DELIVERY_ENABLED`; the legacy full-email flag also
+continues to enable reset. Both default false in templates and pass through
+Compose/Docker build arguments. These are browser build values, so rebuild web
+after changing them. The current private local configuration enables reset only.
+Existing Supabase PKCE/session handling is retained. A scoped synthetic probe
+confirmed `http://127.0.0.1:3001/auth/callback` is accepted; no cloud Auth settings
+were changed. [Validation report](../reports/password-recovery-enablement-2026-11-27.md).
+
+Follow-up: initial client creation now selects implicit flow only for a complete
+`type=recovery` access/refresh fragment on the root or recovery landing routes;
+other entry keeps PKCE. The SDK performs Auth validation before its recovery
+event. A provider-level redirect handles verified recovery landing at root as
+well as callback. Five real production-browser checks pass, including localhost
+and loopback callback acceptance, fragment removal and invalid/direct-entry guards.
+No hosted URL configuration was changed; the default Site URL needs manual update.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 full cloud archive completion
+
+The complete exported gold catalog is now in private cloud `catalog_source` tables:
+**33,194 recipes, 5,429 ingredients and 11,397 products**, plus all exported
+relationships/evidence/lookups: **774,899 rows across 14 datasets**. Every cloud row
+was read back and all 14 original JSONL SHA-256/byte counts matched before sealing.
+This resolves the earlier local-export-only retention boundary. The app's validated
+78/2,098/3,370 serving subset remains separate and unchanged. No additional foods
+were activated, no Azure writes occurred, and original users/meals/forecasts remain
+1/4/4. Whole cloud database is 235,230,899 bytes; indexed archive is 210,132,992 bytes.
+[Full-cloud report](../reports/catalog-full-cloud-archive-2026-11-23.md),
+[actual ledger](../testing/catalog-full-cloud-archive-results.json) and
+[ADR 0025](../decisions/0025-complete-private-cloud-catalog-archive.md) define the
+scope and evidence. Earlier checkpoint-only size/retention statements are historical.
+
+## November 23 completion: typed catalog integration and cloud cutover
+
+Cloud migration `20261124021019_catalog_meal_integration` extends the private release
+boundary with service-only barcode/favorite/typed-portion/preview/disable operations
+and owner/session-gated favorite RLS. The current active release has 5,546 canonical
+entries. Legacy provider `food_snapshots` and new `catalog_snapshots` stay separate;
+transactional numeric preview/save rounds final totals to three decimals, preserves
+nulls, revisions, owner/workspace rules and historical facts. [Completion evidence](../reports/catalog-migration-completion-2026-11-23.md)
+records full SQL replay, real Auth/API/Chronos smoke, exact digest and cloud indexed
+catalog size 8,839,168 bytes; whole DB about 24.57 MB. Raw evidence/frozen payloads
+are privately backed up locally. [ADR 0024](../decisions/0024-reviewed-catalog-release-boundary.md)
+and [Plan 20](GlycoLens_20_Azure_Catalog_Migration.md) carry the current design.
+Earlier no-data/no-integration statements below describe earlier checkpoints.
+
+## November 23: private catalog release foundation applied
+
+[ADR 0024](../decisions/0024-reviewed-catalog-release-boundary.md) implements private
+consistent JSONL evidence and reviewed immutable serving releases. Cloud migration
+`20261123215145_catalog_release_foundation` creates three private RLS tables and
+service-only begin/import/seal/activate/search/detail RPCs. Source data is unloaded.
+The backend exposes authenticated bounded read/Decimal preview APIs; import defaults
+to dry-run, guards the exact target and reconciles count/digest before sealing.
+Raw archive restore measured 510,443,520 bytes including indexes and stays private;
+canonical capacity remains unmeasured. [Plan 20](GlycoLens_20_Azure_Catalog_Migration.md)
+separates these passes from unfinished typed meal persistence, UI and acceptance.
+Existing app tables and meals were not rewritten; older dated status is historical.
+
 ## November 14: measured external catalog boundary
 
 The [updated migration design](../reports/azure-to-supabase-catalog-migration-strategy-2026-11-06.md)

@@ -74,6 +74,7 @@ wandb/
 *.sqlite
 *.sqlite3
 .cache/
+artifacts/catalog/
 
 # Graphify developer knowledge graph and local state
 graphify-out/

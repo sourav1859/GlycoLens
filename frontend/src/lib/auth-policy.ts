@@ -11,3 +11,4 @@ export function safeReturnPath(value: string | null | undefined, fallback = "/ho
 
 export function passwordIsValid(value: string) { return value.length >= 12 && value.length <= 128; }
 export const emailDeliveryEnabled = process.env.NEXT_PUBLIC_AUTH_EMAIL_DELIVERY_ENABLED === "true";
+export const passwordResetEnabled = emailDeliveryEnabled || process.env.NEXT_PUBLIC_AUTH_PASSWORD_RESET_ENABLED === "true";

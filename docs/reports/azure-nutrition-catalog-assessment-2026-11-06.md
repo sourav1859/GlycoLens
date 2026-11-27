@@ -1,5 +1,31 @@
 # Azure nutrition catalog assessment
 
+Current retention update: the [complete cloud archive](catalog-full-cloud-archive-2026-11-23.md)
+contains all 774,899 exported catalog rows, including all 33,194 recipes, 5,429
+ingredients and 11,397 products. Older local-only/no-import statements below are
+historical. The validated application serving subset remains separate.
+
+## November 23 completed continuation
+
+The owner confirmed the latest source has no pending corrections. [Completion findings](catalog-migration-completion-2026-11-23.md)
+record the admitted serving subset (78 recipes / 2,098 ingredients / 3,370 products),
+explicit exclusions and active cloud integration. All 14 fresh candidate-file hashes
+match the previous snapshot. Product facts declaring per-serving basis are normalized
+using serving mass; ambiguous/conflicting records are excluded. This is owner-confirmed
+source authority plus checks, not independent external nutrition/clinical certification.
+Older broad candidate counts and foundation-only status remain dated evidence.
+
+## November 23 execution update
+
+A fresh read-only consistent export confirms 33,194 ready recipes, 5,429 ingredients
+and 11,397 active products. [Actual validation](catalog-migration-validation-2026-11-23.md)
+records all 774,899 exported rows and the new structural screen: 16,399 recipe,
+2,820 ingredient and 6,922 product candidates without its flags; zero independently
+approved. These thresholds differ from earlier audit screens and do not certify
+composition or authoritative nutrition. [Plan 20](../planning/GlycoLens_20_Azure_Catalog_Migration.md)
+tracks the approved migration foundation and remaining publication gates. Dated
+November 14/6 evidence below remains historical.
+
 **Latest review: November 14, 2026, America/New_York.** The current audit below supersedes the November 6 counts and basis assumptions. The original assessment is retained as dated evidence. [Aggregate measurements](azure-gold-catalog-audit-2026-11-14.json) and [updated migration strategy](azure-to-supabase-catalog-migration-strategy-2026-11-06.md) accompany this review.
 
 ## November 14 decision

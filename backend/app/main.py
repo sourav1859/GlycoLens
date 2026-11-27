@@ -14,6 +14,7 @@ from backend.app.api.account import router as account_router
 from backend.app.api.nutrition import router as nutrition_router
 from backend.app.api.notifications import router as notifications_router
 from backend.app.api.privacy import router as privacy_router
+from backend.app.api.catalog import router as catalog_router
 from backend.app.core.settings import load_local_configuration
 from backend.app.core.config import cors_origins
 from backend.app.models.forecast import HealthResponse
@@ -49,6 +50,7 @@ app.include_router(account_router)
 app.include_router(nutrition_router)
 app.include_router(notifications_router)
 app.include_router(privacy_router)
+app.include_router(catalog_router)
 
 
 @app.middleware("http")

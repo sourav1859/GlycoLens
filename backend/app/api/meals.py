@@ -1,6 +1,7 @@
 """Authenticated meal/timeline APIs; identity is derived from the verified session."""
 
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
@@ -35,6 +36,87 @@ class MealItem(BaseModel):
     expected_facts: ReviewedFacts | None = None
 
 
+class CatalogMealItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["catalog"]
+    release_id: UUID
+    entity_type: Literal["recipe", "ingredient", "product"]
+    source_id: UUID
+    entry_fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
+    amount: Decimal = Field(gt=0, le=10000, allow_inf_nan=False)
+    unit: Literal["g", "servings"]
+
+
+class CustomComponent(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    line: int = Field(ge=0, le=99)
+    source_id: UUID
+    grams: Decimal = Field(gt=0, le=10000, allow_inf_nan=False)
+    included: bool
+
+
+class CustomizedRecipeItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["customized_recipe"]
+    release_id: UUID
+    source_id: UUID
+    entry_fingerprint: str = Field(pattern=r"^[0-9a-f]{64}$")
+    batch_yield: Decimal = Field(gt=0, le=10000, allow_inf_nan=False)
+    consumed_servings: Decimal = Field(gt=0, le=10000, allow_inf_nan=False)
+    components: list[CustomComponent] = Field(min_length=1, max_length=100)
+
+
+def saved_catalog_items(provenance):
+    direct = [
+        {
+            "kind": "catalog",
+            **{
+                key: item[key]
+                for key in (
+                    "release_id",
+                    "entity_type",
+                    "source_id",
+                    "entry_fingerprint",
+                    "amount",
+                    "unit",
+                )
+            },
+        }
+        for item in provenance.get("catalog_snapshots", [])
+        if item.get("customization_group") is None
+    ]
+    customized = [
+        {
+            key: item[key]
+            for key in (
+                "kind",
+                "release_id",
+                "source_id",
+                "entry_fingerprint",
+                "batch_yield",
+                "consumed_servings",
+                "components",
+            )
+        }
+        for item in provenance.get("customization_snapshots", [])
+    ]
+    for item in customized:
+        item["components"] = [
+            {k: c[k] for k in ("line", "source_id", "grams", "included")}
+            for c in item["components"]
+        ]
+    return direct + customized
+
+
+class MealTotals(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    calories: float | None = Field(ge=0, allow_inf_nan=False)
+    carbs_g: float | None = Field(ge=0, allow_inf_nan=False)
+    protein_g: float | None = Field(ge=0, allow_inf_nan=False)
+    fat_g: float | None = Field(ge=0, allow_inf_nan=False)
+    fiber_g: float | None = Field(ge=0, allow_inf_nan=False)
+
+
 class MealSave(BaseModel):
     model_config = ConfigDict(extra="forbid")
     workspace: Literal["personal", "simulation"]
@@ -42,7 +124,10 @@ class MealSave(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     recorded_at: datetime
     idempotency_key: UUID
-    items: list[MealItem] = Field(min_length=1, max_length=100)
+    items: list[MealItem | CatalogMealItem | CustomizedRecipeItem] = Field(
+        min_length=1, max_length=100
+    )
+    expected_totals: MealTotals | None = None
     input_snapshot: dict = Field(default_factory=dict)
     confirmed: Literal[True]
     state: Literal["planned", "logged"] = "planned"
@@ -100,10 +185,17 @@ class MealCancel(BaseModel):
 
 
 def commit(session, body, *, meal_id=None, revision=0):
-    values = body.model_dump(mode="json", exclude={"idempotency_key", "revision"})
+    values = body.model_dump(
+        mode="json",
+        exclude={"idempotency_key", "revision"}
+        | ({"expected_totals"} if body.expected_totals is None else set()),
+    )
     values["items"] = [
         item.model_dump(
-            mode="json", exclude={"expected_facts"} if item.expected_facts is None else set()
+            mode="json",
+            exclude={"expected_facts"}
+            if isinstance(item, MealItem) and item.expected_facts is None
+            else set(),
         )
         for item in body.items
     ]
@@ -127,6 +219,36 @@ def initialize_demo(session: UserSession = Depends(user_session)):
 @router.post("/meals")
 def save_meal(body: MealSave, session: UserSession = Depends(user_session)):
     return commit(session, body)
+
+
+class MealPreview(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[MealItem | CatalogMealItem | CustomizedRecipeItem] = Field(
+        min_length=1, max_length=100
+    )
+    meal_id: UUID | None = None
+    revision: int = Field(default=0, ge=0)
+
+
+@router.post("/meals/preview")
+def preview_meal(body: MealPreview, session: UserSession = Depends(user_session)):
+    return trusted_call(
+        session,
+        "rpc/app_preview_meal",
+        payload={
+            "p_items": [
+                item.model_dump(
+                    mode="json",
+                    exclude={"expected_facts"}
+                    if isinstance(item, MealItem) and item.expected_facts is None
+                    else set(),
+                )
+                for item in body.items
+            ],
+            "p_meal": str(body.meal_id) if body.meal_id else None,
+            "p_revision": body.revision,
+        },
+    )
 
 
 @router.get("/meals")
@@ -193,7 +315,8 @@ def cancel_meal(meal_id: UUID, body: MealCancel, session: UserSession = Depends(
                 "items": [
                     {"food_id": item["food_id"], "grams": item["grams"]}
                     for item in meal["meal_items"]
-                ],
+                ]
+                + saved_catalog_items(meal["nutrition_provenance"]),
             },
         },
     )

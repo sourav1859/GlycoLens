@@ -1,5 +1,85 @@
 # GlycoLens: Updated Project Summary
 
+## November 27: product quality review
+
+The app now explains missing nutrient evidence and displays serving grams.
+Gopi paneer remains browse-only because its reported fiber zero has no supporting
+fact entry. Indian Paneer Tikka is now browse-only because its 269 g label and
+283 g numeric serving disagree. The same guard blocks 44 previously eligible
+products across the catalog; effective product logging is 3,738. No source values
+were guessed or rewritten. [Evidence](../reports/catalog-serving-quality-2026-11-27.md).
+
+## November 27: local password recovery enabled
+
+Users can request password recovery from the local sign-in flow. A separate
+build flag enables reset while signup verification remains deferred in the
+dedicated development project. No cloud Auth settings or real passwords changed.
+[Validation](../reports/password-recovery-enablement-2026-11-27.md) now includes
+real synthetic recovery sessions in the production browser. The user separately
+confirmed inbox delivery. Dashboard fragment links are supported alongside normal
+PKCE entry; the hosted default Site URL still needs a manual port-3001 correction.
+The user's actual password change and public-release Auth acceptance remain open.
+
+## November 24: full catalog integration active
+
+[Plan 21](GlycoLens_21_Full_Catalog_App_Integration.md) is implemented and active
+in the dedicated development project. All **33,194 recipes, 11,397 products and
+5,429 ingredients** are browsable; **16,376 recipes, 3,782 products and 2,098
+ingredients** support meal logging. Discovery, logging, barcode and customization
+availability remain separate. Missing nutrition stays unknown.
+
+The local app runs at **http://127.0.0.1:3001** with managed cloud Supabase.
+[Execution evidence](../reports/catalog-full-app-integration-2026-11-24.md) records
+220 applicable Python tests, 58 frontend tests, 60 database checks, 30 headless
+journeys, 46 distinct expanded live API checks across scoped runs and six real
+production-browser checks. Original users/meals/forecasts and their hashes match
+the baseline. The [48-case ledger](../testing/catalog-full-app-results.json) records
+**45 PASS / 3 PARTIAL**: human browser/accessibility and wording reviews, plus
+provider physical/WAL headroom, remain open. Logical cloud size plus the 100 MB
+reserve is 393,975,731 bytes against the 400 MB operating limit. Public deployment
+and clinical certification remain separate. Earlier dated checkpoints are historical.
+
+## November 23 full cloud archive completion
+
+The complete exported gold catalog is now in private cloud `catalog_source` tables:
+**33,194 recipes, 5,429 ingredients and 11,397 products**, plus all exported
+relationships/evidence/lookups: **774,899 rows across 14 datasets**. Every cloud row
+was read back and all 14 original JSONL SHA-256/byte counts matched before sealing.
+This resolves the earlier local-export-only retention boundary. The app's validated
+78/2,098/3,370 serving subset remains separate and unchanged. No additional foods
+were activated, no Azure writes occurred, and original users/meals/forecasts remain
+1/4/4. Whole cloud database is 235,230,899 bytes; indexed archive is 210,132,992 bytes.
+[Full-cloud report](../reports/catalog-full-cloud-archive-2026-11-23.md),
+[actual ledger](../testing/catalog-full-cloud-archive-results.json) and
+[ADR 0025](../decisions/0025-complete-private-cloud-catalog-archive.md) define the
+scope and evidence. Earlier checkpoint-only size/retention statements are historical.
+
+## November 23 completion: validated catalog and meal integration
+
+The owner confirmed the current source release; the validated subset is active in
+GlycoLens cloud Supabase: **78 recipes / 2,098 ingredients / 3,370 products**.
+[Completion evidence](../reports/catalog-migration-completion-2026-11-23.md) separates
+source-owner authority and automatic exclusions from external nutrition/clinical
+validation. Search/details/barcode/favorites, editable ingredient drafts and typed
+serving/gram meal persistence are implemented. Authoritative preview matches saved
+three-decimal totals with frozen release provenance. [Plan 20](GlycoLens_20_Azure_Catalog_Migration.md)
+records 138 Python, 45 Vitest, 12 headless browser and 30 live checks, including a
+real Chronos transport smoke. Existing personal/simulation/model/research boundaries
+and historical meals remain unchanged. Local app is healthy at port 3000; no public
+hosting or full M3/human Chrome acceptance is declared. Older dated status is historical.
+
+## November 23: catalog foundation implemented, publication gated
+
+The user authorized [Plan 20](GlycoLens_20_Azure_Catalog_Migration.md). The private
+14-dataset snapshot contains 33,194 recipes, 5,429 ingredients and 11,397 products
+plus relationships/evidence (774,899 rows total). It is validated and restored in
+isolated PostgreSQL; the empty private cloud foundation and portion-preview APIs
+are implemented. [Actual tests](../reports/catalog-migration-validation-2026-11-23.md)
+separate engineering passes from usable-data acceptance. Zero source entries are
+loaded/active; review, serving capacity and typed meal/UI acceptance remain open.
+The source remains another project's read-only production system. No research
+model/dataset or historical user meal changed. Older dated status is historical.
+
 ## November 16: Milestone 3 reporting checkpoint
 
 The [advisor report](../reports/GlycoLens_Milestone_3_Advisor_Report_2026-11-16.md) and [presentation package](../presentations/GlycoLens_Milestone_3_Presentation_2026-11-17.pptx) describe current core implementation, live food/recipe integrations, optional native LightGBM, personal/simulation separation and the controlled meal-sensitivity findings. Earlier independent accuracy results remain M2 evidence. The author identified [thedevastator's Kaggle Recipes Dataset](https://www.kaggle.com/datasets/thedevastator/better-recipes-for-a-better-life) for ongoing recipe ingestion; no completed ingestion count or validated nutrition expansion is claimed. Reporting does not change application behavior, research data/splits or outstanding acceptance.

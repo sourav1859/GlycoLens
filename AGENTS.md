@@ -1,5 +1,42 @@
 # GlycoLens Repository Instructions
 
+## Product serving quality checkpoint — November 27
+
+Read ADR 0027 and `docs/reports/catalog-serving-quality-2026-11-27.md` before
+catalog changes. Cloud migration 20261127195155 adds a versioned read/save guard
+without rewriting sealed data or switching bundles. All 50,020 entities remain
+browsable; effective logging is 16,376 recipes / 3,738 products / 2,098 ingredients.
+44 previously admitted products have conflicting explicit gram labels; new
+logging is blocked while old meal snapshots retain their facts. Source evidence
+issues must stay distinct from a reported numeric zero. Earlier counts are dated
+checkpoints; future compilation uses full_catalog_v2.
+
+## Full catalog application checkpoint — November 24
+
+Plan 21 engineering and controlled development cutover are implemented. Full discovery
+covers 33,194 recipes / 11,397 products / 5,429 ingredients; logging covers
+16,376 / 3,782 / 2,098. Read Plan 21 and
+`docs/reports/catalog-full-app-integration-2026-11-24.md` before catalog changes.
+Active bundle `1639d148-c0c5-50bb-ac9c-5a205bcdb917` pairs shared discovery index
+`d426ecd9-20a2-576d-8990-ae6efc50020e` with serving release
+`a0d66e1e-5ac6-5a14-a3d4-66d77d312795`. Roll back with bundle activation, never the
+legacy serving-only switch. Preserve sealed archive, prior releases and old meals.
+Current local web/API ports are 3001/8000; an unrelated app uses 3000. Supabase logical
+size plus the 100 MB reserve is about 394 MB against a 400 MB limit. Remeasure before
+new retained indexes/releases. Actual 48-case acceptance is partial; do not infer
+manual Chrome, provider physical headroom or clinical validation from automated passes.
+Earlier dated subset-only statements below are historical.
+
+## Complete cloud archive checkpoint — November 23
+
+The user's complete cloud-data request is implemented: `catalog_source` contains
+all 774,899 exported rows across 14 selected gold projections (33,194 recipes,
+5,429 ingredients, 11,397 products). Full readback hashes match the original
+snapshot; status is complete/immutable. Read ADR 0025 and the full-cloud archive
+report before archive changes. Keep this raw archive separate from the unchanged
+validated serving release; archive presence is not nutrition admission. Azure
+remains read-only. Earlier local-only archive statements are dated checkpoints.
+
 ## Living documentation rule
 
 The files in `docs/planning/` are the project source of truth.
@@ -28,6 +65,8 @@ Implementation and documentation must not diverge. Documentation-only wording co
 ## Architecture constraints
 
 ### Current web application decisions - November 10, 2026
+
+- November 23 catalog continuation: the user confirmed the current external Azure source is latest with no corrections pending and authorized completion. Validated cloud release `e3832799-16e1-522e-98c1-470aded6ba31` is active with 78 recipes, 2,098 ingredients and 3,370 products. Read Plan 20 and `docs/reports/catalog-migration-completion-2026-11-23.md` before catalog changes. Source-owner authority plus explicit exclusions is not independent nutrition/clinical certification. Keep excluded records private, Azure read-only, canonical releases immutable and legacy/provider versus catalog snapshots distinct. Typed meal/UI integration and controlled real Auth/Chronos transport checks pass; human system-Chrome, off-device restore and public deployment remain separate. Earlier no-catalog-ready statements below describe earlier checkpoints.
 
 - November 14 approved direction: separate personal app and virtual simulation workspaces under the same Auth/account. Read Plan 19 and ADR 0023 before implementation. Personal routes use actual now in confirmed IANA timezone and work without a virtual source; `/demo` retains deterministic virtual time/history. Never mix synthetic records into personal totals, silently borrow simulator glucose for personal forecasts, or rewrite old timestamps. Global account source selection is not the new request authority. Plan 19 engineering implemented November 14; cloud migration 20261114173109 applied and local Compose updated. Read the actual 44-case ledger and validation report; pending variants/manual Chrome are not passes. Preserve separate workspace drafts/history/clock boundaries when extending the app.
 
