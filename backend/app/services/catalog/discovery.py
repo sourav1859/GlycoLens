@@ -60,6 +60,29 @@ def safe_url(value):
     return None
 
 
+def safe_image_url(value):
+    """No proxy: allow only reviewed HTTPS image hosts; drop tracking fragments."""
+    clean = safe_url(value)
+    if clean:
+        parsed = urlsplit(clean)
+        host = (parsed.hostname or "").lower()
+        if (
+            parsed.scheme == "https"
+            and host
+            in {
+                "i5.walmartimages.com",
+                "i5.walmartimages.ca",
+                "www.kroger.com",
+                "images.kroger.com",
+                "www.themealdb.com",
+                "www.allrecipes.com",
+            }
+            and parsed.netloc.lower() in {host, host + ":443"}
+        ):
+            return clean
+    return None
+
+
 def _key():
     value = os.environ.get("SUPABASE_SECRET_KEY") or os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not value:

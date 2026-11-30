@@ -1,5 +1,21 @@
 # Graphify Developer Knowledge Graph
 
+## November 30 UI refresh checkpoint
+
+The user requested a GitHub commit/push and local Graphify refresh after Plan 22
+and its four follow-up phases. The explicit local code-only update completed with
+**4,645 nodes, 10,558 edges and 364 communities**. Graph outputs remain ignored.
+The PowerShell wrapper ran with a process-only execution-policy override; no
+persistent execution policy or external semantic backend was changed. A source
+check verifies the meal preview, compact dialog, calorie resolver and UI refresh
+modules are represented. The existing post-commit hook remains enabled.
+
+The optional `tree_sitter_sql` package is absent: 28 SQL files contributed no AST
+nodes. Applied migrations and SQL acceptance retain their separate evidence;
+Graphify does not substitute for database tests. The update preserves existing
+curated semantics but does not claim a new document/paper semantic extraction.
+Private update/status evidence is under `.cache/ui-refresh/followup/`.
+
 ## Status
 
 The November 12 demo/logout/local-runtime scope adds source-backed concepts for

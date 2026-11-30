@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 
-import httpx
+from backend.app.db import transport as httpx
 from fastapi import Header, HTTPException
 
 from backend.app.core.settings import required_setting

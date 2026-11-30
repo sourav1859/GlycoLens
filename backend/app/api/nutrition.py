@@ -6,6 +6,10 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException
+from decimal import Decimal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from backend.app.db.trusted import trusted_call
+from backend.app.api.catalog import ui_refresh_enabled
 
 from backend.app.db.client import UserSession, database_call, user_session
 from backend.app.services.nutrition.windows import day_bounds
@@ -14,6 +18,106 @@ from backend.app.services.workspaces import owned_source, meal_partition
 from typing import Literal
 
 router = APIRouter(prefix="/api/v1", tags=["nutrition-summary"])
+
+
+def require_refresh():
+    if not ui_refresh_enabled():
+        raise HTTPException(404, "UI refresh is unavailable")
+
+
+@router.get("/meal-calendar")
+def calendar(start_day: date, end_day: date, session: UserSession = Depends(user_session)):
+    require_refresh()
+    if (
+        not 1970 <= start_day.year <= end_day.year <= 2100
+        or not 0 < (end_day - start_day).days <= 42
+    ):
+        raise HTTPException(422, "Choose at most 42 local days")
+    prefs = database_call(session, "user_preferences?select=timezone&limit=1")
+    if not prefs:
+        raise HTTPException(409, "Complete account setup first")
+    return database_call(
+        session,
+        "rpc/meal_calendar",
+        method="POST",
+        payload={
+            "p_start": start_day.isoformat(),
+            "p_end": end_day.isoformat(),
+            "p_timezone": prefs[0]["timezone"],
+        },
+    )
+
+
+Nutrient = Literal["calories", "carbs_g", "protein_g", "fat_g", "fiber_g"]
+
+
+class GoalValue(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    nutrient: Nutrient
+    target: Decimal = Field(gt=0, le=10000, allow_inf_nan=False)
+    unit: Literal["kcal", "g"]
+
+    @model_validator(mode="after")
+    def units(self):
+        if self.unit != ("kcal" if self.nutrient == "calories" else "g"):
+            raise ValueError("Use kcal for calories and grams for nutrients")
+        return self
+
+
+class GoalSave(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    effective_date: date
+    idempotency_key: UUID
+    values: list[GoalValue] = Field(min_length=1, max_length=5)
+    expected: list[GoalValue] = Field(max_length=5)
+
+    @model_validator(mode="after")
+    def unique(self):
+        for rows in (self.values, self.expected):
+            if len({v.nutrient for v in rows}) != len(rows):
+                raise ValueError("Each nutrient may appear once")
+        return self
+
+
+@router.get("/nutrition/targets")
+def targets(day: date, session: UserSession = Depends(user_session)):
+    require_refresh()
+    return {
+        "values": database_call(
+            session,
+            f"nutrition_goals?effective_date=eq.{day.isoformat()}&select=nutrient,target,unit&order=nutrient.asc",
+        )
+    }
+
+
+@router.post("/nutrition/targets")
+def save_targets(body: GoalSave, session: UserSession = Depends(user_session)):
+    require_refresh()
+    prefs = database_call(session, "user_preferences?select=timezone&limit=1")
+    if not prefs:
+        raise HTTPException(409, "Complete account setup first")
+    today = datetime.now(timezone.utc).astimezone(ZoneInfo(prefs[0]["timezone"])).date()
+    if not today <= body.effective_date <= date(2100, 12, 31):
+        raise HTTPException(422, "Targets must take effect today or later")
+
+    def values(rows):
+        return [
+            {"nutrient": v.nutrient, "target": float(v.target), "unit": v.unit}
+            for v in sorted(rows, key=lambda v: v.nutrient)
+        ]
+
+    return {
+        "values": trusted_call(
+            session,
+            "rpc/app_set_nutrition_goals",
+            payload={
+                "p_key": str(body.idempotency_key),
+                "p_day": body.effective_date.isoformat(),
+                "p_values": values(body.values),
+                "p_expected": values(body.expected),
+            },
+        )
+    }
 
 
 def nutrition_summary(session, day=None, workspace="personal", source_session_id=None):

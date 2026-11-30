@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import "./globals.css";
 import "./responsive.css";
+import "./ui-refresh.css";
 import { AccountProvider } from "../features/auth/AccountProvider";
 
 export const metadata: Metadata = {

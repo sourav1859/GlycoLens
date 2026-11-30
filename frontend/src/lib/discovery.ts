@@ -1,12 +1,18 @@
 import { nutrientFields, type Nutrient } from "./meal-facts";
 import { isCatalogResult, type CatalogEntry, type CatalogKind, type CatalogResult } from "./catalog";
 
-export type DiscoverySummary = {kind:CatalogKind;source_id:string;name:string;can_log:boolean;can_customize_draft:boolean;can_lookup_barcode:boolean;reason_codes:string[]};
+export type DiscoverySummary = {kind:CatalogKind;source_id:string;name:string;can_log:boolean;can_customize_draft:boolean;can_lookup_barcode:boolean;reason_codes:string[];image_url?:string|null;brand?:string|null;total_minutes?:number|null;difficulty?:string|null;meal_type?:string|null;display_basis?:string|null;display_nutrition?:Record<Nutrient,number|null>|null};
 export type DiscoveryDetail = DiscoverySummary & {discovery_release_id:string;snapshot_id:string;brand:string|null;description:string|null;instructions:string|string[]|null;source_url:string|null;source_label:string;reported_nutrition:Record<Nutrient,string|null>;reported_basis:string|null;servings:string|null;serving_size_g:string|null;details?:Record<string,string|string[]>;canonical:CatalogResult|null;nutrition_issues?:NutrientIssue[]};
 export type CustomComponentDraft = {line:number;source_id:string;grams:string;included:boolean;name?:string};
 export type NutrientIssue = {nutrient:Nutrient;reason:"missing"|"ambiguous"|"basis"|"unit"|"value"};
 export type CustomizedDraft = {release_id:string;entry:CatalogEntry;batch_yield:string;consumed_servings:string;components:CustomComponentDraft[]};
 export type CustomizationSnapshot = {kind:"customized_recipe";release_id:string;source_id:string;entry_fingerprint:string;batch_yield:number;consumed_servings:number;parent_entry:CatalogEntry;components:{line:number;source_id:string;grams:number;included:boolean;name?:string}[]};
+
+export function servingFacts(entry:CatalogEntry){
+ const divisor=entry.basis==="per_recipe"?Number(entry.yield_servings):entry.basis==="per_serving"?1:NaN;
+ if(!Number.isFinite(divisor)||divisor<=0||nutrientFields.some(n=>!Number.isFinite(Number(entry.nutrients[n]))||Number(entry.nutrients[n])<0))return null;
+ return Object.fromEntries(nutrientFields.map(n=>[n,Number(entry.nutrients[n])/divisor])) as Record<Nutrient,number>;
+}
 
 export function isDiscoverySummary(value:unknown):value is DiscoverySummary {
  const r=value as DiscoverySummary|null;

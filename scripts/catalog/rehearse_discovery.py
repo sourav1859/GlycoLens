@@ -58,6 +58,11 @@ def main():
     p.add_argument("package", type=Path)
     p.add_argument("compiled", type=Path)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--ui-refresh",
+        action="store_true",
+        help="Exercise the additive UI contracts on this disposable full-size database",
+    )
     a = p.parse_args()
     if not a.output.resolve().is_relative_to((ROOT / ".cache").resolve()):
         raise ValueError("Private rehearsal output required")
@@ -299,6 +304,22 @@ def main():
                             query,
                         ),
                     ).fetchone()[0]
+                )
+            if a.ui_refresh:
+                from scripts.testing.ui_refresh_database import run as ui_run
+
+                ui_result = ui_run(
+                    c,
+                    {
+                        "host": "127.0.0.1",
+                        "port": port,
+                        "dbname": "postgres",
+                        "user": "postgres",
+                        "password": password,
+                    },
+                )
+                (a.output.parent / "ui-refresh-database.json").write_text(
+                    json.dumps(ui_result, indent=2), encoding="utf-8"
                 )
             after = c.execute("SELECT pg_database_size(current_database())").fetchone()[0]
             indexed = c.execute(

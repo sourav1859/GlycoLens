@@ -17,10 +17,15 @@ from backend.app.services.catalog.discovery import (
     cursor_encode,
     reason_names,
     safe_url,
+    safe_image_url,
 )
 
 router = APIRouter(prefix="/api/v1/catalog", tags=["catalog"])
 Kind = Literal["recipe", "ingredient", "product"]
+
+
+def ui_refresh_enabled():
+    return os.environ.get("GLYCOLENS_UI_REFRESH_ENABLED", "false").lower() in {"true", "1"}
 
 
 def discovery_enabled():
@@ -46,6 +51,7 @@ def discovery_detail_value(value):
         raise HTTPException(404, "Catalog item was not found")
     value["reason_codes"] = reason_names(value.pop("flags", 0))
     value["source_url"] = safe_url(value.get("source_url"))
+    value["image_url"] = safe_image_url(value.get("image_url"))
     return value
 
 
@@ -54,7 +60,7 @@ def discovery_status(session: UserSession = Depends(user_session)):
     if not discovery_enabled():
         return {"enabled": False}
     result = catalog_read(session, "catalog_discovery_status", {})
-    return {"enabled": bool(result), **(result or {})}
+    return {"enabled": bool(result), "ui_refresh_enabled": ui_refresh_enabled(), **(result or {})}
 
 
 @router.get("/browse")
@@ -64,10 +70,22 @@ def browse(
     cuisine: UUID | None = None,
     category: UUID | None = None,
     after: str | None = Query(default=None, max_length=8192),
+    sort: Literal["relevance", "name_asc", "name_desc", "time_asc"] = "relevance",
+    meal_type: list[
+        Literal["breakfast", "lunch", "dinner", "snack", "dessert", "beverage"]
+    ] = Query(default=[]),
+    difficulty: list[Literal["easy", "medium", "hard"]] = Query(default=[]),
+    max_minutes: int | None = None,
+    nutrition: list[
+        Literal["high_protein", "low_carb", "low_calorie", "low_fat", "high_fiber"]
+    ] = Query(default=[]),
+    can_log: bool = False,
     session: UserSession = Depends(user_session),
 ):
     require_discovery()
     q = q.strip()
+    if max_minutes not in {None, 15, 30}:
+        raise HTTPException(422, "Use a 15 or 30 minute time limit")
     if len(q) == 1 or (cuisine and kind != "recipe") or (category and kind != "product"):
         raise HTTPException(422, "Use a supported filter and at least two search characters")
     context = {
@@ -77,10 +95,31 @@ def browse(
         "cuisine": str(cuisine) if cuisine else None,
         "category": str(category) if category else None,
     }
+    filters = {}
+    for key, values in (
+        ("meal_types", meal_type),
+        ("difficulties", difficulty),
+        ("nutrition", nutrition),
+    ):
+        if values:
+            filters[key] = sorted(set(values))
+    if max_minutes is not None:
+        filters["max_minutes"] = max_minutes
+    if can_log:
+        filters["can_log"] = True
+    if kind != "recipe" and (
+        meal_type or difficulty or nutrition or max_minutes or sort == "time_asc"
+    ):
+        raise HTTPException(422, "Recipe filters require the Recipes tab")
+    refresh = ui_refresh_enabled()
+    if not refresh and (filters or sort != "relevance"):
+        raise HTTPException(404, "UI refresh filters are unavailable")
+    if refresh:
+        context.update({"version": 2, "filters": filters, "sort": sort})
     page = decode_page(after, context)
     result = catalog_read(
         session,
-        "catalog_discovery_search",
+        "catalog_discovery_search_v2" if refresh else "catalog_discovery_search",
         {
             "p_kind": kind,
             "p_query": q,
@@ -88,10 +127,13 @@ def browse(
             "p_category": context["category"],
             "p_release": page["release"] if page else None,
             "p_after": page["position"] if page else None,
+            **({"p_filters": filters, "p_sort": sort} if refresh else {}),
         },
     )
     for row in result["entries"]:
         row["reason_codes"] = reason_names(row.pop("flags", 0))
+        if "image_url" in row:
+            row["image_url"] = safe_image_url(row["image_url"])
     position = result.pop("next_after", None)
     result["next_cursor"] = (
         cursor_encode(context, result["release_id"], position) if position else None

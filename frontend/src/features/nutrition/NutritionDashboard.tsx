@@ -9,10 +9,13 @@ import { MealRows } from "../meal/MealHistory";
 import { PageIntro } from "../../components/layout/PageIntro";
 import { AsyncState } from "../../components/ui/AsyncState";
 import { usePersonalClock } from "../../lib/personal-clock";
+import { useUiRefresh } from "../../lib/ui-refresh";
+import { RefreshNutrition } from "./RefreshNutrition";
 
 function personalSummary(value:unknown):value is Summary{return isNutritionSummary(value)&&value.workspace==="personal"&&value.source===null&&value.meals.every(m=>m.workspace==="personal");}
 
-export function NutritionDashboard({home=false}:{home?:boolean}) {
+export function NutritionDashboard({home=false}:{home?:boolean}){const {status,error}=useUiRefresh();if(!home&&!status&&!error)return <AsyncState title="Loading nutrition…"/>;return !home&&status?.ui_refresh_enabled?<RefreshNutrition/>:<LegacyNutritionDashboard home={home}/>;}
+function LegacyNutritionDashboard({home=false}:{home?:boolean}) {
   const [day,setDay]=useState(""); const {account}=useAccount();
   const clock=usePersonalClock(account?.preferences.timezone??"UTC");
   const {data,error,reload}=useResource<Summary>(`${home?"/home":"/nutrition"}${day?`?day=${day}`:""}`,personalSummary,clock.day);

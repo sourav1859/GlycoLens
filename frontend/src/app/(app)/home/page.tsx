@@ -1,2 +1,2 @@
-import { NutritionDashboard } from "../../../features/nutrition/NutritionDashboard";
-export default function Page() { return <NutritionDashboard home/>; }
+import { HomeDashboard } from "../../../features/home/HomeDashboard";
+export default function Page() { return <HomeDashboard/>; }

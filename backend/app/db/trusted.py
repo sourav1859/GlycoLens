@@ -8,12 +8,13 @@ import os
 from uuid import UUID
 
 from fastapi import HTTPException
-import httpx
+from backend.app.db import transport as httpx
 
 from backend.app.core.settings import required_setting
 from backend.app.db.client import UserSession, database_call
 
 RPCS = {
+    "app_set_nutrition_goals",
     "app_preview_meal",
     "catalog_set_favorite",
     "catalog_list_favorites",

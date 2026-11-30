@@ -1,6 +1,6 @@
 """Allowlisted server reads after verified user-session authentication."""
 
-import httpx
+from backend.app.db import transport as httpx
 from fastapi import HTTPException
 
 from backend.app.core.settings import required_setting
@@ -15,6 +15,7 @@ def catalog_read(session: UserSession, name: str, payload: dict):
         "catalog_barcode",
         "catalog_discovery_status",
         "catalog_discovery_search",
+        "catalog_discovery_search_v2",
         "catalog_discovery_detail",
         "catalog_discovery_components",
         "catalog_discovery_lookup",

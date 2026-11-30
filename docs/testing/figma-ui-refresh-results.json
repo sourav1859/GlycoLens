@@ -1,0 +1,3513 @@
+{
+  "schema_version": 1,
+  "plan": "../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md",
+  "test_catalog": "figma-ui-refresh-test-cases.md",
+  "designed_on": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "PARTIAL_ACCEPTANCE",
+  "implementation_status": "IMPLEMENTED_DEVELOPMENT",
+  "authorization": "User explicitly authorized complete Plan22 implementation, scoped development migrations/disposable accounts and local app rollout. No public deployment, push, Figma write, source activation or paid extraction.",
+  "summary": {
+    "total": 78,
+    "NOT_RUN": 0,
+    "RUNNING": 0,
+    "PASS": 12,
+    "PARTIAL": 66,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "WAIVED": 0
+  },
+  "phase_case_counts": {
+    "U0": 6,
+    "U1": 8,
+    "U2": 6,
+    "U3": 8,
+    "U4": 9,
+    "U5": 6,
+    "U6": 12,
+    "U7": 6,
+    "U8": 9,
+    "U9": 8
+  },
+  "planning_observations": {
+    "not_acceptance_test_results": true,
+    "source": "Preceding read-only investigation in this conversation; not rerun as implementation acceptance in this drafting turn.",
+    "observed_on": "2026-11-30",
+    "figma_unique_nodes_accessed": 10,
+    "project_ref": "ecynkzptuslkuhjikzfc",
+    "bundle_id": "1639d148-c0c5-50bb-ac9c-5a205bcdb917",
+    "index_id": "d426ecd9-20a2-576d-8990-ae6efc50020e",
+    "serving_release_id": "a0d66e1e-5ac6-5a14-a3d4-66d77d312795",
+    "source_snapshot": "7572632e-aac2-4647-8588-cd7dd878e5a3",
+    "quality_policy": "serving-label-grams-v1",
+    "browsable_counts": {
+      "recipe": 33194,
+      "product": 11397,
+      "ingredient": 5429
+    },
+    "effective_logging_counts": {
+      "recipe": 16376,
+      "product": 3738,
+      "ingredient": 2098
+    },
+    "nonempty_image_urls": {
+      "recipe": 157,
+      "product": 11396
+    },
+    "remote_images_load_verified": false,
+    "populated_fact_types": [
+      "calories",
+      "carbohydrate",
+      "protein",
+      "fat",
+      "fiber"
+    ],
+    "pagination_probe": {
+      "first_page": 25,
+      "second_page": 25,
+      "unique_recipes": 50
+    },
+    "logical_database_bytes": 294082227,
+    "reserve_bytes": 100000000,
+    "operating_limit_bytes": 400000000,
+    "remaining_bytes_after_reserve": 5917773,
+    "application_or_cloud_mutations_this_drafting_turn": 0
+  },
+  "draft_document_validation": {
+    "status": "PASS_WITH_GRAPHIFY_BLOCKED",
+    "validated_at_utc": "2026-11-30T08:08:12.762Z",
+    "checks": [
+      {
+        "name": "78 unique sequential cases and ten matching phase ranges",
+        "status": "PASS"
+      },
+      {
+        "name": "Matrix/JSON fields agree; all implementation cases remain NOT_RUN",
+        "status": "PASS"
+      },
+      {
+        "name": "New local links, anchors, encoding and code fences",
+        "status": "PASS",
+        "checked_links": 33
+      },
+      {
+        "name": "Ten Figma references and baseline capacity arithmetic",
+        "status": "PASS"
+      },
+      {
+        "name": "Documentation-only 17-file scope and git diff whitespace",
+        "status": "PASS",
+        "method": "Direct PowerShell git inspection; 14 modified Markdown files plus three new plan/test/ledger files."
+      },
+      {
+        "name": "Graphify documentation refresh",
+        "status": "BLOCKED",
+        "reason": "Update-Graphify.ps1 invoked; PowerShell execution policy prevented loading. No policy override or semantic extraction."
+      }
+    ],
+    "attempts": [
+      {
+        "status": "INCOMPLETE",
+        "reason": "Initial document checks passed through link validation, but Node-spawned Git could not resolve repository context; no acceptance statuses changed."
+      },
+      {
+        "status": "PASS",
+        "method": "Direct PowerShell git scope/whitespace checks and Node document validation."
+      }
+    ],
+    "application_tests_run": false,
+    "tooling_notes": [
+      "Node 22.14 available. Python/uv absent from shell PATH; repo virtualenv cannot find its base Python. Node used for document checks; U0 must verify executable application test toolchain."
+    ],
+    "note": "Document validation only, not implementation, manual UI, remote image or cloud acceptance."
+  },
+  "cases": [
+    {
+      "id": "U0-01",
+      "phase": "U0",
+      "requirement": "R9",
+      "priority": "P0",
+      "layer": "Read-only/cloud guard",
+      "fixture_and_actions": "Read approved target, active bundle/index/serving/snapshot/policy; repeat with wrong target",
+      "expected": "Exact identities/counts reconciled; wrong target stops before dispatch; sanitized manifest",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U0-02",
+      "phase": "U0",
+      "requirement": "R1",
+      "priority": "P1",
+      "layer": "Figma/read/manual",
+      "fixture_and_actions": "Fetch ten Plan 22 nodes through MCP; map screenshot-only sections and excluded content",
+      "expected": "Each requested node has context/render; changed/missing references recorded; no writes",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U0-03",
+      "phase": "U0",
+      "requirement": "R3/R5/R8",
+      "priority": "P0",
+      "layer": "Fixture/unit",
+      "fixture_and_actions": "Independently calculate F-BASIS/F-BOUNDARY/F-MACRO expected values",
+      "expected": "Oracle values fixed before implementation tests; unknown not coerced to zero",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U0-04",
+      "phase": "U0",
+      "requirement": "R2/R6/R7",
+      "priority": "P1",
+      "layer": "Contract",
+      "fixture_and_actions": "Freeze v2 summary/cursor, range/day, target and route schemas; exercise malformed examples",
+      "expected": "Bounds, inclusive/exclusive semantics and conflict errors documented with valid/invalid examples",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U0-05",
+      "phase": "U0",
+      "requirement": "R10",
+      "priority": "P0",
+      "layer": "Runner/setup",
+      "fixture_and_actions": "Verify working Python/uv/Node/package runners; inspect occupied ports; configure isolated fixture port and real live base URL; disable cloud opt-in",
+      "expected": "Real toolchain/dependencies usable; tests cannot hit unrelated port3000 or contend with user app; live mutation job refuses missing guard",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U0-06",
+      "phase": "U0",
+      "requirement": "R9/R10",
+      "priority": "P0",
+      "layer": "Read-only/invariants",
+      "fixture_and_actions": "Capture logical size, archive/pointers and original record digests without public row dumps",
+      "expected": "Capacity baseline and private preservation manifest exist; existing partial gates retained",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PASS",
+      "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/cloud-before.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Approved target/bundle/counts and original-record digests captured; Node/pnpm/Python/uv/Docker and isolated port 3101 work. Ten design references were available in the investigation; Home context was refreshed. No new assertion of every fixture edge follows from this baseline.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/cloud-before.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-01",
+      "phase": "U1",
+      "requirement": "R2/R3",
+      "priority": "P1",
+      "layer": "SQL/API",
+      "fixture_and_actions": "F-CATALOG: request v2 summaries and detail; compare legacy responses",
+      "expected": "<=25 compact rows; typed display fields/basis/capabilities; no per-card full detail; old contract still works",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PASS",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-02",
+      "phase": "U1",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "SQL/API",
+      "fixture_and_actions": "Query names/brands/common names, each metadata facet, multiple selections, combined facets; match beyond first50",
+      "expected": "OR within facet/AND across facets; predicates before LIMIT; correct full filtered count",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-03",
+      "phase": "U1",
+      "requirement": "R2/R3",
+      "priority": "P0",
+      "layer": "Unit/SQL",
+      "fixture_and_actions": "F-BASIS/F-BOUNDARY: run all five nutrient predicates on whole/per-serving and review-only records",
+      "expected": "Per-serving normalization once; exact thresholds; missing/browse-only evidence excluded only when nutrient filter requires it",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-04",
+      "phase": "U1",
+      "requirement": "R2",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture_and_actions": "Equal names/times; paginate each sort; tamper cursor/change kind/query/facet/sort/bundle",
+      "expected": "No skips/duplicates; full tuple binding; invalid422/stale409; never mix bundles",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-05",
+      "phase": "U1",
+      "requirement": "R2/R9",
+      "priority": "P0",
+      "layer": "API",
+      "fixture_and_actions": "Empty/1char/2char/100char/101char query; oversized/enumeration errors, SQL-like and wildcard strings",
+      "expected": "Empty browsing allowed; current 1char bound respected; invalid input422; no SQL interpolation or broad RPC dispatch",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-06",
+      "phase": "U1",
+      "requirement": "R3/R9",
+      "priority": "P0",
+      "layer": "API/component",
+      "fixture_and_actions": "F-IMAGES: sanitize URLs, inspect detail response and literal malicious instructions",
+      "expected": "Only reviewed HTTPS URLs; no credentials/internal fields; text stays inert; invalid images omitted",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-07",
+      "phase": "U1",
+      "requirement": "R3/R9",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture_and_actions": "F-QUALITY: try guarded product portion/add and stale canonical references through v2/legacy paths",
+      "expected": "Shared can_log/guard enforced server-side; source UUID/bundle cannot masquerade as canonical release",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U1-08",
+      "phase": "U1",
+      "requirement": "R9",
+      "priority": "P0",
+      "layer": "Cloud HTTP/RLS",
+      "fixture_and_actions": "Anonymous, expired user, A/B and direct browser table/RPC attempts",
+      "expected": "Auth required; private source/index/admin RPCs denied; no frontend service credential or owner forgery",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; backend/tests/test_ui_refresh.py",
+      "status": "PARTIAL",
+      "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "backend/tests/test_ui_refresh.py",
+        ".cache/ui-refresh/nov30/ui-refresh-database.json",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "V2 compact <=25-row projection, exact full-source counts, five normalized nutrient predicates, metadata OR/AND, 100 distinct rows per sort, stale bundle/role denials, URL sanitization and HTTP numeric time parsing exercised. Exhaustive synthetic threshold/tie/malformed permutations remain separate.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "backend/tests/test_ui_refresh.py",
+            ".cache/ui-refresh/nov30/ui-refresh-database.json",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-01",
+      "phase": "U2",
+      "requirement": "R1",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Render cards, buttons, fields and text with existing theme at representative widths",
+      "expected": "Teal tokens/type/spacing consistent; no Tailwind/library migration; compact and long titles readable",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-02",
+      "phase": "U2",
+      "requirement": "R1/R10",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Open filter/quick-add dialogs via keyboard; Tab/ShiftTab, Escape, close and reopen",
+      "expected": "Accessible title; contained focus; trigger focus restored; no background interaction or nested-dialog trap",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-03",
+      "phase": "U2",
+      "requirement": "R1/R10",
+      "priority": "P1",
+      "layer": "Component",
+      "fixture_and_actions": "Navigate all three tabs with arrows/Home/End and activation",
+      "expected": "Correct tablist/tab/panel associations and selected state; keyboard and pointer agree",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-04",
+      "phase": "U2",
+      "requirement": "R3/R10",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "F-IMAGES absent/failed/disallowed/image variants in grid/detail/list",
+      "expected": "No broken image or empty hero slab; valid image aspect/layout bounded; lazy loading and alt behavior correct",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-05",
+      "phase": "U2",
+      "requirement": "R3/R8",
+      "priority": "P0",
+      "layer": "Unit/component",
+      "fixture_and_actions": "F-QUALITY/F-GOALS: render known0, missing, unconfirmed, no target and over-target values",
+      "expected": "Distinct states/units; no false percentage; drawing capped/text actual; no NaN/Infinity",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U2-06",
+      "phase": "U2",
+      "requirement": "R10",
+      "priority": "P1",
+      "layer": "Component",
+      "fixture_and_actions": "Loading/error/empty/429/retry, reduced-motion and status announcements",
+      "expected": "States distinguish absence/failure; labeled retry; usable focus/live messages; no motion dependency",
+      "implementation_location": "frontend/src/components/ui/SegmentedTabs.test.tsx; frontend/src/features/catalog/RefreshPrimitives.test.tsx; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/components/ui/SegmentedTabs.test.tsx",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+        "frontend/e2e/ui-refresh.spec.ts"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Teal components rendered across six surfaces at 320/390/768/1024/1440; native modal focus restoration corrected and retested. Roving tab arrows/wrap/Home/End unit test passes; missing/failed image tests and no-target/unknown/over-target numerical tests pass. Manual and exhaustive nested/error permutations are not implied.",
+          "evidence": [
+            "frontend/src/components/ui/SegmentedTabs.test.tsx",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+            "frontend/e2e/ui-refresh.spec.ts"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-01",
+      "phase": "U3",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture_and_actions": "Search same term under Recipes/Products/Ingredients; clear and browse blank",
+      "expected": "All catalog kinds reachable; relevant layouts and available actions; no unsupported product controls",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-02",
+      "phase": "U3",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Apply cuisine/meal type/difficulty/time combinations, remove chip, reset drawer",
+      "expected": "Query and chips match server; page reset; reset removes every applied facet",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-03",
+      "phase": "U3",
+      "requirement": "R2/R3",
+      "priority": "P0",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Apply nutrient and logging-availability filters using F-BOUNDARY",
+      "expected": "Correct per-serving results; browse-only visible by default; no dietary/medical/sugar/sodium controls",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-04",
+      "phase": "U3",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture_and_actions": "Change tab/query/filter/sort; reload; Back/Forward; open shared URL",
+      "expected": "State and results restored; unsupported cross-kind facets cleared; no stale cursor",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-05",
+      "phase": "U3",
+      "requirement": "R2",
+      "priority": "P1",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Inspect exact match count then traverse all sorted pages including ties",
+      "expected": "Count is filtered total, not25/global; complete order; stable keys; no duplicates",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-06",
+      "phase": "U3",
+      "requirement": "R2/R10",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Delay termA, request termB then resolveA; no match/status failure/retry",
+      "expected": "LateA ignored; blank/empty/failure distinguishable; no misleading canonical flash",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-07",
+      "phase": "U3",
+      "requirement": "R2/R3",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture_and_actions": "Product categories, ingredient aliases, absent brand/serving and browse-only ingredient",
+      "expected": "Only supported fields/filters; Unknown basis explicit; category and aliases work",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U3-08",
+      "phase": "U3",
+      "requirement": "R2/R9",
+      "priority": "P0",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Catalog changes between pages; current/stale links and simulation navigation",
+      "expected": "Restart/review prompt; no mixed source/version; workspace remains explicit",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "scripts/testing/ui_refresh_database.py"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Desktop/mobile browser journeys verify three catalog kinds, recipe grid, product/ingredient rows, nutrient drawer, URL reload, query reset and empty results. Full-source SQL/API facets/sorts/counts pass. Full browser Back/Forward/race/stale/alias permutations were not all executed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "scripts/testing/ui_refresh_database.py"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-01",
+      "phase": "U4",
+      "requirement": "R1/R3",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Open eligible recipe with/without image and complete metadata",
+      "expected": "At-a-glance matches source; supported calories/serving only; no artificial hero",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-02",
+      "phase": "U4",
+      "requirement": "R3",
+      "priority": "P0",
+      "layer": "Unit/component",
+      "fixture_and_actions": "F-BASIS: whole800/yield4 and per-serving200 detail; invalid/mismatched yield",
+      "expected": "Both valid displays200/serving without double scaling; conflict shown with actual source basis",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-03",
+      "phase": "U4",
+      "requirement": "R3/R5",
+      "priority": "P0",
+      "layer": "Component",
+      "fixture_and_actions": "Browse-only missing nutrient/known0/estimated source; click disabled Add; inspect backend",
+      "expected": "Unknown/unconfirmed distinct; no verified/medical-safe claim; no save bypass",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-04",
+      "phase": "U4",
+      "requirement": "R1/R3",
+      "priority": "P1",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Open >25 recipe ingredient lines, load remaining pages, check/uncheck/select-all/reset",
+      "expected": "All ordered quantities/notes accessible; checklist does not edit facts or auto-save",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-05",
+      "phase": "U4",
+      "requirement": "R1/R3",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Open long text preparation steps containing HTML-like strings",
+      "expected": "Ordered readable text; no script execution, invented duration or automatic timer",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PASS",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-06",
+      "phase": "U4",
+      "requirement": "R1/R3",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Open product; switch Nutrition/Ingredients; missing serving/package variants",
+      "expected": "Five supported nutrients/basis; ordered source ingredients; unavailable fields omitted; no DV/review/allergen sections",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PASS",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-07",
+      "phase": "U4",
+      "requirement": "R3/R5",
+      "priority": "P0",
+      "layer": "API/browser",
+      "fixture_and_actions": "F-QUALITY serving conflict and unsupported-fiber0 product; try all Add paths",
+      "expected": "Both gram values/reason visible; logging remains blocked; old snapshot unchanged",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-08",
+      "phase": "U4",
+      "requirement": "R2/R3/R9",
+      "priority": "P0",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Open recipe/product/ingredient discovery URLs, legacy canonical URL, absent/malformed/stale refs",
+      "expected": "Correct detail target; legacy compatible; useful restart/not-found; no guessed release or wrong workspace",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U4-09",
+      "phase": "U4",
+      "requirement": "R3/R5/R9",
+      "priority": "P0",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Favorite eligible/browse-only item; Add eligible detail to personal/simulation draft; revoke eligibility",
+      "expected": "Favorites do not log; correct draft scope; current availability checked; review required",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts; frontend/src/features/catalog/RefreshPrimitives.test.tsx",
+      "status": "PARTIAL",
+      "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Recipe overview, reviewed per-serving projection, original source facts, >25 ingredient pagination/checklist/reset and inert HTML-like preparation text exercised. Product nutrition/ingredient tabs and blocked/unconfirmed states tested; production recipe detail rendered. Every source/image/yield/stale-link variant is not claimed.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            "frontend/src/features/catalog/RefreshPrimitives.test.tsx"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-01",
+      "phase": "U5",
+      "requirement": "R4/R2",
+      "priority": "P1",
+      "layer": "API/browser",
+      "fixture_and_actions": "F-CATALOG >=75; load Home and inspect requests/cards",
+      "expected": "Exactly50 distinct recipes via <=2 browse calls; no50 detail requests; Browse all reaches remainder",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-02",
+      "phase": "U5",
+      "requirement": "R4/R2",
+      "priority": "P1",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Filter matching records beyond initial50; repeat with fewer than50/no matches",
+      "expected": "Full-catalog filtering; up to50 actual matches; honest count/no-match state",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-03",
+      "phase": "U5",
+      "requirement": "R4/R10",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Fail first page, then only second page; retry twice; change filter midflight",
+      "expected": "First failure recoverable; first25 retained after page2 failure; no duplicate append/stale content",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-04",
+      "phase": "U5",
+      "requirement": "R4/R6",
+      "priority": "P0",
+      "layer": "Integration/browser",
+      "fixture_and_actions": "F-MEALS known/unknown/logged/planned/cancelled; compare Home selected day to API",
+      "expected": "Consumed-only matching totals/completeness; timezone correct; stale catalog-awaiting-validation copy removed",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-05",
+      "phase": "U5",
+      "requirement": "R4/R9",
+      "priority": "P0",
+      "layer": "Browser",
+      "fixture_and_actions": "Click Scanner and Forecast with no personal connector; enter/exit simulation",
+      "expected": "Barcode/manual flow works; Forecast explains availability; no borrowed glucose or auto-inference",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U5-06",
+      "phase": "U5",
+      "requirement": "R1/R4/R5",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture_and_actions": "Text-first/image cards, favorite and Add, long recipe names at320/1440",
+      "expected": "Complete readable grid; correct detail/ref/draft; Save favorite changes no consumption; unsupported Not-for-me omitted",
+      "implementation_location": "frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/production-home.png"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Home 50-unique recipe feed uses two bounded reads after coalescing StrictMode duplicate requests; second-page failure preserves 25 and retry reaches 50. Scanner/Forecast links and no-target consumed summary rendered in fixtures and production. Every first-page/late-response/filter/favorite variant remains qualified.",
+          "evidence": [
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/production-home.png"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-01",
+      "phase": "U6",
+      "requirement": "R6",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture_and_actions": "F-MEALS range <=42days with >100 events; page visible rows and compare independent all-row aggregate",
+      "expected": "Calendar counts/totals complete despite event pagination; consumed/recorded date rules correct",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-02",
+      "phase": "U6",
+      "requirement": "R6/R9",
+      "priority": "P0",
+      "layer": "API",
+      "fixture_and_actions": "Range0/negative/>42days, mixed day/range, invalid date/year, wrong owner/workspace/source",
+      "expected": "Invalid422; no leak; personal cannot use virtual source; no full-history fallback",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-03",
+      "phase": "U6",
+      "requirement": "R1/R6",
+      "priority": "P1",
+      "layer": "Browser",
+      "fixture_and_actions": "Open Daily; change day; inspect four slots plus null slot and cancelled toggle",
+      "expected": "Selected day shared with totals; all applicable meals visible; cancelled excluded from totals",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-04",
+      "phase": "U6",
+      "requirement": "R1/R6",
+      "priority": "P1",
+      "layer": "Unit/browser",
+      "fixture_and_actions": "F-DATES: Weekly/Monthly, prev/next, year/leap edges, adjacent-month grid dates",
+      "expected": "Monday week and actual labels; complete markers/day preview; URL view/date restored",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-05",
+      "phase": "U6",
+      "requirement": "R5/R6",
+      "priority": "P0",
+      "layer": "Browser",
+      "fixture_and_actions": "Open quick add from Breakfast on selected history date; search/favorites/recent; choose item",
+      "expected": "Date/slot carried into review; plus stages item only; dessert/beverage require supported slot selection",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-06",
+      "phase": "U6",
+      "requirement": "R5",
+      "priority": "P0",
+      "layer": "Unit/API/browser",
+      "fixture_and_actions": "F-BASIS: recipe1/2/3/1.5 servings, product30g, ingredient grams; invalid unit/quantity",
+      "expected": "Exact oracle portions; no guessed recipe grams/cups; invalid values blocked; server preview authoritative",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-07",
+      "phase": "U6",
+      "requirement": "R5",
+      "priority": "P0",
+      "layer": "Component/API",
+      "fixture_and_actions": "Preview then change amount/yield/name/time/status; change draft during pending preview",
+      "expected": "Review/confirmation invalidated; late totals ignored; save disabled until fresh review",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-08",
+      "phase": "U6",
+      "requirement": "R5/R9",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture_and_actions": "Lose successful save response, retry same key; reuse key changed body; concurrent stale edit",
+      "expected": "One meal/revision; changed key-body409; stale revision409; recoverable draft, no duplicate totals",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-09",
+      "phase": "U6",
+      "requirement": "R5/R6",
+      "priority": "P0",
+      "layer": "Browser/API",
+      "fixture_and_actions": "Copy yesterday, tomorrow, custom date and selected<=50 day meals; paginate source selection",
+      "expected": "New planned drafts/keys; no consumed_at/forecast/outcome/confirmation inheritance; unsupported facts require replacement",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-10",
+      "phase": "U6",
+      "requirement": "R5/R10",
+      "priority": "P0",
+      "layer": "API/browser",
+      "fixture_and_actions": "Save copied draftA successfully, failB then retryB; attempt51 selections and double click",
+      "expected": "Per-item outcome explicit; A preserved, B saved once; cap enforced visibly; no atomic-batch claim",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-11",
+      "phase": "U6",
+      "requirement": "R5/R6/R9",
+      "priority": "P0",
+      "layer": "SQL/browser",
+      "fixture_and_actions": "Edit/eat/cancel existing meal; stale cancel revision; original forecast snapshot",
+      "expected": "Existing cancellation/revision semantics; all three pages refresh; stale conflict; forecast facts immutable",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U6-12",
+      "phase": "U6",
+      "requirement": "R6/R9",
+      "priority": "P0",
+      "layer": "Unit/integration/browser",
+      "fixture_and_actions": "F-DATES DST/UTC/Kolkata, midnight/focus/timezone change; explicit history date; simulation source switch",
+      "expected": "23/25h local bounds; no lost/doubled meals; history retained; synthetic records never personal",
+      "implementation_location": "scripts/testing/ui_refresh_database.py; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "scripts/testing/ui_refresh_database.py",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "42-day complete aggregates, 102 consumed meals, unknown subtotal 252.5 versus unknown total, DST start/end and cross-owner exclusion pass SQL. Daily/weekly/monthly browser, contextual breakfast/date, fractional portion review invalidation and planned save pass. Real Auth meal retry/copy/cancel and matching Home/Nutrition/calendar totals pass. Full selected-copy failure/51st/double-click and date permutations remain qualified.",
+          "evidence": [
+            "scripts/testing/ui_refresh_database.py",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-01",
+      "phase": "U7",
+      "requirement": "R7",
+      "priority": "P1",
+      "layer": "Component/browser",
+      "fixture_and_actions": "No targets; open editor and cancel; leave one field blank; save explicit values",
+      "expected": "Optional/useful totals-only state; no defaults; blank means unchanged; cancel makes no write",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-02",
+      "phase": "U7",
+      "requirement": "R7",
+      "priority": "P0",
+      "layer": "API/SQL",
+      "fixture_and_actions": "F-GOALS: correct values plus0/negative/NaN/Infinity/>10000/wrong-unit/duplicate nutrient/>5/date-past inputs",
+      "expected": "Valid paired kcal/g persisted; invalid request rejected atomically; no partial goal batch",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-03",
+      "phase": "U7",
+      "requirement": "R7/R8",
+      "priority": "P0",
+      "layer": "Unit/API",
+      "fixture_and_actions": "Multiple per-nutrient effective dates including future; select each historical day",
+      "expected": "Newest applicable value per nutrient; future goals ignored before date; past values read-only; no retroactive totals change",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-04",
+      "phase": "U7",
+      "requirement": "R7/R9",
+      "priority": "P0",
+      "layer": "Cloud API/RLS",
+      "fixture_and_actions": "A reads/writes B IDs/owner fields; anonymous/expired/direct browser mutation; correct A batch",
+      "expected": "Owner derived from verified session; own read only; write allowlist; every foreign/direct mutation denied",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-05",
+      "phase": "U7",
+      "requirement": "R7",
+      "priority": "P0",
+      "layer": "SQL concurrency/API",
+      "fixture_and_actions": "Same idempotency key/same body retry, changed-body reuse; two edits with same expected state",
+      "expected": "Convergent retry; changed-body409; serialized compare/update permits one edit and rejects stale one",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PASS",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U7-06",
+      "phase": "U7",
+      "requirement": "R7/R10",
+      "priority": "P0",
+      "layer": "API/browser",
+      "fixture_and_actions": "Goal save503/lost response; retry; rollback UI gate off after successful save",
+      "expected": "No false success; inputs retained; retry receipt stable; persisted goal remains own-readable under compatible old UI",
+      "implementation_location": "backend/tests/test_ui_refresh.py; scripts/testing/ui_refresh_database.py",
+      "status": "PARTIAL",
+      "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "backend/tests/test_ui_refresh.py",
+        "scripts/testing/ui_refresh_database.py",
+        ".cache/ui-refresh/nov30/cloud-api.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Real Auth own/foreign target reads, forged-owner/direct-RPC denials, bounds, effective-date history, expected-state conflicts and same-key retries pass. Independent SQL sessions permit one target edit and reject the stale contender; one receipt remains. Every editor timeout/rollback/future-date/malformed batch permutation was not run.",
+          "evidence": [
+            "backend/tests/test_ui_refresh.py",
+            "scripts/testing/ui_refresh_database.py",
+            ".cache/ui-refresh/nov30/cloud-api.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-01",
+      "phase": "U8",
+      "requirement": "R6/R8",
+      "priority": "P0",
+      "layer": "Integration",
+      "fixture_and_actions": "F-MEALS: compare day calories/macros/fiber/count/missingness across all three pages after edit/cancel",
+      "expected": "Same authoritative aggregate and selected local day; no summing visible page as source of truth",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-02",
+      "phase": "U8",
+      "requirement": "R7/R8",
+      "priority": "P0",
+      "layer": "Unit/component",
+      "fixture_and_actions": "No/partial targets; known0, incomplete totals, exact/over target; absent/invalid denominator",
+      "expected": "No fabricated target/percentage; actual over100 text; bounded drawing; no NaN/Infinity",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-03",
+      "phase": "U8",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "Unit",
+      "fixture_and_actions": "F-MACRO normal values; compare independent4/4/9 oracle and rounded legend",
+      "expected": "Energy shares19.047619/38.095238/42.857143%; fiber excluded as slice; approximation label",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-04",
+      "phase": "U8",
+      "requirement": "R3/R8",
+      "priority": "P0",
+      "layer": "Component",
+      "fixture_and_actions": "One missing macro, allzero, source kcal differs from macro estimate",
+      "expected": "Pie suppressed for missing/zero denominator; source calories retained; no forced equality",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-05",
+      "phase": "U8",
+      "requirement": "R8",
+      "priority": "P0",
+      "layer": "Unit/component",
+      "fixture_and_actions": "F-MACRO week with incomplete day, complete no-meal0 day, then all7 complete",
+      "expected": "Known subtotal/completeness labeled; complete-day mean denominator explicit; unknown not zero",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PASS",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-06",
+      "phase": "U8",
+      "requirement": "R6/R7/R8",
+      "priority": "P0",
+      "layer": "API/browser",
+      "fixture_and_actions": "Historical selected day with changed target and timezone; navigate back to today",
+      "expected": "Per-day goals correct; no today's-goal historical line; selected day/local labels retained",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-07",
+      "phase": "U8",
+      "requirement": "R1/R8/R10",
+      "priority": "P1",
+      "layer": "Browser/manual",
+      "fixture_and_actions": "Inspect chart focus/legend, keyboard, table alternative,320/1440 and screen reader",
+      "expected": "All values/units/date/missingness available without color/pointer; no cropped labels",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-08",
+      "phase": "U8",
+      "requirement": "R3/R8",
+      "priority": "P1",
+      "layer": "Component/manual",
+      "fixture_and_actions": "Empty daily/weekly log; incomplete facts; inspect focus cards and period tabs",
+      "expected": "Factual completeness copy; no deficiency/allergy/hydration/medical score; only working Daily/7-day controls",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U8-09",
+      "phase": "U8",
+      "requirement": "R8/R9/R10",
+      "priority": "P0",
+      "layer": "Component/browser",
+      "fixture_and_actions": "Delayed old-day summary/goal response, new-day selection, API failure/retry and account switch",
+      "expected": "Late/private response ignored; retry retains chosen day; no old user goals/consumption flash",
+      "implementation_location": "frontend/src/lib/ui-nutrition.test.ts; frontend/e2e/ui-refresh.spec.ts",
+      "status": "PARTIAL",
+      "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "frontend/src/lib/ui-nutrition.test.ts",
+        "frontend/e2e/ui-refresh.spec.ts",
+        ".cache/ui-refresh/nov30/cloud-meals.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Independent 4/4/9 oracle is 19.047619/38.095238/42.857143%; zero/missing inputs suppress a split. Known-zero/no-target/over-target helpers, six complete 200-kcal days plus one incomplete day, explicit denominator and known subtotal covered. Browser chart/table/target save and real consumed aggregates agree. Manual screen reader and delayed-goal/account-change permutations remain qualified.",
+          "evidence": [
+            "frontend/src/lib/ui-nutrition.test.ts",
+            "frontend/e2e/ui-refresh.spec.ts",
+            ".cache/ui-refresh/nov30/cloud-meals.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-01",
+      "phase": "U9",
+      "requirement": "R1/R10",
+      "priority": "P1",
+      "layer": "Manual/production browser",
+      "fixture_and_actions": "Compare every in-scope Figma/screenshot region at320/390/768/1024/1440, landscape/short height",
+      "expected": "Layout/action/value fidelity with explicit teal/omission adaptations; no overflow/hidden quantities",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-02",
+      "phase": "U9",
+      "requirement": "R10",
+      "priority": "P1",
+      "layer": "Manual/browser",
+      "fixture_and_actions": "Keyboard-only all new flows, screen reader,200% text/400% zoom, safe areas, virtual keyboard/reduced motion",
+      "expected": "Labels/order/focus/escape/return readable; no blocked primary action; manual observations recorded",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-03",
+      "phase": "U9",
+      "requirement": "R5/R9",
+      "priority": "P0",
+      "layer": "Real Auth/API/browser",
+      "fixture_and_actions": "Disposable A/B; catalog detail->review->personal eat->three-page totals; simulation regression; logout/expiry",
+      "expected": "Actual cloud identity/save/read; owner/workspace isolation; draft cleanup; no synthetic glucose fallback",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-04",
+      "phase": "U9",
+      "requirement": "R2/R4/R10",
+      "priority": "P1",
+      "layer": "Full-size performance",
+      "fixture_and_actions": ">=100 warm SQL/API probes with facets/counts/no-match and>=10% pages; record cold separately",
+      "expected": "SQLp95<=250ms/APIp95<=1.5s; Home50 data-readyp95<=3s; <=2 browse calls/no N+1; metrics/bytes/plans recorded",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-05",
+      "phase": "U9",
+      "requirement": "R9/R10",
+      "priority": "P0",
+      "layer": "Rehearsal/cloud observation",
+      "fixture_and_actions": "Measure exact migration/index/receipt layout+retained rows; observe physical/WAL peak separately",
+      "expected": "Logical+100MB reserve<=400MB; no archive/history deletion; unmeasured physical headroom stays incomplete",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-06",
+      "phase": "U9",
+      "requirement": "R9/R10",
+      "priority": "P0",
+      "layer": "SQL/browser recovery",
+      "fixture_and_actions": "Feature off/on, old client, interrupted deployment, failed check; persisted new goals/meals/favorites",
+      "expected": "Compatible old reads; disable UI safely; preserve all data/guards/pointers; forward repair documented",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-07",
+      "phase": "U9",
+      "requirement": "R3/R5/R9/R10",
+      "priority": "P0",
+      "layer": "Regression/build/privacy",
+      "fixture_and_actions": "Run affected Python/Vitest/Playwright and lint/type/build; inspect public artifacts and canonical legacy paths",
+      "expected": "Required suites pass; no secret/private rows, guard regression, forecast-contract change or new paid call",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PARTIAL",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PARTIAL"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_RUN"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PARTIAL",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    },
+    {
+      "id": "U9-08",
+      "phase": "U9",
+      "requirement": "R9/R10",
+      "priority": "P0",
+      "layer": "Evidence/governance",
+      "fixture_and_actions": "Reconcile78 IDs/variants/attempts, cleanup inventory/original digests, links and docs/handoff",
+      "expected": "Complete ledger or explicit incomplete status; no fixture/manual conflation; originals preserved; no unauthorized push/deploy",
+      "implementation_location": "docs/reports/figma-ui-refresh-2026-11-30.md",
+      "status": "PASS",
+      "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+      "run_at_utc": "2026-11-30T09:14:55.689Z",
+      "revision": "working tree; migration 20261130085407",
+      "environment": "Windows Node 22/Python 3.12; fixture browser port3101; production web3001/API8000; managed development Supabase; disposable PostgreSQL17",
+      "evidence": [
+        "docs/reports/figma-ui-refresh-2026-11-30.md",
+        ".cache/ui-refresh/nov30/live-browser.json",
+        ".cache/ui-refresh/nov30/cloud-api.json",
+        ".cache/ui-refresh/nov30/cloud-after.json"
+      ],
+      "variants": [
+        {
+          "name": "Executed scope and evidence described in actual; PASS applies only to recorded observations",
+          "status": "PASS"
+        },
+        {
+          "name": "All unobserved fixture/manual/provider permutations",
+          "status": "NOT_APPLICABLE_TO_THIS_NARROW_CASE"
+        }
+      ],
+      "attempts": [
+        {
+          "run_at_utc": "2026-11-30T09:14:55.689Z",
+          "status": "PASS",
+          "actual": "Host/Docker production builds, 186 backend checks, frontend suite, 14 new UI journeys, 46 relevant legacy browser variants (copy fixture retest included), 60 existing +43 new full-size SQL checks and 33 real Auth/API checks pass. Pooled API p95 881.21 ms across 100 probes; real production browser passes. Original 1/4/4 counts/digests and archive/bundle preserved after cleanup. Expanded manual, physical headroom, complete Home latency distribution and interruption/rollback rehearsal remain unverified.",
+          "evidence": [
+            "docs/reports/figma-ui-refresh-2026-11-30.md",
+            ".cache/ui-refresh/nov30/live-browser.json",
+            ".cache/ui-refresh/nov30/cloud-api.json",
+            ".cache/ui-refresh/nov30/cloud-after.json"
+          ]
+        }
+      ],
+      "defects": []
+    }
+  ],
+  "execution": {
+    "updated_at_utc": "2026-11-30T09:21:18.466Z",
+    "frontend_tests": 88,
+    "backend_tests": 186,
+    "new_browser_journeys": 14,
+    "legacy_browser_variants": 46,
+    "sql_legacy_checks": 60,
+    "sql_ui_checks": 43,
+    "live_api_checks": 33,
+    "live_api_samples": 100,
+    "live_api_p95_ms": 881.207304977579,
+    "sql_ui_samples": 107,
+    "sql_ui_p95_ms": 169.56033998867497,
+    "production_browser": "PASS",
+    "original_counts_and_digests": "PRESERVED",
+    "provider_physical_free_disk": "NOT_VERIFIED",
+    "manual_accessibility": "PARTIAL",
+    "public_release": false,
+    "attempts": [
+      {
+        "status": "FAIL_CORRECTED",
+        "detail": "Early SQL syntax, fixture Auth session/foreign-key initialization and concurrent connection credentials corrected before apply; full-size replay passed."
+      },
+      {
+        "status": "BLOCKED_RESOLVED",
+        "detail": "Restricted tool access resolved with authorized tool execution; pinned Chromium downloaded; original Chrome launch denied."
+      },
+      {
+        "status": "FAIL_CORRECTED",
+        "detail": "Dialog focus lifecycle and numeric Literal HTTP query parsing corrected and retested."
+      },
+      {
+        "status": "FAIL_CORRECTED",
+        "detail": "Unpooled Windows API p95 1927.92ms; unpooled Linux run timed out after20 probes. Credential-isolated pooled transport retest100 probes p95 881.21ms PASS."
+      },
+      {
+        "status": "FAIL_CORRECTED",
+        "detail": "Historical copy fixture lacked newly required current-catalog read; fixture corrected and combined34 browser cases PASS."
+      },
+      {
+        "status": "FAIL_CORRECTED",
+        "detail": "First production browser passed rendered screens but logout exceeded5s; 30s Auth wait retest PASS; disposable owner/credential fixture cleaned."
+      }
+    ],
+    "graphify": {
+      "status": "CODE_AST_REFRESHED_SQL_SKIPPED",
+      "nodes": 4606,
+      "edges": 10447,
+      "sql_dependency_missing": "tree_sitter_sql",
+      "semantic_document_extraction": false
+    },
+    "source_head": "057c023b2feeb427743e8afec33591b3b4a2ca18",
+    "source_manifest": ".cache/ui-refresh/nov30/source-manifest.json",
+    "final_legacy_browser_run": {
+      "passed": 46,
+      "failed": 0
+    },
+    "final_validation": ".cache/ui-refresh/nov30/final-validation.json"
+  }
+}

@@ -14,6 +14,7 @@ async function fixture(page:Page){
   if(path==="/api/v1/catalog/browse"){latestUnknown=url.searchParams.get("q")==="unknown";await route.fulfill({json:{release_id:rid,entries:[latestUnknown?{...summary,can_log:false,can_customize_draft:false,reason_codes:["NUTRIENT_MISSING"]}:summary],next_cursor:null}});return;}
   if(path.endsWith("/components")){await route.fulfill({json:{entries:[{id:iid,ingredient_id:iid,name:"Synthetic ingredient",quantity:"40",unit:"g",grams:"40",is_optional:true}],next_cursor:null}});return;}
   if(path.startsWith("/api/v1/catalog/discovery/")){await route.fulfill({json:latestUnknown?{...detail,can_log:false,can_customize_draft:false,reason_codes:["NUTRIENT_MISSING"],reported_nutrition:{...nutrients,fiber_g:null},canonical:null}:detail});return;}
+  if(path===`/api/v1/catalog/${rid}/recipe/${sid}`){await route.fulfill({json:{release_id:rid,entry}});return;}
   if(path==="/api/v1/catalog/favorites/v2"){if(route.request().method()==="POST"){favorite=route.request().postDataJSON().enabled;await route.fulfill({json:{enabled:favorite}});}else await route.fulfill({json:{favorites:favorite?[{target:"discovery",release_id:rid,kind:"recipe",source_id:sid,name:entry.name,available:true,can_log:!latestUnknown}]:[],next_cursor:null}});return;}
   if(path==="/api/v1/catalog/favorites"){await route.fulfill({json:{favorites:[]}});return;}
   if(path==="/api/v1/nutrition"){await route.fulfill({json:{available:true,days:[],goals:[]}});return;}

@@ -259,6 +259,9 @@ def list_meals(
     slot: Literal["breakfast", "lunch", "dinner", "snack"] | None = None,
     workspace: Workspace = "personal",
     source_session_id: UUID | None = None,
+    start_day: date | None = None,
+    end_day: date | None = None,
+    include_cancelled: bool = True,
     session: UserSession = Depends(user_session),
 ):
     if day and not 1970 <= day.year <= 2100:
@@ -266,6 +269,24 @@ def list_meals(
     preferences = database_call(session, "user_preferences?select=timezone&limit=1")
     partition = meal_partition(session, workspace, source_session_id)
     filters = ""
+    if start_day is not None or end_day is not None:
+        if (
+            day
+            or workspace != "personal"
+            or not start_day
+            or not end_day
+            or not 0 < (end_day - start_day).days <= 42
+            or not 1970 <= start_day.year <= end_day.year <= 2100
+        ):
+            raise HTTPException(422, "Choose a personal range of at most 42 local days")
+        if not preferences:
+            raise HTTPException(409, "Complete account setup first")
+        start, _ = day_bounds(start_day, preferences[0]["timezone"])
+        end, _ = day_bounds(end_day, preferences[0]["timezone"])
+        a, b = quote(start.isoformat(), safe=""), quote(end.isoformat(), safe="")
+        filters += f"&or=(and(state.eq.logged,consumed_at.gte.{a},consumed_at.lt.{b}),and(state.neq.logged,recorded_at.gte.{a},recorded_at.lt.{b}))"
+    if not include_cancelled:
+        filters += "&state=neq.cancelled"
     if day and preferences:
         start, end = day_bounds(day, preferences[0]["timezone"])
         a, b = quote(start.isoformat(), safe=""), quote(end.isoformat(), safe="")

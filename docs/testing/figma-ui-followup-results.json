@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "plan": "../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving",
+  "test_catalog": "figma-ui-refresh-test-cases.md#november-30-follow-up-regressions",
+  "executed_on": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "COMPLETE_DEVELOPMENT_FOLLOWUP",
+  "summary": {
+    "total": 12,
+    "PASS": 12,
+    "PARTIAL": 0,
+    "FAIL": 0,
+    "NOT_RUN": 0
+  },
+  "checks": {
+    "frontend_unit_component": 117,
+    "browser_fixture_variants": 62,
+    "real_auth_api": 34,
+    "real_production_browser": 1,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "docker_web_build": "PASS",
+    "scoped_account_cleanup": "PASS"
+  },
+  "results": [
+    {
+      "id": "UI22F-01",
+      "phase": "F1",
+      "status": "PASS",
+      "observed": "Long-title picker and selected review fit 320/390/768/1440px; single column is independent of viewport width."
+    },
+    {
+      "id": "UI22F-02",
+      "phase": "F1",
+      "status": "PASS",
+      "observed": "Picker keyboard tabs, product filters nested dialog, empty search and retry after a synthetic outage pass on desktop/mobile; own-dialog close/cancel tests pass."
+    },
+    {
+      "id": "UI22F-03",
+      "phase": "F2",
+      "status": "PASS",
+      "observed": "Home/Search modal selection stages once, retains URL/filter/scroll, cancels without saving and restores focus."
+    },
+    {
+      "id": "UI22F-04",
+      "phase": "F2",
+      "status": "PASS",
+      "observed": "Breakfast today and Dinner on a selected past date carry the UTC local-day timestamp/slot; real production profile uses America/New_York."
+    },
+    {
+      "id": "UI22F-05",
+      "phase": "F2",
+      "status": "PASS",
+      "observed": "Escape/Cancel and current draft isolation regressions pass; cancelling before a clock lookup completes restores a usable dated draft."
+    },
+    {
+      "id": "UI22F-06",
+      "phase": "F3",
+      "status": "PASS",
+      "observed": "Pantry Raid exact source arithmetic is established by prior read-only SQL; current 1/1.5/2 API previews match independent three-decimal Decimal oracles; display rounding is separate."
+    },
+    {
+      "id": "UI22F-07",
+      "phase": "F3",
+      "status": "PASS",
+      "observed": "Debounce, invalid portions, stale/out-of-order replies, same-amount return and edit invalidation tested; fresh explicit confirmation is required."
+    },
+    {
+      "id": "UI22F-08",
+      "phase": "F3",
+      "status": "PASS",
+      "observed": "Pending, failed/retry, true null and supported numeric zero retain distinct states in unit/browser checks."
+    },
+    {
+      "id": "UI22F-09",
+      "phase": "F3",
+      "status": "PASS",
+      "observed": "Failed browser save retries the same identity and blocks simultaneous clicks; real Auth/API idempotency/ownership/planned-eaten tests pass; real browser verifies one saved meal and matching three-surface totals."
+    },
+    {
+      "id": "UI22F-10",
+      "phase": "F4",
+      "status": "PASS",
+      "observed": "Fixture and real Antipasto details show qualified source-only 620 kcal per serving, one-serving recipe yield and disabled logging."
+    },
+    {
+      "id": "UI22F-11",
+      "phase": "F4",
+      "status": "PASS",
+      "observed": "Twenty-one calorie cases cover canonical/source basis, independent macro missingness, division once, invalid values/yields, zero and unsupported basis."
+    },
+    {
+      "id": "UI22F-12",
+      "phase": "F4",
+      "status": "PASS",
+      "observed": "Source detail nutrition and per-serving at-a-glance agree; canonical cards/picker label serving basis; browse-only summary remains unavailable without detail fanout or admission change."
+    }
+  ],
+  "evidence": {
+    "private_root": ".cache/ui-refresh/followup/",
+    "fixture_browser": [
+      "browser-final.json",
+      "browser-clock.json"
+    ],
+    "live_api": "cloud-api.json",
+    "production_browser": "live-browser.json",
+    "build": "web-final-build.log",
+    "report": "../reports/figma-ui-followup-2026-11-30.md"
+  },
+  "limits": [
+    "Original UI22 78-case acceptance remains 12 PASS / 66 PARTIAL.",
+    "Automated development follow-ups do not establish public release, physical provider headroom, clinical correctness or a new latency distribution.",
+    "Local code graph refreshed at the user-requested commit checkpoint (4,645 nodes / 10,558 edges); 28 SQL files omitted without the optional parser. No new document semantic extraction."
+  ]
+}

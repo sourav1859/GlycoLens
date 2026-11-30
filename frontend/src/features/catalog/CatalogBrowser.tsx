@@ -6,6 +6,8 @@ import { catalogDraft, isCatalogResult, type CatalogDraft, type CatalogKind, typ
 import { nutrientFields, displayNutrient } from "../../lib/meal-facts";
 import { DiscoveryCatalogBrowser, type DiscoveryInitial } from "./DiscoveryCatalogBrowser";
 import type { CustomizedDraft } from "../../lib/discovery";
+import { RefreshCatalog } from "./RefreshCatalog";
+import { RefreshDetail } from "./RefreshDetail";
 
 export function CanonicalCatalogBrowser({onAdd,onCustomize,initial}:{onAdd?:(draft:CatalogDraft)=>void;onCustomize?:(drafts:CatalogDraft[],name:string)=>void;initial?:{release:string;kind:CatalogKind;source:string}}) {
  const [q,setQ]=useState(""),[kind,setKind]=useState<CatalogKind>("recipe"),[code,setCode]=useState("");
@@ -32,8 +34,13 @@ export function CanonicalCatalogBrowser({onAdd,onCustomize,initial}:{onAdd?:(dra
 
 type BrowserProps=Omit<Parameters<typeof CanonicalCatalogBrowser>[0],"initial">&{initial?:DiscoveryInitial;onCustom?:(draft:CustomizedDraft)=>void};
 export function CatalogBrowser(props:BrowserProps){
- const [status,setStatus]=useState<{enabled?:boolean;counts?:Record<string,number>;cuisines?:{id:string;name:string}[];categories?:{id:string;name:string}[]}|null>(null),[statusError,setStatusError]=useState(false);
+ const [status,setStatus]=useState<{enabled?:boolean;ui_refresh_enabled?:boolean;counts?:Record<string,number>;cuisines?:{id:string;name:string}[];categories?:{id:string;name:string}[]}|null>(null),[statusError,setStatusError]=useState(false);
  useEffect(()=>{let live=true;void api("/catalog/status").then(value=>{if(live)setStatus(value);}).catch(()=>{if(live)setStatusError(true);});return()=>{live=false;};},[]);
- if(status?.enabled&&(!props.initial||props.initial.target==="discovery"))return <DiscoveryCatalogBrowser onAdd={props.onAdd} onCustom={props.onCustom} initial={props.initial} options={status}/>;
+ if(!status&&!statusError)return <p role="status">Loading catalog availability…</p>;
+ if(statusError&&!props.initial)return <p role="alert">Catalog availability could not be checked. Reload to retry.</p>;
+ if(status?.enabled&&(!props.initial||props.initial.target==="discovery")){
+  if(status.ui_refresh_enabled&&!props.onAdd&&!props.onCustom)return props.initial?<RefreshDetail initial={props.initial}/>:<RefreshCatalog options={status}/>;
+  return <DiscoveryCatalogBrowser onAdd={props.onAdd} onCustom={props.onCustom} initial={props.initial} options={status}/>;
+ }
  return <>{statusError&&<p className="small muted">Full catalog status is unavailable. The existing catalog is shown; retry this page for full discovery.</p>}<CanonicalCatalogBrowser {...props}/></>;
 }

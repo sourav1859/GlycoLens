@@ -11,10 +11,13 @@ import { useAccount } from "../auth/AccountProvider";
 
 import { useWorkspace } from "../simulation/Workspace";
 import { usePersonalClock } from "../../lib/personal-clock";
+import { useUiRefresh } from "../../lib/ui-refresh";
+import { MealCalendar } from "./MealCalendar";
 
 function valid(value:unknown):value is {meals:Meal[];has_more:boolean} { const v=value as {meals?:unknown[];has_more?:boolean};return !!v&&Array.isArray(v.meals)&&v.meals.every(isMeal)&&typeof v.has_more==="boolean"; }
 export function MealRows({meals}:{meals:Meal[]}) { const {account}=useAccount();const zone=account?.preferences.timezone??"UTC";return <div className="meal-list">{meals.map(m=><Link href={`${m.workspace==="personal"?"":"/demo"}/meals/${m.id}`} className="meal-row" key={m.id}><div><strong>{m.name}</strong><p className="small muted">{m.workspace==="simulation"?`Virtual session ${m.source_session_id?.slice(0,8)} · `:m.workspace==="legacy_unclassified"?"Legacy / unclassified · ":""}{m.state} · {new Date(m.consumed_at??m.recorded_at).toLocaleString(undefined,{timeZone:zone})} ({zone}) · revision {m.revision}</p></div><span>{displayNutrient(m.calories)} kcal</span></Link>)}</div>; }
-export function MealHistory({legacy=false}:{legacy?:boolean}) {
+export function MealHistory({legacy=false}:{legacy?:boolean}){const {status,error}=useUiRefresh(),{simulation}=useWorkspace();if(!legacy&&!simulation&&!status&&!error)return <AsyncState title="Loading meal log…"/>;return status?.ui_refresh_enabled&&!legacy&&!simulation?<MealCalendar/>:<LegacyMealHistory legacy={legacy}/>;}
+function LegacyMealHistory({legacy=false}:{legacy?:boolean}) {
   const {workspace,simulation}=useWorkspace(),{account}=useAccount(); const clock=usePersonalClock(account?.preferences.timezone??"UTC");
   const scope=legacy?"legacy_unclassified":workspace;
   const scopedMeals=useCallback((value:unknown):value is {meals:Meal[];has_more:boolean}=>valid(value)&&value.meals.every(m=>m.workspace===scope),[scope]);

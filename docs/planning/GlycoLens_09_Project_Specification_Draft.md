@@ -1,5 +1,10 @@
 # GlycoLens Project Specification Draft
 
+## November 30: Figma UI refresh implemented in development
+
+[Plan 22](GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.
+[Execution report](../reports/figma-ui-refresh-2026-11-30.md) and [78-case ledger](../testing/figma-ui-refresh-results.json) distinguish executed checks from partial/manual variants. Controlled development migration and local rollout are included; public release, clinical validation, paid calls and model changes are not. Earlier dated checkpoints below remain historical.
+
 ## November 16: Milestone 3 reporting artifacts
 
 The [advisor report](../reports/GlycoLens_Milestone_3_Advisor_Report_2026-11-16.md), [presentation](../presentations/GlycoLens_Milestone_3_Presentation_2026-11-17.pptx) and [timed notes](../reports/GlycoLens_Milestone_3_Presentation_Notes.md) document core implementation and its current evidence limits. They retain separate personal logging and virtual research forecasts, distinguish synthetic input sensitivity from matching-outcome accuracy, and describe ongoing Kaggle recipe ingestion. This reporting checkpoint does not revise the approved product, research method, clinical boundaries or outstanding acceptance.

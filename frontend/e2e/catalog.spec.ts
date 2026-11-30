@@ -5,6 +5,7 @@ const entry={kind:"recipe",source_id:sid,name:"Synthetic catalog recipe",basis:"
 async function fixture(page:Page){await mockAccount(page);let saved:Record<string,unknown>|undefined;let favorite=false;
  const meal={workspace:"personal",id:mid,name:"My meal",recorded_at:"2026-11-23T12:00:00Z",consumed_at:null,state:"planned",revision:1,source_session_id:null,meal_type:null,calories:300,carbs_g:37.5,protein_g:15,fat_g:7.5,fiber_g:3.75,nutrition_provenance:{food_snapshots:[],catalog_snapshots:[{release_id:rid,entity_type:"recipe",source_id:sid,entry_fingerprint:entry.fingerprint,amount:1.5,unit:"servings",entry}]}};
  await page.route("**/api/v1/**",async route=>{const path=new URL(route.request().url()).pathname;
+  if(path==="/api/v1/catalog/status"){await route.fulfill({json:{enabled:false,ui_refresh_enabled:false}});return;}
   if(path==="/api/v1/catalog/search"){await route.fulfill({json:{entries:[{release_id:rid,kind:"recipe",source_id:sid,entry}]}});return;}
   if(path===`/api/v1/catalog/${rid}/recipe/${sid}`){await route.fulfill({json:{release_id:rid,entry}});return;}
   if(path==="/api/v1/catalog/favorites"){if(route.request().method()==="POST"){favorite=route.request().postDataJSON().enabled;await route.fulfill({json:{enabled:favorite}});}else await route.fulfill({json:{favorites:favorite?[{release_id:rid,kind:"recipe",source_id:sid,name:entry.name,available:true}]:[]}});return;}

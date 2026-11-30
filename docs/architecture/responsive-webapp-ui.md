@@ -1,5 +1,16 @@
 # Responsive web application and UI architecture
 
+## November 30: Figma UI refresh implemented in development
+
+The [Plan 22 follow-up](../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)
+uses a compact catalog mode of `MealComposer` inside `CatalogLogDialog` and
+`QuickAddMeal`. One automatic preview hook and the existing reviewed save path
+serve both compact and full-page flows. Embedded pickers always use a single
+column; nested dialog close/cancel events affect only their owning dialog.
+
+[Plan 22](../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.
+[Execution report](../reports/figma-ui-refresh-2026-11-30.md) and [78-case ledger](../testing/figma-ui-refresh-results.json) distinguish executed checks from partial/manual variants. Controlled development migration and local rollout are included; public release, clinical validation, paid calls and model changes are not. Earlier dated checkpoints below remain historical.
+
 ## November 14: personal and simulation workspaces implemented
 
 Implemented separation: ordinary routes use current profile-local dates and personal rows; `/demo` contains virtual clocks, controls, research models and session history with explicit exit. Source writes carry validated owner/workspace/source context, and personal logging requires no glucose connection. Caches/drafts/late requests, old links, notifications and export retain their proper scope. See [Plan 19](../planning/GlycoLens_19_Personal_and_Simulation_Workspaces.md), [ADR 0023](../decisions/0023-personal-and-simulation-workspaces.md) and [actual partial acceptance](../reports/workspace-separation-validation-2026-11-14.md). Human Chrome/zoom acceptance is separate.

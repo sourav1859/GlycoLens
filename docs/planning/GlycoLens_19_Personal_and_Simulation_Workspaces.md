@@ -1,6 +1,9 @@
 # Personal application and virtual simulation separation
 
-**Date:** November 14, 2026. **Status:** engineering implemented; cloud-dev migration `20261114173109` applied and local web/API updated. Combined acceptance remains partial; see [actual validation](../reports/workspace-separation-validation-2026-11-14.md). [ADR 0023](../decisions/0023-personal-and-simulation-workspaces.md) records the decision. This supplements plans 17/18 without declaring Milestone 2 complete.
+## November 30: Figma UI refresh implemented in development
+
+[Plan 22](GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.
+[Execution report](../reports/figma-ui-refresh-2026-11-30.md) and [78-case ledger](../testing/figma-ui-refresh-results.json) distinguish executed checks from partial/manual variants. Controlled development migration and local rollout are included; public release, clinical validation, paid calls and model changes are not. Earlier dated checkpoints below remain historical.
 
 ## 1. Required outcome
 

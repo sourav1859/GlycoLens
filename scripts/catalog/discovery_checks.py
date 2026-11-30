@@ -30,15 +30,22 @@ def exercise(c, compiled, first, second, rows, connect_options=None):
                 raise AssertionError("Expected rejection: " + name)
         results.append({"case": name, "result": "PASS"})
 
+    effective_counts = dict(compiled["serving"]["p_counts"])
+    # A later read/save policy may block sealed rows without rewriting the release.
+    if c.execute(
+        "SELECT to_regprocedure('catalog.product_serving_conflict(uuid)') IS NOT NULL"
+    ).fetchone()[0]:
+        effective_counts["product"] -= c.execute(
+            "SELECT count(*) FROM catalog.entries WHERE release_id=%s AND kind='product' AND catalog.product_serving_conflict(source_id)",
+            (compiled["serving"]["p_release"],),
+        ).fetchone()[0]
     expect(
         "full_identity_counts",
         lambda: rpc(c, "catalog_discovery_status")["counts"] == compiled["counts"],
     )
     expect(
         "expanded_serving_counts",
-        lambda: (
-            rpc(c, "catalog_discovery_status")["eligible_counts"] == compiled["serving"]["p_counts"]
-        ),
+        lambda: rpc(c, "catalog_discovery_status")["eligible_counts"] == effective_counts,
     )
     expect(
         "name_only_products",
@@ -332,7 +339,13 @@ def exercise(c, compiled, first, second, rows, connect_options=None):
     expect("atomic_rollback", lambda: str(rpc(c, "catalog_activate_bundle", first)) == first)
     expect(
         "rollback_old_counts",
-        lambda: sum(rpc(c, "catalog_discovery_status")["eligible_counts"].values()) == 5546,
+        lambda: (
+            sum(rpc(c, "catalog_discovery_status")["eligible_counts"].values())
+            == c.execute(
+                "SELECT count(*) FROM catalog.entries e JOIN catalog_discovery.releases r ON r.serving_id=e.release_id WHERE r.id=%s AND (e.kind<>'product' OR NOT catalog.product_serving_conflict(e.source_id))",
+                (first,),
+            ).fetchone()[0]
+        ),
     )
     expect(
         "reactivate_expanded_pair", lambda: str(rpc(c, "catalog_activate_bundle", second)) == second

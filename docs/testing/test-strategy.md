@@ -1,5 +1,10 @@
 # GlycoLens Test Strategy
 
+## November 30: Figma UI refresh implemented in development
+
+[Plan 22](../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.
+[Execution report](../reports/figma-ui-refresh-2026-11-30.md) and [78-case ledger](figma-ui-refresh-results.json) distinguish executed checks from partial/manual variants. Controlled development migration and local rollout are included; public release, clinical validation, paid calls and model changes are not. Earlier dated checkpoints below remain historical.
+
 ## Current cloud implementation contract
 
 [Plan 17](../planning/GlycoLens_17_Webapp_Implementation_Plan.md), the
