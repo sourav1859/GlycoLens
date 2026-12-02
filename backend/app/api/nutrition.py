@@ -202,7 +202,7 @@ def home(
     result["forecasts"] = (
         database_call(
             session,
-            f"forecasts?source_session_id=eq.{source_id}&select=id,meal_id,meal_revision,forecast_origin,model_id&order=created_at.desc&limit=1",
+            f"forecasts?source_session_id=eq.{source_id}&request_group_id=is.null&select=id,meal_id,meal_revision,forecast_origin,model_id&order=created_at.desc&limit=1",
         )
         if source_id
         else []

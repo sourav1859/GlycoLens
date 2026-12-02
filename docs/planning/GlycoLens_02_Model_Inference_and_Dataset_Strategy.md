@@ -1,5 +1,25 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes explicit source/config options: pinned Chronos C1 first, separately verified CGM-only LightGBM later. Existing events-native weights/calibration and failed Chronos meal sensitivity remain unchanged. Meal-conditioned capability requires independent evidence.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+Source eligibility is implemented under [Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md).
+Dexcom sandbox is explicitly synthetic and never satisfies simulator identity or
+insulin delivery coverage by relabeling. Exact 24/288-point history checks are
+explanations, not executable admission. C0/L0/P0 remain separate; frozen datasets,
+models, calibration and failed Chronos meal sensitivity are unchanged.
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) now aggregates saved portions once or runs independent groups through unchanged adapters. Frozen source history, explicit origin, exact model identity and original meal revisions are retained. Real single-selection responses equal the legacy path for both models. Chronos remains default with its failed sensitivity gate; native current-meal features remain carbohydrate-only. [Transport evidence](../reports/meal-log-forecast-implementation-2026-11-30.md) introduces no training, dataset, split, calibration, personal-accuracy or continuous-schedule result.
+
 ## November 12 implementation outcome — current status
 
 The app now resolves an allowlisted shared model registry for ordinary and portion forecasts. Chronos C3 remains default (24 readings, recorded nutrition channels). Opt-in frozen native LightGBM uses `metabonet_tabular_v1`, 288 readings and current carbohydrates only, plus historical insulin/carbohydrates and presence masks. Trusted bundle/calibration digests precede serving; no runtime pickle, refit, remote fetch or consumed-cohort access. Separate 48h synthetic context, source availability and basal rate-to-amount conversion are implemented. v2 signed calibrated marginal bands stay distinct from native Chronos quantiles. [Integration evidence](../reports/lightgbm-app-validation-2026-11-12.md). **Synthetic Chronos meal-response capability failed** at 0.001 mg/dL; native shows limited carbohydrate sensitivity. No default promotion or new accuracy result follows.

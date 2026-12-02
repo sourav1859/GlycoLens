@@ -1,5 +1,34 @@
 # GlycoLens: Updated Project Summary
 
+## December 1: scoped local Dexcom CGM-only pilot enabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+December 1 approved local activation: the user explicitly approved enabling Chronos CGM-only trends for the existing single disposable account while human accessibility and off-device/full recovery remain pending. At 16:58 UTC, only the API worker was recreated; both execution controls are enabled and the allowlist remains exactly one account. Deployed checks report Chronos available with 24/24 aligned samples; a separate transient tagged Auth owner outside the allowlist receives 403 for capabilities and execution, then is deleted. LightGBM stays blocked. Meals are associated context and do not change the curve. The ledger is **57 PASS / 3 PARTIAL / 12 NOT_RUN**: normal runtime readiness is OBS, and the formal authored rollout case is partial. This local exception does not waive formal acceptance or authorize public/personal-CGM release. See [activation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot).
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes a test-account meal-to-glucose-trend workflow, followed conditionally by native C1 and meal-response evidence. This is a planning addition, not completed meal-impact forecasting or changed implementation acceptance.
+
+## November 30: Dexcom sandbox connector implemented; acceptance partial
+
+The Dexcom sandbox connector is implemented for tagged development test accounts:
+owner/session-bound OAuth, private encrypted tokens, bounded atomic sync, labelled
+charts and authoritative saved-meal research reviews. New-source forecasting stays
+unavailable; personal glucose is not supplied by the sandbox. The cloud migration
+is applied. After explicit user approval, the private local pilot is enabled for
+one prepared disposable account; the shipped template stays off. Local key backup
+and restore pass. Authored fixture validation covers selected variants; full
+acceptance, off-device recovery and human review remain open. The user completed
+Dexcom consent; the first 24h sync imported 264 glucose readings and two events.
+This provider observation does not pass formal fixture cases or enable a model.
+See [implementation evidence](../reports/dexcom-sandbox-implementation-2026-11-30.md)
+and the [actual ledger](../testing/dexcom-sandbox-results.json).
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) is implemented for saved-food reuse in explicit virtual research scenarios. The local app on port 3001 supports selecting entries/day/meal slot, authoritative saved-portion review, combined or independent results, saved progress and retry. [Validation](../reports/meal-log-forecast-implementation-2026-11-30.md) records real Auth/API/Chronos/LightGBM and preservation checks. Formal acceptance remains partial; personal physiology, future schedules, clinical accuracy and public deployment are outside this delivery.
+
 ## November 30: Figma UI refresh implemented in development
 
 Delivered follow-up: [Plan 22 section 11](GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)

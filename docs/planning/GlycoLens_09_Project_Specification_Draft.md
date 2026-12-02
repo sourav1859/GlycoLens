@@ -1,5 +1,27 @@
 # GlycoLens Project Specification Draft
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) is a proposed extension from connected meal review to executable sandbox glucose trends, with conditional native/meal-response research. It does not change current model evidence, scientific acceptance or claim completed personal meal forecasting.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) base deliverable now includes
+owned development-account sandbox OAuth, bounded versioned ingestion/charts and
+selected-meal research eligibility/snapshots. Development migration and fixture
+journey are verified; release acceptance is partial. New-source inference,
+production access, real-person accuracy and public hosting remain separate gates.
+The [implementation report](../reports/dexcom-sandbox-implementation-2026-11-30.md)
+records actual evidence and operational prerequisites.
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) now connects saved meal selections to combined or independent research forecasts in the local development app. [Actual evidence](../reports/meal-log-forecast-implementation-2026-11-30.md) and the [100-case ledger](../testing/meal-log-forecast-results.json) record partial acceptance honestly. This delivery supplies food-log integration and resumable results, while genuine personal physiology, continuous future-meal trajectories, clinical accuracy and public release remain separately gated.
+
 ## November 30: Figma UI refresh implemented in development
 
 [Plan 22](GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.

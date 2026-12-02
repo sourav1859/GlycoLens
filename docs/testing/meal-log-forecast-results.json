@@ -1,0 +1,3049 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "IMPLEMENTED_CONTROLLED_DEVELOPMENT_ACCEPTANCE_PARTIAL",
+  "plan": "../planning/GlycoLens_23_Meal_Log_Forecast_Integration.md",
+  "test_catalog": "meal-log-forecast-test-cases.md",
+  "summary": {
+    "total": 100,
+    "initial_delivery": 90,
+    "scope_gated": 10,
+    "PASS": 18,
+    "PARTIAL": 68,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "WAIVED": 0,
+    "NOT_RUN": 13
+  },
+  "prior_baseline": {
+    "source": "Preceding read-only review on 2026-11-30",
+    "offline_tests_passed": 29,
+    "counts_toward_this_plan": false,
+    "qualification": "Existing workspace/context/model/transport/concurrency tests only; no new selection implementation or accuracy evidence."
+  },
+  "phase_gates": [
+    {
+      "phase": "F0",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F1",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F2",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F3",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F4",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F5",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F6",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F7",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "F8",
+      "status": "PARTIAL",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "engineering": "IMPLEMENTED",
+      "qualification": "Case-level variants remain open; controlled local pilot is not formal/public release acceptance."
+    },
+    {
+      "phase": "P0",
+      "status": "NOT_RUN",
+      "applicability": "SCOPE_GATED",
+      "evidence": []
+    },
+    {
+      "phase": "S0",
+      "status": "NOT_RUN",
+      "applicability": "SCOPE_GATED",
+      "evidence": []
+    }
+  ],
+  "results": [
+    {
+      "id": "GL23-F0-01",
+      "phase": "F0",
+      "requirement": "R03",
+      "title": "Freeze supported interpretations",
+      "fixture": "MEALS",
+      "required_scenario": "Preview single, combined and independent inputs; submit a full-day scheduled mode.",
+      "expected_result": "Only declared modes/policies validate; timed schedule gets UNSUPPORTED_SCHEDULE; no inference/write.",
+      "primary_layer": "Contract",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Selection contract validates combined/independent modes; unsupported schedule mode has UNSUPPORTED_SCHEDULE; preparation is read-only.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Selection contract validates combined/independent modes; unsupported schedule mode has UNSUPPORTED_SCHEDULE; preparation is read-only.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-02",
+      "phase": "F0",
+      "requirement": "R05",
+      "title": "Personal source remains unavailable",
+      "fixture": "SOURCES",
+      "required_scenario": "Use a personal meal without explicit virtual reuse; attempt the old direct endpoint too.",
+      "expected_result": "NO_PERSONAL_SOURCE; old personal rejection preserved; no borrowed simulator source.",
+      "primary_layer": "API",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real personal-food reuse requires explicit simulation policy/source and old personal endpoint guard is retained. Dedicated old/new NO_PERSONAL_SOURCE error-code equivalence was not asserted (old endpoint uses explanatory text).",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real personal-food reuse requires explicit simulation policy/source and old personal endpoint guard is retained. Dedicated old/new NO_PERSONAL_SOURCE error-code equivalence was not asserted (old endpoint uses explanatory text).",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-03",
+      "phase": "F0",
+      "requirement": "R07",
+      "title": "Capture immutable baseline",
+      "fixture": "LEGACY",
+      "required_scenario": "Capture scoped synthetic original IDs/revisions/facts/times/forecast hashes and catalog/model identities before implementation.",
+      "expected_result": "Value-based manifest is reproducible and private; later tests can compare against it; no secret/health rows in public output.",
+      "primary_layer": "Inspection",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Approved aggregate baseline was captured before migration; after migration and scoped cleanup original meal/forecast/point counts and normalized value digests match.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Approved aggregate baseline was captured before migration; after migration and scoped cleanup original meal/forecast/point counts and normalized value digests match.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-04",
+      "phase": "F0",
+      "requirement": "R04",
+      "title": "Independent nutrient oracle",
+      "fixture": "MEALS",
+      "required_scenario": "Hand-calculate M1+M2+M3; test duplicate M1, M3-null-fiber and existing multi-item M123.",
+      "expected_result": "Combined kcal410/C50/P37/F6/fiber5; client membership deduplicates M1, explicit duplicate API IDs get422; null fiber remains unknown; M123 is not rescaled.",
+      "primary_layer": "Unit",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Independent 410/50/37/6/5 oracle, duplicate IDs, client toggling, null/zero distinction and one multi-item snapshot with saved servings=2 are tested without rescaling.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Independent 410/50/37/6/5 oracle, duplicate IDs, client toggling, null/zero distinction and one multi-item snapshot with saved servings=2 are tested without rescaling.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-05",
+      "phase": "F0",
+      "requirement": "R05",
+      "title": "Freeze model capabilities",
+      "fixture": "MODELS",
+      "required_scenario": "Inspect Chronos/default and LightGBM optional identity/history/nutrient/protocol requirements.",
+      "expected_result": "24 versus288 samples and carbohydrate-only native feature use are explicit; unavailable native has no fallback.",
+      "primary_layer": "Contract",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Unchanged registry/model tests establish Chronos default/24 channels and optional native 288/current-carb-only identity with no fallback.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Unchanged registry/model tests establish Chronos default/24 channels and optional native 288/current-carb-only identity with no fallback.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-06",
+      "phase": "F0",
+      "requirement": "R01",
+      "title": "Freeze limits and error mapping",
+      "fixture": "PAGES",
+      "required_scenario": "Validate selections of0/1/50/51 meals and groups1/10/11; malformed mode, IDs, origin and unknown fields.",
+      "expected_result": "Empty/invalid/oversized requests fail with stable reasons; no silent truncation; limits/version recorded.",
+      "primary_layer": "Contract",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Explicit 0/1/50/51 meal and 1/10/11 group validation, duplicate IDs, unsupported modes/fields/models and naive origin are exercised; bounds are frozen in versioned contract.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Explicit 0/1/50/51 meal and 1/10/11 group validation, duplicate IDs, unsupported modes/fields/models and naive origin are exercised; bounds are frozen in versioned contract.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-07",
+      "phase": "F0",
+      "requirement": "R09",
+      "title": "Preserve scientific baseline",
+      "fixture": "MODELS",
+      "required_scenario": "Compare proposal labels against the existing sensitivity report and interval schemas.",
+      "expected_result": "Chronos FAIL_INVARIANT and native limitations retained; integration success is not accuracy; no default/weight/calibration change.",
+      "primary_layer": "Inspection",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Registry/UI/report inspection retains FAIL_INVARIANT and native limitations. No artifact, weight, calibration, dataset or default-model change is in the diff.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Registry/UI/report inspection retains FAIL_INVARIANT and native limitations. No artifact, weight, calibration, dataset or default-model change is in the diff.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F0-08",
+      "phase": "F0",
+      "requirement": "R07",
+      "title": "Record real runner and evidence scope",
+      "fixture": "FAILURES",
+      "required_scenario": "Resolve available interpreter/dependencies, commit/dirty manifest and current fixture runner; inspect prior29-test evidence.",
+      "expected_result": "New cases remain NOT_RUN until executed; real runner recorded without package installation or private-config exposure.",
+      "primary_layer": "Inspection",
+      "implementation_target": "backend/tests, backend/contracts, frontend contracts; no feature mutation",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Actual runtime bootstrap, offline plugin, commands, private evidence paths and dirty base revision are recorded; original 29 tests remain baseline only.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Actual runtime bootstrap, offline plugin, commands, private evidence paths and dirty base revision are recorded; original 29 tests remain baseline only.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-01",
+      "phase": "F1",
+      "requirement": "R01",
+      "title": "Single-entry shortcut",
+      "fixture": "MEALS",
+      "required_scenario": "Activate Forecast on M1 from row and detail.",
+      "expected_result": "One ID/revision enters shared review; click does not navigate unexpectedly, save or run a model.",
+      "primary_layer": "Component",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Row/detail share addIds review and component tests prove no inference before confirmation; separate detail-browser shortcut variant was not exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Row/detail share addIds review and component tests prove no inference before confirmation; separate detail-browser shortcut variant was not exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-02",
+      "phase": "F1",
+      "requirement": "R01",
+      "title": "Complete slot selection",
+      "fixture": "PAGES",
+      "required_scenario": "Select lunch with matching rows on pages1-3, including null-slot and cancelled controls.",
+      "expected_result": "All eligible lunch matches in scope are selected exactly once; other slots/cancelled excluded with accurate count.",
+      "primary_layer": "API + Browser",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real day/slot API resolved three saved lunch entries; browser fixture resolved 45 off-page entries. Three physical API pages with other-slot/null/cancel controls were not seeded together.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real day/slot API resolved three saved lunch entries; browser fixture resolved 45 off-page entries. Three physical API pages with other-slot/null/cancel controls were not seeded together.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-03",
+      "phase": "F1",
+      "requirement": "R01",
+      "title": "Complete day selection and cap",
+      "fixture": "PAGES",
+      "required_scenario": "Select a day with45 matches across pages; repeat with51 matches and a42-day calendar view.",
+      "expected_result": "45 exact day matches resolve;51 is reported oversized; never select the whole displayed month or just the first page.",
+      "primary_layer": "API",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "45-entry off-page browser selection and 50/51 contract caps pass; complete real 51-match day/42-day view combination remains unexecuted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "45-entry off-page browser selection and 50/51 contract caps pass; complete real 51-match day/42-day view combination remains unexecuted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-04",
+      "phase": "F1",
+      "requirement": "R02",
+      "title": "Dynamic add and remove",
+      "fixture": "MEALS",
+      "required_scenario": "Select M1/M2/M3, deselect M2, reselect M2; toggle rapidly.",
+      "expected_result": "Review count and authoritative membership/totals match final unique IDs; no inference on toggles.",
+      "primary_layer": "Component",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Component unique toggle plus browser 45->44 removal updates rendered membership; inference count remains zero before Run. Canonical server membership/totals tested independently.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Component unique toggle plus browser 45->44 removal updates rendered membership; inference count remains zero before Run. Canonical server membership/totals tested independently.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-05",
+      "phase": "F1",
+      "requirement": "R01",
+      "title": "Pagination and copy separation",
+      "fixture": "PAGES",
+      "required_scenario": "Select on page1, move to page2/back; use Copy selected in copy mode.",
+      "expected_result": "Forecast membership survives pagination; copy mode labels/actions remain independent; no unintended copying/forecasting.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Copy selected stays independent at zero and date change clears forecast selection. Explicit next-page/back forecast selection journey remains unexecuted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Copy selected stays independent at zero and date change clears forecast selection. Explicit next-page/back forecast selection journey remains unexecuted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-06",
+      "phase": "F1",
+      "requirement": "R02",
+      "title": "Invalidate scope",
+      "fixture": "DATES",
+      "required_scenario": "Change date/view/filter/timezone/account/workspace/source while resolution is in flight.",
+      "expected_result": "Documented scope reconciliation/reset occurs, review invalidates, old response cannot restore prior-user/source selection.",
+      "primary_layer": "Component",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Owner remount and date change clear selection; code keys owner/timezone/workspace/source and guards resolve generations. Every in-flight filter/source/timezone/account variant was not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Owner remount and date change clear selection; code keys owner/timezone/workspace/source and guards resolve generations. Every in-flight filter/source/timezone/account variant was not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-07",
+      "phase": "F1",
+      "requirement": "R02",
+      "title": "New entries are explicit",
+      "fixture": "MEALS",
+      "required_scenario": "Select lunch, save a new lunch meal, then choose Add saved meal; cancel another unsaved draft.",
+      "expected_result": "New meal does not silently join; explicit durable-ID addition joins once; unsaved/cancelled draft never joins.",
+      "primary_layer": "Component",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Planned/eaten durable save hands the returned ID into review; no inference before review. Already-selected lunch plus new save/unsaved cancellation matrix remains unexecuted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Planned/eaten durable save hands the returned ID into review; no inference before review. Already-selected lunch plus new save/unsaved cancellation matrix remains unexecuted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-08",
+      "phase": "F1",
+      "requirement": "R02",
+      "title": "Edit or cancel a selected entry",
+      "fixture": "MEALS",
+      "required_scenario": "Edit M2 revision1->2; cancel M3 in another tab; refresh selection.",
+      "expected_result": "Stale/revoked eligibility is visible and review invalidates; no silent original-revision run against latest UI.",
+      "primary_layer": "API + Browser",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Saved-change event invalidates confirmation; actual API edit causes persistent stale group and old result stays frozen. Cross-tab cancel/refresh interaction was inspected, not fully browser-tested.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Saved-change event invalidates confirmation; actual API edit causes persistent stale group and old result stays frozen. Cross-tab cancel/refresh interaction was inspected, not fully browser-tested.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-09",
+      "phase": "F1",
+      "requirement": "R11",
+      "title": "Accessible row interaction",
+      "fixture": "MEALS",
+      "required_scenario": "Use keyboard/screen-reader names for checkbox, content link and Forecast action.",
+      "expected_result": "Distinct accessible names and focus; Space selects without following link; buttons not nested in links; Enter acts once.",
+      "primary_layer": "Browser + Manual",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Row checkbox/link/action have separate accessible structures and browser role names; complete Space/Enter/focus/screen-reader row testing remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Row checkbox/link/action have separate accessible structures and browser role names; complete Space/Enter/focus/screen-reader row testing remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F1-10",
+      "phase": "F1",
+      "requirement": "R01",
+      "title": "Resolve failures and ordering",
+      "fixture": "FAILURES",
+      "required_scenario": "Return delayed older resolve, failed later page,401/429/503, then retry.",
+      "expected_result": "No incomplete Select all success; latest generation wins; actionable error/retry; expired session clears private state.",
+      "primary_layer": "Component",
+      "implementation_target": "MealCalendar, MealHistory/MealRows, MealDetail and shared selection hook/resolve endpoint",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "NOT_RUN",
+      "observed": "Out-of-order resolve and the complete 401/429/503 resolve matrix were not injected.",
+      "executed_at_utc": null,
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "GL23-F2-01",
+      "phase": "F2",
+      "requirement": "R04",
+      "title": "Use saved portions exactly once",
+      "fixture": "MEALS",
+      "required_scenario": "Preview M1+M2+M3 and M123; M1 already represents two source servings; alter current catalog facts.",
+      "expected_result": "Saved totals410/50/37/6/5 retained; no second serving multiplication and no silent replacement with current catalog.",
+      "primary_layer": "Unit + API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "410/50/37/6/5 and already-scaled multi-item unit oracle pass; live saved portions sum correctly. Current catalog mutation variant was not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "410/50/37/6/5 and already-scaled multi-item unit oracle pass; live saved portions sum correctly. Current catalog mutation variant was not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-02",
+      "phase": "F2",
+      "requirement": "R04",
+      "title": "Unknown, zero and fractional facts",
+      "fixture": "MEALS",
+      "required_scenario": "Preview zero-carb M2, null-fiber M3, missing carbs,0.1/0.2 decimal nutrients and invalid values.",
+      "expected_result": "Known0 preserved; null propagates per nutrient with known subtotal; required unknown blocks; finite deterministic decimal arithmetic before display rounding.",
+      "primary_layer": "Unit",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Unit assertions cover zero, null propagation/known subtotal, missing required macros, decimal 0.1+0.2=0.3 and negative/NaN/Inf/bool rejection.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Unit assertions cover zero, null propagation/known subtotal, missing required macros, decimal 0.1+0.2=0.3 and negative/NaN/Inf/bool rejection.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-03",
+      "phase": "F2",
+      "requirement": "R03",
+      "title": "Confirm one combined event",
+      "fixture": "MEALS",
+      "required_scenario": "Combine same-time entries; combine different-time personal entries as an explicitly confirmed virtual scenario; omit confirmation.",
+      "expected_result": "Same-time aggregate has one origin; different-time reuse discloses originals and requires confirmation; omitted confirmation blocks.",
+      "primary_layer": "API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Combined confirmation required; source/origin disclosed; actual three-entry combined result passes. Dedicated different-original-personal-time scenario assertion remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Combined confirmation required; source/origin disclosed; actual three-entry combined result passes. Dedicated different-original-personal-time scenario assertion remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-04",
+      "phase": "F2",
+      "requirement": "R03",
+      "title": "Independent groups retain semantics",
+      "fixture": "MEALS",
+      "required_scenario": "Preview breakfast/lunch original simulation; repeat personal-food independent virtual comparisons.",
+      "expected_result": "Separate original origins/context or disclosed common virtual origin respectively; no day curve and no recursive predicted history.",
+      "primary_layer": "API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real independent virtual native request created two separate results. Two original simulation origins in one independent request were not exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real independent virtual native request created two separate results. Two original simulation origins in one independent request were not exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-05",
+      "phase": "F2",
+      "requirement": "R03",
+      "title": "Consumption and clock alignment",
+      "fixture": "DATES",
+      "required_scenario": "Set recorded_at12:00,consumed_at12:30; planned time13:00; test off-grid12:32.",
+      "expected_result": "New original group origin12:30/planned13:00; off-grid rejected visibly; original timestamps and old forecast remain unchanged.",
+      "primary_layer": "Unit + API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Unit original-simulation consumed_at versus recorded_at origin passes; contract rejects naive origins and builders enforce grid. Complete planned/off-grid API/old-result timing matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Unit original-simulation consumed_at versus recorded_at origin passes; contract rejects naive origins and builders enforce grid. Complete planned/off-grid API/old-result timing matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-06",
+      "phase": "F2",
+      "requirement": "R05",
+      "title": "Explicit virtual food reuse",
+      "fixture": "SOURCES",
+      "required_scenario": "Preview personal meals against S1 with virtual_scenario; omit policy or choose personal execution.",
+      "expected_result": "Only explicit confirmed reuse can execute in simulation; original real times retained; personal execution has NO_PERSONAL_SOURCE.",
+      "primary_layer": "API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real personal food reuse stores simulation result with original provenance. Missing personal-execution policy is rejected by contract; dedicated named NO_PERSONAL_SOURCE variant not asserted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real personal food reuse stores simulation result with original provenance. Missing personal-execution policy is rejected by contract; dedicated named NO_PERSONAL_SOURCE variant not asserted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-07",
+      "phase": "F2",
+      "requirement": "R05",
+      "title": "Reject mixed or inaccessible sources",
+      "fixture": "OWNERS",
+      "required_scenario": "Mix personal/simulation IDs, S1/S2 original meals; supply B's source/meal and nonexistent IDs.",
+      "expected_result": "Mixed owned scope rejected; inaccessible IDs get non-enumerating404; no leak or automatic source switch.",
+      "primary_layer": "API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Unit mixed workspace and real inaccessible meal/source request paths deny access. All nonexistent and two-original-source mixture permutations were not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Unit mixed workspace and real inaccessible meal/source request paths deny access. All nonexistent and two-original-source mixture permutations were not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-08",
+      "phase": "F2",
+      "requirement": "R05",
+      "title": "Capability-specific nutrition",
+      "fixture": "MODELS",
+      "required_scenario": "Test full macros, carbs-only, missing carbs and unknown calories for both model options.",
+      "expected_result": "Chronos requires four existing channels; native needs current carbs plus native context; unused unknowns not invented; availability and eligibility separate.",
+      "primary_layer": "Unit",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Registry and existing native builders retain macro/history requirements; unused null calories pass in real profile, required null fiber blocks Chronos. Dedicated native null-protein/fat/fiber matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Registry and existing native builders retain macro/history requirements; unused null calories pass in real profile, required null fiber blocks Chronos. Dedicated native null-protein/fat/fiber matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-09",
+      "phase": "F2",
+      "requirement": "R05",
+      "title": "History and coverage boundaries",
+      "fixture": "SOURCES",
+      "required_scenario": "Test23/24 and287/288 samples, gap/duplicate/off-grid, missing insulin/unit/mask/coverage and wrong native protocol.",
+      "expected_result": "Only exact eligible source context passes; stable specific reasons; no rounding/filling/source substitution to pass.",
+      "primary_layer": "Unit",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Full backend regression covers source/context/native eligibility; new late-available CGM is excluded/rejected. Exhaustive 23/24/287/288 and gap/unit/mask/protocol combinations remain partial.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Full backend regression covers source/context/native eligibility; new late-available CGM is excluded/rejected. Exhaustive 23/24/287/288 and gap/unit/mask/protocol combinations remain partial.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-10",
+      "phase": "F2",
+      "requirement": "R07",
+      "title": "Preview is read-only and canonical",
+      "fixture": "MEALS",
+      "required_scenario": "Repeat with permuted membership order; change revision, origin, grouping, model, source or timezone.",
+      "expected_result": "Identical semantic inputs share canonical digest; meaningful changes invalidate digest; no writes, model or provider calls.",
+      "primary_layer": "Contract + API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Permutation digest and mode change tested; actual preview is read-only and no inference/provider calls occur. All source/timezone/origin/model/revision digest mutations not enumerated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Permutation digest and mode change tested; actual preview is read-only and no inference/provider calls occur. All source/timezone/origin/model/revision digest mutations not enumerated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-11",
+      "phase": "F2",
+      "requirement": "R02",
+      "title": "Stale preview and request races",
+      "fixture": "FAILURES",
+      "required_scenario": "Change selection while debounce/request runs; deliver replies out of order; fail then retry identical selection.",
+      "expected_result": "Only current generation can confirm; pending/failure/unknown are distinct; retry works without inferred confirmation.",
+      "primary_layer": "Component",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Debounce/current signature and saved-change invalidation exercised; deliberately reordered preview responses and identical-selection failed-retry race remain unexecuted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Debounce/current signature and saved-change invalidation exercised; deliberately reordered preview responses and identical-selection failed-retry race remain unexecuted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F2-12",
+      "phase": "F2",
+      "requirement": "R03",
+      "title": "Group and time conflicts are visible",
+      "fixture": "MEALS",
+      "required_scenario": "Submit an entry twice across groups, incompatible original event times, cancelled entry and overlapping IDs.",
+      "expected_result": "Exact membership partition required; invalid/cancelled groups shown with reasons; no silent drop or automatic time-window grouping.",
+      "primary_layer": "API",
+      "implementation_target": "new backend selection service/routes, registry capabilities and shared review contract",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Duplicate/cancelled/mixed/unconfirmed selection guards tested; complete overlapping group/original-time API matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Duplicate/cancelled/mixed/unconfirmed selection guards tested; complete overlapping group/original-time API matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-01",
+      "phase": "F3",
+      "requirement": "R07",
+      "title": "Compatible additive migration",
+      "fixture": "LEGACY",
+      "required_scenario": "Replay proposed migration over representative full-size legacy/current schema; inspect constraints and old API reads.",
+      "expected_result": "Existing IDs/timestamps/revisions/points/catalog/model data unchanged; group-anchor checks coexist with legacy anchor compatibility.",
+      "primary_layer": "SQL + Integration",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "All 24 migrations replay on synthetic schema; cloud apply preserves old aggregate hashes. Full-size local data copy and legacy owned-bookmark replay not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "All 24 migrations replay on synthetic schema; cloud apply preserves old aggregate hashes. Full-size local data copy and legacy owned-bookmark replay not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-02",
+      "phase": "F3",
+      "requirement": "R06",
+      "title": "Owner-scoped reads and writes",
+      "fixture": "OWNERS",
+      "required_scenario": "A creates request; B/anonymous list/read/execute/export IDs; try direct table/result writes and all exposed schemas.",
+      "expected_result": "Only A's authorized reads and trusted writes succeed; parent/child tables deny cross-owner and direct derived writes.",
+      "primary_layer": "SQL/RLS + API",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "SQL RLS/function/table-write denials plus real B read/resolve/execute/export denial pass; all exposed schemas/expired/revoked variants not exhaustively exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "SQL RLS/function/table-write denials plus real B read/resolve/execute/export denial pass; all exposed schemas/expired/revoked variants not exhaustively exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-03",
+      "phase": "F3",
+      "requirement": "R06",
+      "title": "Reject forged derived inputs",
+      "fixture": "OWNERS",
+      "required_scenario": "Call preparation/commit RPC with changed owner, snapshots, totals, revision, source, origin, model/digest or group parent.",
+      "expected_result": "Server-derived owner and exact authoritative input checks reject each mutation; transaction leaves no partial derived record.",
+      "primary_layer": "SQL",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Forged totals, source glucose and owner fail atomically in SQL; API rejects client owner fields. Full source/origin/model/digest/parent forgery permutation matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Forged totals, source glucose and owner fail atomically in SQL; API rejects client owner fields. Full source/origin/model/digest/parent forgery permutation matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-04",
+      "phase": "F3",
+      "requirement": "R07",
+      "title": "Snapshot every participant",
+      "fixture": "MEALS",
+      "required_scenario": "Create combined request, inspect all membership revisions/portion facts/provenance/time/model/context and null legacy anchor.",
+      "expected_result": "Exactly all three memberships plus immutable aggregate/context captured; no fake eaten meal or arbitrary sole anchor.",
+      "primary_layer": "SQL + API",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "SQL and actual API persist every selected membership/revision/facts plus aggregate/context/model, with null single-meal anchor and no added eaten meal.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "SQL and actual API persist every selected membership/revision/facts plus aggregate/context/model, with null single-meal anchor and no added eaten meal.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-05",
+      "phase": "F3",
+      "requirement": "R08",
+      "title": "Idempotent request creation",
+      "fixture": "FAILURES",
+      "required_scenario": "Lose create response and retry same key/payload; reorder selected ID list without changing semantics.",
+      "expected_result": "One request/group set exists; canonical identical retries return original receipt; no duplicate snapshots.",
+      "primary_layer": "API + SQL",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual same-key create returns same receipt and permutation preview digest matches; lost network response/reordered create payload variants were not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual same-key create returns same receipt and permutation preview digest matches; lost network response/reordered create payload variants were not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-06",
+      "phase": "F3",
+      "requirement": "R08",
+      "title": "Key and preview conflicts",
+      "fixture": "MEALS",
+      "required_scenario": "Reuse key with changed amount/revision/source/origin/model/grouping; submit an old expected digest.",
+      "expected_result": "409 conflict before new accepted inputs; no reuse for a changed configuration.",
+      "primary_layer": "API",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual same-key changed model/grouping and stale revision/digest reject with conflict. Every amount/source/origin/key permutation remains unexecuted.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual same-key changed model/grouping and stale revision/digest reject with conflict. Every amount/source/origin/key permutation remains unexecuted.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-07",
+      "phase": "F3",
+      "requirement": "R07",
+      "title": "Atomic preparation failure",
+      "fixture": "FAILURES",
+      "required_scenario": "Fail after first membership/group insert and at source verification.",
+      "expected_result": "No partial accepted request/inputs; rollback is complete; safe retry succeeds once.",
+      "primary_layer": "SQL",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Forged later validation and malformed output transactions leave no partial rows. Explicit failure after first membership insert was not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Forged later validation and malformed output transactions leave no partial rows. Explicit failure after first membership insert was not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-08",
+      "phase": "F3",
+      "requirement": "R07",
+      "title": "Concurrent revision change",
+      "fixture": "MEALS",
+      "required_scenario": "Edit/cancel selected meal between preview/create and during inference before commit.",
+      "expected_result": "Creation or final commit rejects stale revision; existing successful results remain immutable; stale group requires new review.",
+      "primary_layer": "SQL + API",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual edit after preparation/during final commit produces review-required state and immutable old result; cancellation and exact concurrent preview/edit barrier remain open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual edit after preparation/during final commit produces review-required state and immutable old result; cancellation and exact concurrent preview/edit barrier remain open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-09",
+      "phase": "F3",
+      "requirement": "R08",
+      "title": "Attempt claims and late commit",
+      "fixture": "FAILURES",
+      "required_scenario": "Two workers claim one group; expire/reclaim lease; old attempt submits a valid-looking result.",
+      "expected_result": "Exactly one current attempt may commit once; old lease cannot overwrite/recomplete group.",
+      "primary_layer": "SQL",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "SQL claim busy, expired lease/reclaim and old-worker commit rejection pass. Simultaneous independent database connections were not load-tested.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "SQL claim busy, expired lease/reclaim and old-worker commit rejection pass. Simultaneous independent database connections were not load-tested.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-10",
+      "phase": "F3",
+      "requirement": "R12",
+      "title": "Capacity and growth gate",
+      "fixture": "CAPACITY",
+      "required_scenario": "Measure actual request/50 memberships/10 contexts/results/index bytes, pilot growth, reserve and physical/WAL evidence.",
+      "expected_result": "No apply when logical+growth+100MB exceeds400MB; physical headroom reported separately; no data deletion/upgrade workaround.",
+      "primary_layer": "Integration + Inspection",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual logical bytes/reserve measured; pending result reservations and oversized admission guard tested. Full 50-member/10-native-context retained pilot, physical/WAL and retention distribution remain open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual logical bytes/reserve measured; pending result reservations and oversized admission guard tested. Full 50-member/10-native-context retained pilot, physical/WAL and retention distribution remain open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-11",
+      "phase": "F3",
+      "requirement": "R10",
+      "title": "Export and deletion include copies",
+      "fixture": "OWNERS",
+      "required_scenario": "Export A's partial/successful requests; delete scoped A through approved account lifecycle; read with B/stale client.",
+      "expected_result": "Owned input copies/results included in export then removed on deletion; no orphan/leak; no password/token in export.",
+      "primary_layer": "Integration",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual owned exports include all three new tables and other export is empty; tagged Auth deletion cascades fixtures. Password-confirmed UI lifecycle with partial requests was not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual owned exports include all three new tables and other export is empty; tagged Auth deletion cascades fixtures. Password-confirmed UI lifecycle with partial requests was not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F3-12",
+      "phase": "F3",
+      "requirement": "R07",
+      "title": "Saved result remains frozen",
+      "fixture": "MEALS",
+      "required_scenario": "After successful result, change/cancel original meal and catalog facts; reload result and old baseline forecast.",
+      "expected_result": "Historical inputs/result unchanged; UI shows contributing revision; changed current log does not rewrite saved forecast.",
+      "primary_layer": "API + SQL",
+      "implementation_target": "supabase additive migration, trusted.py, new preparation/commit RPCs and account lifecycle",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual saved result equality after original edit passes; cancellation/current catalog mutation and legacy bookmark combination remain open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual saved result equality after original edit passes; cancellation/current catalog mutation and legacy bookmark combination remain open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-01",
+      "phase": "F4",
+      "requirement": "R09",
+      "title": "Single-selection parity",
+      "fixture": "SOURCES",
+      "required_scenario": "Run legacy and new one-meal original simulation with the same frozen model/context.",
+      "expected_result": "Input tensors/features and output points match declared deterministic tolerance; model/provenance/interval identities identical.",
+      "primary_layer": "Unit + Real Model",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Actual Chronos and LightGBM legacy versus original-source one-selection response equality includes history, 24 forecast points, intervals and exact provenance.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Actual Chronos and LightGBM legacy versus original-source one-selection response equality includes history, 24 forecast points, intervals and exact provenance.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-02",
+      "phase": "F4",
+      "requirement": "R04",
+      "title": "Combined nutrients enter once",
+      "fixture": "MEALS",
+      "required_scenario": "Run combined M1/M2/M3 against one frozen virtual context; inspect adapter request.",
+      "expected_result": "Current C50/P37/F6/fiber5 sent once for Chronos and C50 for native; background current-carbs exclusion preserved.",
+      "primary_layer": "Unit",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Authoritative combined macro totals enter aggregate once and common builders run; dedicated assertion of all adapter tensors/current-carb exclusion was not added.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Authoritative combined macro totals enter aggregate once and common builders run; dedicated assertion of all adapter tensors/current-carb exclusion was not added.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-03",
+      "phase": "F4",
+      "requirement": "R03",
+      "title": "Independent contexts stay separate",
+      "fixture": "SOURCES",
+      "required_scenario": "Run original simulation groups at two eligible origins and virtual comparisons at one chosen origin.",
+      "expected_result": "Each group uses its declared context; outputs/results remain separate; no curve sum or predicted-as-observed input.",
+      "primary_layer": "Unit + API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real independent same-context virtual native outputs are separate; different-original-origin request and recursive-history perturbation variants remain open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real independent same-context virtual native outputs are separate; different-original-origin request and recursive-history perturbation variants remain open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-04",
+      "phase": "F4",
+      "requirement": "R05",
+      "title": "Past history belongs to source",
+      "fixture": "SOURCES",
+      "required_scenario": "Select personal foods for virtual reuse; alter unselected personal breakfast and source historical meal_events.",
+      "expected_result": "Virtual past carbs follow source metadata only; personal foods enter current scenario once; unselected real meals do not rewrite virtual physiology.",
+      "primary_layer": "Unit",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "NOT_RUN",
+      "observed": "Dedicated unselected-personal-breakfast/source-meal-events perturbation was not executed.",
+      "executed_at_utc": null,
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "GL23-F4-05",
+      "phase": "F4",
+      "requirement": "R09",
+      "title": "Future/late information exclusion",
+      "fixture": "DATES",
+      "required_scenario": "Append future CGM/insulin/carbs/outcomes and past-timestamp records available only after origin.",
+      "expected_result": "All late/future values excluded or context rejected; features and predictions unchanged for excluded inputs.",
+      "primary_layer": "Unit",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Existing past-only context regression plus new late-available CGM rejection pass; all future/late insulin/carbs/outcomes perturbations not enumerated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Existing past-only context regression plus new late-available CGM rejection pass; all future/late insulin/carbs/outcomes perturbations not enumerated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-06",
+      "phase": "F4",
+      "requirement": "R09",
+      "title": "Exact model and interval identity",
+      "fixture": "MODELS",
+      "required_scenario": "Alter bundle/calibration digest, feature version, protocol, model availability; run native with signed tails.",
+      "expected_result": "Mismatch/unavailability fails with no substitute; valid signed marginal bands and native quantiles keep distinct schemas.",
+      "primary_layer": "Contract + API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Full model/bundle regression rejects tampering and retains signed marginal intervals; real group model provenance/legacy parity pass. Every disabled/mismatch group API variant remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Full model/bundle regression rejects tampering and retains signed marginal intervals; real group model provenance/legacy parity pass. Every disabled/mismatch group API variant remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-07",
+      "phase": "F4",
+      "requirement": "R08",
+      "title": "Busy execution capacity",
+      "fixture": "FAILURES",
+      "required_scenario": "Execute two groups/requests and portion comparison concurrently in the single-worker runtime.",
+      "expected_result": "One model execution at a time; losers get recoverable busy/in-progress state; no duplicate or lock leak.",
+      "primary_layer": "Component/API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Shared lock busy/unit release and SQL claim-busy pass; mixed portion/group competing HTTP clients not fully exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Shared lock busy/unit release and SQL claim-busy pass; mixed portion/group competing HTTP clients not fully exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-08",
+      "phase": "F4",
+      "requirement": "R08",
+      "title": "Timeout and restart recovery",
+      "fixture": "FAILURES",
+      "required_scenario": "Timeout model, crash before commit, restart after commit before response, then inspect/retry.",
+      "expected_result": "Frozen request survives; lock/lease recovers; completed result reused; incomplete group retried under new valid attempt only.",
+      "primary_layer": "Integration",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual API restart preserves pending/completed requests and SQL expired/replaced lease rejects late commits. Kill during native predict and commit-response crash matrix not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual API restart preserves pending/completed requests and SQL expired/replaced lease rejects late commits. Kill during native predict and commit-response crash matrix not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-09",
+      "phase": "F4",
+      "requirement": "R08",
+      "title": "Partial batch retry",
+      "fixture": "FAILURES",
+      "required_scenario": "Three groups: success, transient503, final invalid-context failure; retry remaining work.",
+      "expected_result": "Success retained and not rerun; only retryable group executes; final/stale failure demands review; counts truthful.",
+      "primary_layer": "API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Browser partial batch preserves first success and retries second only; unit retryable/final/stale handling and fifth-attempt SQL guard pass. Three-group final-failure API combination not run.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Browser partial batch preserves first success and retries second only; unit retryable/final/stale handling and fifth-attempt SQL guard pass. Three-group final-failure API combination not run.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-10",
+      "phase": "F4",
+      "requirement": "R09",
+      "title": "Validate model output before write",
+      "fixture": "MODELS",
+      "required_scenario": "Return NaN/Inf, wrong grid/count, crossing bands, wrong model identity and malformed response.",
+      "expected_result": "No invalid forecast points committed; privacy-safe failure recorded; current capacity released.",
+      "primary_layer": "Contract + API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Pydantic/backend output regressions and SQL bad-grid rollback prevent invalid writes; complete per-model invalid-output injection into group execute remains partial.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Pydantic/backend output regressions and SQL bad-grid rollback prevent invalid writes; complete per-model invalid-output injection into group execute remains partial.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-11",
+      "phase": "F4",
+      "requirement": "R09",
+      "title": "Sensitivity remains separate from plumbing",
+      "fixture": "MODELS",
+      "required_scenario": "Use frozen context with sum50 versus altered carbohydrate, equal-carb composition, repeated identical inputs.",
+      "expected_result": "Saved feature changes exact; repeats stable; capability measured/reported independently without assuming monotonicity or accuracy.",
+      "primary_layer": "Real Model + Analysis",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Scientific wording and unchanged model artifacts inspected; plumbing/preservation/legacy parity explicitly do not claim sensitivity or matching accuracy.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Scientific wording and unchanged model artifacts inspected; plumbing/preservation/legacy parity explicitly do not claim sensitivity or matching accuracy.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F4-12",
+      "phase": "F4",
+      "requirement": "R03",
+      "title": "No automatic arbitrary-meal actuals",
+      "fixture": "SOURCES",
+      "required_scenario": "Finish virtual personal-food scenario, advance preset simulator, request legacy actuals/scenario handlers on group result.",
+      "expected_result": "Unsupported group handlers fail clearly; preset future never saved as matching meal truth; legacy single path still works.",
+      "primary_layer": "API",
+      "implementation_target": "group runner/context builder, common adapters, registry and trusted result commit",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Group actuals/portion guard is implemented and surfaced in results; direct group actuals/portion endpoint browser+API rejection matrix not explicitly run.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Group actuals/portion guard is implemented and surfaced in results; direct group actuals/portion endpoint browser+API rejection matrix not explicitly run.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-01",
+      "phase": "F5",
+      "requirement": "R02",
+      "title": "Saved-ID handoff",
+      "fixture": "MEALS",
+      "required_scenario": "Save new planned/eaten meal, select Save and review forecast; inspect durable acknowledgement and request order.",
+      "expected_result": "Exactly one meal saves before review; ID/revision used; planned/eaten state and nutrition totals remain correct.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Four desktop/mobile browser journeys prove planned/eaten quick-add saves once before durable-ID resolution/shared review, with correct saved state and no automatic model run.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Four desktop/mobile browser journeys prove planned/eaten quick-add saves once before durable-ID resolution/shared review, with correct saved state and no automatic model run.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-02",
+      "phase": "F5",
+      "requirement": "R08",
+      "title": "Lost save response and model failure",
+      "fixture": "FAILURES",
+      "required_scenario": "Lose meal-save response, retry; then fail forecast execution and retry.",
+      "expected_result": "One saved meal and one successful result maximum; model failure never rolls back or duplicates meal logging.",
+      "primary_layer": "Browser + API",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Save-order browser checks and independent model-failure retry pass separately; deliberately lost meal-save response followed by forecasting not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Save-order browser checks and independent model-failure retry pass separately; deliberately lost meal-save response followed by forecasting not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-03",
+      "phase": "F5",
+      "requirement": "R02",
+      "title": "Shared flow from every entry point",
+      "fixture": "MEALS",
+      "required_scenario": "Open review from row/detail, full composer, Home/Search quick-add and existing log selection.",
+      "expected_result": "Same selection/preview rules apply; no second food entry, save implementation or double Add action.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Quick-add and selected-log review share provider and full composer/detail code; all Home/Search/full-composer/detail entry-point browser journeys not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Quick-add and selected-log review share provider and full composer/detail code; all Home/Search/full-composer/detail entry-point browser journeys not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-04",
+      "phase": "F5",
+      "requirement": "R11",
+      "title": "Cancel/back/navigation behavior",
+      "fixture": "MEALS",
+      "required_scenario": "Open/cancel review; go Back/Forward; close nested picker; leave before accepting.",
+      "expected_result": "URL/filter/scroll and focus return as designed; cancel causes no request creation/model call; original saved meals preserved.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Browser Escape closes without create/inference; full Back/Forward/filter/scroll/focus-return and nested picker matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Browser Escape closes without create/inference; full Back/Forward/filter/scroll/focus-return and nested picker matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-05",
+      "phase": "F5",
+      "requirement": "R11",
+      "title": "Responsive geometry",
+      "fixture": "MEALS",
+      "required_scenario": "Review1/50 items with long names at320/390/768/1440px, short landscape and mobile keyboard.",
+      "expected_result": "No horizontal overflow/clipped source or actions; list scroll usable; sticky bar clears nav/safe area.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "44/45 long-name review fits 320/390/768/1024/1440 widths; native dialog/list scroll tested. Full 50-entry short landscape/mobile keyboard variant remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "44/45 long-name review fits 320/390/768/1024/1440 widths; native dialog/list scroll tested. Full 50-entry short landscape/mobile keyboard variant remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-06",
+      "phase": "F5",
+      "requirement": "R11",
+      "title": "Keyboard and screen-reader flow",
+      "fixture": "MEALS",
+      "required_scenario": "Tab/Shift-Tab, Space/Enter, Escape, error summary and asynchronous progress with a screen reader.",
+      "expected_result": "Focus trap/return and labels/count announcements usable; no focus stolen on every preview; manual evidence recorded.",
+      "primary_layer": "Browser + Manual",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Native dialog and Escape used in automated browser; human Tab/Shift-Tab/error/screen-reader journey not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Native dialog and Escape used in automated browser; human Tab/Shift-Tab/error/screen-reader journey not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-07",
+      "phase": "F5",
+      "requirement": "R05",
+      "title": "Source disclosure before execution",
+      "fixture": "SOURCES",
+      "required_scenario": "Review personal food reuse against virtual origin and independent same-context comparisons.",
+      "expected_result": "Virtual-patient wording/original versus virtual times visible before confirmation; no personal-glucose/day-forecast claim.",
+      "primary_layer": "Browser + Manual",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Browser source/origin/combined/independent wording inspected; human comprehension/screen-reader acceptance remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Browser source/origin/combined/independent wording inspected; human comprehension/screen-reader acceptance remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-08",
+      "phase": "F5",
+      "requirement": "R02",
+      "title": "Debounce and stale responses",
+      "fixture": "FAILURES",
+      "required_scenario": "Rapidly toggle/modify portion draft; resolve older preview after newer; cancel dialog mid-request.",
+      "expected_result": "No stale totals/confirmation or auto inference; debounced calls bounded; cancel cannot re-open review.",
+      "primary_layer": "Component",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Preview debounce/signature guards and invalidation implemented/tested in current component paths; out-of-order/cancel-during-request race injection remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Preview debounce/signature guards and invalidation implemented/tested in current component paths; out-of-order/cancel-during-request race injection remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-09",
+      "phase": "F5",
+      "requirement": "R04",
+      "title": "Review freshness and missing data",
+      "fixture": "MEALS",
+      "required_scenario": "Edit saved selection, encounter missing required/unused nutrients; retry failed calculation.",
+      "expected_result": "Fresh explicit review required; unknown/pending/failed/zero distinct; blockers explained; unused native macros remain qualified.",
+      "primary_layer": "Browser",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Saved-change invalidates review; profile distinguishes unknown unused calories versus blocked fiber; complete browser refresh/missing-native-macros/failed-retry sequence remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Saved-change invalidates review; profile distinguishes unknown unused calories versus blocked fiber; complete browser refresh/missing-native-macros/failed-retry sequence remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F5-10",
+      "phase": "F5",
+      "requirement": "R02",
+      "title": "New-save scope and selection limits",
+      "fixture": "PAGES",
+      "required_scenario": "Save while source/date changes; add same returned ID twice; attempt51st meal/11th group.",
+      "expected_result": "No wrong-scope insertion, duplicates or silent truncation; review limits explained; save itself remains durable.",
+      "primary_layer": "Component",
+      "implementation_target": "MealComposer, QuickAddMeal, shared review dialog and save/selection handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Contract 50/10 caps and unique toggle pass; save during source/date change and UI 51st/11th boundary race not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Contract 50/10 caps and unique toggle pass; save during source/date change and UI 51st/11th boundary race not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-01",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Combined result provenance",
+      "fixture": "MEALS",
+      "required_scenario": "Open combined result from request completion and bookmark.",
+      "expected_result": "All selected names/IDs/revisions/portions and aggregate/source/origin visible; no arbitrary single-meal attribution.",
+      "primary_layer": "Browser + API",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual result exposes all three frozen meals and UI renders portion details/revision links; complete bookmarked group result browser journey remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual result exposes all three frozen meals and UI renders portion details/revision links; complete bookmarked group result browser journey remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-02",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Independent progress and results",
+      "fixture": "FAILURES",
+      "required_scenario": "Open partially completed request, reload, finish one failed group, revisit history.",
+      "expected_result": "Per-group status/result correct after reload; no duplicate successful result; no misleading single daily trajectory.",
+      "primary_layer": "Browser",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Browser partial request retry and reload preserve per-group statuses/IDs; request-history pagination navigation not separately exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Browser partial request retry and reload preserve per-group statuses/IDs; request-history pagination navigation not separately exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-03",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Workspace-aware routing",
+      "fixture": "SOURCES",
+      "required_scenario": "Open legacy/group simulation deep links from personal route and reverse navigation; include P0-ready contract fixture only.",
+      "expected_result": "Actual execution workspace drives route; personal food provenance alone does not relabel result personal; no redirect loop.",
+      "primary_layer": "Browser",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Existing workspace routing regressions plus group simulation links inspected; all new deep-link/reverse/P0-ready fixture permutations remain open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Existing workspace routing regressions plus group simulation links inspected; all new deep-link/reverse/P0-ready fixture permutations remain open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-04",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Legacy client compatibility",
+      "fixture": "LEGACY",
+      "required_scenario": "Use old list contract/client with mixed legacy/group saved rows; new client opts into group union.",
+      "expected_result": "Old client receives supported rows only; old detail/bookmarks remain valid; new client sees both input kinds correctly.",
+      "primary_layer": "Contract + API",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual default old list excludes groups; new opt-in returns them and real legacy/selection parity passes. Mixed legacy/group same-owner browser history/bookmark fixture remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual default old list excludes groups; new opt-in returns them and real legacy/selection parity passes. Mixed legacy/group same-owner browser history/bookmark fixture remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-05",
+      "phase": "F6",
+      "requirement": "R09",
+      "title": "Chart, units and interval semantics",
+      "fixture": "MODELS",
+      "required_scenario": "Reload Chronos/native group result; switch mg/dL/mmol/L and display table.",
+      "expected_result": "Stored canonical values unchanged;24 points and30/60/120 summaries accurate; uncertainty type/source and model limits visible.",
+      "primary_layer": "Component + Browser",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Inner chart/units/interval regression unchanged; real 24-point results/provenance pass. Both group-model unit-switch/table browser journeys not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Inner chart/units/interval regression unchanged; real 24-point results/provenance pass. Both group-model unit-switch/table browser journeys not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-06",
+      "phase": "F6",
+      "requirement": "R07",
+      "title": "Meal revision backlinks",
+      "fixture": "MEALS",
+      "required_scenario": "Visit originating meal after later edit/cancellation; open group result backlink.",
+      "expected_result": "Link identifies frozen versus current revision; historical result is not advertised as recomputed for latest meal.",
+      "primary_layer": "Browser",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Frozen revision/name/portion provenance and workspace backlink rendered; after-edit backlink browser comparison not explicitly exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Frozen revision/name/portion provenance and workspace backlink rendered; after-edit backlink browser comparison not explicitly exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-07",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Group action gating",
+      "fixture": "SOURCES",
+      "required_scenario": "Use portion comparison/actuals controls on legacy and new group forecasts.",
+      "expected_result": "Legacy supported behavior preserved; unsupported group actions disabled with reason or server rejected; no synthetic accuracy attachment.",
+      "primary_layer": "Browser + API",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Group unsupported actions hidden with reason and server guard retained; direct new group-action rejection/browser legacy comparison remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Group unsupported actions hidden with reason and server guard retained; direct new group-action rejection/browser legacy comparison remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-08",
+      "phase": "F6",
+      "requirement": "R10",
+      "title": "Owned result export/deletion surface",
+      "fixture": "OWNERS",
+      "required_scenario": "Export/download result via UI; verify unauthorized link and deleted account state.",
+      "expected_result": "Owned selection/group provenance retained in export, no other-user records; deletion shows no surviving private result.",
+      "primary_layer": "Browser + Integration",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual owned export includes group provenance and other-owner result/export denial passes; UI download/deleted-account link sequence not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual owned export includes group provenance and other-owner result/export denial passes; UI download/deleted-account link sequence not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-09",
+      "phase": "F6",
+      "requirement": "R02",
+      "title": "Stale history responses",
+      "fixture": "FAILURES",
+      "required_scenario": "Change account/source/workspace while loading request/result/history.",
+      "expected_result": "Late old result cannot paint under new identity/scope; private cache cleared; correct retry state.",
+      "primary_layer": "Component",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Existing useResource scope/auth safeguards and owner provider reset pass regressions; dedicated delayed request/result/history account switch injection remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Existing useResource scope/auth safeguards and owner provider reset pass regressions; dedicated delayed request/result/history account switch injection remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F6-10",
+      "phase": "F6",
+      "requirement": "R11",
+      "title": "Result accessibility and limitations",
+      "fixture": "MODELS",
+      "required_scenario": "Read chart alternative/table, progress/errors and meal-response qualification with keyboard/screen reader.",
+      "expected_result": "Source, uncertain estimates and model limitations understandable without color/chart alone; no dose/safe-meal language.",
+      "primary_layer": "Manual",
+      "implementation_target": "ForecastHistory, SavedForecast, chart/types, meal backlinks and lifecycle APIs",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "NOT_RUN",
+      "observed": "Human screen-reader reading of chart/progress/model qualifications was not executed.",
+      "executed_at_utc": null,
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "GL23-F7-01",
+      "phase": "F7",
+      "requirement": "R06",
+      "title": "Real two-owner journey",
+      "fixture": "OWNERS",
+      "required_scenario": "Against guarded dedicated dev target, A saves/reviews/runs/reads; B attempts selected-meal/source/request/result/point access.",
+      "expected_result": "Declared real Auth/API/model path succeeds for A; all B variants denied; run-tagged cleanup inventory complete.",
+      "primary_layer": "Live Integration",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual two-owner save/preview/run/read/export denial and exact cleanup pass; exhaustive points/source ID access variants not all repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual two-owner save/preview/run/read/export denial and exact cleanup pass; exhaustive points/source ID access variants not all repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-02",
+      "phase": "F7",
+      "requirement": "R09",
+      "title": "Real cached model/simulator transport",
+      "fixture": "SOURCES",
+      "required_scenario": "Run new/replay short Chronos and eligible48h native group journeys with frozen local artifacts.",
+      "expected_result": "Valid source/inputs/model identities persist/read unchanged; native off path no fallback; transport not reported as clinical accuracy.",
+      "primary_layer": "Live Integration",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Real cached 48h source, Chronos combined and native independent plus both legacy parity journeys pass. Fresh short simulator/new source and native-off group journey not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Real cached 48h source, Chronos combined and native independent plus both legacy parity journeys pass. Fresh short simulator/new source and native-off group journey not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-03",
+      "phase": "F7",
+      "requirement": "R11",
+      "title": "Chrome and manual acceptance",
+      "fixture": "MEALS",
+      "required_scenario": "Review critical flows in installed Chrome at desktop/mobile/tablet widths plus keyboard,200%zoom, contrast and screen reader.",
+      "expected_result": "Distinct real/manual evidence for applicable variants; emulation does not claim physical-device or physical-camera acceptance.",
+      "primary_layer": "Chrome + Manual",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "BLOCKED",
+      "observed": "Installed Chrome launch denied with Windows EACCES. Bundled Chromium desktop/mobile checks pass, but human Chrome, zoom/contrast and screen-reader acceptance are not executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "BLOCKED",
+          "observed": "Installed Chrome launch denied with Windows EACCES. Bundled Chromium desktop/mobile checks pass, but human Chrome, zoom/contrast and screen-reader acceptance are not executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-04",
+      "phase": "F7",
+      "requirement": "R12",
+      "title": "Preview and selection performance",
+      "fixture": "CAPACITY",
+      "required_scenario": "At least100 warm probes spanning1/50 meals,1/10 groups, all modes, missingness and off-page selectors.",
+      "expected_result": "Report p50/p95/errors/bytes/plans; proposed warm p95<=1.5s; no model/provider calls or per-card catalog fan-out.",
+      "primary_layer": "Performance",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "100 real-cloud host-TestClient probes across five workloads: p50 816.8ms/p95 1014.8ms; four runs 177 calls each, all cleaned. Production HTTP/explain plans/off-page selector latency not measured.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "100 real-cloud host-TestClient probes across five workloads: p50 816.8ms/p95 1014.8ms; four runs 177 calls each, all cleaned. Production HTTP/explain plans/off-page selector latency not measured.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-05",
+      "phase": "F7",
+      "requirement": "R12",
+      "title": "Model/batch resource budgets",
+      "fixture": "CAPACITY",
+      "required_scenario": "Measure cold/warm1/5/10 groups and two clients, model-only versus end-to-end timings and memory.",
+      "expected_result": "Observed p50/p95/error/resource distributions recorded; timeouts/leases chosen before rollout; no silent concurrency amplification.",
+      "primary_layer": "Performance",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Single actual Chronos execution observed 20.5s including cold path; bounded group caps/leases measured functionally. Cold/warm 1/5/10-group distributions and memory fraction remain unmeasured.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Single actual Chronos execution observed 20.5s including cold path; bounded group caps/leases measured functionally. Cold/warm 1/5/10-group distributions and memory fraction remain unmeasured.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-06",
+      "phase": "F7",
+      "requirement": "R12",
+      "title": "Capacity and preservation recheck",
+      "fixture": "CAPACITY",
+      "required_scenario": "After scoped pilot compare full retained logical growth/reserve, WAL/physical observations and baseline digests.",
+      "expected_result": "Operating reserve respected; old user/catalog/forecast facts preserved; unmeasured physical capacity remains qualified.",
+      "primary_layer": "Integration",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Before/after normalized meal/forecast/point hashes match; logical growth/reserve observed. Physical/WAL and full retention projection remain unmeasured.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Before/after normalized meal/forecast/point hashes match; logical growth/reserve observed. Physical/WAL and full retention projection remain unmeasured.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-07",
+      "phase": "F7",
+      "requirement": "R07",
+      "title": "Affected regression and build",
+      "fixture": "LEGACY",
+      "required_scenario": "Run relevant meal/catalog-source/workspace/context/security regressions, frontend unit/lint/typecheck/production build and API contract checks.",
+      "expected_result": "Actual commands/revisions/results recorded; new evidence does not relabel unrelated existing partial acceptance.",
+      "primary_layer": "Regression",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "191 backend and 123 frontend tests pass, frontend lint/types, reviewed OpenAPI and CPU API/web production builds pass; actual command evidence retained privately.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "191 backend and 123 frontend tests pass, frontend lint/types, reviewed OpenAPI and CPU API/web production builds pass; actual command evidence retained privately.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F7-08",
+      "phase": "F7",
+      "requirement": "R08",
+      "title": "Network/dependency failure matrix",
+      "fixture": "FAILURES",
+      "required_scenario": "Use401/409/422/429/503, slow/disconnected client, storage outage and restart during accepted groups.",
+      "expected_result": "No loss/duplication/leak; resume semantics and safe messages match contract; transient/final/stale failures distinguished.",
+      "primary_layer": "Integration",
+      "implementation_target": "scoped dev runner, SQL acceptance, browser suites and production checks",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "409/422/stale/busy/transient/final handling, SQL atomicity and actual off/on restart tested. Complete client disconnect/storage outage/mid-predict crash matrix remains open.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "409/422/stale/busy/transient/final handling, SQL atomicity and actual off/on restart tested. Complete client disconnect/storage outage/mid-predict crash matrix remains open.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-01",
+      "phase": "F8",
+      "requirement": "R13",
+      "title": "Feature gate default and off",
+      "fixture": "LEGACY",
+      "required_scenario": "Start default/off/unknown capability, attempt old and new endpoints and load saved group result.",
+      "expected_result": "Existing flows/owned reads remain usable; new selection execution unavailable; personal/source guards always retained.",
+      "primary_layer": "API + Browser",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual gate-off API blocks new work while completed reuse and owned reads survive; default-off component hides actions. Full new-UI/off-API browser journey not repeated.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual gate-off API blocks new work while completed reuse and owned reads survive; default-off component hides actions. Full new-UI/off-API browser journey not repeated.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-02",
+      "phase": "F8",
+      "requirement": "R13",
+      "title": "Deployment order and stale clients",
+      "fixture": "LEGACY",
+      "required_scenario": "Rehearse compatible schema->API->UI, old UI/new API and new UI/off API; interrupt deployment.",
+      "expected_result": "No unexpected group row in old contract, broken logged meals, partial accepted inputs or incorrect enabled UI.",
+      "primary_layer": "Integration",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual schema then API/web rollout and legacy list guard pass; interrupted deployment/stale UI combinations not fully executed.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual schema then API/web rollout and legacy list guard pass; interrupted deployment/stale UI combinations not fully executed.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-03",
+      "phase": "F8",
+      "requirement": "R08",
+      "title": "Mid-run disable and recovery",
+      "fixture": "FAILURES",
+      "required_scenario": "Disable new execution during a claimed group, restart, reconcile state, then re-enable.",
+      "expected_result": "Accepted current attempt follows defined finish/lease policy; new claims stop; result/receipt retained and recoverable.",
+      "primary_layer": "Integration",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual off/on API recreation preserves ready/completed inputs and finishes pending group; SQL lease/late-worker checks pass. Disable during an actively predicting group not injected.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual off/on API recreation preserves ready/completed inputs and finishes pending group; SQL lease/late-worker checks pass. Disable during an actively predicting group not injected.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-04",
+      "phase": "F8",
+      "requirement": "R07",
+      "title": "Before/after data invariants",
+      "fixture": "LEGACY",
+      "required_scenario": "Compare private baseline IDs/counts/value digests and model/catalog identities after rollout/recovery.",
+      "expected_result": "No original timestamps/nutrients/results/weights/bundles changed; only run-scoped/new-feature additions accounted.",
+      "primary_layer": "Inspection",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Approved aggregate checks confirm original meal/forecast/point counts and digests unchanged after scoped runs; no catalog/model artifact or original timestamp rewrite in diff.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Approved aggregate checks confirm original meal/forecast/point counts and digests unchanged after scoped runs; no catalog/model artifact or original timestamp rewrite in diff.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-05",
+      "phase": "F8",
+      "requirement": "R06",
+      "title": "Scoped cleanup and privacy",
+      "fixture": "OWNERS",
+      "required_scenario": "Delete disposable owners/files through guarded cleanup; inspect retained public report/log/error payloads.",
+      "expected_result": "Exact synthetic inventory removed; no broad deletes, other-owner loss, credentials or identifiable health rows published.",
+      "primary_layer": "Integration + Inspection",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "All live/profile/parity/recovery disposable fixtures cleaned by run-tagged guards; normalized old counts/digests unchanged; public report excludes credentials and private row contents.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "All live/profile/parity/recovery disposable fixtures cleaned by run-tagged guards; normalized old counts/digests unchanged; public report excludes credentials and private row contents.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-06",
+      "phase": "F8",
+      "requirement": "R13",
+      "title": "Evidence and result reconciliation",
+      "fixture": "LEGACY",
+      "required_scenario": "Validate catalog/ledger mappings, variants, attempts and phase exit decisions.",
+      "expected_result": "No unexecuted/partial/manual case becomes PASS;90 main/10 conditional cases reconciled; unresolved gates explicit.",
+      "primary_layer": "Inspection",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "100-case catalog/ledger IDs/actions/expected/layers preserved; actual partial/not-run/manual distinctions and attempt history recorded, with local links and JSON validation.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "100-case catalog/ledger IDs/actions/expected/layers preserved; actual partial/not-run/manual distinctions and attempt history recorded, with local links and JSON validation.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-07",
+      "phase": "F8",
+      "requirement": "R13",
+      "title": "Rollback preserves user records",
+      "fixture": "MEALS",
+      "required_scenario": "Disable UI/API slice after pilot with successful/failed requests and new saved meals.",
+      "expected_result": "All accepted logs/results/inputs retained; correct-forward recovery works; no cloud reset/drop/reclassification.",
+      "primary_layer": "Integration",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PARTIAL",
+      "observed": "Actual gate-off/re-enable preserves new saved planned meal, successful result and pending request; failed-group off/on variant not separately exercised.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PARTIAL",
+          "observed": "Actual gate-off/re-enable preserves new saved planned meal, successful result and pending request; failed-group off/on variant not separately exercised.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-F8-08",
+      "phase": "F8",
+      "requirement": "R13",
+      "title": "Completion and handoff scope",
+      "fixture": "LEGACY",
+      "required_scenario": "Review release report, rollback commands, actual manifests, model limitations and P0/S0 status.",
+      "expected_result": "F0-F8 engineering disposition accurate; personal connector/scheduled forecasts/public deployment remain separately gated; next action clear.",
+      "primary_layer": "Inspection",
+      "implementation_target": "capability/config, compatible deployment, delivery report and handoff",
+      "applicability": "INITIAL_DELIVERY",
+      "status": "PASS",
+      "observed": "Plan/ADR/report/handoff explicitly record controlled development implementation, partial acceptance, recovery command, scientific limitations and gated P0/S0/public release.",
+      "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+      "code_revision": "f0beadd600efc07d4d0a474a8050e79af2d2f921 + dirty Plan23 implementation",
+      "config_identity": "Dedicated dev target; selection v1; Chronos default/native opt-in; frozen artifacts unchanged",
+      "evidence": [
+        "../reports/meal-log-forecast-implementation-2026-11-30.md"
+      ],
+      "attempts": [
+        {
+          "executed_at_utc": "2026-11-30T20:38:52.067988+00:00",
+          "status": "PASS",
+          "observed": "Plan/ADR/report/handoff explicitly record controlled development implementation, partial acceptance, recovery command, scientific limitations and gated P0/S0/public release.",
+          "evidence": [
+            "../reports/meal-log-forecast-implementation-2026-11-30.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GL23-P0-01",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Source and privacy prerequisite",
+      "fixture": "PERSONAL",
+      "required_scenario": "Review selected provider rights, approved data scope/consent, retention, credentials and actual availability/latency.",
+      "expected_result": "No personal enablement before accepted design and verified source; sandbox data never labeled actual user physiology.",
+      "primary_layer": "Inspection",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-P0-02",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Real clock and supported context",
+      "fixture": "PERSONAL",
+      "required_scenario": "Test personal source fresh/stale/gaps/units/missing insulin or event coverage and insufficient history.",
+      "expected_result": "Actual profile-local time/source used; unsupported context unavailable; virtual source never substituted.",
+      "primary_layer": "API + Integration",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-P0-03",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Logged carbohydrate history and dedup",
+      "fixture": "PERSONAL",
+      "required_scenario": "Supply previous eaten/planned/cancelled/late-entered meals and duplicate imported/log IDs; include current selected meal.",
+      "expected_result": "Only eligible prior available consumed events enter once; planned/cancelled/current/late records excluded appropriately; unknown coverage not0.",
+      "primary_layer": "Unit + Integration",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-P0-04",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Retrospective versus prospective",
+      "fixture": "PERSONAL",
+      "required_scenario": "Log food after consumption; compare genuinely issued forecast with reconstructed historical scenario.",
+      "expected_result": "Knowledge/availability cutoff enforced; reconstructed scenario labeled separately; no later outcomes used for issued prediction.",
+      "primary_layer": "Unit + Analysis",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-P0-05",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Personal history and lifecycle",
+      "fixture": "PERSONAL",
+      "required_scenario": "Run owned personal eligible forecast, load Home/history/bookmark/export, then delete scoped owner.",
+      "expected_result": "Personal result stays personal; no unconditional demo redirect; owner/data/retention controls pass across lifecycle.",
+      "primary_layer": "Integration + Browser",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-P0-06",
+      "phase": "P0",
+      "requirement": "R14",
+      "title": "Personal scientific acceptance",
+      "fixture": "PERSONAL",
+      "required_scenario": "Execute preaccepted matched-outcome protocol on a newly approved source with failures,baseline/accuracy/coverage measures.",
+      "expected_result": "Technical transport and scientific validity reported separately; no new accuracy claim without qualifying untouched evidence.",
+      "primary_layer": "Scientific Evaluation",
+      "implementation_target": "future source connector, context builders, personal forecast routes and accepted privacy/protocol design",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-S0-01",
+      "phase": "S0",
+      "requirement": "R15",
+      "title": "Current schedule rejection",
+      "fixture": "SCHEDULE",
+      "required_scenario": "Inject future meal timestamps through current selection/adapter contract.",
+      "expected_result": "Current encoder rejects rather than drops/collapses future meals; no day forecast created.",
+      "primary_layer": "Contract",
+      "implementation_target": "future versioned schedule encoder, protocol and evaluation adapter",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-S0-02",
+      "phase": "S0",
+      "requirement": "R15",
+      "title": "Versioned known-future covariates",
+      "fixture": "SCHEDULE",
+      "required_scenario": "Under separately accepted feature version encode known schedules and absent/unknown future events.",
+      "expected_result": "Timing retained on correct grid; no unobserved CGM/insulin invented; unknown and confirmed zero distinct.",
+      "primary_layer": "Unit",
+      "implementation_target": "future versioned schedule encoder, protocol and evaluation adapter",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-S0-03",
+      "phase": "S0",
+      "requirement": "R15",
+      "title": "New protocol and calibration boundary",
+      "fixture": "SCHEDULE",
+      "required_scenario": "Freeze source/splits/metrics/horizon/baselines before new schedule evaluation.",
+      "expected_result": "Consumed cohorts not relabeled untouched; test outcomes not used to select features/calibration; failures counted.",
+      "primary_layer": "Scientific Evaluation",
+      "implementation_target": "future versioned schedule encoder, protocol and evaluation adapter",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    },
+    {
+      "id": "GL23-S0-04",
+      "phase": "S0",
+      "requirement": "R15",
+      "title": "Continuous forecast acceptance",
+      "fixture": "SCHEDULE",
+      "required_scenario": "Evaluate new trajectory versus genuinely matching meal schedule/outcomes and unchanged baselines.",
+      "expected_result": "New measured capability/accuracy/uncertainty disposition required; summed/stitched independent curves never accepted as substitute.",
+      "primary_layer": "Scientific Evaluation",
+      "implementation_target": "future versioned schedule encoder, protocol and evaluation adapter",
+      "applicability": "SCOPE_GATED",
+      "status": "NOT_RUN",
+      "observed": null,
+      "executed_at_utc": null,
+      "code_revision": null,
+      "config_identity": null,
+      "evidence": [],
+      "attempts": []
+    }
+  ],
+  "updated_at_utc": "2026-11-30T20:38:52.067988+00:00",
+  "execution_evidence": {
+    "backend_tests": 191,
+    "frontend_tests": 123,
+    "browser_tests": 10,
+    "sql_checks": 18,
+    "migration_replay_count": 24,
+    "preview_probes": 100,
+    "preview_p50_ms": 816.795,
+    "preview_p95_ms": 1014.793,
+    "public_release": false,
+    "genuine_personal_forecast_enabled": false
+  },
+  "execution_attempts": [
+    {
+      "name": "initial unit implementation",
+      "status": "FAIL_THEN_PASS",
+      "observed": "New selection tests failed before implementation; later focused and full suites green."
+    },
+    {
+      "name": "SQL rehearsal first implementation",
+      "status": "FAIL_THEN_PASS",
+      "observed": "extensions.digest unavailable in standalone PG; corrected to builtin sha256 before first cloud apply."
+    },
+    {
+      "name": "installed Chrome",
+      "status": "BLOCKED",
+      "observed": "Windows EACCES launching installed Chrome; no pass claimed."
+    },
+    {
+      "name": "bundled Chromium selectors",
+      "status": "FAIL_THEN_PASS",
+      "observed": "Ambiguous label selectors corrected to exact; initial six, then final ten checks pass."
+    },
+    {
+      "name": "backend temporary directory",
+      "status": "FAIL_THEN_PASS",
+      "observed": "Default pytest temp parent inaccessible; unique workspace basetemp produced 191 passes."
+    },
+    {
+      "name": "interrupted dev browser cache",
+      "status": "FAIL_THEN_PASS",
+      "observed": "Interrupted/live-edited Next dev cache returned 404 login; stopped server, moved only verified workspace test cache aside, regenerated; final ten pass."
+    },
+    {
+      "name": "capacity forward migration rehearsal",
+      "status": "FAIL_THEN_PASS",
+      "observed": "Generator stopped before writing migration; rehearsal correctly rejected missing helper. Populated forward migration rehearsed all 24 versions/18 checks before cloud apply."
+    },
+    {
+      "name": "approved preservation aggregates",
+      "status": "PASS_AFTER_EXPLICIT_APPROVAL",
+      "observed": "Automatic review initially rejected hashing health records. User approved counts/checksums; only aggregates returned. Old values preserved."
+    }
+  ]
+}

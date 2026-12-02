@@ -1,5 +1,11 @@
 # Architecture Decision Records
 
+- [0031 - Source-aware sandbox forecasting (ACCEPTED: default-off core; one-account local pilot exception)](0031-source-aware-sandbox-forecasting.md)
+
+- [0030 - Isolated Dexcom sandbox context (ACCEPTED: bounded development implementation)](0030-dexcom-sandbox-context.md)
+
+- [0029 - Meal log forecast selections (ACCEPTED: bounded development implementation)](0029-meal-log-forecast-selections.md)
+
 - [0027 - Product serving quality guard](0027-product-serving-quality-guard.md)
 
 - [0026 - Full catalog discovery and separate action eligibility (ACCEPTED)](0026-full-catalog-discovery-and-action-eligibility.md)

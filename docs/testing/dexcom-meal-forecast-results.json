@@ -1,0 +1,1638 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "SCOPED_LOCAL_PILOT_ENABLED_BY_USER_EXCEPTION_FORMAL_ACCEPTANCE_PARTIAL",
+  "plan": "../planning/GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md",
+  "test_catalog": "dexcom-meal-forecast-test-cases.md",
+  "summary": {
+    "total": 72,
+    "core": 60,
+    "conditional": 12,
+    "PASS": 57,
+    "PARTIAL": 3,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "WAIVED": 0,
+    "NOT_RUN": 12
+  },
+  "phase_gates": [
+    {
+      "phase": "E0",
+      "cases": 6,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E1",
+      "cases": 10,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E2",
+      "cases": 8,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E3",
+      "cases": 10,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E4",
+      "cases": 10,
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_VALIDATION_PARTIAL"
+    },
+    {
+      "phase": "E5",
+      "cases": 6,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E6",
+      "cases": 6,
+      "status": "PASS",
+      "implementation": "IMPLEMENTED_AUTOMATED_VALIDATION_PASSED"
+    },
+    {
+      "phase": "E7",
+      "cases": 4,
+      "status": "PARTIAL",
+      "implementation": "SCOPED_LOCAL_PILOT_ENABLED_BY_USER_EXCEPTION"
+    },
+    {
+      "phase": "LC",
+      "cases": 6,
+      "status": "NOT_RUN",
+      "implementation": "CONDITIONAL_NOT_STARTED"
+    },
+    {
+      "phase": "M0",
+      "cases": 6,
+      "status": "NOT_RUN",
+      "implementation": "CONDITIONAL_NOT_STARTED"
+    }
+  ],
+  "baseline": {
+    "counts_toward_this_plan": false,
+    "backend_focused_passes": 119,
+    "frontend_focused_passes": 15,
+    "authored_audit_checks": 7,
+    "evidence": "../planning/GlycoLens_24_Dexcom_Sandbox_Integration.md#dinner-to-forecast-code-audit-after-the-first-provider-import"
+  },
+  "formal_fixture_policy": "Independent authored software fixtures; separately permitted untouched research outcomes; no captured Dexcom sandbox formal validation, training or calibration.",
+  "implementation_activity": {
+    "app_code_changed": true,
+    "schema_applied": true,
+    "execution_enabled": true,
+    "new_model_calls": 12,
+    "new_provider_calls": 0,
+    "training": false,
+    "committed_claim_contention": "PASS_AUTHORIZED_WITH_EXACT_CLEANUP",
+    "local_activation": {
+      "activated_at": "2026-12-01T16:58:00Z",
+      "authorized_accounts": 1,
+      "existing_account_only": true,
+      "authorization": "Explicit user approval: Enable the scoped local test pilot",
+      "pending_exception": [
+        "human accessibility",
+        "off-device/full recovery"
+      ],
+      "formal_rollout_complete": false,
+      "public_release_authorized": false,
+      "template_default_enabled": false,
+      "provider_calls": 0,
+      "model_calls": 0
+    }
+  },
+  "validation_runs": [
+    {
+      "id": "GL25-PY",
+      "kind": "authored_backend_and_regression",
+      "command": "pytest backend/tests -q",
+      "passed": 346,
+      "final_targeted_passed": 84,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+    },
+    {
+      "id": "GL25-TS",
+      "kind": "authored_frontend_regression",
+      "command": "pnpm exec vitest run",
+      "passed": 145,
+      "files": 27,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+    },
+    {
+      "id": "GL25-BROWSER",
+      "kind": "authored_transport_desktop_mobile",
+      "command": "playwright test dexcom-forecasting dexcom-sandbox meal-forecast-selection",
+      "passed": 22,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+    },
+    {
+      "id": "GL25-SQL",
+      "kind": "managed_service_role_RLS_transaction_rollback",
+      "fixture": "tests/sql/dexcom_forecasting.sql",
+      "status": "PASS_SELECTED_VARIANTS",
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+    },
+    {
+      "id": "GL25-C1",
+      "kind": "authored_offline_model_contract_not_accuracy",
+      "command": "profile_dexcom_trend.py",
+      "runs": 3,
+      "repeat_tolerance_mg_dl": 0.001,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+    },
+    {
+      "id": "GL25-CLAIMS",
+      "kind": "committed_concurrency_fixture",
+      "status": "PASS",
+      "attempts_executed": 24,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+      "workers": 8,
+      "claims": 1,
+      "reconciled": 23,
+      "create_attempts": 24,
+      "accepted_creates": 4,
+      "rejected_creates": 20
+    },
+    {
+      "id": "GL25-CLOSURE",
+      "kind": "managed_authored_journey_concurrency_failure_privacy_and_real_model",
+      "status": "PASS",
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization",
+      "backend_focused_passed": 115,
+      "model_calls": 6,
+      "provider_calls": 0,
+      "normal_execution_enabled": false
+    },
+    {
+      "id": "GL25-APPROVED-LOCAL-PILOT",
+      "kind": "SCOPED_RUNTIME_OBS_NOT_FORMAL_PROVIDER_VALIDATION",
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot",
+      "available_model": "chronos_dexcom_trend_v1",
+      "allowlist_accounts": 1,
+      "outside_owner_denied": true,
+      "provider_calls": 0,
+      "model_calls": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "DF-E0-001",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F06",
+        "F13",
+        "F18"
+      ],
+      "layer": "API/contract",
+      "fixture": "A,C",
+      "action": "Read capabilities as enabled A, flag-off A, anonymous, untagged and signed-out sessions.",
+      "expected": "Only a verified allowed owner can become execution-eligible; unavailable capability is explained; no inference or provider work starts.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Ready/off/anonymous/untagged/signed-out capability and mutation guards exercised with authored sessions and inputs.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E0-002",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F03",
+        "F04",
+        "F18"
+      ],
+      "layer": "Contract/unit",
+      "fixture": "T,G",
+      "action": "Submit source-time, actual-dinner-time, future-time and unknown modes; inspect source/capture fields.",
+      "expected": "Only latest_available_source is supported initially; other modes reject explicitly, original meal times remain intact and no now/source substitution occurs.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Only latest-source mode accepted; actual/future/unknown modes and client origin rejected; original meal times remain associated facts.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E0-003",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F06",
+        "F07",
+        "F16"
+      ],
+      "layer": "Registry/contract",
+      "fixture": "C",
+      "action": "Enumerate Chronos C1, current events-native and absent native-C1 options; change selected family/config.",
+      "expected": "Availability, context readiness and meal-effect evidence are independent; current native is disabled for Dexcom; no silent fallback or profile switch.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Three explicit source options; existing events-native and absent native-CGM reject with no fallback; identity change requires a fresh review.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E0-004",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F18"
+      ],
+      "layer": "Schema",
+      "fixture": "O",
+      "action": "Validate complete v3 result; vary purpose, data_kind, provider, model ID, endpoint count/order and context configuration.",
+      "expected": "Valid C1 result is synthetic/glucose_trend/meal_inputs_used=false with exact identity; malformed or contradictory output fails; v1/v2 schemas stay strict.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "V3 finite ordered grid, source/type/context/purpose and model identity validation exercised; legacy contract regression retained.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E0-005",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F08",
+        "F09"
+      ],
+      "layer": "Contract/unit",
+      "fixture": "G,T",
+      "action": "Freeze old strict review-v1 and new alignment-v1 inputs; vary policy parameter or feature/model revision.",
+      "expected": "Old snapshots are unchanged and non-executable; new identity/digest changes; no old snapshot is silently reprocessed or promoted.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Old review identifiers cannot create new contexts; policy/raw-version/value/model changes alter identity or reject stale review. Old snapshots and completed facts stay frozen.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E0-006",
+      "phase": "E0",
+      "applicability": "CORE",
+      "requirements": [
+        "F15",
+        "F17",
+        "F18"
+      ],
+      "layer": "Governance/quality",
+      "fixture": "P",
+      "action": "Audit authored-fixture manifests, prior cohort usage, provider OBS and all new result statuses.",
+      "expected": "Captured Dexcom data never becomes formal fixture/training/calibration evidence; new cases remain NOT_RUN until executed; prior pass counts are not inherited.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Authored fixtures and real-model smoke are separately labelled; no provider captures used for formal tests or training; prior ledgers were not modified.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E1-001",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F07"
+      ],
+      "layer": "Unit/property",
+      "fixture": "G",
+      "action": "Prepare 24 exactly regular samples at an origin containing seconds/milliseconds; repeat with the declared native manifest length.",
+      "expected": "Canonical ordered history matches every requested slot; origin is unchanged; model-length configuration is explicit and no wall-clock rounding occurs.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Exactly 24 canonical Chronos slots preserve second/millisecond origin. No native manifest is admitted, so its repetition is conditional under LC, not an invented 288-slot core option.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-002",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F09"
+      ],
+      "layer": "Unit/boundary",
+      "fixture": "G",
+      "action": "Use authored offsets -30s, +30s, -30.001s, +30.001s, and +/-1ms across past slots.",
+      "expected": "Inclusive proposed tolerance admits only one candidate per slot at <=30s; outside candidates reject; raw/model timestamps and offsets are preserved. Raw time after origin always rejects.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Authored inclusive +/-30s and +/-1ms boundaries pass; +/-30.001s are rejected without filling.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E1-003",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F06"
+      ],
+      "layer": "Unit",
+      "fixture": "G,Q",
+      "action": "Remove one required reading; insert 10-minute and one-hour gaps; provide 264 total points without a complete required window.",
+      "expected": "Empty required slot blocks execution with exact missing-bin explanation; total record count does not override it; no fill/interpolation or ignored-gap success.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Independent 10-minute/one-hour gap fixtures with 264 total records reject missing slots; no fill or count-based admission.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-004",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F09"
+      ],
+      "layer": "Unit/property",
+      "fixture": "G,Q",
+      "action": "Supply two distinct IDs near one slot, equal-time duplicates, corrected versions and candidate tie orderings.",
+      "expected": "Current-version projection is deterministic; ambiguous surviving candidates reject; no duplicate source point occupies multiple slots and input order cannot change the result.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Latest correction/tombstone projection and candidate permutations are invariant; duplicate/ambiguous observations reject; frozen earlier input is unchanged.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-005",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F05"
+      ],
+      "layer": "Unit",
+      "fixture": "Q",
+      "action": "Exercise exact 40/400, censored 39/401, null, nonfinite, unsupported units and quality flags.",
+      "expected": "Only finite exact accepted mg/dL readings enter model slots; censored/null remain visible and unusable; ingestion units/quality are never silently changed.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Exact values only enter model history; unknown/invalid/censored/wrong-unit values do not become glucose; raw quality remains displayed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E1-006",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F03",
+        "F04",
+        "F09"
+      ],
+      "layer": "Unit/temporal",
+      "fixture": "T,G",
+      "action": "Add raw observations after origin, imports after capture, out-of-window backfill and later source revisions.",
+      "expected": "Unknown/future-origin data cannot enter context; retrospective capture semantics are explicit; later updates create a new preview without rewriting old inputs.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Future-origin and later imported/first-seen information is excluded; out-of-window backfill does not change input; actual later authored import creates a different preview while preserving saved history.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-007",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F03",
+        "F06"
+      ],
+      "layer": "Unit/API",
+      "fixture": "T",
+      "action": "Use source age 48h and 48h+1ms, dinner after source origin, explicit NY DST offsets and timezone changes.",
+      "expected": "Proposed 48h bound is deterministic, dinner/source dates stay separate, invalid actual-time mode rejects and UTC windows do not duplicate or skip DST observations.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "48h and +1ms boundary, both New York DST transitions, UTC slots and unsupported actual/future modes pass. Managed dinner dates/daily nutrition are unchanged by source-time execution.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-008",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F05",
+        "F14"
+      ],
+      "layer": "Frontend",
+      "fixture": "G,Q,U",
+      "action": "Render isolated points, near-five-minute jitter, 330s/330.001s edges, long gaps, censoring and an empty series.",
+      "expected": "Raw points are visible; only eligible <=330s edges connect; longer gaps break; table preserves raw times/quality, chart is responsive and empty state is explained.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Raw point/quality markers, jitter, inclusive 330s versus 330.001s gaps, connected empty-state explanation and desktop/mobile responsive result tables pass.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E1-009",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F08",
+        "F09"
+      ],
+      "layer": "Unit/property",
+      "fixture": "G",
+      "action": "Serialize identical context in different input order; then change one version/value/alignment parameter.",
+      "expected": "Equivalent canonical context has identical digest; meaningful input/policy changes differ; replay never mutates raw facts or silently mixes policy versions.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Reversed input order has identical digest; version/value/content-hash/policy changes alter it; raw and canonical times remain separate.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E1-010",
+      "phase": "E1",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F06",
+        "F14"
+      ],
+      "layer": "API/frontend",
+      "fixture": "G,C",
+      "action": "Present exact-grid, aligned-ready, missing, ambiguous, stale and unsupported-artifact cases.",
+      "expected": "Readiness names the actual blocking reason and usable/required slots; it distinguishes exact value quality, timing alignment, loading and model support.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Exact/aligned-ready/missing/ambiguous/stale/loader fixtures report independent readiness and precise blockers; frontend reasons and absent native options remain disabled.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-001",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F11",
+        "F13"
+      ],
+      "layer": "API/auth",
+      "fixture": "A",
+      "action": "Access preview/create/execute/history across A/B, anonymous, untagged, expired or revoked sessions and forged origins.",
+      "expected": "Unauthenticated/revoked sessions get 401; mutations require the pilot owner and exact Origin; cross-owner IDs are ownership-safe 404. Own retained reads/export survive pilot removal without granting new compute.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed Auth owners exercise owned preview/create/execute/read/export, anonymous/origin rejection, cross-owner 404, revocation/deletion and retained reads after pilot removal. Tagged/untagged guards and expired exact-session denial are covered at API/unit and managed SQL layers.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-002",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F09",
+        "F11",
+        "F13"
+      ],
+      "layer": "SQL/RLS",
+      "fixture": "A,S",
+      "action": "Query all new owned tables and private execution control as A/B/anon; attempt browser writes, cross-owner foreign keys and callable privileged RPCs.",
+      "expected": "Owned SELECT only; private control and browser writes/privileged calls denied; owner/connection/request/group/prediction foreign keys cannot disagree.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "All four owned tables have A/B RLS reads, no anon SELECT or browser writes; private-control/RPC grants deny browser access. Cross-owner context/request/group/prediction foreign keys reject in managed rollback SQL.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-003",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F09",
+        "F12"
+      ],
+      "layer": "SQL/API",
+      "fixture": "S,G",
+      "action": "Attempt mutation of frozen context/meal snapshots, result identity and generation; submit oversized JSON and incomplete references.",
+      "expected": "Immutable fields cannot be rewritten; only valid state transitions are mutable; bounded typed inputs reject without partial retained rows.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Frozen context/request/group/result updates reject. Exact 128KiB context, 256KiB request and 64KiB output thresholds admit; +1 byte rejects atomically. Typed incomplete/tampered references reject.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-004",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F11",
+        "F12",
+        "F18"
+      ],
+      "layer": "Migration/integration",
+      "fixture": "S",
+      "action": "Preview/apply one reviewed additive migration to the exact dedicated dev target; compare aggregate checksums and rollback transaction fixtures.",
+      "expected": "No original meal/forecast/catalog changes; no hosted reset or edited applied migration; grants/index/constraint evidence and aggregate-only preservation are recorded.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Guarded dedicated-dev additive schema and timestamp forward fix applied after rollback rehearsals. Original five meal/four forecast checksums unchanged.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E2-005",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10"
+      ],
+      "layer": "API/SQL",
+      "fixture": "M,R",
+      "action": "Create with same key/fingerprint twice, then reuse the key after meal/source/policy/model changes.",
+      "expected": "Same request ID is returned once; changed fingerprint is 409; no duplicate groups, input copies, predictions or reservations.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Same key/fingerprint returns the same ID; different fingerprint returns 409 without extra groups/results. Separate meal/source/policy/model identity tests invalidate changed facts or require new review.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-006",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F12"
+      ],
+      "layer": "Boundary/SQL",
+      "fixture": "B",
+      "action": "Exercise 50/51 meals, 10/11 groups, 5/6 requests, 20/21 total groups, context/input/output byte caps and shared reserve including pending work.",
+      "expected": "Exact limits behave as frozen; over-limit requests reject clearly without truncation, original-data eviction or leaked reservations; concurrency cannot oversubscribe the reserve.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "50/51 meal refs, 10/11 groups, 5/6 requests/contexts and 20/21 total groups pass; exact byte boundaries and pending shared reserve are covered. Twenty-four concurrent creates admit only four alongside one existing request; twenty reject at the owner cap.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-007",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F11"
+      ],
+      "layer": "Privacy/integration",
+      "fixture": "A,S",
+      "action": "Export owned requests/contexts/results; disconnect; fresh-password hard-delete one exact disposable account while B survives.",
+      "expected": "Export omits secrets/token boxes; disconnected copies remain owned/readable; account deletion cascades only its new tables and existing privacy behavior remains intact.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Real own export includes source/context/request/group/prediction data without tokens; disconnected/pilot-removed copies remain readable; password-verified hard deletion cascades only the disposable owner while B survives.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E2-008",
+      "phase": "E2",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10",
+        "F11",
+        "F13"
+      ],
+      "layer": "Lifecycle/SQL",
+      "fixture": "A,R",
+      "action": "Disconnect/reconnect or disable execution while requests are READY/RUNNING; read a previously completed result.",
+      "expected": "New claims and late commits fail generation checks; completed immutable history remains available to its owner; connector flag/token state is independently controlled.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed rollback probes invalidate READY and RUNNING work after cancellation, disconnect or connection-generation changes. Source revision/epoch changes reject late commits. Completed history remains readable after disconnect and compute removal.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-001",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F04",
+        "F07",
+        "F08"
+      ],
+      "layer": "Builder/unit",
+      "fixture": "G,M",
+      "action": "Build Chronos C1 with reviewed glucose and selected dinner snapshots; add meal and insulin metadata.",
+      "expected": "Only the canonical glucose series is passed to the C1 adapter; no fabricated zero insulin or nutrient channels; associated meals remain exact metadata.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Canonical C1 request contains only target glucose history; no past/known nutrient or insulin channels. Unknown nutrition is allowed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E3-002",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F07",
+        "F10"
+      ],
+      "layer": "Inference/unit",
+      "fixture": "M,O",
+      "action": "Change dinner portions/group interpretation with identical source input; request multiple groups.",
+      "expected": "Meal digest/totals update, model-input digest is invariant, one shared prediction/call serves same-input groups and UI does not imply independent meal effects.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Portion changes update review/totals while model-input digest remains fixed; two groups use one prediction call within a request.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E3-003",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F06",
+        "F08",
+        "F16"
+      ],
+      "layer": "Registry/unit",
+      "fixture": "C,N",
+      "action": "Change configured model revision/feature hash after preview, select unknown option or current events-native.",
+      "expected": "Wrong/unsupported identity rejects before inference; no fitting/download/loader substitution and old simulator option identities remain unchanged.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Unsupported options and changed saved model identity reject before inference; existing model-family identities retained.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E3-004",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F10"
+      ],
+      "layer": "Inference/contract",
+      "fixture": "O",
+      "action": "Return NaN/infinite values, reversed quantiles, wrong length/horizon/unit/model ID or an adapter exception.",
+      "expected": "No invalid result commits; stable terminal/retryable classification is stored; valid outputs retain declared interval meaning without clipping into apparent success.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Nonfinite/shape/grid/quantile/unit/model identity contracts reject. Execute records final versus retryable classification and never calls finish on failed/invalid adapter output; managed adapter failure recovers.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-005",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F10",
+        "F12"
+      ],
+      "layer": "Concurrency/API/SQL",
+      "fixture": "R,O",
+      "action": "Race duplicate execution across threads/processes and repeat a succeeded request.",
+      "expected": "Durable claim admits one active attempt per input and duplicate callers reconcile status; at most one result commits. Reconciled recomputation after crash is allowed, not an exactly-once physical-compute promise.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Twenty-four real concurrent RPC claims admit one attempt; two separate API processes reconcile an active request without recomputation. Same-worker duplicates reject busy; succeeded retry returns its result without a new model call.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-006",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10",
+        "F13"
+      ],
+      "layer": "Recovery/SQL",
+      "fixture": "R",
+      "action": "Crash before/after claim, expire a lease, restart, then deliver the old attempt result.",
+      "expected": "Attempt/CAS prevents late overwrite; retry/reconciliation is bounded; reservations recover and an old worker cannot commit into a new attempt or source generation.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "A real hung worker is killed after claim; restart cannot claim before the real 300s lease expires and then succeeds. SQL CAS rejects the old attempt, bounds retries at five and invalidates old epochs/generations.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-007",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F09",
+        "F10"
+      ],
+      "layer": "Race/integration",
+      "fixture": "M,R",
+      "action": "Edit/cancel dinner, sync/change source revision, disconnect or replace model identity during inference.",
+      "expected": "Commit rejects stale admission; original facts and earlier completed results remain intact; a new preview/confirmation is required.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Actual meal edit, SQL cancel/source-revision/generation/disconnect during claims and unit model-change during prediction reject stale admission/finish. Earlier completed facts remain unchanged.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-008",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F10",
+        "F12",
+        "F14"
+      ],
+      "layer": "Timeout/integration",
+      "fixture": "R,O",
+      "action": "Timeout the HTTP client while model runs, poll status, reconnect and repeat execution; simulate a hung model/operator restart.",
+      "expected": "Client timeout never implies compute cancellation; no blind duplicate call; state/lease/lock reconciliation and late-result rejection are demonstrated.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Real loopback HTTP timeout leaves RUNNING status and model computation intact; duplicate request is blocked and polling recovers success. Actual hung-worker kill/restart and real lease reconciliation pass.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E3-009",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F07",
+        "F08",
+        "F15"
+      ],
+      "layer": "Real-model authored smoke",
+      "fixture": "G,O",
+      "action": "Run the pinned local Chronos on independently authored regular inputs and repeat identical inputs three times.",
+      "expected": "All 24 finite ordered endpoints and identity validate; repeat differences meet predeclared 0.001 mg/dL tolerance or remain failed/qualified; no accuracy or meal-effect PASS is inferred.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Pinned offline Chronos authored-input smoke validates 24 endpoints and three repeats within predeclared 0.001 mg/dL tolerance; no accuracy claim.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E3-010",
+      "phase": "E3",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F07",
+        "F12"
+      ],
+      "layer": "API/transport",
+      "fixture": "A,O",
+      "action": "Execute from an already imported frozen context while provider transport is unavailable; inspect all call paths.",
+      "expected": "Execution uses no Dexcom token/provider request or recipe LLM call; missing context asks for manual sync; no credentials are sent to the model.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed execution uses authored imported rows while provider construction is forbidden. Only canonical glucose reaches the model; no provider token, recipe LLM, fake insulin or provider network call is used.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-001",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F03",
+        "F14"
+      ],
+      "layer": "Frontend/API",
+      "fixture": "M,U",
+      "action": "Save a planned personal dinner, use the after-save review action and reload meal detail.",
+      "expected": "Dinner and authoritative portions are saved once; eaten totals exclude it; review opens with neutral wording and explicit source/model choice.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Desktop/mobile planned and logged dinner quick-add journeys save reviewed food before opening the Dexcom review; fresh portions/source confirmation remains required. Managed planned dinner review does not enter eaten totals.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-002",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F03",
+        "F18"
+      ],
+      "layer": "Frontend/API",
+      "fixture": "M,T",
+      "action": "Save eaten dinner with explicit timezone/consumed_at, then attach a source-time forecast context.",
+      "expected": "Personal nutrition uses the real eaten time; snapshot/source mapping cannot change its date, workspace, meal_type or daily totals.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Real logged dinner dates, timezone/day and personal daily nutrition are exactly preserved after combined/separate source-time predictions; original versus source/capture times remain explicit.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-003",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F12"
+      ],
+      "layer": "Frontend/API",
+      "fixture": "M,U",
+      "action": "Select one meal, a paginated dinner slot and a whole day including cancelled entries and >50 matches.",
+      "expected": "Server selection includes the complete eligible set, not the visible page; cancellations are excluded; overflow explains narrowing rather than silently truncating.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed fixture with one visible row rejects 51 whole-day matches, resolves all 50 after cancellation and all 48 dinner-slot matches. Cancelled rows are excluded; authored 45-entry desktop/mobile review also covers nonvisible-page selection.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-004",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F07",
+        "F09"
+      ],
+      "layer": "Frontend/unit",
+      "fixture": "M",
+      "action": "Select authored 15.4g +30g portions, remove the first, then include an unknown nutrient.",
+      "expected": "Authoritative sum changes 45.4g ->30g once; confirmation/input digest resets; unknown remains unknown and C1 does not falsely require nutrition it never uses.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Authored 15.4g +30g review becomes 30g after removal, confirmation resets, and unknown nutrients remain unknown. Desktop/mobile and unit checks pass.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E4-005",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F09",
+        "F14"
+      ],
+      "layer": "Frontend/integration",
+      "fixture": "M,R",
+      "action": "Edit a selected meal in another tab; cancel it; refresh saved revisions and retry a stale save.",
+      "expected": "Old preview/confirmation is cleared; correct revised facts are fetched; stale/cancelled selection cannot execute, and already saved meal logging is preserved.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Actual browser BroadcastChannel from a second tab clears review; refresh fetches revision 2 and changed totals; later cancellation clears consent and blocks preview. Backend stale revision cannot create/execute; prior results remain frozen.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-006",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F03",
+        "F06"
+      ],
+      "layer": "Frontend",
+      "fixture": "A,C,U",
+      "action": "Switch virtual/sandbox context, source connection and model option; sign out or switch owners during pending responses.",
+      "expected": "Request authority is explicit and owner-scoped; old async results/drafts are discarded; virtual inputs never bleed into sandbox or personal state.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Parent keys discard selection for owner/timezone/workspace/source changes; late old-account selection/history and old-revision preview responses are discarded. Browser context/model switching resets review; server identity/source checks remain authoritative.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-007",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F06",
+        "F07",
+        "F16"
+      ],
+      "layer": "Frontend",
+      "fixture": "C,U",
+      "action": "Open model dropdown with ready/incomplete Chronos C1, absent native-C1 and current events bundle.",
+      "expected": "Available options show purpose/history; blocked options explain why; unsupported selection cannot run and no invisible model replacement occurs.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Available/incomplete Chronos and absent native-CGM/events options show truthful blockers at API, component and browser layers; no hidden family/profile replacement occurs.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-008",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F03",
+        "F07",
+        "F14"
+      ],
+      "layer": "Frontend/API",
+      "fixture": "T,U",
+      "action": "Select dinner whose real time is later than source origin and attempt to proceed without hypothetical acknowledgement.",
+      "expected": "Original/source/capture times and lag remain visible; acknowledgement is required; action says trend and explains meals are not model inputs; actual-time mode is not fabricated.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Dinner after source origin stays original metadata; source/capture/age and CGM-only limitation precede explicit acknowledgement; dinner-time mode denied.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E4-009",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F10",
+        "F14"
+      ],
+      "layer": "Frontend/integration",
+      "fixture": "R,U",
+      "action": "Double-click Run on slow network; lose response; reload/poll/retry; return from an error after meal save.",
+      "expected": "One saved request/idempotency key is reused correctly; working/status/error states are visible; successful logging is not rolled back and duplicate inference is avoided.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Slow double-click sends one create; lost create response retries the same idempotency key. Execute timeout reconciles saved status; lost committed response reads SUCCEEDED without recomputing. Reload/history and after-save failure boundaries preserve meal logging.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E4-010",
+      "phase": "E4",
+      "applicability": "CORE",
+      "requirements": [
+        "F05",
+        "F14"
+      ],
+      "layer": "Browser/human accessibility",
+      "fixture": "U",
+      "action": "Use desktop/mobile, keyboard-only dialog open/close, focus return, errors, screen reader and 200% zoom.",
+      "expected": "Controls have usable names/order/focus and no clipping; live status and blockers are announced; actual human AT/zoom evidence is required, not inferred from DOM tests.",
+      "status": "PARTIAL",
+      "required_variants_complete": false,
+      "observed": "Automated desktop/mobile, keyboard dialog close, focus/status and layout evidence is retained. User explicitly requested human keyboard/200%-zoom/screen-reader review remain pending; no human AT pass is claimed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E5-001",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F09",
+        "F11"
+      ],
+      "layer": "API/browser",
+      "fixture": "M,G",
+      "action": "Reload a succeeded request, edit dinner and import later corrections; revisit/export the saved result.",
+      "expected": "Frozen meal facts/raw-aligned context/model identity/curve stay unchanged; current meal changes are explained without rewriting historical input.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed reload/export stays identical after meal edit and later authored corrected import/source revision; new preview differs and old raw/aligned context, model identity, meal facts and curve remain frozen.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E5-002",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F03",
+        "F11",
+        "F18"
+      ],
+      "layer": "Routing/frontend",
+      "fixture": "A,U",
+      "action": "Open owned sandbox results from Meal Log/Connections, then personal nutrition and legacy demo histories.",
+      "expected": "Source-labelled sandbox history is distinct, ownership is checked and synthetic curves never enter personal glucose/totals or legacy simulator lists.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Source-labelled sandbox links/routes and owned A/B history are separate from personal nutrition and legacy virtual lists; actual forecasts leave original personal nutrition unchanged and history reads invoke no personal/virtual mutation.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E5-003",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F18"
+      ],
+      "layer": "Compatibility/contract",
+      "fixture": "O,C",
+      "action": "Render existing forecast v1/v2 and new sandbox v3, including unsupported versions.",
+      "expected": "Old contracts/renderers remain unchanged; v3 C1 is not relabelled C3; unsupported data fails safely rather than filling missing provenance.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Existing v1/v2 backend/frontend regression and new v3 guards pass; unsupported v2 payload cannot enter new renderer; C3 contracts not relaxed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E5-004",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F08",
+        "F11"
+      ],
+      "layer": "API/security",
+      "fixture": "A,O",
+      "action": "Tamper with result/request IDs, source/model hashes, server response schemas and cross-owner deep links.",
+      "expected": "No unauthorized or contradictory result is displayed; complete typed identity is checked; credentials and provider subject secrets remain absent.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Cross-owner IDs return 404. A reproduced eight-case frontend guard failure is fixed: contradictory source/model/feature/policy or malformed history fails validation. Backend digest/identity contracts remain strict; deployed browser secret scan is recorded separately.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E5-005",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10",
+        "F11"
+      ],
+      "layer": "History/frontend",
+      "fixture": "M,R",
+      "action": "Read terminal retryable/final/invalidated requests, disconnected sources and later-cancelled meals.",
+      "expected": "History explains status and retained frozen facts; only eligible current requests can retry; no read silently performs computation or reconnects OAuth.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "READY/RUNNING/retryable/final/invalidated history renders through GET only, with ownership-safe errors and late-account response rejection. Managed cancelled/disconnected snapshots stay readable and no history read computes or reconnects.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E5-006",
+      "phase": "E5",
+      "applicability": "CORE",
+      "requirements": [
+        "F07",
+        "F15",
+        "F17"
+      ],
+      "layer": "Product/contract",
+      "fixture": "M,O",
+      "action": "View shared C1 curves for different dinner groups and attempt portion-effect/actual-outcome comparisons.",
+      "expected": "One curve is explicitly shared because meal inputs are unused; unsupported meal-effect/accuracy features stay unavailable; provider future data is not called a matched dinner outcome.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Saved result explicitly shares one curve and states meal_inputs_used=false; no meal-effect/actual-outcome comparison or accuracy UI is exposed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E6-001",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F02",
+        "F07",
+        "F11",
+        "F15"
+      ],
+      "layer": "Managed Auth/DB integration",
+      "fixture": "A,S,M,O",
+      "action": "Run authored save dinner -> select -> preview -> confirm -> execute -> reload/history/export with two scoped owners and a stub model.",
+      "expected": "Owned end-to-end path and all state transitions match contracts; untouched owner and original records survive; fake-model plumbing is not model accuracy evidence.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Full real managed Auth/RLS/meal API dinner -> preview -> confirm -> execute -> reload/history/export and hard deletion pass with two authored disposable owners and a deterministic adapter. Separate real pinned Chronos managed-context checks also pass.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E6-002",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F08",
+        "F18"
+      ],
+      "layer": "Regression/parity",
+      "fixture": "G,M,O",
+      "action": "Run legacy meal save, virtual original/combined/independent forecasts, scenarios and applicable native/Chronos parity checks.",
+      "expected": "Old source guards, model identity, quantiles/history routes and meal semantics retain their accepted behavior; no new source is auto-routed into simulator RPCs.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Real original versus saved-selection virtual Chronos and LightGBM outputs are exactly equal in history, 24 points, intervals and identity; one tagged fixture is deleted. Existing full backend/frontend and combined/independent browser regression evidence is retained.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E6-003",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F12",
+        "F13"
+      ],
+      "layer": "Security/static/logging",
+      "fixture": "A,C",
+      "action": "Scan tracked/browser artifacts and deployed proxy/API errors; probe oversized/invalid payloads, CORS/origins and private caching.",
+      "expected": "No client secret/token/key/password/CGM body exposure; no unsafe cross-origin write or public-cache result; errors are stable and sanitized.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Typed origin/tampering/count/byte/cache probes, strict frontend provenance, public/deployed browser credential audit and sanitized runtime-log review pass. Deployed off-gate probes use no meal reads/app writes/provider/model calls.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E6-004",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F10",
+        "F12"
+      ],
+      "layer": "Load/profile",
+      "fixture": "B,R,O",
+      "action": "Measure cold and warm latency, true process RSS and bounded concurrent claims at configured caps; include one rejected job.",
+      "expected": "Record real measurements and frozen budget comparison; one-worker resource admission holds, reserve accounting includes pending input/results and traced allocation is not called RSS.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Existing cold/warm process RSS profile is retained; live 24-claim and 24-create admission races measure bounded behavior with rejected jobs. Managed byte/count and shared pending reserve checks pass; no traced-allocation/accuracy claim.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E6-005",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10",
+        "F12",
+        "F14"
+      ],
+      "layer": "Failure/recovery",
+      "fixture": "R,S",
+      "action": "Fail database commit/status writes, model load and network response; restart while requests are active.",
+      "expected": "Atomicity prevents partial result/ownership corruption; receipts reconcile retries, leases/capacity recover and no paid/provider/model fallback is hidden.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Managed commit failure yields retryable state and recovers; lost committed response retains SUCCEEDED and avoids duplicate computation; simultaneous finish/status failure leaves RUNNING without partial result. Actual worker restart/lease recovery is separately exercised.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E6-006",
+      "phase": "E6",
+      "applicability": "CORE",
+      "requirements": [
+        "F02",
+        "F04",
+        "F08",
+        "F09"
+      ],
+      "layer": "API tampering",
+      "fixture": "M,G,C",
+      "action": "Submit altered client food totals, history arrays, alignment parameters, model paths and digest with otherwise valid IDs.",
+      "expected": "Server resolves authoritative saved facts/config/history and rejects unsupported fields or stale digest; client cannot smuggle future data or choose arbitrary executable artifacts.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Client owner/history/totals/origin/alignment parameters/model path rejected by strict DTOs; stale review and changed model identity rejected.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E7-001",
+      "phase": "E7",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F12",
+        "F13",
+        "F15"
+      ],
+      "layer": "Operations/preflight",
+      "fixture": "A,B,P",
+      "action": "Review exact managed-dev target, default-off build, key recovery, backup restrictions, physical/logical/WAL headroom and deployment worker count.",
+      "expected": "Only bounded prepared scope can proceed; required missing evidence remains open; no new login credential file, paid upgrade or unrelated process change is made.",
+      "status": "PARTIAL",
+      "required_variants_complete": false,
+      "observed": "Exact dev target, single live API worker, false app/durable controls, measured physical/logical/WAL headroom and same-computer vault recovery pass. User selected the existing local vault; off-device/full restore and human review remain pending. Normal pilot activation has not run.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md"
+      ]
+    },
+    {
+      "id": "DF-E7-002",
+      "phase": "E7",
+      "applicability": "CORE",
+      "requirements": [
+        "F01",
+        "F07",
+        "F13",
+        "F15",
+        "F18"
+      ],
+      "layer": "Scoped rollout/authored fixture",
+      "fixture": "A,G,O,P",
+      "action": "After core gates, verify scoped execution activation with independent authored source/model fixtures; record any optional real-provider workflow separately as OBS.",
+      "expected": "Only the scoped owner gets the truthful trend option; base connector/native flags remain independent; formal checks use authored fixtures and real OBS outcomes never pass this case or claim personal meal accuracy.",
+      "status": "PARTIAL",
+      "required_variants_complete": false,
+      "observed": "User explicitly approved the single existing local test account despite pending human/off-device recovery. Normal Docker environment and durable control enabled; signed owner has Chronos available with 24/24 history, both native options blocked. Separate transient tagged outside-owner Auth fixture receives 403 for capabilities/execute and is deleted without allowlist expansion. Earlier independently authored positive-control/model journeys pass, but no complete authored rollout repeat through the normal enabled runtime is claimed. Existing provider-backed readiness is OBS only; formal variants remain incomplete. Activation made zero provider/model calls or meal reads; aggregate preservation passes.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot"
+      ]
+    },
+    {
+      "id": "DF-E7-003",
+      "phase": "E7",
+      "applicability": "CORE",
+      "requirements": [
+        "F09",
+        "F10",
+        "F11",
+        "F13"
+      ],
+      "layer": "Rollback/recovery",
+      "fixture": "R,S",
+      "action": "Disable durable execution control and rotate epoch before worker recreation; exercise off-then-on during inference, unavailable storage and old late results.",
+      "expected": "Old attempts never revive across off/on even if connection generation is unchanged; stopped-worker reconciliation is explicit on storage failure; source credentials/data/meals/history remain preserved, with no schema drop or false cancellation claim.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Off-on epochs reject old results. Injected operator storage failure cannot report successful disable; an isolated test worker is actually stopped, followed by real durable disable/epoch reconciliation. No shared DB outage or live-worker stop is claimed.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-E7-004",
+      "phase": "E7",
+      "applicability": "CORE",
+      "requirements": [
+        "F11",
+        "F12",
+        "F15",
+        "F18"
+      ],
+      "layer": "Cleanup/evidence",
+      "fixture": "A,S,P",
+      "action": "Clean only run-tagged fixtures, revoke verifier sessions and compare original aggregate counts/checksums plus result/operational ledgers.",
+      "expected": "Cleanup is exact/retry-safe, current pilot account is preserved and original rows are unchanged; remaining human/off-device/conditional gates are reported without fabricated PASS.",
+      "status": "PASS",
+      "required_variants_complete": true,
+      "observed": "Exact run-tagged accounts/rows and verifier sessions are cleaned; cleanup safely repeats. Original aggregate hashes/counts match this continuation baseline; prior Plan23/24 ledgers are unchanged. Human/off-device/conditional gaps remain explicit.",
+      "evidence": [
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md",
+        "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#validation-continuation-after-user-authorization"
+      ]
+    },
+    {
+      "id": "DF-LC-001",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F15",
+        "F16"
+      ],
+      "layer": "Artifact/governance",
+      "fixture": "N,P",
+      "action": "Inventory eligible existing C1 metadata; compare feature/profile/history and prior dataset/test-cohort use.",
+      "expected": "Only a compatible permitted artifact can proceed; absence is reported; events weights are not relabelled C1 and consumed cohorts are not reopened for tuning.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-LC-002",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F04",
+        "F08",
+        "F16"
+      ],
+      "layer": "Feature/unit",
+      "fixture": "N,G",
+      "action": "Extract C1 features at the artifact history length with correct/missing masks and compare ordered feature names/dimensions.",
+      "expected": "Features match trained C1 semantics exactly, no insulin/meal features are manufactured and unsupported history/profile/mask units reject.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-LC-003",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F08",
+        "F12",
+        "F16"
+      ],
+      "layer": "Native loader/security",
+      "fixture": "N",
+      "action": "Exercise trusted C1 manifest then tamper with file/hash/path/profile/history/feature order/calibration/package identity.",
+      "expected": "Only verified native allowlisted bytes load; no pickle or fitting in serving; every mismatch fails closed without defaulting to another model.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-LC-004",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F08",
+        "F15",
+        "F16"
+      ],
+      "layer": "Native parity/calibration",
+      "fixture": "N,G",
+      "action": "Package a matching authored or eligible frozen C1 artifact; compare source/native outputs and calibration identities.",
+      "expected": "Native parity meets frozen tolerance; the new profile has matching interval metadata and no old events-domain coverage claim or calibration is inherited.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-LC-005",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "layer": "Independent model evaluation",
+      "fixture": "P",
+      "action": "Evaluate the frozen C1 candidate against persistence and declared reference on permitted untouched subject/time-separated outcomes.",
+      "expected": "Predeclared accuracy/uncertainty/failure/transfer criteria and provenance are reported; insufficient evidence remains inconclusive; sandbox data is excluded.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-LC-006",
+      "phase": "LC",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F06",
+        "F08",
+        "F13",
+        "F16",
+        "F18"
+      ],
+      "layer": "Integration/UI/regression",
+      "fixture": "N,C,U",
+      "action": "Enable only the verified C1 native option, change context/identity and compare legacy events-native behavior.",
+      "expected": "Selector shows the distinct artifact/history/purpose; ineligible source rejects with reason, no fallback occurs and the old native/simulator bundle remains unchanged.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-001",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F08",
+        "F15",
+        "F17"
+      ],
+      "layer": "Research/input contract",
+      "fixture": "M,P",
+      "action": "Freeze a candidate that actually uses declared dinner nutrients and inspect captured input channels before any outcome analysis.",
+      "expected": "Every meal feature and unit is traceable to authoritative portions; required unknown nutrients block; untrained feature semantics cannot be presented as meal response.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-002",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F07",
+        "F15",
+        "F17"
+      ],
+      "layer": "Authored sensitivity",
+      "fixture": "M,G,P",
+      "action": "Run predeclared flat/rising/falling contexts, multiple nutrient profiles, portion contrasts and repeated identical controls.",
+      "expected": "Input differences and output repeatability are verified; invariant/unstable candidates fail meal-response gate; nonzero response alone is not accuracy; C1 invariance remains expected.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-003",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F03",
+        "F04",
+        "F09",
+        "F17"
+      ],
+      "layer": "Temporal/subject leakage",
+      "fixture": "T,P",
+      "action": "Construct matching meal windows, then inject later CGM/events/imports, mixed subjects and post-outcome feature choices.",
+      "expected": "Past-only availability/subject/time boundaries reject leakage; matching meal/portion/time uncertainty is recorded and captured later data is not called prospectively known.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-004",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F15",
+        "F17"
+      ],
+      "layer": "Outcome evaluation",
+      "fixture": "P",
+      "action": "Freeze untouched permitted evaluation data, minimum sample sizes, model/metric protocol and improvement rules before accessing outcomes.",
+      "expected": "Participant/time isolation and matching observations are demonstrated; trajectory/+30/+60/+120 metrics compare declared baselines; no consumed test retuning or sandbox validation occurs.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-005",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F15",
+        "F17"
+      ],
+      "layer": "Uncertainty/statistics",
+      "fixture": "P",
+      "action": "Evaluate interval coverage/width, failure accounting, portions/compositions and participant-level uncertainty including sparse strata.",
+      "expected": "Every requested/unusable/failed run is counted; selection bias and insufficient power are explicit; no reliable/clinical/causal claim follows from a point estimate or sensitivity alone.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    },
+    {
+      "id": "DF-M0-006",
+      "phase": "M0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "F06",
+        "F07",
+        "F17",
+        "F18"
+      ],
+      "layer": "Capability/UI gate",
+      "fixture": "C,U,P",
+      "action": "Present candidates with failed sensitivity, inconclusive accuracy, limited features and separately accepted evidence.",
+      "expected": "Only evidence-matched capability names/actions appear; no unsupported dinner-effect/portion advice, clinical guarantee or dosing behavior; personal-source P0 remains unstarted.",
+      "status": "NOT_RUN",
+      "required_variants_complete": false,
+      "observed": "Not executed. No eligible CGM-only native bundle or permitted independent model/outcome protocol has been admitted.",
+      "evidence": []
+    }
+  ],
+  "updated_on": "2026-12-01"
+}

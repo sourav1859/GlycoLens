@@ -1,0 +1,3164 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-11-30",
+  "timezone": "America/New_York",
+  "status": "BASE_ENGINEERING_IMPLEMENTED_ACCEPTANCE_PARTIAL_SINGLE_OWNER_CONNECTED_FIRST_IMPORT_OBSERVED",
+  "plan": "../planning/GlycoLens_24_Dexcom_Sandbox_Integration.md",
+  "test_catalog": "dexcom-sandbox-test-cases.md",
+  "summary": {
+    "total": 100,
+    "initial_delivery": 90,
+    "conditional": 10,
+    "PASS": 28,
+    "PARTIAL": 61,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "WAIVED": 0,
+    "NOT_RUN": 11
+  },
+  "provider_observation_summary": {
+    "total": 8,
+    "OBSERVED": 1,
+    "PARTIAL": 4,
+    "NOT_OBSERVED": 3,
+    "counts_toward_formal_acceptance": false
+  },
+  "formal_fixture_policy": "Independently authored synthetic only; no captured Dexcom sandbox dataset for formal validation or algorithm training.",
+  "prior_baseline": {
+    "plan": "Plan 23",
+    "counts_toward_this_plan": false,
+    "qualification": "Existing engineering results do not establish Dexcom connector acceptance or model accuracy."
+  },
+  "phase_gates": [
+    {
+      "phase": "D0",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D1",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D2",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D3",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D4",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D5",
+      "status": "PARTIAL",
+      "engineering": "IMPLEMENTED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D6",
+      "status": "PARTIAL",
+      "engineering": "SELECTED_VALIDATION_AND_DEFAULT_OFF_LOCAL_ROLLOUT",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D7",
+      "status": "PARTIAL",
+      "engineering": "SELECTED_VALIDATION_AND_DEFAULT_OFF_LOCAL_ROLLOUT",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "D8",
+      "status": "PARTIAL",
+      "engineering": "APPROVED_SINGLE_OWNER_CONNECTED_FIRST_24H_IMPORT_OBSERVED",
+      "applicability": "INITIAL_DELIVERY",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "qualification": "Engineering delivery is distinct from complete phase acceptance; all described formal variants and operational/human exits are required."
+    },
+    {
+      "phase": "C0",
+      "status": "NOT_RUN",
+      "engineering": "NOT_STARTED",
+      "applicability": "CONDITIONAL",
+      "evidence": []
+    },
+    {
+      "phase": "L0",
+      "status": "NOT_RUN",
+      "engineering": "NOT_STARTED",
+      "applicability": "CONDITIONAL",
+      "evidence": []
+    },
+    {
+      "phase": "P0",
+      "status": "NOT_RUN",
+      "engineering": "NOT_STARTED",
+      "applicability": "CONDITIONAL",
+      "evidence": []
+    }
+  ],
+  "cases": [
+    {
+      "id": "DX-D0-001",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R10"
+      ],
+      "layer": "Design/contract",
+      "fixture": "Source matrix",
+      "action": "Review virtual simulation, replay, Dexcom sandbox, production and unclassified source combinations.",
+      "expected": "Provider/environment/data-kind stay orthogonal; no sandbox-as-personal or fake simulator identity.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "Source matrix reviewed: fixed provider/environment/data_kind, no production override, no simulator identity coercion; legacy guards retained.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D0-002",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R12"
+      ],
+      "layer": "Governance",
+      "fixture": "Official policy and fixture manifest",
+      "action": "Review fixture origins and sandbox-use boundary.",
+      "expected": "Every formal fixture is independently authored; provider exploration is excluded from training, validation and formal PASS evidence.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "Fixture provenance reviewed: authored UUIDs, token sentinels and glucose/food oracles; no captured provider dataset used.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D0-003",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "layer": "Threat model",
+      "fixture": "F-AUTH",
+      "action": "Trace callback, owner handoff, refresh and delete trust boundaries.",
+      "expected": "Owner/session validation, private key custody, token redaction and ambiguous-rotation recovery are specified before enablement.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "Owner/session/callback/refresh/delete threat boundaries reviewed; current key custody includes the user-approved separate local backup with user/SYSTEM-only ACL and successful restore. Off-device acceptance remains separate.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130-FINAL",
+        "method": "authored key oracle / real managed Auth and SQL with authored provider contention workload; local approved backup recovery",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D0-004",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05"
+      ],
+      "layer": "Unit/oracle",
+      "fixture": "F-RANGE, F-TIME",
+      "action": "Freeze expected UTC conversions and adjacent-window identities.",
+      "expected": "12:00/12:05 included and 12:10 excluded; DST repetitions map to 05:30Z/06:30Z without collision.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PARTIAL",
+      "observed": "Remaining design exit includes operational key custody/restore and provider physical headroom, not established by local code review.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D0-005",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R06"
+      ],
+      "layer": "Unit/oracle",
+      "fixture": "F-QUALITY",
+      "action": "Freeze valid, null, 39/401, unit and invalid-number expectations.",
+      "expected": "40/400 exact; 39/401 censored; null/unknown never zero; unsupported units block canonical/model admission.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "Authored quality oracles pass for 40/400 exact, 39/401 censored, null, invalid numbers and unsupported units.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D0-006",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R08",
+        "R10"
+      ],
+      "layer": "Contract",
+      "fixture": "F-CGM",
+      "action": "Review source-aware model eligibility and existing legacy contracts.",
+      "expected": "24/288 counts and insulin semantics are explicit; existing source guards remain; new execution default is denied.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "24/288 regular-history counts and permanently non-executable new-source contracts verified; current legacy insulin/source guards retained.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D0-007",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R13"
+      ],
+      "layer": "Capacity design",
+      "fixture": "F-CAP",
+      "action": "Review logical reserve, physical headroom, byte/version/call/time/row caps.",
+      "expected": "Projected retained costs and outstanding reservations fit or pilot stays disabled; limits have boundary oracles.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PARTIAL",
+      "observed": "Remaining design exit includes operational key custody/restore and provider physical headroom, not established by local code review.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D0-008",
+      "phase": "D0",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09",
+        "R14",
+        "R15"
+      ],
+      "layer": "Traceability",
+      "fixture": "Requirements R01–R15",
+      "action": "Map each requirement, phase gate, test layer, error state and owner to evidence.",
+      "expected": "No unmapped requirement; human reviews and live prerequisites cannot be replaced by automated results.",
+      "proposed_test_location": "tests/quality/test_dexcom_plan_contract.py",
+      "status": "PASS",
+      "observed": "100-case/15-requirement traceability and evidence types reconciled; incomplete and human variants explicitly remain open.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D1-001",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R10"
+      ],
+      "layer": "SQL/migration",
+      "fixture": "Fresh synthetic schema + prior schema",
+      "action": "Apply forward migration in a reviewed scoped test environment; inspect old constraints.",
+      "expected": "New relations/indexes/functions exist and rerun policy is defined; old simulator mode/source validation remains unchanged.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D1-002",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R11"
+      ],
+      "layer": "SQL/RLS",
+      "fixture": "F-AUTH owners A/B",
+      "action": "Read/write A records as A, B, anonymous and browser roles; inspect views/function grants and self-edited test-account metadata.",
+      "expected": "Only approved owner reads succeed; foreign/anonymous and direct trusted-record writes denied; views cannot bypass RLS, privileged EXECUTE is restricted and self-edited metadata grants no test access.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D1-003",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R04"
+      ],
+      "layer": "SQL/integration",
+      "fixture": "F-AUTH mixed owner references",
+      "action": "Insert a connection/run/record/snapshot referencing another owner or environment.",
+      "expected": "Composite owner/environment references reject the entire mutation; no orphan or mixed-owner row.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D1-004",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R11"
+      ],
+      "layer": "SQL/security",
+      "fixture": "Synthetic encrypted credential pair",
+      "action": "Try exposed REST, user RPC, ordinary export and browser-role access to private credentials.",
+      "expected": "No secret bytes/ciphertext or credential fields are returned; only narrowly authorized server paths can access them.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PASS",
+      "observed": "Private table/browser RPC grants denied by SQL; real owned export includes no fake token/ciphertext canaries. Credential paths remain unexposed.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D1-005",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04"
+      ],
+      "layer": "SQL",
+      "fixture": "F-BACKFILL",
+      "action": "Insert identical IDs in the same and different connections/subjects/types; add changed versions.",
+      "expected": "Same content is idempotent; changed content is versioned; distinct connection/type identities never overwrite each other.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D1-006",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10"
+      ],
+      "layer": "SQL/integration",
+      "fixture": "Frozen context digest",
+      "action": "Correct raw records after saving a context snapshot.",
+      "expected": "Saved snapshot bytes/digest and existing forecasts remain unchanged; newer projection is separately addressable.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D1-007",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R11"
+      ],
+      "layer": "SQL/privacy",
+      "fixture": "Two tagged owners with integration children",
+      "action": "Hard-delete A using existing account-delete orchestration.",
+      "expected": "A credentials/transactions/runs/records/snapshots are removed; B and unrelated existing data remain intact.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PASS",
+      "observed": "Real tagged fixture owner hard deletion removes owned integration/meal tree; aggregate private credentials/pending zero and other owner remains authenticated.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D1-008",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R11"
+      ],
+      "layer": "API/privacy",
+      "fixture": "Owned metadata/records + credential canaries",
+      "action": "Export A data and inspect fields.",
+      "expected": "Owned source/copy provenance included by explicit policy; no tokens, encryption material, B rows or raw secret-bearing transport payloads.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PASS",
+      "observed": "Real owned export retains research source/records/snapshot and excludes private token material; authenticated RLS/owner checks verified.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D1-009",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "layer": "Migration/preservation",
+      "fixture": "Approved counts and one-way checksums",
+      "action": "Capture pre/post aggregates for existing meals and forecasts; exercise additive disablement.",
+      "expected": "Original counts/checksums match; no record contents emitted; rollback does not drop retained user data.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PASS",
+      "observed": "Original five meals/four forecasts have identical aggregate checksums before/after migration and exact fixture deletion; no contents emitted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D1-010",
+      "phase": "D1",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R13"
+      ],
+      "layer": "Capacity/integration",
+      "fixture": "F-CAP",
+      "action": "Project tables/indexes/version/snapshot growth plus reserve and pending commitments before apply.",
+      "expected": "Admission refuses insufficient headroom; dated logical measurement is not asserted to prove physical/WAL capacity.",
+      "proposed_test_location": "tests/sql/dexcom_sandbox.sql",
+      "status": "PARTIAL",
+      "observed": "Reviewed SQL/RLS and selected real ownership/privacy oracles pass; remaining fresh-upgrade, complete reference matrix, correction/retention/capacity variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-001",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R02"
+      ],
+      "layer": "API",
+      "fixture": "F-AUTH",
+      "action": "Begin connect as authenticated tagged A; repeat as anonymous/untagged/flag-off owner.",
+      "expected": "Only tagged enabled A receives a sandbox authorization URL; denied requests create no provider connection.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PASS",
+      "observed": "Enabled tagged owner connects with real Auth fixture; anonymous, untagged and flag-off configurations denied in authored API/security oracles.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D2-002",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02"
+      ],
+      "layer": "API/security",
+      "fixture": "F-AUTH state variants",
+      "action": "Complete with matching, absent, altered, expired and already-consumed state.",
+      "expected": "Only first valid transaction can proceed; all invalid/replay variants make no token exchange or attachment.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-003",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R11"
+      ],
+      "layer": "API/security",
+      "fixture": "F-AUTH A→logout/B/account-delete",
+      "action": "Switch session/account, log out or delete A between connect, callback and /complete; use still-signed revoked-session JWT, expired session and pending-pair TTL.",
+      "expected": "Pending credentials unusable for sync/refresh; only the same server-verified active initiating owner/session can activate; revoked session, wrong owner, expired/absent cookie or pending TTL yields no attachment/resurrection and erases pending secrets.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-004",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R02"
+      ],
+      "layer": "Contract/security",
+      "fixture": "Fixed callback + hostile return URI",
+      "action": "Supply changed redirect, host-header injection, production host and external return path.",
+      "expected": "Exact configured callback/sandbox allowlist enforced; no SSRF, open redirect or production request.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PASS",
+      "observed": "Fixed configured callback/return destination and sandbox-only provider paths reviewed; production base, hostile callback and wrong Origin rejection oracles pass.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D2-005",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "layer": "API/HTTP contract",
+      "fixture": "F-AUTH fake code and clock",
+      "action": "Exchange fresh code once; simulate code age >60 seconds, denial, duplicate and malformed token response.",
+      "expected": "Valid request uses form grant/offline flow; all other variants fail safely without tokens in URL/logs or partial credentials.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-006",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03"
+      ],
+      "layer": "Unit/security",
+      "fixture": "Synthetic token canaries and two owner AAD values",
+      "action": "Encrypt/decrypt and attempt tampered ciphertext, wrong owner/environment/AAD and missing key.",
+      "expected": "Only exact authenticated binding decrypts; failures disable connection safely with no plaintext in persistence or errors.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PASS",
+      "observed": "AES-GCM exact-owner/connection AAD succeeds; tamper/wrong owner/wrong connection/missing configured key fail closed. Environment/key ID are authenticated fixed AAD.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D2-007",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03"
+      ],
+      "layer": "Unit/contract",
+      "fixture": "Fake expires_in values and clock",
+      "action": "Read before expiry, at refresh threshold and after expiry; vary expires_in.",
+      "expected": "Returned metadata drives deadlines; sample 7200 is not hardcoded; no expired token is reused blindly.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-008",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R13"
+      ],
+      "layer": "Concurrency/integration",
+      "fixture": "F-FAIL rotating token",
+      "action": "Launch concurrent workers needing refresh for one connection.",
+      "expected": "Exactly one provider refresh consumes the generation; other workers reuse the committed new pair or wait boundedly.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-009",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03"
+      ],
+      "layer": "Concurrency/integration",
+      "fixture": "Old/new refresh responses",
+      "action": "Deliver an older response after a newer committed generation or reconnect.",
+      "expected": "Compare-and-swap rejects stale overwrite; credentials remain attached to current generation/subject only.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-010",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R15"
+      ],
+      "layer": "Failure/integration",
+      "fixture": "F-FAIL consumed refresh then timeout/DB failure",
+      "action": "Lose provider response after consumption or fail atomic replacement commit.",
+      "expected": "Connection requires recoverable reauthorization; old single-use refresh is never blindly retried and no half-pair is used.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-011",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03"
+      ],
+      "layer": "HTTP contract",
+      "fixture": "F-FAIL data401 then refresh400 or second401",
+      "action": "Exercise one successful refresh/retry and invalid-refresh/repeated-401 branches.",
+      "expected": "At most one data retry after refresh; invalid refresh prompts reauthorize; no infinite loop or app logout.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-012",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R11"
+      ],
+      "layer": "Concurrency/integration",
+      "fixture": "F-FAIL callback/refresh/sync vs disconnect/delete",
+      "action": "Invalidate generation during each outstanding operation.",
+      "expected": "Local disconnect/delete wins; late token or data writes cannot resurrect credentials or the connection.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-013",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R11"
+      ],
+      "layer": "Security/trace",
+      "fixture": "Unique synthetic token/code/state canaries",
+      "action": "Inspect API responses, UI storage, application/proxy logs, error traces and export.",
+      "expected": "Canaries absent from public surfaces; only private encrypted token storage contains authorized material.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PARTIAL",
+      "observed": "Selected state, handoff, encryption, expiry/refresh and failure paths pass; full revoked-session/TTL/crash/concurrent rotation/key-recovery matrix remains unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D2-014",
+      "phase": "D2",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R15"
+      ],
+      "layer": "Recovery/security",
+      "fixture": "Old/new key IDs and unavailable key",
+      "action": "Rotate test encryption keys; read prior token, re-encrypt and recover from missing old key.",
+      "expected": "Documented server-only key recovery/rotation works or connection becomes reauth-required; meal logging remains usable.",
+      "proposed_test_location": "tests/api/test_dexcom_oauth.py",
+      "status": "PASS",
+      "observed": "New authored old/new-key oracle passes: old boxes remain readable with retained old key, replacement encrypts with current key, missing old key fails 503, restoring old key recovers reads. User-approved real local key backup also recovers an authored token oracle.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130-FINAL",
+        "method": "authored key oracle / real managed Auth and SQL with authored provider contention workload; local approved backup recovery",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D3-001",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "layer": "HTTP contract",
+      "fixture": "F-RANGE changing dataRange",
+      "action": "Discover range initially and after lastSyncTime with a bounded overlap.",
+      "expected": "Query changes use committed synchronization watermark; max observation time is never substituted as cursor.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-002",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R13"
+      ],
+      "layer": "Unit/property",
+      "fixture": "F-RANGE",
+      "action": "Generate adjacent chunks, empty ranges, reversed bounds and >30-day requests.",
+      "expected": "Inclusive start/exclusive end; every expected ID once; invalid windows rejected before provider call; app caps stricter than provider.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-003",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05"
+      ],
+      "layer": "Unit/property",
+      "fixture": "F-TIME",
+      "action": "Parse mobile offsets, offset-free receiver/dataRange systemTime and invalid dates under different host zones.",
+      "expected": "Identical canonical UTC across hosts; repeated local DST time stays distinct; displayTime never drives ordering.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-004",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R08"
+      ],
+      "layer": "Unit",
+      "fixture": "F-CGM seconds + missing/jitter/future point",
+      "action": "Normalize without rounding and assess candidate interval grid.",
+      "expected": "12:10:55 origin preserved; off-grid/gap/future samples are not repaired or borrowed; reason is explicit.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-005",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R06"
+      ],
+      "layer": "Unit",
+      "fixture": "F-QUALITY unit variants",
+      "action": "Ingest mg/dL, unknown, contradictory and mmol/L unit variants; change user display units.",
+      "expected": "mg/dL stored unchanged; unknown/contradictory/mmol/L payload units quarantined under initial policy; display preference never changes canonical values or converts twice.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-006",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R06"
+      ],
+      "layer": "Unit/contract",
+      "fixture": "F-QUALITY null/39/40/400/401",
+      "action": "Normalize and expose chart-quality DTO.",
+      "expected": "Null retained as missing; <40/>400 status preserved; exact endpoints distinguishable; null/censored cannot enter initial inference.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PASS",
+      "observed": "Authored parser/chart oracles retain nullable/censored quality, <40/>400 display and no interpolation across known gaps.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D3-007",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R06",
+        "R13"
+      ],
+      "layer": "Unit/HTTP contract",
+      "fixture": "Malformed JSON/schema/nonfinite/oversized body",
+      "action": "Feed missing IDs, wrong recordVersion/type, negative/invalid values, unexpected schema and body overflow.",
+      "expected": "Validation refuses/quarantines with safe counts; no silent zero, unbounded allocation or successful cursor advance.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-008",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04"
+      ],
+      "layer": "SQL/integration",
+      "fixture": "F-BACKFILL repeated identical response",
+      "action": "Sync the same successful range twice, including network retry.",
+      "expected": "Second run creates no duplicate record versions and no double-counted chart points; stable canonical digests.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PASS",
+      "observed": "SQL same-content repeat creates no new version; real fixture receipt replay makes no further provider calls; GET retry transport remains bounded.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D3-009",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R10"
+      ],
+      "layer": "SQL/integration",
+      "fixture": "F-BACKFILL corrected/deleted records",
+      "action": "Apply created→updated→deleted transitions and repeat tombstone.",
+      "expected": "Current projection respects latest state; version history retained; old frozen context/forecast unchanged.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-010",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R06"
+      ],
+      "layer": "Unit/integration",
+      "fixture": "Two record IDs at same timestamp",
+      "action": "Return agreeing and conflicting same-time values across devices.",
+      "expected": "Raw identities preserved; conflict quality blocks automatic model selection; no averaging or timestamp-only overwrite.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PASS",
+      "observed": "Distinct same-time identities remain auditable by schema; authored same-time duplicate model-history oracle blocks automatic selection without averaging.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D3-011",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R05",
+        "R08"
+      ],
+      "layer": "Integration",
+      "fixture": "F-BACKFILL late old observation",
+      "action": "Receive old recorded_at after prior watermark; compare old/new snapshots and capture cutoffs.",
+      "expected": "Late data discovered without re-dating; old snapshot stable; new retrospective capture never claims prior prospective availability.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-012",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R07"
+      ],
+      "layer": "Unit/contract",
+      "fixture": "F-EVENT",
+      "action": "Normalize fastActing, longActing, carbs, unknown and deleted user entries; empty device events.",
+      "expected": "Raw semantics/state retained; no longActing→basal-rate or fastActing→R coercion; empty coverage is unknown.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-013",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R15"
+      ],
+      "layer": "Failure/integration",
+      "fixture": "F-FAIL chunk/event fetch/commit crashes",
+      "action": "Fail each required chunk and DB stage; retry after crash before and after commit.",
+      "expected": "Checkpoint advances only with complete transaction; incomplete staging not visible; replay idempotent after uncertain receipt.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-014",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R04",
+        "R13"
+      ],
+      "layer": "Concurrency/integration",
+      "fixture": "Same connection and subject mismatch",
+      "action": "Launch two syncs; change provider userId mid-run; expire/disconnect generation before commit.",
+      "expected": "One active job; mismatched subject or invalid generation rejects whole commit; no cross-subject rows/checkpoint.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-015",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R13"
+      ],
+      "layer": "HTTP/failure",
+      "fixture": "F-FAIL 429/5xx/timeouts",
+      "action": "Exercise retry-after within/beyond budget, transient GET failures and exhausted retry budget.",
+      "expected": "Jitter/backoff bounded; no more than 10 calls/job or two GET retries/request; >budget delay defers safely; no refresh blind retry.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D3-016",
+      "phase": "D3",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R13"
+      ],
+      "layer": "Boundary/performance",
+      "fixture": "F-CAP",
+      "action": "Run at/beyond 1000 EGV, 600 events, 5 MiB, 120 seconds, cooldown and retained-version budget.",
+      "expected": "All caps enforced; no silent truncation, cursor loss, old-data eviction or unbounded job; overflow receipt permits explicit bounded follow-up.",
+      "proposed_test_location": "tests/integration/test_dexcom_sync.py",
+      "status": "PARTIAL",
+      "observed": "Selected normalization, schema, atomic chunk, subject/backfill and budget failures pass; full event transitions, timing/host-zone, crash/replay and boundary matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../tests/sql/dexcom_sandbox.sql"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-001",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R14"
+      ],
+      "layer": "Browser/API",
+      "fixture": "F-AUTH allowed and denied owners",
+      "action": "Open settings and research panel with flag/test-account combinations.",
+      "expected": "Only eligible test owners see connection actions; server denies direct bypass; ordinary meal log remains available.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-002",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R06",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "F-CGM + F-QUALITY",
+      "action": "Render labelled timeline with source clock, lag, exact/censored/null and gaps.",
+      "expected": "Dexcom sandbox synthetic label persistent; correct timestamps/units; no line bridging a known gap or exact 39/401 display.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-003",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R11"
+      ],
+      "layer": "API/security",
+      "fixture": "F-AUTH A/B guessed connection IDs",
+      "action": "Read bounded status/timeline using valid, foreign, absent and malformed IDs.",
+      "expected": "Only owned source returned; foreign lookup leaks no existence/data; excessive windows rejected.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-004",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "F-FAIL consent denial/reauth/outage",
+      "action": "Navigate cancellation, denied consent, invalid refresh and provider unavailability states.",
+      "expected": "Specific accessible recover/reconnect action; no credential detail or misleading connected/ready state.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-005",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "Slow/empty/failed/partial sync receipts",
+      "action": "Click sync repeatedly and refresh UI during/after each state.",
+      "expected": "One active operation shown; existing committed chart remains; partial data never reported as complete sync.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-006",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R11"
+      ],
+      "layer": "Browser/integration",
+      "fixture": "A/B cached timelines",
+      "action": "Log out/switch owners and switch virtual/Dexcom sources during in-flight fetch.",
+      "expected": "Owner query caches cleared; stale response discarded; no prior-owner/source frame displayed.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-007",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "Personal totals + simulator + sandbox rows",
+      "action": "Navigate Home, Nutrition, similar meals, Forecast history and sandbox view.",
+      "expected": "Sandbox data never changes personal totals/outcomes; old simulation history/source remains separately discoverable.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-008",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "One-hour/three-hour lag and old dates",
+      "action": "Compare wall now, latest reading, source origin and proposed two-hour horizon.",
+      "expected": "UI shows actual lag and historic horizon; does not say next two hours from now or rewrite old source dates.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-009",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "F-MEALS and linked source",
+      "action": "Open review through row, slot/day and save-then-review actions.",
+      "expected": "Same shared review and saved facts; clear source choice; no automatic hidden source substitution or execution.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D4-010",
+      "phase": "D4",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R14"
+      ],
+      "layer": "Accessibility/browser",
+      "fixture": "Desktop, narrow viewport, keyboard",
+      "action": "Connect/open/close dialogs, read errors and restore focus without pointer.",
+      "expected": "Named controls, visible focus, announced loading/errors and responsive layout; source meaning does not depend on color.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts",
+      "status": "PARTIAL",
+      "observed": "Selected desktop/mobile settings, source labels, failed receipt recovery and meal review pass; full loading/error/account-switch/pagination and accessibility variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-001",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R08"
+      ],
+      "layer": "API/unit",
+      "fixture": "F-CGM 23/24/287/288 + gaps",
+      "action": "Evaluate each source/model history requirement without invoking inference.",
+      "expected": "Exact sample thresholds exposed; insufficient/ambiguous/null/censored/off-grid history blocked; usable CGM alone not equal full model eligibility.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-002",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "layer": "API/unit",
+      "fixture": "F-EVENT empty/incomplete/non-R insulin",
+      "action": "Request current C3/native eligibility with only Dexcom entered events.",
+      "expected": "Precise insulin/coverage/adapter blocker; no missing→zero, fabricated basal rate, synthetic R or long-protocol metadata.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PASS",
+      "observed": "Entered insulin/empty event coverage never creates basal/R-insulin fields or executable readiness; both model blockers remain explicit.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D5-003",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R08"
+      ],
+      "layer": "Unit/contract",
+      "fixture": "Observed time vs import/capture/available time",
+      "action": "Evaluate historical replay and prospective cutoff with late future-available values.",
+      "expected": "Retrospective mode labelled; prospective history excludes unavailable/future records; no leakage across cutoff.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-004",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R08",
+        "R10"
+      ],
+      "layer": "API/security",
+      "fixture": "Owned sandbox source and personal meal",
+      "action": "Call capabilities, old forecast endpoint and old trusted preparation paths directly.",
+      "expected": "personal_source_available remains false; legacy simulator guards reject sandbox; no new source model execution in base delivery.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-005",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09"
+      ],
+      "layer": "API/browser",
+      "fixture": "F-MEALS",
+      "action": "Select 15.4+30.0 g, remove/re-add first, include duplicate ID and change serving revision.",
+      "expected": "45.4→30.0→45.4 g once per identity; authoritative facts only; changed revision requires renewed review, not optimistic client totals.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-006",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09",
+        "R10"
+      ],
+      "layer": "API/contract",
+      "fixture": "F-MEALS stale digest/source correction",
+      "action": "Create preview, then change saved meal/source snapshot/connection generation.",
+      "expected": "Create/execute admission rejects stale digest/generation with review action; no mixing old meal revision with new source context.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-007",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09",
+        "R14"
+      ],
+      "layer": "Browser",
+      "fixture": "F-MEALS combined/independent and original dates",
+      "action": "Switch interpretation and sandbox source; confirm hypothetical reuse explicitly.",
+      "expected": "Original meal timestamps retained; combined totals once at source origin; independent results not labelled a continuous day.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PASS",
+      "observed": "Combined/independent service oracles retain original dates and explicit origin; browser source choice, hypothetical confirmation and renewed review pass.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D5-008",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R08",
+        "R10"
+      ],
+      "layer": "API/security",
+      "fixture": "Two owners/connections and mixed groups",
+      "action": "Submit foreign source, mixed-source single group or client-fabricated snapshot/provider fields.",
+      "expected": "Server resolves owned frozen context only; foreign/mixed/coerced inputs rejected atomically.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-009",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "layer": "Regression/API",
+      "fixture": "Legacy simulation/replay fixtures",
+      "action": "Run old single-meal and saved-selection preview paths with flags on and off.",
+      "expected": "Original source/origin/nutrition/model guards and response contracts remain; no automatic Dexcom fallback.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D5-010",
+      "phase": "D5",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R08",
+        "R14"
+      ],
+      "layer": "Browser/contract",
+      "fixture": "Chronos/native eligibility matrix",
+      "action": "Open model selector and source-quality explanation in all readiness states.",
+      "expected": "Distinct linked/synced/eligible/executable states; failed Chronos meal sensitivity and native limitations remain visible.",
+      "proposed_test_location": "tests/api/test_dexcom_eligibility.py",
+      "status": "PARTIAL",
+      "observed": "Selected authoritative totals, thresholds, source blockers and stale revisions pass; full null/off-grid/selection/source-generation and legacy flag matrices remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../backend/tests/test_dexcom_context.py",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D6-001",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R04",
+        "R11"
+      ],
+      "layer": "Integration/API",
+      "fixture": "F-AUTH + authored provider transport",
+      "action": "Run disposable-owner connect→sync→timeline→disconnect journey without live provider data.",
+      "expected": "Formal fixture journey passes under verified app Auth; source/ownership receipts and scoped cleanup recorded.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PASS",
+      "observed": "Real managed Auth/cloud DB journey passes connect, callback, owner handoff, atomic sync, receipt replay, owned timeline and disconnect using authored provider transport. Final journey rerun after strict v3 envelopes, duplicate guards and typed DTOs passed, including two-owner contention and cleanup.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D6-002",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R04",
+        "R12"
+      ],
+      "layer": "Contract",
+      "fixture": "Independently authored request/response schemas",
+      "action": "Compare typed HTTP client, backend OpenAPI, generated frontend types and safe errors.",
+      "expected": "No unreviewed schema drift or token fields; fixtures document provenance; provider mock-server URLs are not runtime endpoints.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PARTIAL",
+      "observed": "Selected real-Auth integration and reviewed contract/regression evidence exists; full worker-crash/journey/schema variants remain unexecuted. Existing manual TypeScript DTO convention retained; no new generator claimed.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D6-003",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R04",
+        "R15"
+      ],
+      "layer": "Integration/failure",
+      "fixture": "F-FAIL clock and crash sequence",
+      "action": "Restart workers after leases/commit ambiguity and recover connection/job.",
+      "expected": "Durable receipt converges without duplicate data or repeated refresh consumption; recovery status understandable.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PARTIAL",
+      "observed": "Selected real-Auth integration and reviewed contract/regression evidence exists; full worker-crash/journey/schema variants remain unexecuted. Existing manual TypeScript DTO convention retained; no new generator claimed.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D6-004",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R05",
+        "R08",
+        "R12"
+      ],
+      "layer": "Leakage/contract",
+      "fixture": "F-BACKFILL + reserved research paths",
+      "action": "Inspect ingestion/adapters for future targets, consumed cohorts and sandbox dataset use.",
+      "expected": "Only declared cutoff context exposed; no held-out targets, training/calibration or formal validation on provider sandbox data.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PASS",
+      "observed": "Source/research boundary reviewed: retrospective-only capture, future source denial, no prospective execution path, training/cohort/calibration or held-out data access added.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D6-005",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R09",
+        "R14"
+      ],
+      "layer": "Browser/integration",
+      "fixture": "Authored source + F-MEALS",
+      "action": "Complete settings→sandbox chart→dynamic meal review→blocked forecast→recovery flow.",
+      "expected": "Selection persists correctly; blocker is actionable; meal save succeeds independently of provider/model failure.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PARTIAL",
+      "observed": "Selected real-Auth integration and reviewed contract/regression evidence exists; full worker-crash/journey/schema variants remain unexecuted. Existing manual TypeScript DTO convention retained; no new generator claimed.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D6-006",
+      "phase": "D6",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R12",
+        "R15"
+      ],
+      "layer": "Evidence audit",
+      "fixture": "Formal ledger + OBS log",
+      "action": "Reconcile commands, variants, sanitized outputs, current build and observation entries.",
+      "expected": "PASS has actual complete evidence; provider observations/prior Plan23 passes never satisfy a new formal case; no skipped case converted to PASS.",
+      "proposed_test_location": "tests/integration/test_dexcom_journey.py",
+      "status": "PASS",
+      "observed": "Commands, fixture provenance, partial variants, observation-only evidence and build/recovery limits reconciled against this ledger and report.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../../backend/contracts/openapi.json"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D7-001",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R02",
+        "R03",
+        "R11"
+      ],
+      "layer": "Security/API/RLS",
+      "fixture": "A/B/anonymous + secret canaries",
+      "action": "Review authorization matrix, trusted RPC grants, callback redaction, CSRF and request abuse.",
+      "expected": "No high-severity owner/token/host bypass; no token/state/code leakage in app/proxy/browser/export artifacts.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PARTIAL",
+      "observed": "Selected owner/privacy/quality/regression and logical-capacity evidence exists; complete contention, dependency-failure, proxy/production-log and operational/human variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D7-002",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R11",
+        "R15"
+      ],
+      "layer": "Privacy/integration",
+      "fixture": "Two owned fixture trees + active jobs",
+      "action": "Export A, disconnect A, delete A during sync/refresh and retry owned-file cleanup.",
+      "expected": "Policy-correct retained copies after disconnect; immediate delete removes all A rows/secrets; B unaffected; late writes denied.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PARTIAL",
+      "observed": "Selected owner/privacy/quality/regression and logical-capacity evidence exists; complete contention, dependency-failure, proxy/production-log and operational/human variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D7-003",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R13"
+      ],
+      "layer": "Performance",
+      "fixture": "F-CAP; 100 mocked sync attempts, two owners",
+      "action": "Probe contention/admission with fake provider and fixed workload; measure calls, rows, latency and memory.",
+      "expected": "One active job/connection; cooldown rejects duplicates; all call/time/byte/storage bounds hold without unbounded memory or retry growth.",
+      "proposed_test_location": "tests/performance/test_dexcom_limits.py",
+      "status": "PASS",
+      "observed": "100 sync attempts across two real Auth owners, eight workers: exactly two jobs admitted (one per owner), 98 busy/cooldown rejections, ten authored provider calls, 9.594 s total, p95 1.218 s, 3,182,351 peak traced Python bytes. Exact fixture cleanup verified. Traced allocations are not total process RSS.",
+      "evidence": [
+        "../../scripts/validation/validate_dexcom_sandbox.py",
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130-FINAL",
+        "method": "authored key oracle / real managed Auth and SQL with authored provider contention workload; local approved backup recovery",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D7-004",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R13",
+        "R15"
+      ],
+      "layer": "Capacity/operations",
+      "fixture": "Exact approved development target",
+      "action": "Measure projected and retained logical/index/version/snapshot costs plus pending reservations; inspect physical/WAL evidence.",
+      "expected": "100 MB logical reserve maintained; physical headroom separately evidenced; no assumption that logical PASS proves provider capacity.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PARTIAL",
+      "observed": "Selected owner/privacy/quality/regression and logical-capacity evidence exists; complete contention, dependency-failure, proxy/production-log and operational/human variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D7-005",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R14"
+      ],
+      "layer": "Human accessibility",
+      "fixture": "Actual browser, keyboard, screen reader, 200% zoom",
+      "action": "Review connection, chart alternatives, source selection, modal focus and every error/loading state.",
+      "expected": "No clipped controls/focus trap; names/announcements and non-color chart alternatives understood; reviewer/build recorded.",
+      "proposed_test_location": "frontend/e2e/dexcom-sandbox.spec.ts + human review record",
+      "status": "NOT_RUN",
+      "observed": "Human screen-reader/200% zoom and complete keyboard/error review not performed; automated mobile/desktop checks are separate.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D7-006",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10"
+      ],
+      "layer": "Regression/API/browser",
+      "fixture": "Existing fixture and contract suites",
+      "action": "Run impacted meal logging, personal clock/totals, simulator/replay, Plan23 selection and old forecast routes.",
+      "expected": "No old data/source/model behavior regression; historical ledgers preserved; new failures traced to actual changed files.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PASS",
+      "observed": "264 backend, 132 frontend regressions and ten existing desktop/mobile meal-selection browser cases pass; existing simulator/meal/context tests remain valid.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D7-007",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R13",
+        "R15"
+      ],
+      "layer": "Failure/integration",
+      "fixture": "Provider 401/429/5xx/down + DB/key unavailable",
+      "action": "Degrade dependencies while creating/reading personal meals and old simulation.",
+      "expected": "Connector fails boundedly; no token consumption loop or cascade outage to unrelated workflows.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PARTIAL",
+      "observed": "Selected owner/privacy/quality/regression and logical-capacity evidence exists; complete contention, dependency-failure, proxy/production-log and operational/human variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D7-008",
+      "phase": "D7",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R12"
+      ],
+      "layer": "Secret/data-boundary audit",
+      "fixture": "Diff/build/test evidence/fixtures",
+      "action": "Inspect new tracked files and generated browser/network evidence before release.",
+      "expected": "No credentials, identifiable health records, provider dataset copies or private export contents committed; synthetic fixture origin recorded.",
+      "proposed_test_location": "tests/security/test_dexcom_boundary.py",
+      "status": "PARTIAL",
+      "observed": "Selected owner/privacy/quality/regression and logical-capacity evidence exists; complete contention, dependency-failure, proxy/production-log and operational/human variants remain unexecuted.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../backend/tests/test_dexcom_flow.py",
+        "../../frontend/src/features/integrations/DexcomSandbox.test.tsx",
+        "../../frontend/e2e/dexcom-sandbox.spec.ts"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D8-001",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R15"
+      ],
+      "layer": "Release/config",
+      "fixture": "Clean template and server build",
+      "action": "Start absent/false/true feature flag with allowed/untagged owners and missing config.",
+      "expected": "Default-off shipped; invalid/missing prerequisites keep connector disabled; client flag alone grants nothing.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PASS",
+      "observed": "Template and normal runtime stay default-off; missing/invalid configuration, anonymous owner and client-only/profile changes cannot enable the connector.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D8-002",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "layer": "Migration/operations",
+      "fixture": "Reviewed SQL + exact target preflight",
+      "action": "Preview/apply only approved additive migration and compare existing aggregates.",
+      "expected": "Correct development project confirmed; original meal/forecast counts/checksums match; no reset/broad cleanup or production writes.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PASS",
+      "observed": "Exact managed development project confirmed; reviewed/previewed forward migration applied; aggregate preservation matches; no reset, production write or broad cleanup.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D8-003",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R15"
+      ],
+      "layer": "Recovery/concurrency",
+      "fixture": "F-FAIL active callback/refresh/sync",
+      "action": "Disable feature during all three operations and attempt late completion.",
+      "expected": "New work and late writes denied through generation invalidation; no credential/source resurrection; safe receipts remain.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PARTIAL",
+      "observed": "Reviewed migration/default-off local rollout and scoped cleanup verified; live consent/import, complete disable-during-flight matrix and full operational acceptance remain open.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D8-004",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "layer": "Recovery/browser",
+      "fixture": "Retained sandbox copies + old meals/forecasts",
+      "action": "Exercise rollback and read authorized retained snapshots/history.",
+      "expected": "Old meal/simulation workflows usable; immutable saved results retain provenance; no schema drop or timestamp rewrite.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PARTIAL",
+      "observed": "Reviewed migration/default-off local rollout and scoped cleanup verified; live consent/import, complete disable-during-flight matrix and full operational acceptance remain open.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D8-005",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R01",
+        "R13",
+        "R15"
+      ],
+      "layer": "Controlled pilot/readiness",
+      "fixture": "Two tagged disposable owners, private config",
+      "action": "Audit registration, callback, key recovery, capacities and observer checklist before bounded manual exploration.",
+      "expected": "Only authorized bounded pilot may start; missing provider prerequisite leaves observation NOT_OBSERVED; no false live-success claim.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PARTIAL",
+      "observed": "After the initial automatic review rejection, the user explicitly approved single-owner activation without an extra login file. Only the private flag was enabled and the API recreated. Runtime real managed-Auth status is enabled/disconnected, unauthenticated access is 401, wrong-origin connect is 403, invalid callback is a safe 303 redirect, and execute stays 422. A direct configured-owner guard rejects a non-allowlisted UUID; no second live Auth negative journey is claimed. No provider call, connection or import occurred. Local key backup/restore is complete; consent/import and complete operational readiness remain pending. Subsequent user-completed consent/attachment and an initial 24h import are now recorded separately as OBS evidence: 264 glucose points plus two events. This does not complete the case's remaining formal/operational variants.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "selected authored variants and implementation review only; full case not passed",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D8-006",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R11",
+        "R15"
+      ],
+      "layer": "Cleanup/integration",
+      "fixture": "Run-scoped fixture owner IDs",
+      "action": "Delete only disposable owned pilot fixtures and verify aggregate deltas.",
+      "expected": "Cleanup scope exact and retry-safe; original data unchanged; no provider-backup erasure claim.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PASS",
+      "observed": "Exact tagged second fixture owner deleted after a corrected harness retry; its failed-attempt tree is also gone; first owner and original data preserved.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-D8-007",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R03",
+        "R15"
+      ],
+      "layer": "Recovery/operations",
+      "fixture": "Approved private backup/key recovery environment",
+      "action": "Rehearse restoration of private connector metadata/keys and disable/reconnect behavior without hosted reset.",
+      "expected": "Off-device restore/key access separately evidenced or gate stays open; logical checksum alone insufficient.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PARTIAL",
+      "observed": "User approved sibling Capstone/vault location. Separate keyring backup has current-user/SYSTEM-only ACL; real local decryption restore and authored old/new key recovery pass. Same-device copy does not satisfy the outstanding off-device/database restore drill.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-D8-008",
+      "phase": "D8",
+      "applicability": "INITIAL_DELIVERY",
+      "requirements": [
+        "R12",
+        "R15"
+      ],
+      "layer": "Acceptance audit",
+      "fixture": "All base cases and conditional gates",
+      "action": "Reconcile actual formal cases, provider observations, limitations, rollout status and docs.",
+      "expected": "Only complete base evidence permits acceptance; conditional C0/L0/P0 remain separate; no clinical/public-release or model-accuracy claim.",
+      "proposed_test_location": "tests/integration/test_dexcom_rollout.py",
+      "status": "PASS",
+      "observed": "Handoff refuses complete acceptance while base variants/recovery/human gates remain open; C0/L0/P0 remain unstarted and separate; no clinical/public claim.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+        "../../.env.example",
+        "../../tests/sql/dexcom_sandbox.sql",
+        "../../scripts/validation/validate_dexcom_sandbox.py"
+      ],
+      "execution": {
+        "run_id": "GL24-20261130",
+        "method": "authored fixture execution and/or explicit design/code evidence review; see report",
+        "provider_dataset_used": false
+      },
+      "required_variants_complete": true
+    },
+    {
+      "id": "DX-C0-001",
+      "phase": "C0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R05",
+        "R08"
+      ],
+      "layer": "Unit/contract",
+      "fixture": "F-CGM seconds-anchored exact grid",
+      "action": "Build new source-aware history-only context at 12:10:55Z with 24 points; remove/jitter/insert future points.",
+      "expected": "New versioned contract preserves exact source origin; bad intervals unavailable; old simulator origin policy remains unchanged.",
+      "proposed_test_location": "tests/api/test_dexcom_chronos_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-C0-002",
+      "phase": "C0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "layer": "Unit/API",
+      "fixture": "No insulin vs independently reviewed C3 coverage",
+      "action": "Request CGM-only and C3 variants under explicit adapter policy.",
+      "expected": "History-only is labelled trend context and uses supported adapter; C3 unavailable unless genuine declared requirements met; no empty-as-zero workaround.",
+      "proposed_test_location": "tests/api/test_dexcom_chronos_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-C0-003",
+      "phase": "C0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R09",
+        "R10"
+      ],
+      "layer": "API/SQL/integration",
+      "fixture": "F-MEALS + frozen source context",
+      "action": "Prepare/execute/resume new source-aware groups; correct provider records afterwards.",
+      "expected": "All meal revisions, mapping/context/model IDs and digests frozen; no fake source_session; repeat execution idempotent; old result unchanged.",
+      "proposed_test_location": "tests/api/test_dexcom_chronos_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-C0-004",
+      "phase": "C0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R08",
+        "R12",
+        "R14"
+      ],
+      "layer": "Contract/browser",
+      "fixture": "Authored synthetic outputs + sensitivity notice",
+      "action": "Inspect result mode/context/provenance, failure states and notices.",
+      "expected": "Correct sandbox/trend vs meal semantics; Chronos meal-effect failure retained; no matching-outcome accuracy or prospective claim from sandbox transport.",
+      "proposed_test_location": "tests/api/test_dexcom_chronos_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-L0-001",
+      "phase": "L0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "layer": "Semantic/unit",
+      "fixture": "F-EVENT dose/rate/type variants",
+      "action": "Try native mapping with only ordinary Dexcom user-entered doses.",
+      "expected": "No basal-rate/R-kind/protocol fabrication; native eligibility remains false without independent approved feature/coverage policy.",
+      "proposed_test_location": "tests/api/test_dexcom_native_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-L0-002",
+      "phase": "L0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R05",
+        "R08",
+        "R10"
+      ],
+      "layer": "Contract/regression",
+      "fixture": "F-CGM288 + event coverage variants",
+      "action": "Review new transfer mapping for grid, availability, missingness, units and artifact identity.",
+      "expected": "Training-compatible features independently evidenced; frozen original native bundle/calibration remains unchanged and no inherited coverage claim.",
+      "proposed_test_location": "tests/api/test_dexcom_native_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-L0-003",
+      "phase": "L0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R08",
+        "R12"
+      ],
+      "layer": "Scientific/governance",
+      "fixture": "Independent allowed evaluation protocol",
+      "action": "Audit transfer dataset permissions, splits, metrics and no-sandbox training/evaluation.",
+      "expected": "New transfer accuracy/coverage only through independent preregistered evidence; consumed cohorts not reopened; absent evidence keeps source disabled.",
+      "proposed_test_location": "tests/api/test_dexcom_native_context.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-P0-001",
+      "phase": "P0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R01",
+        "R11",
+        "R12"
+      ],
+      "layer": "Access/privacy review",
+      "fixture": "Production approval and real consent matrix",
+      "action": "Audit approved production access, region/host, genuine source authorization and data-use policy.",
+      "expected": "Sandbox flags/tokens/data cannot satisfy P0; actual approval and consent needed; no real PHI imported under sandbox scope.",
+      "proposed_test_location": "tests/security/test_dexcom_personal_gate.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-P0-002",
+      "phase": "P0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R05",
+        "R08",
+        "R14"
+      ],
+      "layer": "Contract/scientific review",
+      "fixture": "Prospective delayed-feed protocol",
+      "action": "Review source lag, availability, two-hour horizon relative to now and real-person model claims.",
+      "expected": "Historical/retrospective horizons explicit; real-time/meal-response claims require independent evidence and appropriate product scope.",
+      "proposed_test_location": "tests/security/test_dexcom_personal_gate.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    },
+    {
+      "id": "DX-P0-003",
+      "phase": "P0",
+      "applicability": "CONDITIONAL",
+      "requirements": [
+        "R03",
+        "R11",
+        "R15"
+      ],
+      "layer": "Security/release review",
+      "fixture": "Production revocation/retention and key recovery policy",
+      "action": "Review real revocation, disconnect/export/delete and incident/restore evidence.",
+      "expected": "Actual source lifecycle independently accepted; sandbox simulated revocation tests do not prove provider revoke UI or production readiness.",
+      "proposed_test_location": "tests/security/test_dexcom_personal_gate.py",
+      "status": "NOT_RUN",
+      "observed": "Separate conditional scope gate remains unstarted; no new-source execution or genuine personal data enabled.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "execution": null,
+      "required_variants_complete": false
+    }
+  ],
+  "provider_observations": [
+    {
+      "id": "OBS-001",
+      "topic": "Developer app and callback",
+      "expected_observation": "Registration/access and exact registered callback match privately configured sandbox client; no secrets recorded.",
+      "status": "OBSERVED",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": "User-completed authorization returned through the configured local callback and exact same-session attachment became active. No credential values are recorded.",
+      "evidence": [
+        "../reports/dexcom-sandbox-setup-2026-11-30.md",
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-002",
+      "topic": "Sandbox OAuth connection",
+      "expected_observation": "Developer observes dropdown authorization/denial and safe return to the same tagged app account.",
+      "status": "PARTIAL",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": "User selected a sandbox profile and completed consent/attachment; API confirms active owned connection and successful subsequent import. Denial/cancel variation remains unobserved.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-003",
+      "topic": "Range discovery",
+      "expected_observation": "Actual dataRange availability recorded as sanitized coverage/count metadata; no hardcoded sandbox dates/users.",
+      "status": "PARTIAL",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": "Current provider dataRange was accepted by live attachment/sync and dynamically chose a 24h request window. Imported timeline coverage is 2026-11-30T01:10:02.486Z through 2026-12-01T00:05:02.154Z; full raw range coverage is not copied into evidence.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-004",
+      "topic": "Device/event variation",
+      "expected_observation": "Observe currently available device/event coverage and missingness; do not infer pump/basal completeness.",
+      "status": "PARTIAL",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": "One selected sandbox profile imported 264 exact glucose readings and two event records. Cross-device variation and complete insulin delivery were not observed or inferred.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-005",
+      "topic": "Bounded EGV/event sync and chart",
+      "expected_observation": "Observe source-labelled imported window/counts/lag/gaps; no captured datasets enter formal fixtures or training.",
+      "status": "PARTIAL",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": "Initial manual 24h sync returned HTTP 200/succeeded with 266 records. Owned API timeline has 264 exact points; 262 of 263 adjacent intervals differ from exactly 300s, including timestamp jitter. Actual post-import browser chart rendering remains unobserved; no dataset is used for formal fixtures or training.",
+      "evidence": [
+        "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+      ],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-006",
+      "topic": "Natural expiry/reconnection",
+      "expected_observation": "Observe available token-expiry/reconnect behavior without racing refresh or reusing consumed tokens deliberately.",
+      "status": "NOT_OBSERVED",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": null,
+      "evidence": [],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-007",
+      "topic": "Local disconnect and relink",
+      "expected_observation": "Observe local generation invalidation and explicit reconnect; provider sandbox revoke UI remains unavailable.",
+      "status": "NOT_OBSERVED",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": null,
+      "evidence": [],
+      "counts_toward_formal_acceptance": false
+    },
+    {
+      "id": "OBS-008",
+      "topic": "Provider changes/degradation",
+      "expected_observation": "Record any observed empty/changed/backfilled/unavailable source state; absence of a state is not a tested PASS.",
+      "status": "NOT_OBSERVED",
+      "record_type": "PROVIDER_OBSERVATION",
+      "observed": null,
+      "evidence": [],
+      "counts_toward_formal_acceptance": false
+    }
+  ],
+  "activity": {
+    "authenticated_dexcom_calls": null,
+    "connections_created": null,
+    "records_imported": 266,
+    "migrations_applied": 1,
+    "model_calls": 0,
+    "scope": "Provider/live activity only; authored fixture operations separately counted.",
+    "authenticated_dexcom_calls_minimum": 7,
+    "authenticated_dexcom_calls_qualification": "Exact total not instrumented; lower bound from successful token exchange, attachment dataRange and initial five-request sync path.",
+    "connections_observed_active": 1
+  },
+  "setup_checkpoint": {
+    "date": "2026-11-30",
+    "private_configuration_ready": true,
+    "provider_authorization_preflight_status": 302,
+    "local_callback_status": 303,
+    "credentials_validated_by_token_exchange": true,
+    "connector_implemented": true,
+    "evidence": "../reports/dexcom-sandbox-setup-2026-11-30.md",
+    "local_callback_qualification": "Approved single-owner private runtime is enabled. Invalid/absent transaction redirects to local failed page without provider calls. Previous default-off 503 is historical.",
+    "current_evidence": "../reports/dexcom-sandbox-implementation-2026-11-30.md"
+  },
+  "updated_on": "2026-11-30",
+  "authored_fixture_activity": {
+    "successful_cloud_journeys": 2,
+    "initial_harness_failed_attempts": 1,
+    "connections_created": 4,
+    "records_imported_across_attempts": 96,
+    "records_retained_after_cleanup": 0,
+    "credential_pairs_retained_after_cleanup": 0,
+    "pending_transactions_after_cleanup": 0,
+    "authored_provider_calls_successful_journey": 7,
+    "actual_provider_network_calls": 0,
+    "disposable_owners_created": 3,
+    "disposable_owners_hard_deleted": 2,
+    "remaining_owners_prepared": 1,
+    "evidence": [
+      "../reports/dexcom-sandbox-implementation-2026-11-30.md",
+      "../../scripts/validation/validate_dexcom_sandbox.py"
+    ],
+    "authored_provider_calls_successful_journeys": [
+      7,
+      14
+    ],
+    "contention_attempts": 100,
+    "contention_concurrency": 8,
+    "contention_successes": 2,
+    "contention_rejected": 98,
+    "contention_seconds": 9.594,
+    "contention_p95_seconds": 1.218,
+    "peak_python_traced_bytes": 3182351
+  },
+  "validation_runs": [
+    {
+      "id": "BACKEND",
+      "result": "PASS",
+      "passed": 264,
+      "command": "python -m pytest backend/tests -q -p no:cacheprovider",
+      "scope": "includes 73 new authored Dexcom parametrized cases; no live provider data"
+    },
+    {
+      "id": "FRONTEND",
+      "result": "PASS",
+      "passed": 132,
+      "files": 26,
+      "command": "pnpm --dir frontend test"
+    },
+    {
+      "id": "BROWSER_DEXCOM",
+      "result": "PASS",
+      "passed": 6,
+      "command": "pnpm --dir frontend exec playwright test e2e/dexcom-sandbox.spec.ts",
+      "scope": "3 desktop + 3 mobile"
+    },
+    {
+      "id": "BROWSER_LEGACY",
+      "result": "PASS",
+      "passed": 10,
+      "command": "pnpm --dir frontend exec playwright test e2e/meal-forecast-selection.spec.ts",
+      "scope": "10 legacy cases passed in the combined run; early new-fixture selector failures are documented, not accepted"
+    },
+    {
+      "id": "SQL",
+      "result": "PASS",
+      "command": "BEGIN; tests/sql/dexcom_sandbox.sql; ROLLBACK",
+      "scope": "applied managed development schema; no retained fixture contents"
+    },
+    {
+      "id": "CLOUD_JOURNEY",
+      "result": "PASS",
+      "command": "python scripts/validation/validate_dexcom_sandbox.py --private-owners <ignored receipt> --delete-second-disposable-owner --api-worker-stopped --report <ignored report> --contention-attempts 100",
+      "scope": "Final rerun on current strict parser/typed DTOs; two real Auth owners and DB, authored provider transport, 100 attempts/8 workers, exact cleanup"
+    },
+    {
+      "id": "STATIC_BUILD",
+      "result": "PASS",
+      "command": "Ruff; reviewed API snapshot; frontend lint/typecheck; docker compose build api web",
+      "scope": "local build, no public deployment"
+    },
+    {
+      "id": "KEY_ROTATION_AND_LOCAL_RESTORE",
+      "result": "PASS",
+      "passed": 1,
+      "command": "pytest backend/tests/test_dexcom_context.py::test_key_rotation_preserves_old_reads_and_recovers_a_missing_old_key; approved local backup recovery oracle",
+      "scope": "one additional authored unit oracle plus real local key copy/restore; no off-device restore claimed"
+    }
+  ],
+  "open_gates": [
+    "off-device/database restore drill; local key backup and restore are complete",
+    "remaining full failure/concurrency/limit variants; 100-attempt contention workload passed",
+    "human accessibility and deployed proxy/log review",
+    "separate conditional C0/L0/P0 scope",
+    "broader exploratory provider variants and actual post-import browser rendering; first consent/import observed"
+  ],
+  "delivery_policy_decisions": {
+    "retention": "48h maximum query/timeline; separate capped immutable archival copies retained through disconnect until owned account deletion",
+    "limits": {
+      "record_versions_per_connection": 3000,
+      "run_receipts_per_connection": 100,
+      "snapshots_per_owner": 20
+    },
+    "identity_clock_change": "quarantine without cursor acknowledgement; no timestamp rewrite",
+    "api_types": "reviewed OpenAPI snapshot plus existing hand-written TypeScript DTO convention",
+    "model_execution": "denied for new source; personal_source_available remains false"
+  },
+  "key_recovery": {
+    "user_approved_local_location": "sibling Capstone/vault/GlycoLens-Dexcom-Sandbox",
+    "local_backup": "COMPLETE",
+    "acl": "current Windows user and SYSTEM only",
+    "local_authored_token_restore": "PASS",
+    "old_new_missing_key_oracle": "PASS",
+    "off_device_restore": "NOT_RUN",
+    "credential_values_in_evidence": false
+  },
+  "activation_approval": {
+    "status": "EXPLICITLY_APPROVED_AND_APPLIED_SINGLE_OWNER_ONLY",
+    "automatic_review_rejected": true,
+    "rejected_actions": [
+      "persistently enable scoped live sandbox pilot",
+      "create an extra file containing login credentials"
+    ],
+    "reason": "Backup-location approval alone does not authorize live activation.",
+    "normal_feature_flag": true,
+    "extra_login_file_created": false,
+    "rejection_resolved_by": "Subsequent explicit user approval of scoped activation, without an extra login-credentials file.",
+    "enabled_owner_count": 1,
+    "runtime_smoke": "PASS",
+    "provider_consent": "COMPLETED_BY_USER",
+    "new_source_execution_enabled": false
+  },
+  "activation_runtime_validation": {
+    "status": "PASS_APPROVED_SINGLE_OWNER_RUNTIME_SMOKE",
+    "live_flag": true,
+    "enabled_owner_count": 1,
+    "real_managed_auth_status": 200,
+    "connected": false,
+    "unauthenticated_status": 401,
+    "invalid_origin_status": 403,
+    "invalid_callback_status": 303,
+    "non_allowlisted_owner_guard_status": 403,
+    "owner_guard_method": "direct current-config guard; no second live Auth account created",
+    "new_source_execute_status": 422,
+    "personal_source_available": false,
+    "temporary_verifier_session_revoked": true,
+    "dexcom_provider_calls": 0,
+    "extra_login_file_created": false
+  },
+  "operator_handoff": {
+    "status": "CONSENT_AND_ATTACHMENT_COMPLETED_FIRST_SYNC_SUCCEEDED_BROWSER_REFRESH_PENDING",
+    "local_url": "http://localhost:3001/settings/connections",
+    "browser_access_host": "UNAVAILABLE",
+    "existing_chrome_selection": "AUTO_REVIEW_REJECTED_UNRELATED_CREDENTIAL_EXPOSURE_RISK",
+    "fresh_chrome_launch": "TIMED_OUT_NO_NEW_WINDOW_OBSERVED",
+    "ui_credential_entry": false,
+    "extra_login_file_created": false,
+    "next_action": "Refresh connection status to load the imported chart; new-source forecasting remains unavailable."
+  },
+  "first_live_import_observation": {
+    "observation_only": true,
+    "counts_toward_formal_acceptance": false,
+    "observed_at": "2026-12-01T01:09:32.470704+00:00",
+    "requested_window_hours": 24,
+    "model_calls": 0,
+    "new_source_execution_enabled": false,
+    "connection_active": true,
+    "records_before": 0,
+    "sync_http_status": 200,
+    "sync_state": "succeeded",
+    "receipt_record_count": 266,
+    "receipt_error_code": null,
+    "records_after": 266,
+    "connected_after": true,
+    "source_origin": "2026-12-01T00:05:02.154000Z",
+    "last_sync_at": "2026-12-01T01:09:35.363278Z",
+    "eligibility": {
+      "chronos": {
+        "history_ready": false,
+        "usable_samples": 1,
+        "required_samples": 24,
+        "executable": false,
+        "reasons": [
+          "ADAPTER_NOT_ENABLED",
+          "INSULIN_COVERAGE_UNVERIFIED",
+          "REGULAR_HISTORY_INCOMPLETE"
+        ]
+      },
+      "lightgbm": {
+        "history_ready": false,
+        "usable_samples": 2,
+        "required_samples": 288,
+        "executable": false,
+        "reasons": [
+          "ADAPTER_NOT_ENABLED",
+          "INSULIN_COVERAGE_UNVERIFIED",
+          "REGULAR_HISTORY_INCOMPLETE",
+          "NATIVE_FEATURE_TRANSFER_NOT_REVIEWED"
+        ]
+      }
+    },
+    "personal_source_available": false,
+    "timeline_points": 264,
+    "timeline_quality_counts": {
+      "exact": 264
+    },
+    "timeline_has_more": false,
+    "timeline_start": "2026-11-30T01:10:02.486000+00:00",
+    "timeline_end": "2026-12-01T00:05:02.154000+00:00",
+    "non_five_minute_intervals": 262,
+    "outcome": "IMPORTED",
+    "temporary_verifier_session_revoked": true
+  }
+}

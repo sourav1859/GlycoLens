@@ -1,5 +1,31 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 1: scoped local Dexcom CGM-only pilot enabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+December 1 approved local activation: the user explicitly approved enabling Chronos CGM-only trends for the existing single disposable account while human accessibility and off-device/full recovery remain pending. At 16:58 UTC, only the API worker was recreated; both execution controls are enabled and the allowlist remains exactly one account. Deployed checks report Chronos available with 24/24 aligned samples; a separate transient tagged Auth owner outside the allowlist receives 403 for capabilities and execution, then is deleted. LightGBM stays blocked. Meals are associated context and do not change the curve. The ledger is **57 PASS / 3 PARTIAL / 12 NOT_RUN**: normal runtime readiness is OBS, and the formal authored rollout case is partial. This local exception does not waive formal acceptance or authorize public/personal-CGM release. See [activation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot).
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes isolated sandbox forecast contexts/requests/groups/predictions, service-only mutation RPCs, v3 result contracts and owned research history. No schema/API/feature flag changes are applied by this draft; legacy simulator contracts stay intact.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) now has an isolated FastAPI
+router and server service package, Authlib 1.9.10 forms, cryptography 50.0.2 AES-GCM,
+durable owner/session claims and public owned record/snapshot reads with private
+credentials. Reviewed migration `20261130233444_dexcom_sandbox_connector.sql` is
+applied to the exact dedicated cloud development target. OpenAPI is updated;
+frontend follows the existing hand-typed client convention. The shipped template
+remains off; explicit user approval enabled the private local API for one prepared
+disposable owner. Runtime Auth/origin/model-denial checks pass. User consent and a successful 24h import are observed;
+264 glucose readings and two event records remain labelled synthetic. Legacy simulator RPCs/model/source guards stay unchanged.
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) and [accepted ADR 0029](../decisions/0029-meal-log-forecast-selections.md) implement additive resolve/preview/request/group APIs and owner-scoped immutable request/group/membership tables. Migration 20261130201341 is applied to the approved development project; privileged RPCs are server-only, claims use bounded leases and the shared model lock, and old list clients exclude groups by default. [Evidence](../reports/meal-log-forecast-implementation-2026-11-30.md) covers RLS, atomicity, preservation and local feature-off recovery. No queue service or public deployment is introduced.
+
 ## November 30: Figma UI refresh implemented in development
 
 The [Plan 22 follow-up](GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)

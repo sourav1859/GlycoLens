@@ -1,5 +1,26 @@
 # Milestone 2 closure and opt-in LightGBM implementation plan
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) identifies CGM-only research feature support but keeps the current fixed events-native bundle unavailable for Dexcom. A distinct C1 native option requires a matching trusted artifact/calibration and reviewed transfer evidence; no profile switch or zero-insulin substitution is proposed.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) implements native-source
+eligibility explanations while retaining the separate L0 transfer gate. Entered
+fast/long-acting doses do not prove synthetic R-insulin, basal-rate or complete
+coverage. A 288-point glucose history alone never enables native execution.
+No artifact, default, feature map, calibration, accuracy result or legacy source
+guard changed. Connector success is not model validation.
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) is implemented through the existing model adapters. Real legacy/selection response parity, 24/288-sample transport and immutable provenance are verified in [the implementation report](../reports/meal-log-forecast-implementation-2026-11-30.md). Chronos default, frozen native bundle/calibration and current-carbohydrate-only features are unchanged. No selection-engineering pass closes GL-P09-012, the failed Chronos meal-sensitivity gate, or pending manual/accuracy acceptance.
+
 ## November 14: personal and simulation workspaces implemented
 
 Plan 19 now isolates both research model paths in `/demo`. Short/long protocols, deterministic virtual epoch, exact history windows and frozen calibration/results remain unchanged. Personal meals cannot borrow a virtual source for forecasts. Existing local native enablement and unresolved accuracy/manual gates remain as recorded. [Actual validation](../reports/workspace-separation-validation-2026-11-14.md) and [44-case ledger](../testing/workspace-separation-results.json): **28 PASS, 16 PARTIAL**. Changes remain local; human Chrome and other qualified gates are not claimed complete.

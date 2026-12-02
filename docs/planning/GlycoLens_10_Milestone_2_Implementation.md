@@ -1,5 +1,21 @@
 # Milestone 2 approved implementation and evidence ledger
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes further source-aware trend engineering and conditional C1 native/meal-response evidence. Its estimates/tests are new planning, not additional passed M2 cases or a changed frozen model/calibration.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+The deferred connector now has implemented base engineering under
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md), with authored-fixture Auth,
+storage, privacy and UI evidence. User consent and the first 24h import are
+now observed separately; source-specific inference remains unavailable. This does not close M2 scientific/human checks or
+change existing simulator evidence. See the [actual implementation report](../reports/dexcom-sandbox-implementation-2026-11-30.md).
+
 ## November 14: personal and simulation workspaces implemented
 
 The Plan 19 corrective implementation separates virtual/personal data and clocks and restores discoverable simulation history. Real model/API/cloud and browser evidence supplements original M2 records; it does not close prior manual/presenter/accuracy or release gates. [Actual validation](../reports/workspace-separation-validation-2026-11-14.md) and [44-case ledger](../testing/workspace-separation-results.json): **28 PASS, 16 PARTIAL**. Changes remain local; human Chrome and other qualified gates are not claimed complete.

@@ -265,3 +265,26 @@ button:focus-visible {
 .confirmation input { width: auto; }
 .error-message { color: #9d2424; }
 button:disabled { opacity: .55; cursor: not-allowed; }
+.forecast-meal-row { display:flex; gap:.6rem; align-items:center; min-width:0; }
+.forecast-meal-row .meal-row { flex:1; min-width:0; }
+.forecast-meal-row .meal-row strong { overflow-wrap:anywhere; }
+.forecast-meal-row input[type=checkbox] { width:1.2rem; height:1.2rem; flex-shrink:0; }
+.forecast-selection-bar { position:fixed; inset-inline:1rem; bottom:5.5rem; z-index:25; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; padding:1rem; background:#edf7f3; border:2px solid #176e60; border-radius:14px; box-shadow:0 4px 24px #163e3326; }
+body:has(.forecast-selection-bar) .app-main { padding-bottom:calc(15rem + env(safe-area-inset-bottom)); }
+.forecast-review-fields { display:grid; gap:.7rem; }
+.forecast-review-fields>label:not(.filter-check) { display:grid; gap:.4rem; }
+.forecast-review-fields>label>select,.forecast-review-fields>label>input:not([type=checkbox]) { width:100%; padding:.65rem; font:inherit; border:1px solid #afc3bb; border-radius:8px; background:white; color:#163d34; }
+.forecast-selected-list { padding:0; list-style:none; max-height:14rem; overflow:auto; }
+.forecast-selected-list li { display:flex; align-items:flex-start; justify-content:space-between; gap:.6rem; padding:.7rem 0; border-bottom:1px solid #dce7e3; }
+.forecast-selected-list li>div { min-width:0; overflow-wrap:anywhere; }
+.adaptive-dialog select,.adaptive-dialog input:not([type=checkbox]) { max-width:100%; min-width:0; }
+@media(min-width:1200px) { .forecast-selection-bar { left:calc(240px + 1rem); bottom:1rem; } }
+@media(min-width:768px) and (max-width:1199px) { .forecast-selection-bar { left:calc(78px + 1rem); bottom:1rem; } }
+@media(max-width:430px) { .forecast-meal-row { flex-wrap:wrap; }.forecast-meal-row>.button { margin-left:auto; }.forecast-selection-bar { margin:.4rem; padding:.7rem; } }
+/* Source-labelled research charts and connection actions. */
+.dexcom-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.dexcom-table { overflow: auto; max-height: 24rem; }
+.dexcom-table table { width: 100%; min-width: 30rem; border-collapse: collapse; }
+.dexcom-table th, .dexcom-table td { padding: .5rem; text-align: left; border-bottom: 1px solid #d6e2dd; white-space: nowrap; }
+[aria-label="Dexcom sandbox glucose history"] svg, .sandbox-trend-chart { display: block; width: 100%; height: auto; max-height: 22rem; }
+.sandbox-provenance { white-space: pre-wrap; overflow-wrap: anywhere; }

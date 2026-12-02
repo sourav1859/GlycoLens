@@ -17,6 +17,7 @@ import type { DiscoveryInitial } from "../catalog/DiscoveryCatalogBrowser";
 
 import { useMealPreview } from "./useMealPreview";
 import { SourceImage } from "../../components/ui/SourceImage";
+import { useForecastSelection } from "../forecast/MealForecastSelection";
 
 type Ingredient = { name:string; quantity:number; unit:string; needs_review:boolean };
 export function MealComposer({ initialMode="search", mealId, copyId, initialCatalog, initialSlot="",initialAt="",onSaved,draftNamespace="",compact=false }: { compact?:boolean; initialMode?:string; mealId?:string; copyId?:string; initialCatalog?:DiscoveryInitial;initialSlot?:string;initialAt?:string;onSaved?:(id:string)=>void;draftNamespace?:string }) {
@@ -36,6 +37,7 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
   const [selectionRetry,setSelectionRetry]=useState(0);
   const [image,setImage]=useState<string|null>(null);
   const saveLock=useRef(false);
+  const forecast=useForecastSelection(),[forecastAfterSave,setForecastAfterSave]=useState(false);
   const [mealType,setMealType]=useState(initialDraft?.mealType??initialSlot);
   const requestKey=useRef(initialDraft?.requestKey??""), video=useRef<HTMLVideoElement>(null), scanner=useRef<IScannerControls | undefined>(undefined);
   useEffect(()=>{
@@ -125,9 +127,10 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
        {!portionValid&&itemCount>0&&<p>Enter a valid positive portion to calculate nutrition.</p>}
        <dl className="nutrition-totals">{nutrientFields.map(f=><div key={f}><dt>{f.replace("_g","")}</dt><dd>{reviewedTotals?displayNutrient(reviewedTotals[f]):"\u2014"} {f==="calories"?"kcal":"g"}</dd></div>)}</dl>
       </div>
-      <p className="small muted">Unknown nutrients remain unknown. Complete carbohydrate, protein, fat and fiber facts are required for forecasting.</p>
+      <p className="small muted">Unknown nutrients remain unknown. Nutrient requirements depend on the selected model; CGM-only trends do not use meal nutrition.</p>
       <label>Meal time with timezone<input value={at} onChange={e=>{setAt(e.target.value);changed();}} placeholder="ISO date/time with Z or offset"/><span className="small muted">{simulation?"Virtual meal: use this simulation’s clock.":initialAt?"Selected local date is carried into this draft at noon. Review the time before saving.":"Personal meal: current time is filled in automatically."} Include Z or an explicit offset. Profile timezone: {account?.preferences.timezone}.</span></label>
       <label>Meal slot<select value={mealType} onChange={e=>{setMealType(e.target.value);changed();}}><option value="">Unspecified</option>{["breakfast","lunch","dinner","snack"].map(s=><option key={s} value={s}>{s}</option>)}</select></label>
+      {forecast.enabled&&<label className="filter-check"><input type="checkbox" checked={forecastAfterSave} onChange={e=>setForecastAfterSave(e.target.checked)}/>Review forecast options after saving</label>}
       <label>Status<select aria-label="Status" value={state} onChange={e=>{setState(e.target.value as "planned"|"logged");changed();}}><option value="planned">Planned — exclude from eaten totals</option><option value="logged">Eaten — include in nutrition</option></select></label>
       {state==="logged"&&<label>Eaten time with timezone<input value={consumedAt||at} onChange={e=>{setConsumedAt(e.target.value);changed();}}/></label>}
       <p className="small muted">Unsaved drafts stay in memory during app navigation. Reloading or closing the browser discards them. Personal and simulation drafts are separate. Signing out clears private drafts.</p>
@@ -137,7 +140,7 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
         try {
         if(!requestKey.current)requestKey.current=crypto.randomUUID();
         drafts.write(draftKey,{mode,query,code,recipe,items,catalogItems,customizedItems,foods,ingredients,name,servings,portion,at,consumedAt,state,meal,requestKey:requestKey.current,mealType});
-        const result=await api(mealId?`/meals/${mealId}`:"/meals",{method:mealId?"PATCH":"POST",body:JSON.stringify({workspace,source_session_id:meal?.source_session_id??(simulation?source?.id:null),name,recorded_at:at,state,meal_type:mealType||null,consumed_at:state==="logged"?(consumedAt||at):null,confirmed:true,idempotency_key:requestKey.current,items:saveItems(),expected_totals:reviewedTotals,input_snapshot:{entry_method:mode,servings,portion,confirmed:true},...(mealId?{revision:meal?.revision}:{})})});drafts.clear(draftKey);window.dispatchEvent(new Event("glycolens:meals-changed"));if(onSaved)onSaved(result.meal_id);else {router.push(`${base}/meals/${result.meal_id}`);router.refresh();}
+        const result=await api(mealId?`/meals/${mealId}`:"/meals",{method:mealId?"PATCH":"POST",body:JSON.stringify({workspace,source_session_id:meal?.source_session_id??(simulation?source?.id:null),name,recorded_at:at,state,meal_type:mealType||null,consumed_at:state==="logged"?(consumedAt||at):null,confirmed:true,idempotency_key:requestKey.current,items:saveItems(),expected_totals:reviewedTotals,input_snapshot:{entry_method:mode,servings,portion,confirmed:true},...(mealId?{revision:meal?.revision}:{})})});drafts.clear(draftKey);window.dispatchEvent(new Event("glycolens:meals-changed"));if(forecastAfterSave){try{await forecast.addIds([result.meal_id],true);}catch{setNotice("Meal saved. Open the meal detail to retry forecast review.");}}if(onSaved)onSaved(result.meal_id);else {router.push(`${base}/meals/${result.meal_id}`);router.refresh();}
         } finally {saveLock.current=false;}
       })}>{mealId?"Save new revision":"Save reviewed meal"}</button>
     </section></div></div>;

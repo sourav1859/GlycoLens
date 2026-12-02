@@ -85,6 +85,7 @@ def list_forecasts(
     offset: int = Query(0, ge=0, le=10000),
     workspace: Literal["personal", "simulation"] = "personal",
     source_session_id: UUID | None = None,
+    include_selection_groups: bool = False,
     session: UserSession = Depends(user_session),
 ):
     from backend.app.services.workspaces import owned_source
@@ -100,9 +101,10 @@ def list_forecasts(
         }
     source = owned_source(session, source_session_id)["id"] if source_session_id else None
     partition = "eq." + str(source) if source else "not.is.null"
+    compatibility = "" if include_selection_groups else "&request_group_id=is.null"
     rows = database_call(
         session,
-        f"forecasts?source_session_id={partition}&select=id,meal_id,meal_revision,model_id,context_config,forecast_origin,created_at,source_session_id&order=created_at.desc,id.desc&limit={limit + 1}&offset={offset}",
+        f"forecasts?source_session_id={partition}{compatibility}&select=id,meal_id,meal_revision,model_id,context_config,forecast_origin,created_at,source_session_id,request_group_id&order=created_at.desc,id.desc&limit={limit + 1}&offset={offset}",
     )
     return {"forecasts": rows[:limit], "source_session_id": source, "has_more": len(rows) > limit}
 
@@ -128,6 +130,9 @@ def saved_forecast(forecast_id: UUID, session: UserSession = Depends(user_sessio
         "meal_revision": record["meal_revision"],
         "source_session_id": record["source_session_id"],
         "workspace": "simulation" if record["source_session_id"] else "legacy_unclassified",
+        "input_kind": "selection_group" if record.get("request_group_id") else "meal",
+        "request_group_id": record.get("request_group_id"),
+        "meals": snapshot.get("meals", []),
         "forecast_origin": record["forecast_origin"],
         "forecast": forecast.model_dump(mode="json"),
     }

@@ -1,0 +1,23 @@
+"use client";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { api } from "../../lib/application-api";
+import { useAccount } from "../auth/AccountProvider";
+import { AssociatedMeals, isTrendRequest, TREND_BASE, TrendResultView, type TrendRequest } from "./DexcomForecastReview";
+
+export function DexcomForecastHistory({id}:{id?:string}){const {session}=useAccount();return <History key={`${session?.user.id}:${id??"list"}`} id={id}/>;}
+function History({id}:{id?:string}){
+ const [request,setRequest]=useState<TrendRequest>(),[rows,setRows]=useState<{id:string;state:string;created_at:string}[]>([]),[more,setMore]=useState(false),[error,setError]=useState(""),[busy,setBusy]=useState(false),[loaded,setLoaded]=useState(false);
+ const active=useRef(true),lock=useRef(false);
+ const load=useCallback(async(offset=0)=>{if(lock.current)return;lock.current=true;setBusy(true);setError("");try{
+  if(id){const value=await api(TREND_BASE+`/forecast-requests/${id}`);if(!isTrendRequest(value))throw new Error("Saved sandbox result failed validation");if(active.current)setRequest(value);}
+  else {const value=await api(TREND_BASE+`/forecast-requests?offset=${offset}`);if(!Array.isArray(value.requests))throw new Error("Sandbox history failed validation");if(active.current){setRows(old=>offset?[...old,...value.requests]:value.requests);setMore(value.has_more===true);}}
+  if(active.current)setLoaded(true);
+ }catch(e){if(active.current)setError(e instanceof Error?e.message:"Sandbox history unavailable");}finally{lock.current=false;if(active.current)setBusy(false);}},[id]);
+ useEffect(()=>{active.current=true;void Promise.resolve().then(()=>{if(active.current)void load();});return()=>{active.current=false;};},[load]);
+ return <section className="surface"><h1>Dexcom sandbox trends</h1><p className="notice-panel">Simulated CGM-only research trends. Meals are associated context; their composition does not change these curves. This history is separate from personal glucose and virtual-patient forecasts.</p><Link href="/meals">Select saved meals</Link>{" · "}<Link href="/research/dexcom/forecast-requests">All sandbox trends</Link>
+  <p>Saved research copies remain readable after sandbox disconnection or pilot access ends. Reading history does not start computation.</p>{error&&<p role="alert">{error}</p>}{busy&&<p role="status">Loading saved status…</p>}<button className="button secondary" disabled={busy} onClick={()=>void load()}>Refresh saved status</button>
+  {request&&<><p role="status">Request state: {request.state}. {request.error_code}</p>{request.state==="RUNNING"&&<p>Computation may still be running. A client timeout does not cancel it. Refresh saved status before retrying from the meal review.</p>}{request.result&&<TrendResultView result={request.result}/>}<AssociatedMeals groups={request.review.groups}/></>}
+  {!id&&<><ul>{rows.map(r=><li key={r.id}><Link href={`/research/dexcom/forecast-requests/${r.id}`}>{new Date(r.created_at).toLocaleString()} · {r.state}</Link></li>)}</ul>{loaded&&!rows.length&&<p>No saved sandbox trends yet.</p>}{more&&<button className="button secondary" disabled={busy} onClick={()=>void load(rows.length)}>Load more saved trends</button>}</>}
+ </section>;
+}

@@ -21,10 +21,12 @@ export async function api(path: string, options: RequestInit = {}) {
   const headers = new Headers(options.headers);
   headers.set("Content-Type", "application/json");
   headers.set("Authorization", `Bearer ${data.session.access_token}`);
-  const base = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000").replace(/\/$/, "");
+  const sandbox = path.startsWith("/integrations/dexcom/sandbox/");
+  const base = (sandbox ? (process.env.NEXT_PUBLIC_DEXCOM_API_URL ?? "http://localhost:8000") : (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000")).replace(/\/$/, "");
   const response = await fetch(`${base}/api/v1${path}`, {
     cache: "no-store",
     ...options,
+    ...(sandbox ? { credentials: "include" as const } : {}),
     headers,
   });
   const current = await supabase().auth.getSession();

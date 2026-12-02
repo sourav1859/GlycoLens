@@ -1,5 +1,28 @@
 # Personal application and virtual simulation separation
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes source-time sandbox scenarios with original personal meal dates/totals preserved and separate research result routes. Same-account ownership never turns simulated readings into personal physiology; actual-time/future-meal forecasting remains outside core scope.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) implements a distinct owned
+Dexcom sandbox research context under app Auth. Ownership never turns simulated
+readings into personal physiology. Personal meal dates/totals, virtual clocks and
+provider clocks remain separate; request authority is explicit. Saved personal
+food is reused only after hypothetical confirmation. personal_source_available
+remains false. Explicit user approval enabled the private local connector for
+one prepared disposable owner; the shipped template stays off. Provider consent
+and first 24h import are observed; no genuine personal source or model gate is promoted.
+
+## November 30: saved meal forecasting implemented in development
+
+Implemented [Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) adds an explicit personal-food-to-virtual-scenario handoff. Saved personal records retain their original times, states and totals; only owned frozen food snapshots participate in simulation results. Execution workspace remains simulation, independent of food provenance. Original-simulation selections require one owned source and use consumed_at for eaten events. [Tests](../reports/meal-log-forecast-implementation-2026-11-30.md) retain the old personal forecast rejection; genuine personal-source/routing work remains P0.
+
 ## November 30: Figma UI refresh implemented in development
 
 [Plan 22](GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.

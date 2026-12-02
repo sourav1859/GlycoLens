@@ -26,6 +26,19 @@
         "title": "AdvanceRequest",
         "type": "object"
       },
+      "Authorization": {
+        "properties": {
+          "authorization_url": {
+            "title": "Authorization Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "authorization_url"
+        ],
+        "title": "Authorization",
+        "type": "object"
+      },
       "CachedFoods": {
         "additionalProperties": false,
         "properties": {
@@ -44,6 +57,43 @@
           "ids"
         ],
         "title": "CachedFoods",
+        "type": "object"
+      },
+      "CapabilityOption": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "title": "Available",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "loader_available": {
+            "title": "Loader Available",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "available",
+          "loader_available",
+          "reasons"
+        ],
+        "title": "CapabilityOption",
         "type": "object"
       },
       "CatalogMealItem": {
@@ -111,6 +161,224 @@
           "unit"
         ],
         "title": "CatalogMealItem",
+        "type": "object"
+      },
+      "Connected": {
+        "properties": {
+          "connection_id": {
+            "format": "uuid",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "Connected",
+        "type": "object"
+      },
+      "ConnectionAction": {
+        "additionalProperties": false,
+        "properties": {
+          "connection_id": {
+            "format": "uuid",
+            "title": "Connection Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection_id"
+        ],
+        "title": "ConnectionAction",
+        "type": "object"
+      },
+      "Create": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "execution_source_id": {
+            "format": "uuid",
+            "title": "Execution Source Id",
+            "type": "string"
+          },
+          "expected_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Digest",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "input_workspace": {
+            "enum": [
+              "personal",
+              "simulation"
+            ],
+            "title": "Input Workspace",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "model_key": {
+            "default": "chronos",
+            "enum": [
+              "chronos",
+              "lightgbm"
+            ],
+            "title": "Model Key",
+            "type": "string"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "selection_schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Selection Schema Version",
+            "type": "string"
+          },
+          "source_policy": {
+            "enum": [
+              "original_simulation",
+              "virtual_scenario"
+            ],
+            "title": "Source Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "input_workspace",
+          "source_policy",
+          "execution_source_id",
+          "mode",
+          "expected_digest",
+          "idempotency_key"
+        ],
+        "title": "Create",
+        "type": "object"
+      },
+      "CreateTrend": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "confirmed_hypothetical": {
+            "const": true,
+            "title": "Confirmed Hypothetical",
+            "type": "boolean"
+          },
+          "context_id": {
+            "format": "uuid",
+            "title": "Context Id",
+            "type": "string"
+          },
+          "expected_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Digest",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/MealReference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "option": {
+            "default": "chronos_dexcom_trend_v1",
+            "enum": [
+              "chronos_dexcom_trend_v1",
+              "lightgbm_cgm",
+              "lightgbm_events"
+            ],
+            "title": "Option",
+            "type": "string"
+          },
+          "time_mode": {
+            "const": "latest_available_source",
+            "default": "latest_available_source",
+            "title": "Time Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "context_id",
+          "expected_digest",
+          "idempotency_key",
+          "confirmed_hypothetical"
+        ],
+        "title": "CreateTrend",
+        "type": "object"
+      },
+      "CreatedTrend": {
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "reused": {
+            "default": false,
+            "title": "Reused",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "CreatedTrend",
         "type": "object"
       },
       "CustomComponent": {
@@ -523,6 +791,289 @@
         "title": "ForecastSummary",
         "type": "object"
       },
+      "FrozenReview": {
+        "properties": {
+          "capture_time_policy": {
+            "title": "Capture Time Policy",
+            "type": "string"
+          },
+          "data_kind": {
+            "const": "synthetic",
+            "title": "Data Kind",
+            "type": "string"
+          },
+          "eligibility": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelEligibility"
+            },
+            "title": "Eligibility",
+            "type": "object"
+          },
+          "environment": {
+            "const": "sandbox",
+            "title": "Environment",
+            "type": "string"
+          },
+          "executable": {
+            "const": false,
+            "title": "Executable",
+            "type": "boolean"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/ResearchGroup"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "interpretation": {
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Interpretation",
+            "type": "string"
+          },
+          "mapping_version": {
+            "title": "Mapping Version",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Meals",
+            "type": "array"
+          },
+          "origin": {
+            "format": "date-time",
+            "title": "Origin",
+            "type": "string"
+          },
+          "provider": {
+            "const": "dexcom",
+            "title": "Provider",
+            "type": "string"
+          },
+          "retrospective": {
+            "const": true,
+            "title": "Retrospective",
+            "type": "boolean"
+          },
+          "schema_version": {
+            "const": "dexcom-sandbox-review-1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/Source"
+          }
+        },
+        "required": [
+          "schema_version",
+          "data_kind",
+          "provider",
+          "environment",
+          "interpretation",
+          "retrospective",
+          "source",
+          "origin",
+          "capture_time_policy",
+          "mapping_version",
+          "history",
+          "meals",
+          "groups",
+          "eligibility",
+          "executable"
+        ],
+        "title": "FrozenReview",
+        "type": "object"
+      },
+      "GlucosePoint": {
+        "properties": {
+          "display_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Time"
+          },
+          "display_value": {
+            "title": "Display Value",
+            "type": "string"
+          },
+          "glucose_mg_dl": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Glucose Mg Dl"
+          },
+          "quality": {
+            "enum": [
+              "exact",
+              "missing",
+              "censored_low",
+              "censored_high"
+            ],
+            "title": "Quality",
+            "type": "string"
+          },
+          "record_id": {
+            "format": "uuid",
+            "title": "Record Id",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "trend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trend"
+          },
+          "unit": {
+            "const": "mg/dL",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "record_id",
+          "recorded_at",
+          "glucose_mg_dl",
+          "quality",
+          "display_value",
+          "unit"
+        ],
+        "title": "GlucosePoint",
+        "type": "object"
+      },
+      "GoalSave": {
+        "additionalProperties": false,
+        "properties": {
+          "effective_date": {
+            "format": "date",
+            "title": "Effective Date",
+            "type": "string"
+          },
+          "expected": {
+            "items": {
+              "$ref": "#/components/schemas/GoalValue"
+            },
+            "maxItems": 5,
+            "title": "Expected",
+            "type": "array"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "values": {
+            "items": {
+              "$ref": "#/components/schemas/GoalValue"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "required": [
+          "effective_date",
+          "idempotency_key",
+          "values",
+          "expected"
+        ],
+        "title": "GoalSave",
+        "type": "object"
+      },
+      "GoalValue": {
+        "additionalProperties": false,
+        "properties": {
+          "nutrient": {
+            "enum": [
+              "calories",
+              "carbs_g",
+              "protein_g",
+              "fat_g",
+              "fiber_g"
+            ],
+            "title": "Nutrient",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0.0,
+                "maximum": 10000.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Target"
+          },
+          "unit": {
+            "enum": [
+              "kcal",
+              "g"
+            ],
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nutrient",
+          "target",
+          "unit"
+        ],
+        "title": "GoalValue",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -673,6 +1224,48 @@
           "items"
         ],
         "title": "MealPreview",
+        "type": "object"
+      },
+      "MealRef": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minimum": 1.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "meal_id": {
+            "format": "uuid",
+            "title": "Meal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meal_id",
+          "expected_revision"
+        ],
+        "title": "MealRef",
+        "type": "object"
+      },
+      "MealReference": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minimum": 1.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "meal_id": {
+            "format": "uuid",
+            "title": "Meal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meal_id",
+          "expected_revision"
+        ],
+        "title": "MealReference",
         "type": "object"
       },
       "MealSave": {
@@ -1009,6 +1602,43 @@
           "revision"
         ],
         "title": "MealUpdate",
+        "type": "object"
+      },
+      "ModelEligibility": {
+        "properties": {
+          "executable": {
+            "const": false,
+            "default": false,
+            "title": "Executable",
+            "type": "boolean"
+          },
+          "history_ready": {
+            "title": "History Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "required_samples": {
+            "title": "Required Samples",
+            "type": "integer"
+          },
+          "usable_samples": {
+            "title": "Usable Samples",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "history_ready",
+          "usable_samples",
+          "required_samples",
+          "reasons"
+        ],
+        "title": "ModelEligibility",
         "type": "object"
       },
       "ModelProvenance": {
@@ -1393,6 +2023,192 @@
         "title": "RecipeText",
         "type": "object"
       },
+      "Reference": {
+        "additionalProperties": false,
+        "properties": {
+          "expected_revision": {
+            "minimum": 1.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "meal_id": {
+            "format": "uuid",
+            "title": "Meal Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meal_id",
+          "expected_revision"
+        ],
+        "title": "Reference",
+        "type": "object"
+      },
+      "ResearchGroup": {
+        "properties": {
+          "meals": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Meals",
+            "type": "array"
+          },
+          "ordinal": {
+            "title": "Ordinal",
+            "type": "integer"
+          },
+          "origin": {
+            "format": "date-time",
+            "title": "Origin",
+            "type": "string"
+          },
+          "totals": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Totals",
+            "type": "object"
+          }
+        },
+        "required": [
+          "ordinal",
+          "origin",
+          "meals",
+          "totals"
+        ],
+        "title": "ResearchGroup",
+        "type": "object"
+      },
+      "Resolve": {
+        "additionalProperties": false,
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "meal_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 50,
+            "title": "Meal Ids",
+            "type": "array"
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack",
+                  ""
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot"
+          },
+          "source_session_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Session Id"
+          },
+          "workspace": {
+            "default": "personal",
+            "enum": [
+              "personal",
+              "simulation"
+            ],
+            "title": "Workspace",
+            "type": "string"
+          }
+        },
+        "title": "Resolve",
+        "type": "object"
+      },
+      "Review": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "confirmed_hypothetical": {
+            "default": false,
+            "title": "Confirmed Hypothetical",
+            "type": "boolean"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/MealRef"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals"
+        ],
+        "title": "Review",
+        "type": "object"
+      },
+      "ReviewResponse": {
+        "properties": {
+          "digest": {
+            "title": "Digest",
+            "type": "string"
+          },
+          "review": {
+            "$ref": "#/components/schemas/FrozenReview"
+          }
+        },
+        "required": [
+          "digest",
+          "review"
+        ],
+        "title": "ReviewResponse",
+        "type": "object"
+      },
       "ReviewedFacts": {
         "additionalProperties": false,
         "properties": {
@@ -1473,6 +2289,209 @@
         "title": "ReviewedFacts",
         "type": "object"
       },
+      "SandboxResult": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "context_configuration": {
+            "const": "cgm_only",
+            "default": "cgm_only",
+            "title": "Context Configuration",
+            "type": "string"
+          },
+          "data_kind": {
+            "const": "synthetic",
+            "default": "synthetic",
+            "title": "Data Kind",
+            "type": "string"
+          },
+          "environment": {
+            "const": "sandbox",
+            "default": "sandbox",
+            "title": "Environment",
+            "type": "string"
+          },
+          "forecast": {
+            "items": {
+              "$ref": "#/components/schemas/TrendPoint"
+            },
+            "maxItems": 24,
+            "minItems": 24,
+            "title": "Forecast",
+            "type": "array"
+          },
+          "history": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "maxItems": 24,
+            "minItems": 24,
+            "title": "History",
+            "type": "array"
+          },
+          "input_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Input Digest",
+            "type": "string"
+          },
+          "latency_ms": {
+            "minimum": 0.0,
+            "title": "Latency Ms",
+            "type": "number"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "meal_inputs_used": {
+            "const": false,
+            "default": false,
+            "title": "Meal Inputs Used",
+            "type": "boolean"
+          },
+          "model_identity": {
+            "additionalProperties": true,
+            "title": "Model Identity",
+            "type": "object"
+          },
+          "origin": {
+            "format": "date-time",
+            "title": "Origin",
+            "type": "string"
+          },
+          "preprocessing": {
+            "additionalProperties": true,
+            "title": "Preprocessing",
+            "type": "object"
+          },
+          "provider": {
+            "const": "dexcom",
+            "default": "dexcom",
+            "title": "Provider",
+            "type": "string"
+          },
+          "purpose": {
+            "const": "glucose_trend",
+            "default": "glucose_trend",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "retrospective": {
+            "const": true,
+            "default": true,
+            "title": "Retrospective",
+            "type": "boolean"
+          },
+          "schema_version": {
+            "const": "3.0",
+            "default": "3.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source": {
+            "additionalProperties": true,
+            "title": "Source",
+            "type": "object"
+          },
+          "source_age_seconds": {
+            "minimum": 0.0,
+            "title": "Source Age Seconds",
+            "type": "number"
+          },
+          "unit": {
+            "const": "mg/dL",
+            "default": "mg/dL",
+            "title": "Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origin",
+          "captured_at",
+          "source_age_seconds",
+          "source",
+          "model_identity",
+          "preprocessing",
+          "input_digest",
+          "history",
+          "forecast",
+          "latency_ms",
+          "limitations"
+        ],
+        "title": "SandboxResult",
+        "type": "object"
+      },
+      "SaveReview": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "confirmed_hypothetical": {
+            "default": false,
+            "title": "Confirmed Hypothetical",
+            "type": "boolean"
+          },
+          "expected_digest": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Expected Digest",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/MealRef"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "expected_digest"
+        ],
+        "title": "SaveReview",
+        "type": "object"
+      },
+      "SavedSnapshot": {
+        "properties": {
+          "reused": {
+            "default": false,
+            "title": "Reused",
+            "type": "boolean"
+          },
+          "snapshot_id": {
+            "format": "uuid",
+            "title": "Snapshot Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot_id"
+        ],
+        "title": "SavedSnapshot",
+        "type": "object"
+      },
       "ScenarioCreate": {
         "additionalProperties": false,
         "properties": {
@@ -1495,6 +2514,90 @@
         "title": "ScenarioCreate",
         "type": "object"
       },
+      "Selection": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "execution_source_id": {
+            "format": "uuid",
+            "title": "Execution Source Id",
+            "type": "string"
+          },
+          "input_workspace": {
+            "enum": [
+              "personal",
+              "simulation"
+            ],
+            "title": "Input Workspace",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "model_key": {
+            "default": "chronos",
+            "enum": [
+              "chronos",
+              "lightgbm"
+            ],
+            "title": "Model Key",
+            "type": "string"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "selection_schema_version": {
+            "const": "1.0",
+            "default": "1.0",
+            "title": "Selection Schema Version",
+            "type": "string"
+          },
+          "source_policy": {
+            "enum": [
+              "original_simulation",
+              "virtual_scenario"
+            ],
+            "title": "Source Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "input_workspace",
+          "source_policy",
+          "execution_source_id",
+          "mode"
+        ],
+        "title": "Selection",
+        "type": "object"
+      },
       "SimulationRequest": {
         "additionalProperties": false,
         "properties": {
@@ -1514,6 +2617,659 @@
           }
         },
         "title": "SimulationRequest",
+        "type": "object"
+      },
+      "Source": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "data_kind": {
+            "const": "synthetic",
+            "default": "synthetic",
+            "title": "Data Kind",
+            "type": "string"
+          },
+          "environment": {
+            "const": "sandbox",
+            "default": "sandbox",
+            "title": "Environment",
+            "type": "string"
+          },
+          "generation": {
+            "format": "uuid",
+            "title": "Generation",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_sync_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sync At"
+          },
+          "provider": {
+            "const": "dexcom",
+            "default": "dexcom",
+            "title": "Provider",
+            "type": "string"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "state": {
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "generation",
+          "revision",
+          "created_at"
+        ],
+        "title": "Source",
+        "type": "object"
+      },
+      "Status": {
+        "properties": {
+          "connected": {
+            "title": "Connected",
+            "type": "boolean"
+          },
+          "data_kind": {
+            "const": "synthetic",
+            "default": "synthetic",
+            "title": "Data Kind",
+            "type": "string"
+          },
+          "eligibility": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ModelEligibility"
+            },
+            "title": "Eligibility",
+            "type": "object"
+          },
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          },
+          "environment": {
+            "const": "sandbox",
+            "default": "sandbox",
+            "title": "Environment",
+            "type": "string"
+          },
+          "lag_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lag Seconds"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "personal_source_available": {
+            "const": false,
+            "default": false,
+            "title": "Personal Source Available",
+            "type": "boolean"
+          },
+          "provider": {
+            "const": "dexcom",
+            "default": "dexcom",
+            "title": "Provider",
+            "type": "string"
+          },
+          "record_count": {
+            "default": 0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "enabled",
+          "connected"
+        ],
+        "title": "Status",
+        "type": "object"
+      },
+      "Sync": {
+        "additionalProperties": false,
+        "properties": {
+          "hours": {
+            "default": 24,
+            "enum": [
+              24,
+              48
+            ],
+            "title": "Hours",
+            "type": "integer"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "idempotency_key"
+        ],
+        "title": "Sync",
+        "type": "object"
+      },
+      "SyncReceipt": {
+        "properties": {
+          "connection_id": {
+            "format": "uuid",
+            "title": "Connection Id",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "generation": {
+            "format": "uuid",
+            "title": "Generation",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lease_until": {
+            "format": "date-time",
+            "title": "Lease Until",
+            "type": "string"
+          },
+          "record_count": {
+            "minimum": 0.0,
+            "title": "Record Count",
+            "type": "integer"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "connection_id",
+          "generation",
+          "state",
+          "started_at",
+          "lease_until",
+          "record_count"
+        ],
+        "title": "SyncReceipt",
+        "type": "object"
+      },
+      "Timeline": {
+        "properties": {
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/GlucosePoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Source"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "points"
+        ],
+        "title": "Timeline",
+        "type": "object"
+      },
+      "TrendCapabilities": {
+        "additionalProperties": false,
+        "properties": {
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "history_ready": {
+            "title": "History Ready",
+            "type": "boolean"
+          },
+          "lag_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lag Seconds"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          },
+          "meal_inputs_used": {
+            "const": false,
+            "title": "Meal Inputs Used",
+            "type": "boolean"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/CapabilityOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "policy": {
+            "additionalProperties": true,
+            "title": "Policy",
+            "type": "object"
+          },
+          "purpose": {
+            "const": "glucose_trend",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "required_samples": {
+            "const": 24,
+            "title": "Required Samples",
+            "type": "integer"
+          },
+          "schema_version": {
+            "const": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "usable_samples": {
+            "maximum": 24.0,
+            "minimum": 0.0,
+            "title": "Usable Samples",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "schema_version",
+          "purpose",
+          "meal_inputs_used",
+          "origin",
+          "captured_at",
+          "lag_seconds",
+          "policy",
+          "usable_samples",
+          "required_samples",
+          "history_ready",
+          "options",
+          "limitations"
+        ],
+        "title": "TrendCapabilities",
+        "type": "object"
+      },
+      "TrendHistoryItem": {
+        "additionalProperties": false,
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "READY",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED_RETRYABLE",
+              "FAILED_FINAL",
+              "INVALIDATED"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "created_at"
+        ],
+        "title": "TrendHistoryItem",
+        "type": "object"
+      },
+      "TrendHistoryPage": {
+        "additionalProperties": false,
+        "properties": {
+          "has_more": {
+            "title": "Has More",
+            "type": "boolean"
+          },
+          "requests": {
+            "items": {
+              "$ref": "#/components/schemas/TrendHistoryItem"
+            },
+            "title": "Requests",
+            "type": "array"
+          }
+        },
+        "required": [
+          "requests",
+          "has_more"
+        ],
+        "title": "TrendHistoryPage",
+        "type": "object"
+      },
+      "TrendPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "minute": {
+            "maximum": 120.0,
+            "minimum": 5.0,
+            "multipleOf": 5.0,
+            "title": "Minute",
+            "type": "integer"
+          },
+          "q10_mg_dl": {
+            "title": "Q10 Mg Dl",
+            "type": "number"
+          },
+          "q50_mg_dl": {
+            "title": "Q50 Mg Dl",
+            "type": "number"
+          },
+          "q90_mg_dl": {
+            "title": "Q90 Mg Dl",
+            "type": "number"
+          }
+        },
+        "required": [
+          "minute",
+          "q10_mg_dl",
+          "q50_mg_dl",
+          "q90_mg_dl"
+        ],
+        "title": "TrendPoint",
+        "type": "object"
+      },
+      "TrendPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "context_id": {
+            "format": "uuid",
+            "title": "Context Id",
+            "type": "string"
+          },
+          "digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Digest",
+            "type": "string"
+          },
+          "review": {
+            "additionalProperties": true,
+            "title": "Review",
+            "type": "object"
+          }
+        },
+        "required": [
+          "context_id",
+          "digest",
+          "review"
+        ],
+        "title": "TrendPreview",
+        "type": "object"
+      },
+      "TrendSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/MealReference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "option": {
+            "default": "chronos_dexcom_trend_v1",
+            "enum": [
+              "chronos_dexcom_trend_v1",
+              "lightgbm_cgm",
+              "lightgbm_events"
+            ],
+            "title": "Option",
+            "type": "string"
+          },
+          "time_mode": {
+            "const": "latest_available_source",
+            "default": "latest_available_source",
+            "title": "Time Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals"
+        ],
+        "title": "TrendSelection",
+        "type": "object"
+      },
+      "TrendStatus": {
+        "properties": {
+          "attempt_count": {
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Attempt Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "groups": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Groups",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "lease_until": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lease Until"
+          },
+          "result": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SandboxResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "additionalProperties": true,
+            "title": "Review",
+            "type": "object"
+          },
+          "state": {
+            "enum": [
+              "READY",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED_RETRYABLE",
+              "FAILED_FINAL",
+              "INVALIDATED"
+            ],
+            "title": "State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "created_at",
+          "attempt_count",
+          "review",
+          "groups",
+          "result"
+        ],
+        "title": "TrendStatus",
         "type": "object"
       },
       "ValidationError": {
@@ -1699,6 +3455,107 @@
                 }
               ],
               "title": "After"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "relevance",
+              "enum": [
+                "relevance",
+                "name_asc",
+                "name_desc",
+                "time_asc"
+              ],
+              "title": "Sort",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "meal_type",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "breakfast",
+                  "lunch",
+                  "dinner",
+                  "snack",
+                  "dessert",
+                  "beverage"
+                ],
+                "type": "string"
+              },
+              "title": "Meal Type",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "difficulty",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "easy",
+                  "medium",
+                  "hard"
+                ],
+                "type": "string"
+              },
+              "title": "Difficulty",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_minutes",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Minutes"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nutrition",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "enum": [
+                  "high_protein",
+                  "low_carb",
+                  "low_calorie",
+                  "low_fat",
+                  "high_fiber"
+                ],
+                "type": "string"
+              },
+              "title": "Nutrition",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "can_log",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Can Log",
+              "type": "boolean"
             }
           },
           {
@@ -2800,6 +4657,417 @@
         ]
       }
     },
+    "/api/v1/forecast-requests": {
+      "get": {
+        "operationId": "history_api_v1_forecast_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      },
+      "post": {
+        "operationId": "create_api_v1_forecast_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
+    "/api/v1/forecast-requests/{request_id}": {
+      "get": {
+        "operationId": "request_api_v1_forecast_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Request",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
+    "/api/v1/forecast-requests/{request_id}/groups/{group_id}/execute": {
+      "post": {
+        "operationId": "execute_api_v1_forecast_requests__request_id__groups__group_id__execute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Group Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
+    "/api/v1/forecast-selections/capabilities": {
+      "get": {
+        "operationId": "capabilities_api_v1_forecast_selections_capabilities_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Capabilities",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
+    "/api/v1/forecast-selections/preview": {
+      "post": {
+        "operationId": "preview_api_v1_forecast_selections_preview_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
+    "/api/v1/forecast-selections/resolve": {
+      "post": {
+        "operationId": "resolve_api_v1_forecast_selections_resolve_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolve"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resolve",
+        "tags": [
+          "meal-forecast-selections"
+        ]
+      }
+    },
     "/api/v1/forecasts": {
       "get": {
         "operationId": "list_forecasts_api_v1_forecasts_get",
@@ -2857,6 +5125,16 @@
                 }
               ],
               "title": "Source Session Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_selection_groups",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Selection Groups",
+              "type": "boolean"
             }
           },
           {
@@ -3412,6 +5690,920 @@
         ]
       }
     },
+    "/api/v1/integrations/dexcom/sandbox/callback": {
+      "get": {
+        "operationId": "callback_api_v1_integrations_dexcom_sandbox_callback_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Callback",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/complete": {
+      "post": {
+        "operationId": "complete_api_v1_integrations_dexcom_sandbox_complete_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connected"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Complete",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/connect": {
+      "post": {
+        "operationId": "connect_api_v1_integrations_dexcom_sandbox_connect_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Authorization"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Connect",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/disconnect": {
+      "post": {
+        "operationId": "disconnect_api_v1_integrations_dexcom_sandbox_disconnect_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionAction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Disconnect",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/execute": {
+      "post": {
+        "operationId": "unavailable_api_v1_integrations_dexcom_sandbox_execute_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Unavailable",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/forecast-capabilities": {
+      "get": {
+        "operationId": "forecast_capabilities_api_v1_integrations_dexcom_sandbox_forecast_capabilities_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendCapabilities"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast Capabilities",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/forecast-previews": {
+      "post": {
+        "operationId": "forecast_preview_api_v1_integrations_dexcom_sandbox_forecast_previews_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrendSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast Preview",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/forecast-requests": {
+      "get": {
+        "operationId": "forecast_history_api_v1_integrations_dexcom_sandbox_forecast_requests_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 100,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendHistoryPage"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast History",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      },
+      "post": {
+        "operationId": "forecast_create_api_v1_integrations_dexcom_sandbox_forecast_requests_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTrend"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedTrend"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast Create",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/forecast-requests/{request_id}": {
+      "get": {
+        "operationId": "forecast_detail_api_v1_integrations_dexcom_sandbox_forecast_requests__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast Detail",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/forecast-requests/{request_id}/execute": {
+      "post": {
+        "operationId": "forecast_execute_api_v1_integrations_dexcom_sandbox_forecast_requests__request_id__execute_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrendStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Forecast Execute",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/review": {
+      "post": {
+        "operationId": "review_api_v1_integrations_dexcom_sandbox_review_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Review",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/snapshots": {
+      "get": {
+        "operationId": "snapshots_api_v1_integrations_dexcom_sandbox_snapshots_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Snapshots",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      },
+      "post": {
+        "operationId": "snapshot_api_v1_integrations_dexcom_sandbox_snapshots_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveReview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Snapshot",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/status": {
+      "get": {
+        "operationId": "status_api_v1_integrations_dexcom_sandbox_status_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/sync": {
+      "post": {
+        "operationId": "sync_api_v1_integrations_dexcom_sandbox_sync_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sync"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncReceipt"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/timeline": {
+      "get": {
+        "operationId": "timeline_api_v1_integrations_dexcom_sandbox_timeline_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 600,
+              "maximum": 600,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Timeline"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Timeline",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
     "/api/v1/me": {
       "delete": {
         "operationId": "delete_own_account_api_v1_me_delete",
@@ -3779,6 +6971,73 @@
         ]
       }
     },
+    "/api/v1/meal-calendar": {
+      "get": {
+        "operationId": "calendar_api_v1_meal_calendar_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "start_day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Start Day",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "End Day",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Calendar",
+        "tags": [
+          "nutrition-summary"
+        ]
+      }
+    },
     "/api/v1/meals": {
       "get": {
         "operationId": "list_meals_api_v1_meals_get",
@@ -3876,6 +7135,50 @@
                 }
               ],
               "title": "Source Session Id"
+            }
+          },
+          {
+            "in": "query",
+            "name": "start_day",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start Day"
+            }
+          },
+          {
+            "in": "query",
+            "name": "end_day",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End Day"
+            }
+          },
+          {
+            "in": "query",
+            "name": "include_cancelled",
+            "required": false,
+            "schema": {
+              "default": true,
+              "title": "Include Cancelled",
+              "type": "boolean"
             }
           },
           {
@@ -4540,6 +7843,118 @@
           }
         },
         "summary": "Nutrition",
+        "tags": [
+          "nutrition-summary"
+        ]
+      }
+    },
+    "/api/v1/nutrition/targets": {
+      "get": {
+        "operationId": "targets_api_v1_nutrition_targets_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Day",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Targets",
+        "tags": [
+          "nutrition-summary"
+        ]
+      },
+      "post": {
+        "operationId": "save_targets_api_v1_nutrition_targets_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GoalSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Save Targets",
         "tags": [
           "nutrition-summary"
         ]

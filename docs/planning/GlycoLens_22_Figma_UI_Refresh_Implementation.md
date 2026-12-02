@@ -11,6 +11,14 @@ Git push or public deployment is included. The companion
 observations belong in the [result ledger](../testing/figma-ui-refresh-results.json).
 Prior investigation observations remain separate from implementation acceptance.
 
+## November 30: shared dialog accessibility follow-up
+
+Plan 24 browser checks exposed a missing dialog name in the actual accessibility
+tree. AdaptiveDialog now uses its visible title as a direct accessible name;
+nested-dialog close/focus behavior is retained. Frontend unit tests and existing
+desktop/mobile meal-selection regressions pass. Human screen-reader/zoom review
+remains open. See the [Dexcom implementation report](../reports/dexcom-sandbox-implementation-2026-11-30.md).
+
 ## 1. Outcome, scope, and non-goals
 
 Redesign Home, Search, recipe details, product details, Meal Log, and Nutrition
@@ -624,3 +632,12 @@ resolved with a process-only override. SQL AST coverage still omits 28 files
 without the optional parser, and no external semantic backend was selected.
 See [Graphify status notes](../tooling/graphify.md#november-30-ui-refresh-checkpoint).
 Generated graphs, private receipts and credentials remain excluded from Git.
+
+## 12. Saved meal forecast integration implemented
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) now supplies Meal Log
+selection, one shared review after durable saving, and resumable grouped research
+results. It reuses the compact composer and authoritative portion/save rules.
+[Its validation](../reports/meal-log-forecast-implementation-2026-11-30.md) and
+100-case ledger are separate from Plan 22/follow-up acceptance. The additive
+development migration and local rollout do not enable personal glucose forecasts.

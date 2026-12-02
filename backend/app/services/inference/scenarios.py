@@ -46,6 +46,8 @@ def owned_forecast(session, forecast_id):
         raise HTTPException(404, "Forecast not found")
     if not rows[0].get("input_snapshot"):
         raise HTTPException(409, "Frozen input required")
+    if rows[0].get("request_group_id"):
+        raise HTTPException(422, "Group portion scenarios and matching actuals are not supported; preset virtual glucose is not truth for these foods")
     return rows[0]
 
 

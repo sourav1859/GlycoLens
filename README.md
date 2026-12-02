@@ -1,5 +1,42 @@
 # GlycoLens
 
+## December 1: Dexcom meal-to-trend implementation
+
+Chronos CGM-only trends are enabled locally for the existing single disposable Dexcom sandbox account under an explicit user-approved exception. Log a meal, select it for forecasting, and choose the Dexcom sandbox trend source. Meals remain associated context and do not change the curve; both LightGBM options stay blocked. The [delivery report](docs/reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot) records 57 passed, three partial and 12 conditional unrun cases. Human accessibility, off-device/full recovery and formal authored rollout acceptance remain pending; the shipped template stays off.
+
+## November 30: Dexcom meal-to-forecast plan drafted
+
+[Plan 25](docs/planning/GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes Chronos glucose trends after saved-meal review, a conditional CGM-only LightGBM option and separate meal-response research. The [72-case catalog](docs/testing/dexcom-meal-forecast-test-cases.md) and [new ledger](docs/testing/dexcom-meal-forecast-results.json) are proposed/all NOT_RUN. No execution flag, model or schema changed.
+
+## November 30: Dexcom sandbox connector implemented; acceptance partial
+
+[Plan 24](docs/planning/GlycoLens_24_Dexcom_Sandbox_Integration.md) now includes
+owned test-account OAuth, private encrypted tokens, bounded versioned CGM sync,
+labelled chart/table and dynamic saved-meal research reviews. The cloud migration
+and local build are delivered. The user-approved private pilot is now enabled for
+one prepared disposable account; the shipped template stays off. New-source
+inference remains blocked.
+[Actual implementation evidence](docs/reports/dexcom-sandbox-implementation-2026-11-30.md)
+and the [100-case ledger](docs/testing/dexcom-sandbox-results.json) separate selected
+authored-fixture passes from incomplete acceptance and live provider observations.
+Local key backup/restore passes. User-completed sandbox consent and the first
+24h import are observed: 264 glucose readings and two events. Off-device recovery,
+complete operational/human acceptance and all new-source model gates remain open.
+
+## November 30: saved meal forecasting implemented in development
+
+Meal Log now supports Forecast per entry, complete day/meal-slot selection and
+shared dynamic review of saved portions. Choose one combined virtual meal or
+independent forecasts; saved requests retain progress and retry unfinished groups.
+The local app is available at http://localhost:3001.
+[Plan 23](docs/planning/GlycoLens_23_Meal_Log_Forecast_Integration.md),
+[implementation/validation](docs/reports/meal-log-forecast-implementation-2026-11-30.md)
+and the [100-case ledger](docs/testing/meal-log-forecast-results.json) record the
+controlled development scope and partial acceptance. These are virtual-patient
+research results; genuine personal-glucose and continuous-day forecasting remain gated.
+The template flag defaults off; apply the versioned migration before enabling
+`GLYCOLENS_MEAL_FORECAST_SELECTION_ENABLED` on a development API.
+
 ## November 30: Figma UI refresh implemented in development
 
 The [meal logging/calorie follow-up](docs/reports/figma-ui-followup-2026-11-30.md)

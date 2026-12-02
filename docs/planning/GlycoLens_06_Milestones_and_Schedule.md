@@ -1,5 +1,31 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 1: scoped local Dexcom CGM-only pilot enabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+December 1 approved local activation: the user explicitly approved enabling Chronos CGM-only trends for the existing single disposable account while human accessibility and off-device/full recovery remain pending. At 16:58 UTC, only the API worker was recreated; both execution controls are enabled and the allowlist remains exactly one account. Deployed checks report Chronos available with 24/24 aligned samples; a separate transient tagged Auth owner outside the allowlist receives 403 for capabilities and execution, then is deleted. LightGBM stays blocked. Meals are associated context and do not change the curve. The ledger is **57 PASS / 3 PARTIAL / 12 NOT_RUN**: normal runtime readiness is OBS, and the formal authored rollout case is partial. This local exception does not waive formal acceptance or authorize public/personal-CGM release. See [activation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot).
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) expands conditional C0 into eight proposed phases, estimated 6-12 focused engineering days. Native C1 adds an estimated 2-5 days only if a suitable artifact already exists; meal-response research is unestimated. These are planning ranges, not elapsed work, course-date changes or completed milestones.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) base connector, ingestion,
+chart and meal-review engineering is implemented. Selected unit/HTTP/SQL/RLS,
+managed Auth/privacy and browser checks pass. D6–D8 full acceptance remains open
+for remaining variants, stress/human review and operational recovery. User consent
+and a successful first 24h provider import are now observed separately from formal acceptance.
+The single-owner local pilot is enabled after explicit user approval and runtime
+smoke validation; this does not close those acceptance gates.
+The original 10–18-day estimate was a planning estimate, not measured elapsed work
+or a course-date change. C0/L0/P0 are unstarted separate deliverables.
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) F0-F8 engineering is implemented in controlled development with [recorded validation](../reports/meal-log-forecast-implementation-2026-11-30.md). The original 13-19 focused-developer-day estimate is historical planning, not measured effort or a new course deadline. The 90-case initial acceptance remains partial, especially human accessibility, broader resource/load and failure variants. Ten P0/S0 cases remain separately gated. No public-release or clinical milestone is declared.
+
 ## November 30: Figma UI refresh implemented in development
 
 [Plan 22](GlycoLens_22_Figma_UI_Refresh_Implementation.md) now has implemented Home, three-kind Search, dedicated source details, calendar/quick add, optional targets and nutrition charts. The teal/plain-CSS shell, authoritative meal review, immutable source guard and personal/simulation boundaries remain.

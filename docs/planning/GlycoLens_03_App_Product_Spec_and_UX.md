@@ -1,5 +1,36 @@
 # GlycoLens App Product Specification and UX
 
+## December 1: scoped local Dexcom CGM-only pilot enabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+December 1 approved local activation: the user explicitly approved enabling Chronos CGM-only trends for the existing single disposable account while human accessibility and off-device/full recovery remain pending. At 16:58 UTC, only the API worker was recreated; both execution controls are enabled and the allowlist remains exactly one account. Deployed checks report Chronos available with 24/24 aligned samples; a separate transient tagged Auth owner outside the allowlist receives 403 for capabilities and execution, then is deleted. LightGBM stays blocked. Meals are associated context and do not change the curve. The ledger is **57 PASS / 3 PARTIAL / 12 NOT_RUN**: normal runtime readiness is OBS, and the formal authored rollout case is partial. This local exception does not waive formal acceptance or authorize public/personal-CGM release. See [activation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot).
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) specifies proposed neutral after-save review, source/model/time selection, jitter-aware raw charts and source-labelled trend results/history. C1 declares that dinner nutrients are context rather than model inputs. No new Run action is implemented yet.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+Settings → Connections now contains the gated Dexcom sandbox panel with connect,
+handoff, manual 24/48-hour sync, lag, quality-aware chart/table and disconnect.
+The existing row/day/slot meal selection offers an explicit Glucose context choice
+for allowed owners. Dynamic server totals, original dates, hypothetical confirmation,
+stale-review recovery and immutable research snapshots are implemented. No sandbox
+Run forecast action is enabled. Desktop/mobile fixture flows pass; human review
+remains open. See [Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md).
+
+Dinner-readiness audit: the current chart connects only exact 300,000 ms
+intervals, so timestamp jitter hides nearly all segments of the observed provider
+timeline. Treat display tolerance/point markers separately from reviewed model
+preprocessing; preserve real gaps. The after-save action still says virtual-patient
+forecast even though shared review also offers the sandbox context. These are
+identified follow-up UX changes, not implemented fixes or model enablement.
+
+## November 30: saved meal forecasting implemented in development
+
+Implemented [Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md): per-entry/detail Forecast actions, complete day/slot resolution, selection checkboxes separate from Copy, a persistent review bar, dynamic frozen portions, explicit combined/independent interpretation and save-then-review handoff. Request history resumes partial batches. Personal food reuse is labeled as virtual-patient research; day selection does not imply a daily trajectory. [Actual tests and remaining human review](../reports/meal-log-forecast-implementation-2026-11-30.md) qualify acceptance.
+
 ## November 30: Figma UI refresh implemented in development
 
 Delivered follow-up: [Plan 22 section 11](GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)

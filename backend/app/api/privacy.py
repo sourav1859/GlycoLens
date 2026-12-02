@@ -24,6 +24,17 @@ def delete_own_account(body: DeleteAccountRequest, session: UserSession = Depend
 
 
 EXPORT_TABLES = (
+    "sandbox_forecast_contexts",
+    "sandbox_forecast_requests",
+    "sandbox_forecast_groups",
+    "sandbox_forecast_predictions",
+    "integration_connections",
+    "integration_sync_runs",
+    "integration_records",
+    "glucose_context_snapshots",
+    "forecast_requests",
+    "forecast_request_groups",
+    "forecast_request_meals",
     "catalog_favorites",
     "portion_scenarios",
     "users",

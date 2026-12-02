@@ -1,5 +1,33 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 1: scoped local Dexcom CGM-only pilot enabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+December 1 approved local activation: the user explicitly approved enabling Chronos CGM-only trends for the existing single disposable account while human accessibility and off-device/full recovery remain pending. At 16:58 UTC, only the API worker was recreated; both execution controls are enabled and the allowlist remains exactly one account. Deployed checks report Chronos available with 24/24 aligned samples; a separate transient tagged Auth owner outside the allowlist receives 403 for capabilities and execution, then is deleted. LightGBM stays blocked. Meals are associated context and do not change the curve. The ledger is **57 PASS / 3 PARTIAL / 12 NOT_RUN**: normal runtime readiness is OBS, and the formal authored rollout case is partial. This local exception does not waive formal acceptance or authorize public/personal-CGM release. See [activation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot).
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) proposes separate default-off inference, versioned bounded timestamp alignment, explicit source-time scenarios and immutable owner-bound results. Proposed tolerances require E0 freeze/testing. Missing insulin, genuine gaps, personal-source boundaries and meal-effect evidence cannot be bypassed.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) implements owner/session
+binding, AES-GCM token boxes, single-flight refresh, generation invalidation,
+server-only writes, immutable copies, strict source clocks and bounded sync.
+Disconnect retains research copies; owned account deletion cascades them and
+private tokens. The user-approved private local pilot is enabled for one prepared
+disposable owner, with a verified separate local key backup. User consent and
+first 24h import are observed. Off-device recovery, complete capacity and human
+acceptance remain open; the
+shipped template stays off and new-source inference remains denied.
+Provider sandbox remains synthetic; neither insulin completeness nor personal
+meal-response accuracy is established. No treatment/dosing behavior is added.
+
+## November 30: saved meal forecasting implemented in development
+
+Implemented [Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) reuses personal food snapshots only in explicitly labeled virtual scenarios. Owner, revision, source, grid, history, model, idempotency and attempt checks protect frozen inputs/results; failed inference does not undo logging. Group actuals/portion comparisons fail closed. [Validation](../reports/meal-log-forecast-implementation-2026-11-30.md) confirms original data preservation and scoped cleanup. Logical capacity reserve is retained with a bounded admission guard; physical/WAL/load and human-accessibility acceptance remain qualified. P0/S0 and clinical use remain outside scope.
+
 ## November 30: Figma UI refresh implemented in development
 
 The [Plan 22 follow-up](GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)

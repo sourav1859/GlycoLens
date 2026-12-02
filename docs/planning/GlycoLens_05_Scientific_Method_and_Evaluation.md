@@ -1,5 +1,29 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 1: Dexcom CGM-only trend engineering, execution disabled
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
+
+## November 30: proposed Dexcom meal-to-forecast follow-up
+
+[Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) separates independent software fixtures, exploratory provider observations, CGM-only trend capability and conditional meal-response evidence. A proposed new native profile needs matched provenance/evaluation; no consumed cohort is reopened and no scientific result changes.
+
+## November 30: Dexcom sandbox implementation checkpoint
+
+[Plan 24](GlycoLens_24_Dexcom_Sandbox_Integration.md) software checks now execute
+independently authored fixtures, including a managed-Auth/cloud-DB integration
+journey. Live provider observations remain separate. The later user-consented
+pilot imported 264 simulated glucose readings and two events for exploratory UI
+use; none enters formal fixtures, training, calibration or accuracy evaluation.
+Research captures are explicitly retrospective: capture-time backfill
+cannot claim prospective availability at a historical origin. No cohort, split,
+training, calibration, metric or accuracy result changed. Formal acceptance is
+partial; see the [ledger](../testing/dexcom-sandbox-results.json).
+
+## November 30: saved meal forecasting implemented in development
+
+[Plan 23](GlycoLens_23_Meal_Log_Forecast_Integration.md) engineering is implemented. Its [validation](../reports/meal-log-forecast-implementation-2026-11-30.md) establishes selection arithmetic, source boundaries, frozen model transport and legacy parity. It does not overturn Chronos FAIL_INVARIANT, validate native interval coverage, or establish personal meal-response accuracy. Group actuals/portion comparisons are rejected; preset simulator outcomes are not matching truth for selected meals. No consumed cohort, calibration, research split or scientific result changed. P0/S0 remain gated.
+
 ## November 12 implementation outcome — current status
 
 The frozen synthetic matrix completed 236/236 predictions with three histories, meal/portion/composition contrasts and repeated identical inputs. At the earlier predeclared 0.001 mg/dL tolerance, **Chronos was invariant in 60/60 eligible contrasts: FAIL_INVARIANT** (max endpoint change 0.0000076294 mg/dL). LightGBM was invariant in 6/51 carbohydrate-changing contrasts; fat/protein/fiber-only invariance is expected because those current-meal features are unused. Exact repeats had zero spread. [Full interpretation](../reports/meal-response-sensitivity-2026-11-12.md). GL-P09-011 records capability failure despite engineering success. GL-P09-012 matching-outcome accuracy remains NOT_RUN: preset simulator future is not truth for arbitrary meals, and consumed cohorts were not reopened. No refit, calibration update or threshold tuning occurred.

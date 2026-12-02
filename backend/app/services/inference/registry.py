@@ -13,6 +13,25 @@ _CACHE = {}
 _LOCK = Lock()
 
 
+def sandbox_chronos_adapter():
+    """Reuse pinned weights without a second resident model or network fallback."""
+    from research.models.adapters.chronos2 import _default_pipeline_loader
+
+    cache_key = ("chronos", Chronos2ForecastAdapter.model_version, None)
+    with _LOCK:
+        if cache_key not in _CACHE:
+
+            def offline_loader(model_id, **kwargs):
+                return _default_pipeline_loader(model_id, **kwargs, local_files_only=True)
+
+            adapter = Chronos2ForecastAdapter(
+                cache_dir=ROOT / "artifacts/models/huggingface", pipeline_loader=offline_loader
+            )
+            adapter.load()
+            _CACHE[cache_key] = adapter
+        return _CACHE[cache_key]
+
+
 @dataclass(frozen=True)
 class ModelSpec:
     key: str
@@ -143,6 +162,14 @@ def model_capabilities():
                 available=available,
                 reason=reason,
                 required_protocol="lightgbm_warmup_48h_v1" if key == "lightgbm" else None,
+                required_nutrients=["carbs_g"]
+                if key == "lightgbm"
+                else ["carbs_g", "protein_g", "fat_g", "fiber_g"],
+                supports_combined_origin=True,
+                supports_future_meals=False,
+                meal_response_capability="LIMITED_SYNTHETIC_SENSITIVITY"
+                if key == "lightgbm"
+                else "FAIL_INVARIANT",
             )
         )
     return result
