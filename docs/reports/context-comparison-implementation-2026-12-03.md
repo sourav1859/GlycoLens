@@ -1,5 +1,7 @@
 # Context comparison implementation and validation
 
+Current acceptance update: the user confirmed all four named human checks passed. They are removed from the open list; current core totals are 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN and visual totals are 19 PASS / 1 PARTIAL. The logout/Back and broader device/journey matrices remain separate. [User-reported evidence](context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below preserve their original counts.
+
 Date: December 3, 2026. Scope: Plan 26, research-first C0–C3 comparison. Core engineering is implemented; formal acceptance is partial. The new single-account local pilot is enabled under the user's separately approved exception; the shipped template stays off. No public/personal-CGM rollout or new accuracy claim is made.
 
 Current visualization status: implemented locally with partial formal acceptance; see the [visualization delivery report](context-comparison-visualizations-2026-12-03.md). The planning checkpoints below describe the earlier state and are superseded for UI delivery status.

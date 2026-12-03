@@ -194,7 +194,7 @@ Chronos engineering readiness uses P0–P5 and applicable P9 cases. P6 is condit
 
 ## Supplementary visualization tests planned December 3
 
-The original 82-case catalog and its actual counts remain unchanged. The implemented VIS-ZOOM, VIS-COMPARE and VIS-BANDS tasks have 20 separate cases: **15 PASS / 5 PARTIAL** in the actual ledger. Human and additional logout/Back variants remain pending; automated observations do not establish human acceptance. Use independent authored oracles; the observed application run is not a test fixture.
+The 82-case catalog is unchanged; current core evidence records **29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. The implemented VIS-ZOOM, VIS-COMPARE and VIS-BANDS tasks have 20 separate cases: **19 PASS / 1 PARTIAL** in the actual ledger. The user explicitly confirmed all four named human checks passed; only the separate CA-VIS-016 logout/Back matrix remains partial in this supplement. [User-reported acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md). Use independent authored oracles; the observed application run is not a test fixture.
 
 | Case / task | Scenario | Fixture | Expected validation | Layer |
 |---|---|---|---|---|

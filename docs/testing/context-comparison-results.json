@@ -8,12 +8,12 @@
   "scope_status": "USER_CONFIRMED_RESEARCH_FIRST_BOTH_LIGHTGBM_EXPERIMENTS_C3_FOUR_NUTRIENTS",
   "summary": {
     "total": 82,
-    "PASS": 28,
+    "PASS": 29,
     "PARTIAL": 46,
     "FAIL": 0,
     "BLOCKED": 7,
     "WAIVED": 0,
-    "NOT_RUN": 1
+    "NOT_RUN": 0
   },
   "phase_gates": [
     {
@@ -92,13 +92,13 @@
       "title": "Comparison interface and saved history",
       "count": 10,
       "status": "PARTIAL",
-      "implementation": "IMPLEMENTED_AUTOMATION_PASSED_HUMAN_PENDING",
+      "implementation": "IMPLEMENTED_FOUR_HUMAN_CHECKS_USER_CONFIRMED_ENGINEERING_MATRIX_PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md"
       ],
       "actual_counts": {
-        "PARTIAL": 9,
-        "PASS": 1
+        "PARTIAL": 8,
+        "PASS": 2
       }
     },
     {
@@ -156,8 +156,7 @@
       ],
       "actual_counts": {
         "PASS": 2,
-        "PARTIAL": 5,
-        "NOT_RUN": 1
+        "PARTIAL": 6
       }
     }
   ],
@@ -843,12 +842,13 @@
         "R09",
         "R10"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-human-acceptance-2026-12-03.md"
       ],
-      "observed": "Automated names, keyboard controls, tables and 320–1440px layout pass; human 200%-zoom and screen-reader observations remain pending.",
-      "required_variants_complete": false
+      "observed": "Existing automated names, keyboard controls, semantic tables and 320–1440px layouts pass. User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-010",
@@ -1255,11 +1255,12 @@
         "R10",
         "R16"
       ],
-      "status": "NOT_RUN",
+      "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-human-acceptance-2026-12-03.md"
       ],
-      "observed": "No new human keyboard/200%-zoom/screen-reader/mobile acceptance observations were supplied.",
+      "observed": "User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation. Broader device-specific observations were not specified; that remaining device/journey coverage stays in the engineering matrix. The four named checks are closed.",
       "required_variants_complete": false
     },
     {
@@ -1271,9 +1272,10 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-implementation-2026-12-03.md#approved-single-account-local-comparison-pilot"
+        "../reports/context-comparison-implementation-2026-12-03.md#approved-single-account-local-comparison-pilot",
+        "../reports/context-comparison-human-acceptance-2026-12-03.md"
       ],
-      "observed": "Shipped defaults stay off. The separately approved existing one-account local pilot is enabled for Chronos C0–C3 and frozen LightGBM C0–C2 virtual research. Runtime/durable scope, fresh signed test marker and generated unlisted-owner 403 denial pass. Human accessibility/off-device recovery stay pending under the explicit exception; full formal variants remain incomplete.",
+      "observed": "Shipped defaults stay off. The separately approved existing one-account local pilot is enabled for Chronos C0–C3 and frozen LightGBM C0–C2 virtual research. Runtime/durable scope, fresh signed test marker and generated unlisted-owner 403 denial pass. The four named human checks are now user-confirmed PASS; off-device recovery remains pending under the explicit exception; full formal variants remain incomplete.",
       "required_variants_complete": false
     },
     {
@@ -1456,8 +1458,8 @@
     "core_case_counts_unchanged": true,
     "summary": {
       "total": 20,
-      "PASS": 15,
-      "PARTIAL": 5,
+      "PASS": 19,
+      "PARTIAL": 1,
       "FAIL": 0,
       "BLOCKED": 0,
       "WAIVED": 0,
@@ -1466,7 +1468,7 @@
     "tasks": [
       {
         "id": "VIS-ZOOM",
-        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "status": "IMPLEMENTED_ACCEPTED",
         "case_ids": [
           "CA-VIS-001",
           "CA-VIS-002",
@@ -1494,7 +1496,7 @@
       },
       {
         "id": "VIS-BANDS",
-        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "status": "IMPLEMENTED_ACCEPTED",
         "case_ids": [
           "CA-VIS-017",
           "CA-VIS-018",
@@ -1641,14 +1643,15 @@
         "fixture": "320/390/768/1440px, keyboard-only, touch, wheel scrolling, 200% zoom and screen reader.",
         "expected": "Zoom/pan has keyboard and non-drag pointer alternatives; page/browser zoom still works; labels/focus/controls remain usable and status is announced. Human observations are recorded separately from automation.",
         "layer": "browser/human",
-        "status": "PARTIAL",
-        "observed": "Human keyboard, 200% browser zoom and screen-reader observations remain pending; automated responsive/keyboard/touch checks passed.",
-        "required_variants_complete": false,
+        "status": "PASS",
+        "observed": "Existing automated geometry, responsive, semantic, interaction and isolation evidence remains valid. User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation.",
+        "required_variants_complete": true,
         "evidence": [
           "../reports/context-comparison-visualizations-2026-12-03.md",
           "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
           "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
-          "../../frontend/e2e/context-visualizations.spec.ts"
+          "../../frontend/e2e/context-visualizations.spec.ts",
+          "../reports/context-comparison-human-acceptance-2026-12-03.md"
         ]
       },
       {
@@ -1791,14 +1794,15 @@
         "fixture": "Side-by-side contexts, selected lower/upper values and unavailable variants.",
         "expected": "All saved points remain reachable with meaningful table headers/captions and keyboard navigation. There is no forced 96-row context-major comparison; hidden/failed values are labelled accurately. A text/data alternative remains available.",
         "layer": "component/browser/human",
-        "status": "PARTIAL",
-        "observed": "Semantic 24-row Values/inspector checks passed; human screen-reader comprehension remains pending.",
-        "required_variants_complete": false,
+        "status": "PASS",
+        "observed": "Existing automated geometry, responsive, semantic, interaction and isolation evidence remains valid. User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation.",
+        "required_variants_complete": true,
         "evidence": [
           "../reports/context-comparison-visualizations-2026-12-03.md",
           "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
           "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
-          "../../frontend/e2e/context-visualizations.spec.ts"
+          "../../frontend/e2e/context-visualizations.spec.ts",
+          "../reports/context-comparison-human-acceptance-2026-12-03.md"
         ]
       },
       {
@@ -1882,14 +1886,15 @@
         "fixture": "Four nested, crossing, identical and narrow intervals on actual chart backgrounds; isolated/highlighted states, monochrome/color-vision simulation and forced colors.",
         "expected": "Fills are light and behind all crisp medians; boundary patterns/labels and isolation remain usable. Stable layering does not depend on completion order. Identical bands coincide; no stacking, width inflation or curve shift. Explain that darker overlap is blending, not confidence. Record visual review separately.",
         "layer": "component/browser/visual/human",
-        "status": "PARTIAL",
-        "observed": "Matching color/layer/geometry, forced-colors behavior and desktop/mobile screenshots were checked; independent human/color-perception review remains pending.",
-        "required_variants_complete": false,
+        "status": "PASS",
+        "observed": "Existing automated geometry, responsive, semantic, interaction and isolation evidence remains valid. User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation.",
+        "required_variants_complete": true,
         "evidence": [
           "../reports/context-comparison-visualizations-2026-12-03.md",
           "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
           "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
-          "../../frontend/e2e/context-visualizations.spec.ts"
+          "../../frontend/e2e/context-visualizations.spec.ts",
+          "../reports/context-comparison-human-acceptance-2026-12-03.md"
         ]
       },
       {
@@ -1929,14 +1934,15 @@
         "fixture": "Keyboard/touch-only band toggles and isolate/restore at 320/390/768/1440px, 200% zoom/screen reader, immutable snapshots, request spies and owner/group changes.",
         "expected": "All actions have meaningful names, visible focus, non-hover access and readable legends/Values alternatives. View state resets on identity changes; saved values are unchanged and zero POST/execute calls occur. Include bands in the named-build 192-point performance check; human acceptance stays pending until observed.",
         "layer": "component/browser/performance/human",
-        "status": "PARTIAL",
-        "observed": "Keyboard/touch isolation, immutable values, zero forecast writes and measured 192-point interaction checks passed; human 200%-zoom/screen-reader observations remain pending.",
-        "required_variants_complete": false,
+        "status": "PASS",
+        "observed": "Existing automated geometry, responsive, semantic, interaction and isolation evidence remains valid. User confirmed on December 3: all four checks passed (keyboard navigation, 200% browser zoom, screen reader and color differentiation). Evidence is user-reported, separate from automation.",
+        "required_variants_complete": true,
         "evidence": [
           "../reports/context-comparison-visualizations-2026-12-03.md",
           "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
           "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
-          "../../frontend/e2e/context-visualizations.spec.ts"
+          "../../frontend/e2e/context-visualizations.spec.ts",
+          "../reports/context-comparison-human-acceptance-2026-12-03.md"
         ]
       }
     ],
@@ -2277,5 +2283,22 @@
       "semantic_document_extraction": false,
       "limitation": "Optional SQL parser unavailable; 42 SQL files omitted. No LLM community relabeling requested."
     }
+  },
+  "human_acceptance_confirmation": {
+    "date": "2026-12-03",
+    "status": "FOUR_NAMED_CHECKS_PASSED_USER_REPORTED",
+    "checks": {
+      "keyboard_navigation": "PASS_USER_REPORTED",
+      "browser_zoom_200_percent": "PASS_USER_REPORTED",
+      "screen_reader": "PASS_USER_REPORTED",
+      "color_differentiation": "PASS_USER_REPORTED"
+    },
+    "evidence_source": "Explicit user reply: All four checks passed",
+    "browser_device_assistive_tool_versions": "NOT_SPECIFIED",
+    "removed_from_remaining_work": true,
+    "broader_device_matrix_inferred": false,
+    "evidence": [
+      "../reports/context-comparison-human-acceptance-2026-12-03.md"
+    ]
   }
 }
