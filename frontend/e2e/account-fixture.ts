@@ -42,4 +42,6 @@ export async function login(page: Page) {
   await page.getByLabel("Email address").fill("synthetic@example.invalid");
   await page.getByLabel("Password",{exact:true}).fill("synthetic passphrase only");
   await page.getByRole("button",{name:"Sign in",exact:true}).click();
+  // Do not cancel the asynchronous sign-in/initial bootstrap with the caller's goto.
+  await page.waitForURL(url=>!url.pathname.startsWith("/auth/"));
 }

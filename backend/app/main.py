@@ -17,6 +17,7 @@ from backend.app.api.notifications import router as notifications_router
 from backend.app.api.privacy import router as privacy_router
 from backend.app.api.catalog import router as catalog_router
 from backend.app.api.integrations import router as integrations_router
+from backend.app.api.context_comparisons import router as context_comparisons_router
 from backend.app.core.settings import load_local_configuration
 from backend.app.core.config import cors_origins
 from backend.app.models.forecast import HealthResponse
@@ -34,6 +35,8 @@ app = FastAPI(
 
 @app.exception_handler(RequestValidationError)
 async def redact_deletion_validation(request, exc):
+    if request.url.path.startswith("/api/v1/research/context-comparisons"):
+        return JSONResponse(status_code=422, content={"detail": "Review the comparison request fields"})
     if request.url.path.startswith("/api/v1/integrations/dexcom/"):
         return JSONResponse(status_code=422, content={"detail": "Review the sandbox request fields"})
     if request.method == "DELETE" and request.url.path == "/api/v1/me":
@@ -57,6 +60,7 @@ app.include_router(notifications_router)
 app.include_router(privacy_router)
 app.include_router(catalog_router)
 app.include_router(integrations_router)
+app.include_router(context_comparisons_router)
 
 
 @app.middleware("http")

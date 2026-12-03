@@ -24,6 +24,11 @@ def delete_own_account(body: DeleteAccountRequest, session: UserSession = Depend
 
 
 EXPORT_TABLES = (
+    "context_comparison_requests",
+    "context_comparison_groups",
+    "context_comparison_inputs",
+    "context_comparison_variants",
+    "context_comparison_group_variants",
     "sandbox_forecast_contexts",
     "sandbox_forecast_requests",
     "sandbox_forecast_groups",

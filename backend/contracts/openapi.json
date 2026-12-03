@@ -163,6 +163,110 @@
         "title": "CatalogMealItem",
         "type": "object"
       },
+      "ComparisonSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "contexts": {
+            "items": {
+              "enum": [
+                "C0",
+                "C1",
+                "C2",
+                "C3"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Contexts",
+            "type": "array"
+          },
+          "execution_source_id": {
+            "format": "uuid",
+            "title": "Execution Source Id",
+            "type": "string"
+          },
+          "input_workspace": {
+            "enum": [
+              "personal",
+              "simulation"
+            ],
+            "title": "Input Workspace",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "enum": [
+                "chronos",
+                "lightgbm_withholding",
+                "lightgbm_profiles"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Models",
+            "type": "array"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "schema_version": {
+            "const": "context-comparison-1",
+            "default": "context-comparison-1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source_policy": {
+            "enum": [
+              "original_simulation",
+              "virtual_scenario"
+            ],
+            "title": "Source Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "input_workspace",
+          "source_policy",
+          "execution_source_id"
+        ],
+        "title": "ComparisonSelection",
+        "type": "object"
+      },
       "Connected": {
         "properties": {
           "connection_id": {
@@ -286,6 +390,128 @@
           "idempotency_key"
         ],
         "title": "Create",
+        "type": "object"
+      },
+      "CreateComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed_combined": {
+            "default": false,
+            "title": "Confirmed Combined",
+            "type": "boolean"
+          },
+          "confirmed_research": {
+            "const": true,
+            "title": "Confirmed Research",
+            "type": "boolean"
+          },
+          "contexts": {
+            "items": {
+              "enum": [
+                "C0",
+                "C1",
+                "C2",
+                "C3"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Contexts",
+            "type": "array"
+          },
+          "execution_source_id": {
+            "format": "uuid",
+            "title": "Execution Source Id",
+            "type": "string"
+          },
+          "expected_digest": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Expected Digest",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "format": "uuid",
+            "title": "Idempotency Key",
+            "type": "string"
+          },
+          "input_workspace": {
+            "enum": [
+              "personal",
+              "simulation"
+            ],
+            "title": "Input Workspace",
+            "type": "string"
+          },
+          "meals": {
+            "items": {
+              "$ref": "#/components/schemas/Reference"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Meals",
+            "type": "array"
+          },
+          "mode": {
+            "default": "combined_meal",
+            "enum": [
+              "combined_meal",
+              "independent"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "enum": [
+                "chronos",
+                "lightgbm_withholding",
+                "lightgbm_profiles"
+              ],
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Models",
+            "type": "array"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "schema_version": {
+            "const": "context-comparison-1",
+            "default": "context-comparison-1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source_policy": {
+            "enum": [
+              "original_simulation",
+              "virtual_scenario"
+            ],
+            "title": "Source Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "meals",
+          "input_workspace",
+          "source_policy",
+          "execution_source_id",
+          "expected_digest",
+          "idempotency_key",
+          "confirmed_research"
+        ],
+        "title": "CreateComparison",
         "type": "object"
       },
       "CreateTrend": {
@@ -1124,6 +1350,21 @@
           "value_mg_dl"
         ],
         "title": "HistoryPoint",
+        "type": "object"
+      },
+      "InvalidateComparison": {
+        "additionalProperties": false,
+        "properties": {
+          "confirmed": {
+            "const": true,
+            "title": "Confirmed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmed"
+        ],
+        "title": "InvalidateComparison",
         "type": "object"
       },
       "MealCancel": {
@@ -7957,6 +8198,405 @@
         "summary": "Save Targets",
         "tags": [
           "nutrition-summary"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons": {
+      "get": {
+        "operationId": "history_api_v1_research_context_comparisons_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10000,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History",
+        "tags": [
+          "research-comparisons"
+        ]
+      },
+      "post": {
+        "operationId": "create_api_v1_research_context_comparisons_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateComparison"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create",
+        "tags": [
+          "research-comparisons"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons/capabilities": {
+      "get": {
+        "operationId": "capabilities_api_v1_research_context_comparisons_capabilities_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Capabilities",
+        "tags": [
+          "research-comparisons"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons/previews": {
+      "post": {
+        "operationId": "preview_api_v1_research_context_comparisons_previews_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparisonSelection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Preview",
+        "tags": [
+          "research-comparisons"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons/{request_id}": {
+      "get": {
+        "operationId": "detail_api_v1_research_context_comparisons__request_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Detail",
+        "tags": [
+          "research-comparisons"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons/{request_id}/execute-next": {
+      "post": {
+        "operationId": "execute_api_v1_research_context_comparisons__request_id__execute_next_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute",
+        "tags": [
+          "research-comparisons"
+        ]
+      }
+    },
+    "/api/v1/research/context-comparisons/{request_id}/invalidate": {
+      "post": {
+        "operationId": "invalidate_api_v1_research_context_comparisons__request_id__invalidate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Request Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvalidateComparison"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Invalidate",
+        "tags": [
+          "research-comparisons"
         ]
       }
     },

@@ -1,0 +1,2281 @@
+{
+  "schema_version": 1,
+  "created_on": "2026-12-03",
+  "timezone": "America/New_York",
+  "status": "CORE_IMPLEMENTED_FORMAL_ACCEPTANCE_PARTIAL",
+  "plan": "../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md",
+  "test_catalog": "context-comparison-test-cases.md",
+  "scope_status": "USER_CONFIRMED_RESEARCH_FIRST_BOTH_LIGHTGBM_EXPERIMENTS_C3_FOUR_NUTRIENTS",
+  "summary": {
+    "total": 82,
+    "PASS": 28,
+    "PARTIAL": 46,
+    "FAIL": 0,
+    "BLOCKED": 7,
+    "WAIVED": 0,
+    "NOT_RUN": 1
+  },
+  "phase_gates": [
+    {
+      "phase": "P0",
+      "title": "Scope and scientific contract",
+      "count": 6,
+      "status": "PARTIAL",
+      "implementation": "CONTRACT_FROZEN_REAL_DATA_RESERVATION_BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 3,
+        "PARTIAL": 2,
+        "BLOCKED": 1
+      }
+    },
+    {
+      "phase": "P1",
+      "title": "Canonical context and source eligibility",
+      "count": 10,
+      "status": "PARTIAL",
+      "implementation": "VIRTUAL_SOURCE_ENGINEERING_IMPLEMENTED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 4,
+        "PARTIAL": 6
+      }
+    },
+    {
+      "phase": "P2",
+      "title": "Chronos context adapter and capability",
+      "count": 8,
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_REAL_MODEL_DIAGNOSTIC_PASSED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 5,
+        "PARTIAL": 3
+      }
+    },
+    {
+      "phase": "P3",
+      "title": "Immutable storage and ownership",
+      "count": 9,
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_MANAGED_DEV_APPLIED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 5,
+        "PARTIAL": 4
+      }
+    },
+    {
+      "phase": "P4",
+      "title": "Execution and recovery",
+      "count": 8,
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 2,
+        "PARTIAL": 6
+      }
+    },
+    {
+      "phase": "P5",
+      "title": "Comparison interface and saved history",
+      "count": 10,
+      "status": "PARTIAL",
+      "implementation": "IMPLEMENTED_AUTOMATION_PASSED_HUMAN_PENDING",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PARTIAL": 9,
+        "PASS": 1
+      }
+    },
+    {
+      "phase": "P6",
+      "title": "Frozen LightGBM information withholding",
+      "count": 7,
+      "status": "PARTIAL",
+      "implementation": "FROZEN_DIAGNOSTIC_IMPLEMENTED_SCIENTIFIC_STRESS_BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 4,
+        "PARTIAL": 2,
+        "BLOCKED": 1
+      }
+    },
+    {
+      "phase": "P7",
+      "title": "Separately trained LightGBM profiles",
+      "count": 8,
+      "status": "PARTIAL",
+      "implementation": "TOOLING_IMPLEMENTED_REAL_DATA_FITTING_BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "BLOCKED": 3,
+        "PARTIAL": 5
+      }
+    },
+    {
+      "phase": "P8",
+      "title": "Accuracy and scientific reporting",
+      "count": 8,
+      "status": "PARTIAL",
+      "implementation": "METRIC_TOOLING_IMPLEMENTED_CONFIRMATION_BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "BLOCKED": 2,
+        "PARTIAL": 4,
+        "PASS": 2
+      }
+    },
+    {
+      "phase": "P9",
+      "title": "Regression and controlled rollout",
+      "count": 8,
+      "status": "PARTIAL",
+      "implementation": "ONE_ACCOUNT_LOCAL_PILOT_ENABLED_EXCEPTION_ACCEPTANCE_PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md"
+      ],
+      "actual_counts": {
+        "PASS": 2,
+        "PARTIAL": 5,
+        "NOT_RUN": 1
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "CA-P0-001",
+      "phase": "P0",
+      "requirements": [
+        "R01",
+        "R02"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Original C0–C3, four-nutrient C3, calorie-display decision and legacy Dexcom mapping are frozen in ADR 0032.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P0-002",
+      "phase": "P0",
+      "requirements": [
+        "R02",
+        "R13"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Frozen withholding, separately trained candidates and their unavailable application option have distinct experiment/schema identities.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P0-003",
+      "phase": "P0",
+      "requirements": [
+        "R03",
+        "R12"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Metadata-only candidate inventory and prior aggregate source review exist; complete cross-source access/identity/units audit is not qualified.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P0-004",
+      "phase": "P0",
+      "requirements": [
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Authored manifest guards pass, but no new real untouched cohort or adequate precision justification has been established.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P0-005",
+      "phase": "P0",
+      "requirements": [
+        "R14",
+        "R16"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Numeric limits, logical reservations and runtime resource observations are recorded; physical provider headroom and rollout evidence remain pending.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P0-006",
+      "phase": "P0",
+      "requirements": [
+        "R01",
+        "R15"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Baseline scope/defaults and historical evidence are preserved; backend/frontend regressions pass and conditional research is labelled separately.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P1-001",
+      "phase": "P1",
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Authored incremental channel/grid contracts and real-model execution retain fixed within-model origin/history/horizon.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P1-002",
+      "phase": "P1",
+      "requirements": [
+        "R04"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Future glucose and late-available insulin are excluded; the complete microsecond/future-insulin canary matrix is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P1-003",
+      "phase": "P1",
+      "requirements": [
+        "R04"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Known late availability is excluded and unknown availability is labelled an occurrence-time proxy; full provider chronology qualification is pending.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P1-004",
+      "phase": "P1",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Existing independent event-mask oracles plus frozen-withholding tests distinguish observed zero, unknown and withheld input.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P1-005",
+      "phase": "P1",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Hand-derived native basal interval and current/prior event tests pass; incompatible units/kinds fail rather than inventing delivered amounts.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P1-006",
+      "phase": "P1",
+      "requirements": [
+        "R03"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Owned source/workspace checks, composite keys and real other-owner denial pass; complete overlapping-session/Dexcom matrix is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P1-007",
+      "phase": "P1",
+      "requirements": [
+        "R03",
+        "R04"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Exact native grids, missing/duplicate/nonfinite/unit failures pass; all jitter/censored/48-hour Dexcom boundary variants are not new-comparison passes.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P1-008",
+      "phase": "P1",
+      "requirements": [
+        "R01",
+        "R03"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Chronos C0 ignores unneeded nutrition/insulin, C2/C3 require their own nutrients, and frozen C0 no longer requires withheld inputs.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P1-009",
+      "phase": "P1",
+      "requirements": [
+        "R06"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Canonical group ordering, revision invalidation and full input identity are tested; every unit/mask/generation/hash mutation is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P1-010",
+      "phase": "P1",
+      "requirements": [
+        "R03",
+        "R11"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Account-local display and existing DST conversion regressions pass; the full new-route DST/unknown research timezone matrix is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P2-001",
+      "phase": "P2",
+      "requirements": [
+        "R01",
+        "R02"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "C0–C3 target/past/known channels are captured independently and actually supplied to the pinned real Chronos adapter; calories are absent.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P2-002",
+      "phase": "P2",
+      "requirements": [
+        "R02"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Pinned offline weights load and existing adapter regressions pass; all new-comparison missing-cache/runtime mismatch variants are not independently repeated.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P2-003",
+      "phase": "P2",
+      "requirements": [
+        "R02",
+        "R14"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Real C0–C3 predictions use separate calls; the sequential executor never sends a heterogeneous context batch.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P2-004",
+      "phase": "P2",
+      "requirements": [
+        "R02",
+        "R13"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Eleven-call authored diagnostic includes repeat, carbohydrate and equal-carb nutrient contrasts; Chronos invariance is reported without forced separation.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P2-005",
+      "phase": "P2",
+      "requirements": [
+        "R07"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Wrong identity/grid/median and DB output shape are rejected; the complete 23/25-point/nonfinite/crossed-band mutation matrix remains incomplete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P2-006",
+      "phase": "P2",
+      "requirements": [
+        "R02",
+        "R15"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Legacy model/context/bundle and frontend readers pass the relevant backend and frontend regression suites.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P2-007",
+      "phase": "P2",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Recorded-only insulin semantics, no-event blocking and unverified-unit rejection are explicit and covered by authored tests.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P2-008",
+      "phase": "P2",
+      "requirements": [
+        "R07",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Existing persistence/metric regressions pass and unmatched app accuracy is absent; a new comparison baseline/report integration is not fully exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P3-001",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R12"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Four additive/forward migrations are applied; before/after counts and full-row aggregate MD5 values match for existing meals/forecast tables.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P3-002",
+      "phase": "P3",
+      "requirements": [
+        "R06"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Real Auth/API saved eight logical variants: seven real-model successes and one explicitly blocked frozen C3; full identities remain separate.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P3-003",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R12"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Own/other-owner, foreign/revoked session, untagged admission and real API denial pass; every anonymous/expired-session/write variant is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P3-004",
+      "phase": "P3",
+      "requirements": [
+        "R06"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Request/result immutability and composite ownership references pass; every child-table mutation/cross-request link variant is not independently tested.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P3-005",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R07"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Input-level C0/C1 deduplication and differing C2 inputs pass contract tests; the full multi-group DB dedup matrix is not executed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P3-006",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R08"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Two simultaneous real Auth/API creates return one batch with exactly one reused result; repeated creation and changed-digest conflict probes also pass.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P3-007",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R08"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "A mid-create failure rolls back the parent and expired/replacement claims fence the old attempt in the managed transaction.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P3-008",
+      "phase": "P3",
+      "requirements": [
+        "R12"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Real owned export includes all five tables; fresh-password deletion cascades generated comparison data; the SQL fixture preserves the second owner.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P3-009",
+      "phase": "P3",
+      "requirements": [
+        "R06",
+        "R14"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Per-object constraints, bounded counts and shared reservations are implemented; every exact-byte/owner/concurrent-capacity boundary is not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-001",
+      "phase": "P4",
+      "requirements": [
+        "R08"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Seven real variants execute sequentially with process/database admission; duplicate claims and legacy shared-lease denial pass.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P4-002",
+      "phase": "P4",
+      "requirements": [
+        "R08"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Client-timeout reconciliation reuses saved status in component tests; a real HTTP disconnect during native compute is not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-003",
+      "phase": "P4",
+      "requirements": [
+        "R08"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "SQL clock-controlled lease expiry recovers and fences stale attempts; a real worker crash/restart matrix is not performed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-004",
+      "phase": "P4",
+      "requirements": [
+        "R08",
+        "R12"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Operator epoch, revoked session and post-predict model-identity guards pass; all source/access/consent mutation timings are not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-005",
+      "phase": "P4",
+      "requirements": [
+        "R07",
+        "R08"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Real success-plus-unsupported parent is PARTIAL; a combined retryable/final/unsupported batch state matrix remains incomplete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-006",
+      "phase": "P4",
+      "requirements": [
+        "R08",
+        "R14"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "180-second and RSS boundary tests plus real bounded runtime pass; the complete oversized-result byte matrix is not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-007",
+      "phase": "P4",
+      "requirements": [
+        "R08"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Real no-op retry preserves successful attempt counts; every fifth-attempt/final-failure scheduling boundary is not tested.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P4-008",
+      "phase": "P4",
+      "requirements": [
+        "R08",
+        "R12"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Strict model/context/schema/extra-field/UUID validation, origin rejection, private cache headers and bounded failure responses pass API tests.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P5-001",
+      "phase": "P5",
+      "requirements": [
+        "R09"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+      ],
+      "observed": "Shared entry/day/slot review contains the comparison button and desktop/mobile dinner flow passes; all four slot browser journeys are not new-case passes. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-002",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R03"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Unavailable trained option and per-variant blocker rendering pass; every C0-ready/C3-missing actionable-copy fixture is not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-003",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R07"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Identical forecast fixtures remain overlapping with independent toggles, context labels and an explicit no-artificial-offset explanation.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P5-004",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R07"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Chart/band/table and differing-origin rejection pass; the complete known-three-point-difference/interval-type fixture matrix is not exercised.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-005",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R11"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Account authority wins over a different device timezone; new-route DST boundary browser variants remain unrun.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-006",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R06"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+      ],
+      "observed": "Saved result buttons, owned URLs, page reload and no-inference history pass desktop/mobile; full pagination/error-state browser variants remain unrun. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-007",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R08"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+      ],
+      "observed": "Sequential execution, timeout reconcile and six desktop/mobile checks including modal-close/in-flight saved progress pass; the complete browser failure/slow-resume matrix is incomplete. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-008",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R12"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Late old-owner responses are discarded in components and existing workspace tests pass; all browser logout/Back/tab variants are not new-case passes.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-009",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R10"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Automated names, keyboard controls, tables and 320–1440px layout pass; human 200%-zoom and screen-reader observations remain pending.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P5-010",
+      "phase": "P5",
+      "requirements": [
+        "R09",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "App comparisons explicitly have no matched-outcome accuracy; historical-report and genuinely matched evaluation UI variants are not implemented.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P6-001",
+      "phase": "P6",
+      "requirements": [
+        "R02",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Frozen native feature order/count and trusted bundle guards pass; withholding retains the 127-feature schema plus horizon.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P6-002",
+      "phase": "P6",
+      "requirements": [
+        "R02",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "C0/C1 remove only declared information through missingness masks, C2 preserves full inputs, and real predictions use the frozen events-trained model.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P6-003",
+      "phase": "P6",
+      "requirements": [
+        "R02",
+        "R13"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Saved identities say frozen_information_withholding; separately trained/CGM-only artifacts are not substituted or admitted.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P6-004",
+      "phase": "P6",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Independent basal overlap, bolus/current/prior-carb and mask oracles pass the existing native translator suite after the additive context change.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P6-005",
+      "phase": "P6",
+      "requirements": [
+        "R02",
+        "R07"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Trusted native loading and interval provenance are preserved; a complete new-regime reference export/reload parity study is not performed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P6-006",
+      "phase": "P6",
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Frozen C3 is blocked in real API execution and Dexcom remains unsupported; the full gapped/sparse Dexcom matrix is not executed for this feature.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P6-007",
+      "phase": "P6",
+      "requirements": [
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "No qualified matching-outcome cohort is admitted for a new missingness stress accuracy study; no promotion occurs.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-001",
+      "phase": "P7",
+      "requirements": [
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "649 candidate source-qualified IDs are not audited untouched people; rights/access/alias qualification and paired full nutrition remain missing.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-002",
+      "phase": "P7",
+      "requirements": [
+        "R02",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Authored training tests fit four distinct schemas with the frozen 24-fold/four-refit budget; no new real-data model is fitted or admitted.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-003",
+      "phase": "P7",
+      "requirements": [
+        "R04",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Role/alias/holdout exclusion and train-only subject folds pass; real split-before-window/temporal-purge qualification is not complete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-004",
+      "phase": "P7",
+      "requirements": [
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Fixed candidate budgets, participant weights and common authored examples are implemented; qualified real development selection remains blocked.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-005",
+      "phase": "P7",
+      "requirements": [
+        "R07",
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "No eligible newly trained configuration or independent calibration subjects are available; old calibration is not borrowed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-006",
+      "phase": "P7",
+      "requirements": [
+        "R02",
+        "R12"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "The application fails closed for all new profile artifacts; reproducible real native packaging/parity/admission awaits qualified models.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-007",
+      "phase": "P7",
+      "requirements": [
+        "R02",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "C3 feature names/counts and nutrient capture pass authored tests; actual qualified C3 model sensitivity/flatness remains unmeasured.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P7-008",
+      "phase": "P7",
+      "requirements": [
+        "R15",
+        "R16"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Old digests/defaults/readers are preserved; no newly validated profile artifact exists for the full coexistence/rollout matrix.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-001",
+      "phase": "P8",
+      "requirements": [
+        "R04",
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Hypothetical app scenarios never receive meal-response accuracy; no newly qualified genuinely matched research cohort is opened.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-002",
+      "phase": "P8",
+      "requirements": [
+        "R07",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Existing matched-grid MAE/RMSE/horizon/interval tests and new paired arithmetic pass; the complete new protocol metric/baseline matrix is incomplete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-003",
+      "phase": "P8",
+      "requirements": [
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Metric helpers require identical event cohorts and report exclusions; a real common-eligible C0–C3 cohort is not established.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-004",
+      "phase": "P8",
+      "requirements": [
+        "R13"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Attempted, failed and unscored denominators remain explicit; incomplete pairs cannot pass the statistical gate or become an independent benefit claim.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P8-005",
+      "phase": "P8",
+      "requirements": [
+        "R13"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Authored participant-macro/cluster bootstrap is deterministic with frozen seed/draws/family; exploratory output never claims independent confirmation.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P8-006",
+      "phase": "P8",
+      "requirements": [
+        "R13"
+      ],
+      "status": "BLOCKED",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Consumed/unknown holdout guards pass, but no real access-audited one-shot holdout is frozen or opened.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-007",
+      "phase": "P8",
+      "requirements": [
+        "R07",
+        "R13"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Chronos quantiles and unvalidated legacy transfer bands are distinct; new-configuration empirical/whole-curve coverage remains unmeasured.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P8-008",
+      "phase": "P8",
+      "requirements": [
+        "R13",
+        "R14"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Null Chronos and noncausal native sensitivity/resource findings are recorded reproducibly; no new independent accuracy results are published.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-001",
+      "phase": "P9",
+      "requirements": [
+        "R15"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+      ],
+      "observed": "Relevant backend/adapter/research and full frontend regressions pass; desktop/mobile comparison flow passes without changing old identities/defaults. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
+      "required_variants_complete": true
+    },
+    {
+      "id": "CA-P9-002",
+      "phase": "P9",
+      "requirements": [
+        "R12",
+        "R14"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Logical reservation and no-credential/no-existing-health-fixture checks pass; physical provider capacity and the complete operational matrix remain pending.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-003",
+      "phase": "P9",
+      "requirements": [
+        "R14"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "One real four-context Chronos/native diagnostic stays within 180s/2GiB; representative p95 and full eight-executable-variant profiling remain incomplete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-004",
+      "phase": "P9",
+      "requirements": [
+        "R08",
+        "R16"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Epoch fencing and disabled execution/readable saved status pass; full reader-compatible image rollback/restart matrix is not performed.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-005",
+      "phase": "P9",
+      "requirements": [
+        "R12",
+        "R16"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Owned export and fresh-password deletion pass; full new-schema local restore and off-device restoration remain pending.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-006",
+      "phase": "P9",
+      "requirements": [
+        "R10",
+        "R16"
+      ],
+      "status": "NOT_RUN",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "No new human keyboard/200%-zoom/screen-reader/mobile acceptance observations were supplied.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-007",
+      "phase": "P9",
+      "requirements": [
+        "R16"
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-implementation-2026-12-03.md#approved-single-account-local-comparison-pilot"
+      ],
+      "observed": "Shipped defaults stay off. The separately approved existing one-account local pilot is enabled for Chronos C0–C3 and frozen LightGBM C0–C2 virtual research. Runtime/durable scope, fresh signed test marker and generated unlisted-owner 403 denial pass. Human accessibility/off-device recovery stay pending under the explicit exception; full formal variants remain incomplete.",
+      "required_variants_complete": false
+    },
+    {
+      "id": "CA-P9-008",
+      "phase": "P9",
+      "requirements": [
+        "R01",
+        "R15",
+        "R16"
+      ],
+      "status": "PASS",
+      "evidence": [
+        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+      ],
+      "observed": "Final source/diff, additive API contract, requirements/ledger/link checks and public-file audit pass; the single code-only Graphify refresh includes both new service/trainer paths and reports ACTIVE. Semantic documents remain explicitly unrefreshed.",
+      "required_variants_complete": true
+    }
+  ],
+  "updated_on": "2026-12-03",
+  "execution_status": "ONE_ACCOUNT_LOCAL_PILOT_ENABLED_EXPLICIT_EXCEPTION",
+  "independent_accuracy": "BLOCKED_PENDING_QUALIFIED_DATA_AND_UNTOUCHED_HOLDOUT",
+  "validation_checkpoint": {
+    "base_commit": "381735f",
+    "backend_research_tests_passed": 491,
+    "frontend_tests_passed": 225,
+    "desktop_mobile_browser_checks_passed": 6,
+    "managed_transaction_named_checks_passed": 22,
+    "real_auth_api_checks_passed": 13,
+    "offline_model_calls": 11,
+    "accuracy_status": "NOT_EVALUATED",
+    "human_accessibility_status": "NOT_RUN",
+    "execution_status": "ONE_ACCOUNT_LOCAL_PILOT_ENABLED_EXPLICIT_EXCEPTION",
+    "graphify": {
+      "nodes": 5711,
+      "edges": 13640,
+      "communities": 399,
+      "status": "ACTIVE",
+      "new_service_and_trainer_indexed": true,
+      "semantic_documents_refreshed": false,
+      "explicit_refreshes": 1
+    },
+    "shared_meal_browser_checks_passed": 10
+  },
+  "scoped_pilot_activation": {
+    "status": "PASS_SCOPED_LOCAL_COMPARISON_ACTIVATION",
+    "activated_at": "2026-12-03T16:04:37.160798+00:00",
+    "authorization": "Enable this scoped local pilot with checks pending",
+    "allowlist_accounts": 1,
+    "exact_existing_disposable_owner_verified": true,
+    "environment_enabled": true,
+    "durable_enabled": true,
+    "available_experiments": [
+      "chronos:C0-C3",
+      "lightgbm_withholding:C0-C2"
+    ],
+    "newly_trained_profiles": "UNAVAILABLE_NO_ADMITTED_ARTIFACTS",
+    "frozen_lightgbm_C3": "UNSUPPORTED",
+    "source_kinds": [
+      "virtual"
+    ],
+    "signed_disposable_metadata_verified": true,
+    "non_allowlisted_owner_denied": true,
+    "origin_and_anonymous_probes": "PASS",
+    "private_no_store": true,
+    "reader_route_status": 200,
+    "human_accessibility": "PENDING_USER_APPROVED_EXCEPTION",
+    "off_device_recovery": "PENDING_USER_APPROVED_EXCEPTION",
+    "independent_accuracy": "BLOCKED_PENDING_QUALIFIED_DATA_AND_UNTOUCHED_HOLDOUT",
+    "provider_calls": 0,
+    "model_calls": 0,
+    "saved_meal_or_result_content_reads": 0,
+    "new_comparison_writes": 0,
+    "additional_credential_files_created": false,
+    "old_dexcom_configuration_preserved": true,
+    "exact_disposable_owner_synthetic_marker_added": true,
+    "unrelated_port_3000_untouched": true,
+    "missing_request_execute_status": 422,
+    "rollback_exercised_in_preceding_probe_attempt": true,
+    "temporary_verifier_sessions_signed_out": true,
+    "generated_non_allowlisted_owner_deleted": true,
+    "aggregate_preservation": "PASS_SAME_COUNTS_AND_FINGERPRINTS",
+    "api_container": "HEALTHY_8000",
+    "web_container": "HEALTHY_3001",
+    "formal_acceptance": "PARTIAL",
+    "evidence": "../reports/context-comparison-implementation-2026-12-03.md#approved-single-account-local-comparison-pilot",
+    "graphify": {
+      "status": "ACTIVE",
+      "nodes": 5713,
+      "edges": 13642,
+      "communities": 396,
+      "new_service_and_trainer_indexed": true,
+      "explicit_refreshes_this_activation": 1,
+      "semantic_documents_refreshed": false
+    }
+  },
+  "ui_navigation_followup": {
+    "date": "2026-12-03",
+    "status": "PASS_SCOPED_UI_CHECKS_FORMAL_ACCEPTANCE_PARTIAL",
+    "frontend_tests_passed": 225,
+    "frontend_test_files": 31,
+    "desktop_mobile_browser_checks_passed": 16,
+    "comparison_browser_checks": 6,
+    "shared_meal_browser_checks": 10,
+    "eslint": "PASS",
+    "typescript": "PASS",
+    "web_build_and_install": "PASS_HEALTHY_LOCAL_3001",
+    "api_container_changed": false,
+    "api_or_schema_changes": false,
+    "private_pilot_configuration_changed": false,
+    "comparison_save_starts_inference": false,
+    "fresh_forecast_task_controls": "SEPARATE_RADIO_CHOICES",
+    "live_model_calls": 0,
+    "provider_calls": 0,
+    "browser_auth_api": "FULLY_INTERCEPTED_AUTHORED_FIXTURES",
+    "human_accessibility": "NOT_RUN",
+    "formal_case_counts_unchanged": true,
+    "evidence": "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation",
+    "graphify": {
+      "status": "ACTIVE",
+      "nodes": 5726,
+      "edges": 13662,
+      "communities": 390,
+      "explicit_refreshes_this_followup": 1,
+      "semantic_documents_refreshed": false
+    }
+  },
+  "observed_completed_comparison_review": {
+    "date": "2026-12-03",
+    "status": "OBSERVED_SUCCEEDED_NOT_ACCURACY_EVALUATED",
+    "scope": "Newest completed comparison of the already approved disposable owner; status/derived aggregates only",
+    "variants": 4,
+    "points_per_variant": 24,
+    "first_minute": 5,
+    "last_minute": 120,
+    "distinct_origins": 1,
+    "distinct_model_ids": 1,
+    "distinct_model_versions": 1,
+    "distinct_history_snapshots": 1,
+    "accuracy_status": "NO_MATCHED_OUTCOME",
+    "prediction_difference_aggregates": [
+      {
+        "context": "C0",
+        "paired_points": 24,
+        "max_absolute_from_c0_mg_dl": 0,
+        "mean_absolute_from_c0_mg_dl": 0,
+        "max_absolute_incremental_mg_dl": null
+      },
+      {
+        "context": "C1",
+        "paired_points": 24,
+        "max_absolute_from_c0_mg_dl": 0.682602,
+        "mean_absolute_from_c0_mg_dl": 0.21355,
+        "max_absolute_incremental_mg_dl": 0.682602
+      },
+      {
+        "context": "C2",
+        "paired_points": 24,
+        "max_absolute_from_c0_mg_dl": 1.10331,
+        "mean_absolute_from_c0_mg_dl": 0.409437,
+        "max_absolute_incremental_mg_dl": 0.420708
+      },
+      {
+        "context": "C3",
+        "paired_points": 24,
+        "max_absolute_from_c0_mg_dl": 1.195496,
+        "mean_absolute_from_c0_mg_dl": 0.503523,
+        "max_absolute_incremental_mg_dl": 0.125519
+      }
+    ],
+    "used_as_regression_fixture": false,
+    "new_model_calls": 0,
+    "provider_calls": 0,
+    "records_modified": false,
+    "evidence": "../reports/context-comparison-implementation-2026-12-03.md#december-3-completed-run-review-and-planned-visualizations"
+  },
+  "visualization_extension": {
+    "date": "2026-12-03",
+    "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+    "plan": "../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#12-december-3-result-review-and-visualization-extension",
+    "core_case_counts_unchanged": true,
+    "summary": {
+      "total": 20,
+      "PASS": 15,
+      "PARTIAL": 5,
+      "FAIL": 0,
+      "BLOCKED": 0,
+      "WAIVED": 0,
+      "NOT_RUN": 0
+    },
+    "tasks": [
+      {
+        "id": "VIS-ZOOM",
+        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "case_ids": [
+          "CA-VIS-001",
+          "CA-VIS-002",
+          "CA-VIS-003",
+          "CA-VIS-004",
+          "CA-VIS-005",
+          "CA-VIS-006",
+          "CA-VIS-007",
+          "CA-VIS-008"
+        ]
+      },
+      {
+        "id": "VIS-COMPARE",
+        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "case_ids": [
+          "CA-VIS-009",
+          "CA-VIS-010",
+          "CA-VIS-011",
+          "CA-VIS-012",
+          "CA-VIS-013",
+          "CA-VIS-014",
+          "CA-VIS-015",
+          "CA-VIS-016"
+        ]
+      },
+      {
+        "id": "VIS-BANDS",
+        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "case_ids": [
+          "CA-VIS-017",
+          "CA-VIS-018",
+          "CA-VIS-019",
+          "CA-VIS-020"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "id": "CA-VIS-001",
+        "task": "VIS-ZOOM",
+        "title": "Fit overview versus forecast domains",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "Authored histories, medians and very wide hidden/selected bands.",
+        "expected": "Overview includes its history; Forecast only uses saved future support. Fit includes medians and every explicitly visible band; hidden bands do not determine the fitted range. Hand-calculated domain/tick oracles match.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-002",
+        "task": "VIS-ZOOM",
+        "title": "Bound zoom, pan and reset",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "Flat/equal, all-hidden and two-point minimum fixtures; range endpoints at +5/+120 minutes.",
+        "expected": "Button/input zoom and pan stay within saved support, preserve at least two points, avoid zero-width domains, show current axis limits and reset deterministically. No interpolation or forced curve displacement occurs.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-003",
+        "task": "VIS-ZOOM",
+        "title": "Preserve saved values and honest precision",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "Independent equal, 0.0005 mg/dL and 1.2 mg/dL difference fixtures.",
+        "expected": "Plotting/inspector arithmetic uses unchanged unrounded saved values; equal curves coincide; the 0.001 display tolerance is labelled without a statistical-equivalence claim. Round only for display.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-004",
+        "task": "VIS-ZOOM",
+        "title": "Synchronize discrete cursor inputs",
+        "requirements": [
+          "R09",
+          "R10"
+        ],
+        "fixture": "Mouse, touch and keyboard select first/middle/last five-minute points and change the time window.",
+        "expected": "All input methods choose the same saved minute and exact values across contexts. Selection outside a new window is clamped/reset explicitly; no invented readings are shown.",
+        "layer": "component/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-005",
+        "task": "VIS-ZOOM",
+        "title": "Preserve uncertainty under clipping",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "One or several enabled Chronos/native-transfer bands in separate model panels and manually narrowed x/y limits.",
+        "expected": "Band and median use the same scales and clipping path; clipped bounds are signalled; reset restores the full data; interval source/coverage limitations remain visible.",
+        "layer": "component/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-006",
+        "task": "VIS-ZOOM",
+        "title": "Keep axes and identity coherent",
+        "requirements": [
+          "R03",
+          "R09"
+        ],
+        "fixture": "Context hide/show, different origins/groups and two model experiments.",
+        "expected": "Manual domain remains fixed until Fit/Reset; shown contexts share axes. Different origins/history policies cannot silently share an overlay. Hiding all curves has a clear empty state.",
+        "layer": "component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-007",
+        "task": "VIS-ZOOM",
+        "title": "Provide accessible responsive inspection",
+        "requirements": [
+          "R09",
+          "R10"
+        ],
+        "fixture": "320/390/768/1440px, keyboard-only, touch, wheel scrolling, 200% zoom and screen reader.",
+        "expected": "Zoom/pan has keyboard and non-drag pointer alternatives; page/browser zoom still works; labels/focus/controls remain usable and status is announced. Human observations are recorded separately from automation.",
+        "layer": "browser/human",
+        "status": "PARTIAL",
+        "observed": "Human keyboard, 200% browser zoom and screen-reader observations remain pending; automated responsive/keyboard/touch checks passed.",
+        "required_variants_complete": false,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-008",
+        "task": "VIS-ZOOM",
+        "title": "Prove read-only bounded interaction",
+        "requirements": [
+          "R06",
+          "R09",
+          "R14"
+        ],
+        "fixture": "Eight authored 24-point curves, immutable input snapshots and request spies.",
+        "expected": "All interactions preserve saved objects and issue zero POST/execute calls. Measure bundle delta and p95 interaction latency on named hardware/build; the provisional <=100ms target is not inferred from data size.",
+        "layer": "component/browser/performance",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-009",
+        "task": "VIS-COMPARE",
+        "title": "Validate signed prediction differences",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "Hand-calculated positive/negative/zero C0–C3 arrays with known max/mean absolute differences.",
+        "expected": "C0-baseline and any explicitly offered incremental deltas have correct sign, horizon pairing, count and summary arithmetic before rounding. Values are prediction differences, never accuracy metrics.",
+        "layer": "unit",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-010",
+        "task": "VIS-COMPARE",
+        "title": "Handle absent or incompatible baselines",
+        "requirements": [
+          "R03",
+          "R09"
+        ],
+        "fixture": "C0 unavailable; failed/pending variants; mixed origins, models and missing horizon cells.",
+        "expected": "Missing points/contexts remain Not available, never zero. Disable the comparison or require an explicit valid baseline; do not subtract across incompatible source/model groups or silently resample.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-011",
+        "task": "VIS-COMPARE",
+        "title": "Map compact and full matrices exactly",
+        "requirements": [
+          "R07",
+          "R09"
+        ],
+        "fixture": "Four exact checkpoint columns and 24 distinct saved horizons for each context.",
+        "expected": "+30/+60/+90/+120 cells are exact saved checkpoints, labelled as a subset. All 24 readings map correctly; the mobile six-column window reaches every horizon without pretending to be averages or complete visible data.",
+        "layer": "unit/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-012",
+        "task": "VIS-COMPARE",
+        "title": "Use truthful matrix scales and missingness",
+        "requirements": [
+          "R07",
+          "R09",
+          "R10"
+        ],
+        "fixture": "Signed/flat/zero/missing values, multiple context groups and absolute/difference modes.",
+        "expected": "Difference colors share a symmetric zero-centered scale within the declared comparison; absolute predictions use a labelled mg/dL scale. Zero is neutral; cells also expose exact text. Missing cells do not take the zero color/value.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-013",
+        "task": "VIS-COMPARE",
+        "title": "Link views and interval inspection",
+        "requirements": [
+          "R07",
+          "R09",
+          "R10"
+        ],
+        "fixture": "Switch Curves/Differences/Matrix/Values at a selected horizon using pointer and keyboard.",
+        "expected": "Selection and values agree across views, including account-local time and bounds. Individual model intervals remain identified; no derived calibrated interval of a difference is invented from marginal quantiles.",
+        "layer": "component/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-014",
+        "task": "VIS-COMPARE",
+        "title": "Retain a compact semantic numeric alternative",
+        "requirements": [
+          "R09",
+          "R10"
+        ],
+        "fixture": "Side-by-side contexts, selected lower/upper values and unavailable variants.",
+        "expected": "All saved points remain reachable with meaningful table headers/captions and keyboard navigation. There is no forced 96-row context-major comparison; hidden/failed values are labelled accurately. A text/data alternative remains available.",
+        "layer": "component/browser/human",
+        "status": "PARTIAL",
+        "observed": "Semantic 24-row Values/inspector checks passed; human screen-reader comprehension remains pending.",
+        "required_variants_complete": false,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-015",
+        "task": "VIS-COMPARE",
+        "title": "Preserve model meaning and account time",
+        "requirements": [
+          "R03",
+          "R09",
+          "R10",
+          "R13"
+        ],
+        "fixture": "Different device/account timezone, DST transition, two models with different histories and overlapping curves.",
+        "expected": "Elapsed horizons and local labels agree through DST; model/history/experiment identity stays explicit. Non-color context cues remain. Zoom/matrix/delta copy never claims improved accuracy, meal causality or personal response.",
+        "layer": "component/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-016",
+        "task": "VIS-COMPARE",
+        "title": "Verify saved-result integration and isolation",
+        "requirements": [
+          "R06",
+          "R08",
+          "R09",
+          "R16"
+        ],
+        "fixture": "Existing owned success/partial rows, disabled execution, view changes, reload, logout/Back and owner/scenario switch.",
+        "expected": "Existing results render without recomputation or storage rewrites; no stale owner/scenario view state leaks. View changes never start inference; existing save/run/history/retry journeys still pass. Record rollout and human gaps explicitly.",
+        "layer": "component/browser",
+        "status": "PARTIAL",
+        "observed": "Saved read/reload, unchanged execution counts, existing save/run/resume/retry flows and component scenario/owner isolation passed. A dedicated logout/Back matrix across every new view remains pending.",
+        "required_variants_complete": false,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-017",
+        "task": "VIS-BANDS",
+        "title": "Match band, curve and legend identity",
+        "requirements": [
+          "R07",
+          "R09",
+          "R10"
+        ],
+        "fixture": "Authored C0–C3 curves with disjoint/crossing intervals, shuffled completion order, two separately labelled model panels and a missing context.",
+        "expected": "Every band/curve/swatch shares its context hue and non-color label/pattern; order is deterministic. Hide bands, One curve and Compare bands have explicit state; hiding a curve hides its band. Missing intervals are unavailable, never invented.",
+        "layer": "unit/component",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-018",
+        "task": "VIS-BANDS",
+        "title": "Keep overlapping shading readable and honest",
+        "requirements": [
+          "R07",
+          "R09",
+          "R10",
+          "R13"
+        ],
+        "fixture": "Four nested, crossing, identical and narrow intervals on actual chart backgrounds; isolated/highlighted states, monochrome/color-vision simulation and forced colors.",
+        "expected": "Fills are light and behind all crisp medians; boundary patterns/labels and isolation remain usable. Stable layering does not depend on completion order. Identical bands coincide; no stacking, width inflation or curve shift. Explain that darker overlap is blending, not confidence. Record visual review separately.",
+        "layer": "component/browser/visual/human",
+        "status": "PARTIAL",
+        "observed": "Matching color/layer/geometry, forced-colors behavior and desktop/mobile screenshots were checked; independent human/color-perception review remains pending.",
+        "required_variants_complete": false,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-019",
+        "task": "VIS-BANDS",
+        "title": "Preserve exact intervals through band fit and zoom",
+        "requirements": [
+          "R02",
+          "R07",
+          "R13"
+        ],
+        "fixture": "Hand-calculated unequal lower/median/upper arrays, wide hidden/enabled bands, manual clipping and Chronos versus native interval-source labels.",
+        "expected": "Polygons retain each saved bound and share median axes/clipping. Fit includes every explicitly enabled band only; manual limits stay fixed until Fit/Reset. Source/coverage limitations remain. Differences show individual bounds in the inspector without an invented difference interval.",
+        "layer": "unit/component/browser",
+        "status": "PASS",
+        "observed": "Required automated variants passed against independent authored fixtures; see the case-to-evidence mapping in the visualization delivery report. No real model/provider/account contents were used.",
+        "required_variants_complete": true,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      },
+      {
+        "id": "CA-VIS-020",
+        "task": "VIS-BANDS",
+        "title": "Operate band isolation accessibly without computation",
+        "requirements": [
+          "R06",
+          "R09",
+          "R10",
+          "R12",
+          "R14",
+          "R15"
+        ],
+        "fixture": "Keyboard/touch-only band toggles and isolate/restore at 320/390/768/1440px, 200% zoom/screen reader, immutable snapshots, request spies and owner/group changes.",
+        "expected": "All actions have meaningful names, visible focus, non-hover access and readable legends/Values alternatives. View state resets on identity changes; saved values are unchanged and zero POST/execute calls occur. Include bands in the named-build 192-point performance check; human acceptance stays pending until observed.",
+        "layer": "component/browser/performance/human",
+        "status": "PARTIAL",
+        "observed": "Keyboard/touch isolation, immutable values, zero forecast writes and measured 192-point interaction checks passed; human 200%-zoom/screen-reader observations remain pending.",
+        "required_variants_complete": false,
+        "evidence": [
+          "../reports/context-comparison-visualizations-2026-12-03.md",
+          "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+          "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
+          "../../frontend/e2e/context-visualizations.spec.ts"
+        ]
+      }
+    ],
+    "planning_validation": {
+      "evidence_structure": "PASS",
+      "planned_pass_rejected": "PASS",
+      "duplicate_case_rejected": "PASS",
+      "ruff": "PASS",
+      "public_file_audit": "PASS_882_FILES_ZERO_FINDINGS",
+      "diff_check": "PASS_TRACKED_AND_TARGETED_WHITESPACE_EXCLUDING_MARKDOWN_HARD_BREAKS",
+      "application_code_changed": false,
+      "new_visualization_tests_executed": 0,
+      "graphify": {
+        "status": "ACTIVE",
+        "nodes": 5749,
+        "edges": 13685,
+        "communities": 410,
+        "explicit_refreshes_this_plan_update": 1,
+        "semantic_documents_refreshed": false,
+        "known_limitation": "Optional SQL parser unavailable; 42 SQL files omitted. No semantic labeling requested."
+      },
+      "scope": "EARLIER_PLAN_ONLY_CHECKPOINT"
+    },
+    "implementation_validation": {
+      "frontend_tests": {
+        "passed": 239,
+        "files": 33
+      },
+      "browser_checks": {
+        "passed": 22,
+        "failed": 0,
+        "skipped": 0
+      },
+      "eslint": "PASS",
+      "typescript": "PASS",
+      "production_web_build": "PASS",
+      "installed_local_port": 3001,
+      "new_chart_dependencies": 0,
+      "performance": [
+        {
+          "project": "desktop",
+          "p95_ms": 35.099999994039536,
+          "samples": [
+            7,
+            31.799999997019768,
+            32,
+            32.20000000298023,
+            32.29999999701977,
+            32.5,
+            32.5,
+            32.599999994039536,
+            32.6000000089407,
+            32.70000000298023,
+            32.8999999910593,
+            32.8999999910593,
+            32.900000005960464,
+            32.900000005960464,
+            33,
+            33,
+            33,
+            33.20000000298023,
+            33.29999999701977,
+            33.599999994039536,
+            33.69999998807907,
+            34,
+            34.1000000089407,
+            34.29999999701977,
+            34.3999999910593,
+            34.400000005960464,
+            34.599999994039536,
+            34.80000001192093,
+            35.099999994039536,
+            35.400000005960464
+          ],
+          "forecast_points": 192,
+          "browser": "Chromium",
+          "platform": "win32",
+          "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+          "logical_cpus": 16
+        },
+        {
+          "project": "mobile",
+          "p95_ms": 34.20000000298023,
+          "samples": [
+            18.700000002980232,
+            32,
+            32,
+            32.099999994039536,
+            32.099999994039536,
+            32.8999999910593,
+            32.8999999910593,
+            32.900000005960464,
+            33,
+            33.099999994039536,
+            33.099999994039536,
+            33.20000000298023,
+            33.20000000298023,
+            33.400000005960464,
+            33.400000005960464,
+            33.5,
+            33.5,
+            33.6000000089407,
+            33.69999998807907,
+            33.70000000298023,
+            33.70000000298023,
+            33.79999999701977,
+            33.79999999701977,
+            33.8999999910593,
+            33.8999999910593,
+            33.900000005960464,
+            34.1000000089407,
+            34.1000000089407,
+            34.20000000298023,
+            34.79999999701977
+          ],
+          "forecast_points": 192,
+          "browser": "Chromium",
+          "platform": "win32",
+          "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+          "logical_cpus": 16
+        }
+      ],
+      "human_acceptance": "PENDING",
+      "graphify": {
+        "status": "ACTIVE",
+        "nodes": 5793,
+        "edges": 13849,
+        "communities": 405,
+        "explicit_refreshes_this_delivery": 1,
+        "semantic_documents_refreshed": false,
+        "known_limitation": "Optional SQL parser unavailable; SQL files omitted. No semantic labeling requested."
+      },
+      "public_file_audit": {
+        "files_checked": 890,
+        "findings": 0
+      },
+      "evidence_structure": "PASS",
+      "validator_ruff": "PASS",
+      "planned_pass_rejected": "PASS",
+      "duplicate_case_rejected": "PASS",
+      "diff_check": "PASS_TRACKED_AND_TARGETED_NEW_FILE_WHITESPACE",
+      "container_health": {
+        "web": "healthy",
+        "api": "healthy"
+      },
+      "static_javascript": {
+        "before_bytes": 1716997,
+        "after_bytes": 1735042,
+        "delta_bytes": 18045,
+        "scope": "aggregate uncompressed build JS, not route download"
+      },
+      "final_installed_smoke_checks": {
+        "passed": 2,
+        "failed": 0
+      },
+      "additional_eight_curve_write_checks": {
+        "passed": 2,
+        "failed": 0
+      },
+      "visual_review": "Desktop/mobile curve/band screenshots inspected; independent human accessibility/color-perception acceptance pending"
+    },
+    "context_color_key_followup": {
+      "date": "2026-12-03",
+      "status": "INSTALLED_LOCAL_ENGINEERING_VERIFIED_HUMAN_CHECKS_PENDING",
+      "focused_tests": {
+        "passed": 38,
+        "files": 4
+      },
+      "browser_checks": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "eslint": "PASS",
+      "typescript": "PASS",
+      "production_web_build": "PASS",
+      "performance": [
+        {
+          "project": "desktop",
+          "p95_ms": 34.099999994039536,
+          "samples": [
+            29.099999994039536,
+            32.099999994039536,
+            32.1000000089407,
+            32.5,
+            32.6000000089407,
+            32.6000000089407,
+            32.900000005960464,
+            32.900000005960464,
+            33,
+            33,
+            33,
+            33.099999994039536,
+            33.20000000298023,
+            33.20000000298023,
+            33.20000000298023,
+            33.3999999910593,
+            33.3999999910593,
+            33.400000005960464,
+            33.5,
+            33.599999994039536,
+            33.69999998807907,
+            33.70000000298023,
+            33.70000000298023,
+            33.79999999701977,
+            33.79999999701977,
+            34,
+            34,
+            34.099999994039536,
+            34.099999994039536,
+            34.1000000089407
+          ],
+          "forecast_points": 192,
+          "browser": "Chromium",
+          "platform": "win32",
+          "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+          "logical_cpus": 16
+        },
+        {
+          "project": "mobile",
+          "p95_ms": 34.19999998807907,
+          "samples": [
+            17.899999991059303,
+            32.3999999910593,
+            32.5,
+            32.6000000089407,
+            32.70000000298023,
+            32.70000000298023,
+            32.70000000298023,
+            32.8999999910593,
+            32.900000005960464,
+            33,
+            33,
+            33,
+            33.1000000089407,
+            33.1000000089407,
+            33.20000000298023,
+            33.20000000298023,
+            33.29999999701977,
+            33.5,
+            33.5,
+            33.5,
+            33.5,
+            33.599999994039536,
+            33.599999994039536,
+            33.70000000298023,
+            33.900000005960464,
+            34,
+            34,
+            34,
+            34.19999998807907,
+            34.29999999701977
+          ],
+          "forecast_points": 192,
+          "browser": "Chromium",
+          "platform": "win32",
+          "cpu": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics     ",
+          "logical_cpus": 16
+        }
+      ],
+      "palette": {
+        "C0": "Teal #176b5f",
+        "C1": "Orange #a24c08",
+        "C2": "Blue #3c5ba7",
+        "C3": "Purple #85449b"
+      },
+      "saved_values_changed": false,
+      "acceptance_counts_unchanged": true,
+      "evidence": "../reports/context-comparison-visualizations-2026-12-03.md#december-3-band-recognition-follow-up",
+      "graphify": {
+        "status": "ACTIVE",
+        "nodes": 5797,
+        "edges": 13865,
+        "communities": 411,
+        "explicit_refreshes_this_followup": 1,
+        "semantic_documents_refreshed": false,
+        "known_limitation": "Optional SQL parser unavailable; SQL nodes omitted. No semantic labeling requested."
+      },
+      "public_file_audit": {
+        "files_checked": 891,
+        "findings": 0
+      },
+      "evidence_structure": "PASS",
+      "diff_check": "PASS",
+      "visual_review": "Desktop/mobile band color keys and mobile patterned plot inspected; independent human review remains pending",
+      "container_health": {
+        "web": "healthy",
+        "api": "healthy"
+      }
+    }
+  },
+  "repository_delivery_review": {
+    "date": "2026-12-03",
+    "status": "REVIEWED_FOR_AUTHORIZED_GITHUB_DELIVERY",
+    "scope": "ALL_ACCUMULATED_NONIGNORED_PROJECT_CHANGES",
+    "user_visual_feedback": "ACCEPTED_PRESENTATION",
+    "human_accessibility_or_color_perception_gate_passed": false,
+    "acceptance_counts_unchanged": true,
+    "pilot_scope_unchanged": true,
+    "frontend_tests": {
+      "passed": 240,
+      "files": 33
+    },
+    "focused_offline_backend_research_tests": {
+      "passed": 75,
+      "warnings": 1,
+      "external_data_or_model_calls": false
+    },
+    "python_lint": "PASS",
+    "public_file_audit": {
+      "files_checked": 891,
+      "findings": 0,
+      "missing_image_exclusions": []
+    },
+    "reused_unchanged_evidence": [
+      "Installed production web build, TypeScript and ESLint",
+      "Six latest band-key desktop/touch browser checks",
+      "Earlier full 22-check desktop/touch regression",
+      "Earlier 491-test backend/research regression and guarded cloud/model checks"
+    ],
+    "remaining_work": "../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-the-observed-successful-run",
+    "evidence": [
+      "../reports/context-comparison-visualizations-2026-12-03.md"
+    ],
+    "private_configuration_value_check": {
+      "values_checked": 3,
+      "matching_candidate_paths": 0,
+      "contents_returned": false
+    },
+    "evidence_and_local_links": "PASS_EVIDENCE_STRUCTURE_ONLY",
+    "graphify": {
+      "status": "ACTIVE",
+      "nodes": 5799,
+      "edges": 13867,
+      "communities": 411,
+      "explicit_refreshes_this_delivery_cycle": 1,
+      "scope": "CODE_ONLY",
+      "semantic_document_extraction": false,
+      "limitation": "Optional SQL parser unavailable; 42 SQL files omitted. No LLM community relabeling requested."
+    }
+  }
+}

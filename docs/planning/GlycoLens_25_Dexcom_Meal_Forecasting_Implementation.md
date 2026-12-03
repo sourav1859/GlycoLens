@@ -1,5 +1,9 @@
 # Dexcom sandbox forecasting after meal logging
 
+## December 3: research comparison implementation
+
+Terminology clarification: the original project specification calls glucose-only input C0; historical Plan 25 “C1” identifiers/records are preserved as legacy names. The new C0–C3 comparison is virtual-only. Existing Dexcom execution, its one-account exception, and the unavailable native Dexcom options are not expanded by Plan 26. [Plan 26](GlycoLens_26_Context_Ablation_Comparison_Implementation.md) core engineering is implemented: owned saved C0–C3 virtual research comparisons, frozen LightGBM C0–C2 diagnostics, sequential recovery and persistent result views. [Actual evidence](../reports/context-comparison-implementation-2026-12-03.md) and the [82-case ledger](../testing/context-comparison-results.json) separate complete/partial/blocked/unrun variants. The separately approved local comparison pilot is enabled for the existing single disposable account; the shipped template stays default-off. Chronos C0–C3 and frozen LightGBM C0–C2 are offered only for virtual research. Human accessibility and off-device recovery remain pending under the explicit exception; newly trained profiles stay unavailable. Qualified new-profile data, independent calibration/accuracy, human accessibility and off-device recovery remain pending.
+
 ## December 3: account-local forecast times and truthful readiness
 
 December 3 history-button follow-up: the Connections page presents **Saved sandbox trends** as a filled teal button. Each entry in the saved history now has its own **View result** button beside the account-local date and status; unfinished/failed entries offer **View status**. The responsive rows preserve the existing owned detail route and load saved data without rerunning inference. This is a visual discoverability change; saved results and model behavior are unchanged.

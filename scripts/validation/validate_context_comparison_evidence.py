@@ -1,0 +1,111 @@
+"""Validate evidence structure/local links, not scientific or human acceptance."""
+
+from collections import Counter
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def main():
+    ledger_path = ROOT / "docs/testing/context-comparison-results.json"
+    ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+    cases = ledger["cases"]
+    assert len(cases) == 82 and len({c["id"] for c in cases}) == 82
+    assert {r for c in cases for r in c["requirements"]} == {f"R{i:02}" for i in range(1, 17)}
+    counts = Counter(c["status"] for c in cases)
+    assert ledger["summary"] == {
+        "total": 82,
+        **{k: counts[k] for k in ("PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN")},
+    }
+    for case in cases:
+        assert case["status"] in {"PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN"}
+        assert (
+            case["observed"]
+            and case["evidence"]
+            and case["required_variants_complete"] == (case["status"] == "PASS")
+        )
+        for target in case["evidence"]:
+            assert (ledger_path.parent / target.split("#")[0]).is_file()
+    for phase in ledger["phase_gates"]:
+        subset = [c for c in cases if c["phase"] == phase["phase"]]
+        assert (
+            len(subset) == phase["count"]
+            and dict(Counter(c["status"] for c in subset)) == phase["actual_counts"]
+        )
+    catalog = (ROOT / "docs/testing/context-comparison-test-cases.md").read_text(encoding="utf-8")
+    catalog_ids = re.findall(r"^\| (CA-P\d-\d{3})\b", catalog, re.M)
+    assert len(catalog_ids) == 82 and set(catalog_ids) == {c["id"] for c in cases}
+    # Planned visual work is separate from the already executed core catalog.
+    extension = ledger["visualization_extension"]
+    visual_cases = extension["cases"]
+    visual_ids = {f"CA-VIS-{i:03}" for i in range(1, 21)}
+    assert len(visual_cases) == 20 and {c["id"] for c in visual_cases} == visual_ids
+    visual_counts = Counter(c["status"] for c in visual_cases)
+    assert extension["summary"] == {
+        "total": 20,
+        **{k: visual_counts[k] for k in ("PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN")},
+    }
+    tasks = {task["id"]: task for task in extension["tasks"]}
+    task_sizes = {"VIS-ZOOM": 8, "VIS-COMPARE": 8, "VIS-BANDS": 4}
+    assert set(tasks) == set(task_sizes)
+    for task_id, task in tasks.items():
+        expected_ids = {c["id"] for c in visual_cases if c["task"] == task_id}
+        assert len(expected_ids) == task_sizes[task_id] and set(task["case_ids"]) == expected_ids
+    for case in visual_cases:
+        assert case["task"] in tasks and case["status"] in {
+            "PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN"
+        }
+        assert all(case[field] for field in ("title", "fixture", "expected", "layer", "observed", "evidence"))
+        assert set(case["requirements"]) <= {f"R{i:02}" for i in range(1, 17)}
+        assert case["required_variants_complete"] == (case["status"] == "PASS")
+        for target in case["evidence"]:
+            assert (ledger_path.parent / target.split("#")[0]).is_file()
+    if extension["status"] == "PLANNED_NOT_STARTED":
+        assert visual_counts == {"NOT_RUN": 20}
+        assert all(task["status"] == "PLANNED_NOT_STARTED" for task in tasks.values())
+    visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
+    assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
+    observed_run = ledger["observed_completed_comparison_review"]
+    assert observed_run["accuracy_status"] == "NO_MATCHED_OUTCOME"
+    assert observed_run["used_as_regression_fixture"] is False
+    files = [
+        ROOT / "docs/planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md",
+        ROOT / "docs/testing/context-comparison-test-cases.md",
+        ROOT / "docs/reports/context-comparison-implementation-2026-12-03.md",
+        ROOT / "docs/reports/context-comparison-visualizations-2026-12-03.md",
+        ROOT / "docs/decisions/0032-research-context-comparisons.md",
+    ]
+    checked = 0
+    for file in files:
+        text = file.read_text(encoding="utf-8")
+        for link in re.findall(r"\[[^\]]*\]\(([^)]+)\)", text):
+            target = unquote(link.strip("<>").split("#")[0])
+            if not target or "://" in target or target.startswith("mailto:"):
+                continue
+            assert (file.parent / target).exists(), f"Broken local link in {file.name}: {target}"
+            checked += 1
+    migrations = list((ROOT / "supabase/migrations").glob("*context_comparison*.sql"))
+    assert len(migrations) == 4 and all(
+        "commit;" in f.read_text(encoding="utf-8").lower() for f in migrations
+    )
+    assert not any("epoch_invalidation" in f.name for f in migrations)
+    print(
+        json.dumps(
+            dict(
+                result="PASS_EVIDENCE_STRUCTURE_ONLY",
+                cases=82,
+                counts=dict(counts),
+                local_links_checked=checked,
+                migrations=4,
+                planned_visualization_cases=len(visual_cases),
+                visualization_status=extension["status"],
+            )
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

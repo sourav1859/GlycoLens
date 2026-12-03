@@ -1,5 +1,21 @@
 # GlycoLens Capstone Planning Pack
 
+## December 3: saved comparison visualizations installed
+
+December 3 delivery review: the user accepted the revised band presentation and requested GitHub publication. VIS-ZOOM, VIS-COMPARE and VIS-BANDS engineering is complete. This is ordinary visual approval, not a keyboard, 200%-zoom, screen-reader or color-perception acceptance result. Final commit review passed 240 frontend tests and 75 focused offline backend/research tests. Formal counts remain 28 PASS / 46 PARTIAL / 7 BLOCKED / 1 NOT_RUN for the core plan and 15 PASS / 5 PARTIAL for visualization. [Remaining work register](GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-the-observed-successful-run).
+
+Band-recognition follow-up: C0/Teal, C1/Orange, C2/Blue and C3/Purple now have an explicit Band color key with matching texture swatches, colored isolation cards and stronger interval outlines. Context hues stay pinned across model/order/visibility changes. Overlaps still blend; Isolate shows one original interval clearly.
+
+VIS-ZOOM, VIS-COMPARE and VIS-BANDS are implemented in the local web app on port 3001. Saved comparison pages offer bounded axis controls, Curves/Differences/Matrix/Values, a shared point inspector and matching translucent bands with isolation. The 20-case visual supplement records 15 PASS / 5 PARTIAL; human accessibility/color-perception and additional logout/Back variants remain pending. Original core acceptance and scientific/data gates are unchanged. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).
+
+## December 3: forecast task and result navigation clarity
+
+The virtual review now has an explicit **Single forecast / Compare C0–C3 inputs** task choice; only the chosen workflow's controls are shown. **Save and open comparison** closes the modal and opens the validated saved comparison page, where **Run or resume comparison** generates the curves and announces saved-result progress. Saving/reading never starts inference. A completed single forecast opens its result, while multiple/unfinished groups open their saved request status; closing or changing scope prevents late redirects. The local web update passed 225 frontend tests and 16 authored desktop/mobile browser checks. API/model contracts, scoped admission, account-local time, scientific acceptance and pending human/recovery checks are preserved. [Observed UI checks](../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation).
+
+## December 3: research comparison implementation
+
+[Plan 26](GlycoLens_26_Context_Ablation_Comparison_Implementation.md) core engineering is implemented: owned saved C0–C3 virtual research comparisons, frozen LightGBM C0–C2 diagnostics, sequential recovery and persistent result views. [Actual evidence](../reports/context-comparison-implementation-2026-12-03.md) and the [82-case ledger](../testing/context-comparison-results.json) separate complete/partial/blocked/unrun variants. The separately approved local comparison pilot is enabled for the existing single disposable account; the shipped template stays default-off. Chronos C0–C3 and frozen LightGBM C0–C2 are offered only for virtual research. Human accessibility and off-device recovery remain pending under the explicit exception; newly trained profiles stay unavailable. Qualified new-profile data, independent calibration/accuracy, human accessibility and off-device recovery remain pending.
+
 ## December 3: account-local forecast times and truthful readiness
 
 December 3 history-button follow-up: the Connections page presents **Saved sandbox trends** as a filled teal button. Each entry in the saved history now has its own **View result** button beside the account-local date and status; unfinished/failed entries offer **View status**. The responsive rows preserve the existing owned detail route and load saved data without rerunning inference. This is a visual discoverability change; saved results and model behavior are unchanged.

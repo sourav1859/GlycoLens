@@ -31,13 +31,15 @@ def basal_amount(events, start, end):
     return amount
 
 
-def build_tabular_request(meal, cgm, insulin, metadata):
+def build_tabular_request(meal, cgm, insulin, metadata, *, context_level="C2"):
     try:
         origin = stamp(meal["recorded_at"])
+        if context_level not in {"C0", "C1", "C2"}:
+            raise ValueError("Unsupported frozen event-model context")
         if metadata.get("scenario") != PROTOCOL:
             raise ValueError("Start the separate 48-hour research simulation for LightGBM")
         first = origin - timedelta(hours=6)
-        if (
+        if context_level != "C0" and (
             stamp(metadata["event_coverage_start"]) > first
             or stamp(metadata["event_coverage_end"]) < origin
         ):
@@ -59,7 +61,7 @@ def build_tabular_request(meal, cgm, insulin, metadata):
         if set(by_time) != set(grid):
             raise ValueError("LightGBM needs 288 regular CGM samples (24 hours)")
         events = []
-        for e in insulin:
+        for e in insulin if context_level != "C0" else []:
             at = stamp(e["recorded_at"])
             if at > origin or stamp(e.get("available_at", e["recorded_at"])) > origin:
                 continue
@@ -87,7 +89,7 @@ def build_tabular_request(meal, cgm, insulin, metadata):
             if e["event_type"] == "bolus" and first < at <= origin:
                 b = bucket(at)
                 bolus[b] = bolus.get(b, 0) + float(e["units"])
-        for e in metadata.get("meal_events", []):
+        for e in metadata.get("meal_events", []) if context_level == "C2" else []:
             at = stamp(e["recorded_at"])
             if first < at <= origin and stamp(e.get("available_at", e["recorded_at"])) <= origin:
                 amount = float(e["carbs_g"])
@@ -124,15 +126,16 @@ def build_tabular_request(meal, cgm, insulin, metadata):
             past.append(
                 CovariateSeries(name + "_record_present", tuple(masks), "source_record_present")
             )
-        current = float(meal["carbs_g"])
-        if not math.isfinite(current) or current < 0:
-            raise ValueError("Reviewed current carbohydrates required")
+        known = ()
+        if context_level == "C2":
+            current = float(meal["carbs_g"])
+            if not math.isfinite(current) or current < 0:
+                raise ValueError("Reviewed current carbohydrates required")
+            known = (CovariateSeries("meal_carbohydrates", (TimePoint(origin, current),), "g"),)
         return ForecastRequest(
             tuple(TimePoint(at, by_time[at]) for at in grid),
             past_covariates=tuple(past),
-            known_covariates=(
-                CovariateSeries("meal_carbohydrates", (TimePoint(origin, current),), "g"),
-            ),
+            known_covariates=known,
         )
     except (KeyError, TypeError, ValueError) as exc:
         raise HTTPException(

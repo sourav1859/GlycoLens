@@ -14,6 +14,7 @@ from backend.app.core.settings import required_setting
 from backend.app.db.client import UserSession, database_call
 
 RPCS = {
+    "app_context_comparison",
     "app_prepare_forecast_request",
     "app_claim_forecast_group",
     "app_finish_forecast_group",

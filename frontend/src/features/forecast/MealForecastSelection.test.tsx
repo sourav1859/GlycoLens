@@ -3,13 +3,18 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MealForecastSelectionProvider, useForecastSelection } from "./MealForecastSelection";
 import { api } from "../../lib/application-api";
 import type { Meal } from "../../lib/meal-facts";
+import { authoredComparison, authoredPreview } from "../context-comparison/authored-fixture";
+import { COMPARISON_BASE } from "../context-comparison/contracts";
 vi.mock("../../lib/application-api",()=>({api:vi.fn()}));
+const navigation=vi.hoisted(()=>({push:vi.fn()}));
+vi.mock("next/navigation",()=>({useRouter:()=>navigation}));
 const workspaceState=vi.hoisted(()=>({workspace:"personal",source:null as null|{id:string}}));
 vi.mock("../simulation/Workspace",()=>({useWorkspace:()=>workspaceState}));
 const meal:Meal={id:"one",name:"Rice",workspace:"personal",source_session_id:null,meal_type:"lunch",state:"logged",revision:1,recorded_at:"2026-01-01T12:00:00Z",consumed_at:"2026-01-01T12:30:00Z",calories:190,carbs_g:40,protein_g:4,fat_g:1,fiber_g:1,nutrition_provenance:{food_snapshots:[]}};
 function Harness(){const s=useForecastSelection();return <><button disabled={!s.enabled} onClick={()=>s.toggle(meal)}>Toggle rice</button><button onClick={()=>void s.addIds(["one"],true)}>Open saved rice</button><button onClick={()=>void s.selectDay("2026-01-01","lunch")}>Select lunch</button><span data-testid="count">{s.meals.length}</span></>;}
 function mount(owner="a"){return render(<MealForecastSelectionProvider owner={owner} zone="UTC"><Harness/></MealForecastSelectionProvider>);}
 beforeEach(()=>{
+ navigation.push.mockReset();
  workspaceState.workspace="personal";workspaceState.source=null;
  Object.defineProperty(HTMLDialogElement.prototype,"showModal",{configurable:true,value:function(){this.setAttribute("open","");}});
  Object.defineProperty(HTMLDialogElement.prototype,"close",{configurable:true,value:function(){this.removeAttribute("open");this.dispatchEvent(new Event("close"));}});
@@ -23,12 +28,80 @@ beforeEach(()=>{
   throw new Error("Unexpected request "+path);
  });
 });
+
+it("comparison task hides the single-forecast action and opens the saved comparison without inference",async()=>{
+ const original=vi.mocked(api).getMockImplementation()!;
+ vi.mocked(api).mockImplementation(async(path,options)=>{
+  if(path===`${COMPARISON_BASE}/capabilities`)return {enabled:true,models:[{key:"chronos",label:"Chronos",available:true}]};
+  if(path===`${COMPARISON_BASE}/previews`)return authoredPreview();
+  if(path===COMPARISON_BASE)return {request_id:"authored-request"};
+  if(path===`${COMPARISON_BASE}/authored-request`)return authoredComparison();
+  return original(path,options);
+ });
+ mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});
+ fireEvent.click(within(d).getByLabelText(/I confirm these entries/));
+ fireEvent.click(within(d).getByRole("radio",{name:"Compare C0–C3 inputs"}));
+ expect(within(d).queryByRole("button",{name:"Run single forecast"})).not.toBeInTheDocument();
+ fireEvent.click(await within(d).findByRole("button",{name:"Review comparison inputs"}));
+ fireEvent.click(await within(d).findByLabelText(/I reviewed these saved portions/));
+ fireEvent.click(within(d).getByRole("button",{name:"Save and open comparison"}));
+ await waitFor(()=>expect(navigation.push).toHaveBeenCalledWith("/demo/context-comparisons/authored-request"));
+ expect(d).not.toHaveAttribute("open");
+ expect(vi.mocked(api).mock.calls.some(([path])=>path==="/forecast-requests"||path.endsWith("/execute-next"))).toBe(false);
+});
+
+it("a completed single forecast opens its result page",async()=>{
+ const original=vi.mocked(api).getMockImplementation()!;let done=false;
+ const status=()=>({id:"saved-single",selection:{mode:"combined_meal",source_policy:"virtual_scenario",input_workspace:"personal",execution_source_id:"source"},groups:[{id:"group",ordinal:0,origin:"2026-01-01T12:00:00Z",state:done?"SUCCEEDED":"READY",error_code:null,forecast_id:done?"single-result":null}]});
+ vi.mocked(api).mockImplementation(async(path,options)=>{
+  if(path==="/forecast-requests")return {request_id:"saved-single"};
+  if(path==="/forecast-requests/saved-single")return status();
+  if(path.endsWith("/execute")){done=true;return {};}
+  return original(path,options);
+ });
+ mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});
+ fireEvent.click(within(d).getByLabelText(/I confirm these entries/));
+ await within(d).findByRole("heading",{name:"1 forecast group(s)"});
+ fireEvent.click(within(d).getByLabelText(/I reviewed these exact/));
+ fireEvent.click(within(d).getByRole("button",{name:"Run single forecast"}));
+ await waitFor(()=>expect(navigation.push).toHaveBeenCalledWith("/demo/forecasts/single-result"));
+ expect(d).not.toHaveAttribute("open");
+});
+
+it.each(["conflict","closed"])("single-forecast %s cannot redirect to a result that is not ready",async scenario=>{
+ const original=vi.mocked(api).getMockImplementation()!;let finish!:(value:unknown)=>void;
+ vi.mocked(api).mockImplementation(async(path,options)=>{
+  if(path==="/forecast-requests"){
+   if(scenario==="conflict")throw new Error("The write was rejected; review the record and retry");
+   return {request_id:"saved-single"};
+  }
+  if(path==="/forecast-requests/saved-single")return {id:"saved-single",selection:{mode:"combined_meal"},groups:[{id:"group",state:"READY"}]};
+  if(path.endsWith("/execute"))return new Promise(resolve=>{finish=resolve;});
+  return original(path,options);
+ });
+ mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});
+ fireEvent.click(within(d).getByLabelText(/I confirm these entries/));await within(d).findByRole("heading",{name:"1 forecast group(s)"});
+ fireEvent.click(within(d).getByLabelText(/I reviewed these exact/));fireEvent.click(within(d).getByRole("button",{name:"Run single forecast"}));
+ if(scenario==="conflict"){
+  expect(await within(d).findByRole("alert")).toHaveTextContent("review the record");expect(d).toHaveAttribute("open");
+ }else{
+  await waitFor(()=>expect(finish).toBeDefined());fireEvent.click(within(d).getByRole("button",{name:"Close dialog"}));
+  await act(async()=>finish({}));
+ }
+ expect(navigation.push).not.toHaveBeenCalled();
+});
 describe("saved-meal forecast selection",()=>{
  it("toggles unique membership without running inference",async()=>{mount();await waitFor(()=>expect(screen.getByText("Toggle rice")).toBeEnabled());fireEvent.click(screen.getByText("Toggle rice"));expect(screen.getByTestId("count")).toHaveTextContent("1");fireEvent.click(screen.getByText("Toggle rice"));expect(screen.getByTestId("count")).toHaveTextContent("0");expect(vi.mocked(api).mock.calls.every(c=>!c[0].includes("execute"))).toBe(true);});
  it("resolves complete slot selection using server filters",async()=>{mount();fireEvent.click(screen.getByText("Select lunch"));await waitFor(()=>expect(screen.getByTestId("count")).toHaveTextContent("1"));expect(api).toHaveBeenCalledWith("/forecast-selections/resolve",expect.objectContaining({body:JSON.stringify({workspace:"personal",day:"2026-01-01",slot:"lunch"})}));});
- it("requires explicit combined interpretation and fresh review",async()=>{mount();fireEvent.click(screen.getByText("Open saved rice"));const dialog=await screen.findByRole("dialog");await waitFor(()=>expect(within(dialog).getByRole("option",{name:/simulation/})).toBeInTheDocument());fireEvent.change(within(dialog).getByLabelText("Virtual source"),{target:{value:"source"}});expect(within(dialog).getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();fireEvent.click(within(dialog).getByLabelText(/I confirm these entries/));await within(dialog).findByRole("heading",{name:"1 forecast group(s)"});expect(within(within(dialog).getByRole("region",{name:"Authoritative forecast input"})).getByText("40 g")).toBeVisible();expect(within(dialog).getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();fireEvent.click(within(dialog).getByLabelText(/I reviewed these exact/));expect(within(dialog).getByRole("button",{name:"Run selected forecasts"})).toBeEnabled();expect(api).not.toHaveBeenCalledWith("/forecast-requests",expect.anything());});
+ it("requires explicit combined interpretation and fresh review",async()=>{mount();fireEvent.click(screen.getByText("Open saved rice"));const dialog=await screen.findByRole("dialog");await waitFor(()=>expect(within(dialog).getByRole("option",{name:/simulation/})).toBeInTheDocument());fireEvent.change(within(dialog).getByLabelText("Virtual source"),{target:{value:"source"}});expect(within(dialog).getByRole("button",{name:"Run single forecast"})).toBeDisabled();fireEvent.click(within(dialog).getByLabelText(/I confirm these entries/));await within(dialog).findByRole("heading",{name:"1 forecast group(s)"});expect(within(within(dialog).getByRole("region",{name:"Authoritative forecast input"})).getByText("40 g")).toBeVisible();expect(within(dialog).getByRole("button",{name:"Run single forecast"})).toBeDisabled();fireEvent.click(within(dialog).getByLabelText(/I reviewed these exact/));expect(within(dialog).getByRole("button",{name:"Run single forecast"})).toBeEnabled();expect(api).not.toHaveBeenCalledWith("/forecast-requests",expect.anything());});
  it("clears private selection when owner changes",async()=>{const view=mount();await waitFor(()=>expect(screen.getByText("Toggle rice")).toBeEnabled());fireEvent.click(screen.getByText("Toggle rice"));await act(async()=>{view.rerender(<MealForecastSelectionProvider owner="b" zone="UTC"><Harness/></MealForecastSelectionProvider>);});expect(screen.getByTestId("count")).toHaveTextContent("0");});
- it("invalidates review when a saved meal changes",async()=>{mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});fireEvent.click(within(d).getByLabelText(/I confirm these entries/));await within(d).findByRole("heading",{name:"1 forecast group(s)"});act(()=>window.dispatchEvent(new Event("glycolens:meals-changed")));expect(within(d).getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();expect(within(d).getByLabelText(/I confirm these entries/)).not.toBeChecked();});
+ it("invalidates review when a saved meal changes",async()=>{mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});fireEvent.click(within(d).getByLabelText(/I confirm these entries/));await within(d).findByRole("heading",{name:"1 forecast group(s)"});act(()=>window.dispatchEvent(new Event("glycolens:meals-changed")));expect(within(d).getByRole("button",{name:"Run single forecast"})).toBeDisabled();expect(within(d).getByLabelText(/I confirm these entries/)).not.toBeChecked();});
  it("never exposes actions when capability is off",async()=>{vi.mocked(api).mockResolvedValue({enabled:false});mount();await act(async()=>{});expect(screen.getByText("Toggle rice")).toBeDisabled();expect(screen.queryByRole("complementary",{name:"Forecast selection"})).not.toBeInTheDocument();});
 });
 
@@ -85,7 +158,7 @@ it("an invalid local start blocks preview instead of silently using the source c
  const before=vi.mocked(api).mock.calls.filter(([p])=>p==="/forecast-selections/preview").length;
  fireEvent.change(within(dialog).getByLabelText("Simulation forecast start time"),{target:{value:"2026-03-08T02:30"}});
  expect(within(dialog).getByRole("alert")).toHaveTextContent("does not exist");
- expect(within(dialog).getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();
+ expect(within(dialog).getByRole("button",{name:"Run single forecast"})).toBeDisabled();
  await act(async()=>{await new Promise(resolve=>setTimeout(resolve,400));});
  expect(vi.mocked(api).mock.calls.filter(([p])=>p==="/forecast-selections/preview")).toHaveLength(before);
  fireEvent.click(within(dialog).getByRole("button",{name:"Close dialog"}));

@@ -38,3 +38,4 @@ Use this directory for concise records of important technical decisions. Name re
 - [0020 - Immediate account deletion](0020-immediate-account-deletion.md)
 - [0021 - One-command local Compose runtime](0021-local-compose-runtime.md)
 - [0022 - Opt-in LightGBM research integration](0022-opt-in-lightgbm-research-integration.md)
+- [0032 - Owned research input comparisons](0032-research-context-comparisons.md)

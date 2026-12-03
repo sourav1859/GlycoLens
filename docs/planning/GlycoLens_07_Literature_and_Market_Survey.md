@@ -1,5 +1,13 @@
 # GlycoLens Literature and Market Survey
 
+## December 3: saved comparison visualizations installed
+
+The delivered visualization work follows the already reviewed primary SVG and W3C guidance. Native SVG/React was retained with no chart-library dependency; measured production-build interaction checks meet the provisional 100ms p95 target on the named local workstation. This engineering evidence does not validate forecast accuracy, uncertainty coverage or human accessibility. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).
+
+## December 3: research comparison implementation
+
+New local authored diagnostics supplement the existing literature/evaluation record; they do not revise prior clinical evidence or establish personal meal-response validity. Frozen LightGBM missingness tests are not CGM-only training, and near-invariant Chronos nutrient contrasts remain a null sensitivity finding. No new external-source claim or cohort confirmation was introduced by this implementation. [Plan 26](GlycoLens_26_Context_Ablation_Comparison_Implementation.md) core engineering is implemented: owned saved C0–C3 virtual research comparisons, frozen LightGBM C0–C2 diagnostics, sequential recovery and persistent result views. [Actual evidence](../reports/context-comparison-implementation-2026-12-03.md) and the [82-case ledger](../testing/context-comparison-results.json) separate complete/partial/blocked/unrun variants. The separately approved local comparison pilot is enabled for the existing single disposable account; the shipped template stays default-off. Chronos C0–C3 and frozen LightGBM C0–C2 are offered only for virtual research. Human accessibility and off-device recovery remain pending under the explicit exception; newly trained profiles stay unavailable. Qualified new-profile data, independent calibration/accuracy, human accessibility and off-device recovery remain pending.
+
 ## 1. Survey objective
 
 This survey is not intended to prove that "no one has done glucose forecasting." A large body of work already exists.
