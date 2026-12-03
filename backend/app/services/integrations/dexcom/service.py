@@ -279,7 +279,9 @@ def sync(session, key, hours=24):
         changed = get(
             "dataRange",
             **(
-                {"lastSyncTime": timestamp(current["last_sync_at"]).strftime("%Y-%m-%dT%H:%M:%S")}
+                # The incremental request watermark needs an explicit UTC zone.
+                # Offset-free dataRange response clocks use a different contract.
+                {"lastSyncTime": timestamp(current["last_sync_at"]).strftime("%Y-%m-%dT%H:%M:%SZ")}
                 if current["last_sync_at"]
                 else {}
             ),

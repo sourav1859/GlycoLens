@@ -2,6 +2,8 @@ import {expect,test,type Page} from "@playwright/test";
 import {fixture,mid} from "./ui-refresh-fixture";
 import {login} from "./account-fixture";
 
+test.use({timezoneId:"America/Los_Angeles"});
+
 // Authored transport fixtures, never captures from the live sandbox account.
 async function setup(page:Page,ready=true){
  const shared=await fixture(page);
@@ -54,7 +56,8 @@ test("saved dinner selection produces one shared CGM trend with durable separate
  const f=await setup(page);
  await f.dialog.getByRole("button",{name:"Review glucose trend inputs"}).click();
  await expect(f.dialog.getByText("45.4 g",{exact:true})).toBeVisible();
- await expect(f.dialog.getByText(/does not estimate dinner’s effect/)).toBeVisible();
+ await expect(f.dialog.getByText(/does not estimate meal effects/)).toBeVisible();
+ await expect(f.dialog.getByText(/Latest source origin:/)).toContainText("(UTC)");
  await f.dialog.getByRole("checkbox",{name:/I reviewed these saved portions/}).check();
  await f.dialog.getByRole("button",{name:"Run glucose trend"}).click();
  await expect(f.dialog.getByRole("heading",{name:"Simulated CGM-only glucose trend"})).toBeVisible();
@@ -65,6 +68,14 @@ test("saved dinner selection produces one shared CGM trend with durable separate
  await page.getByText("Read forecast values as a table",{exact:true}).click();
  await expect(page.getByRole("cell",{name:"+120",exact:true})).toBeVisible();
  await expect(page.getByRole("region",{name:"Frozen associated meals"}).getByText("Authored dinner 1",{exact:true})).toBeVisible();
+ await page.getByRole("link",{name:"All sandbox trends",exact:true}).click();
+ await expect(page).toHaveURL(/\/research\/dexcom\/forecast-requests$/);
+ const savedResult=page.getByRole("link",{name:/^View result/});
+ await expect(savedResult).toBeVisible();
+ await expect(page.getByText("Status: SUCCEEDED",{exact:true})).toBeVisible();
+ await savedResult.click();
+ await expect(page.getByRole("heading",{name:"Simulated CGM-only glucose trend"})).toBeVisible();
+ expect(f.calls()).toBe(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`../.cache/gl25-${test.info().project.name}-result.png`,fullPage:true});
 });

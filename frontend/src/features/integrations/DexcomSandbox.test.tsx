@@ -41,6 +41,26 @@ test("callback failure has an accessible recovery message",async()=>{
  expect(await screen.findByRole("alert")).toHaveTextContent(/cancelled, expired/);
 });
 
+test.each([
+ ["BACKFILL_OUTSIDE_SELECTED_WINDOW", /reconnect the same sandbox user and sync a fresh window/],
+ ["PROVIDER_UNAVAILABLE", /Dexcom could not return newer readings/],
+])("failed sync %s gives recovery steps and preserves the visible chart",async(code,expected)=>{
+ mocked.mockImplementation(async path=>{
+  if(path.endsWith("/sync"))throw new Error(code);
+  if(path.endsWith("/status"))return {enabled:true,connected:true,source:{id:"authored-source",state:"active"}};
+  if(path.endsWith("/forecast-capabilities"))return {options:[],usable_samples:0,required_samples:24};
+  return {points:[{record_id:"authored-point",recorded_at:"2026-01-02T12:00:00Z",quality:"exact",glucose_mg_dl:110,display_value:"110"}],next_cursor:null};
+ });
+ const view=render(<DexcomSandbox/>);
+ await screen.findByText("Read glucose values and quality as a table (1)");
+ fireEvent.click(screen.getByRole("button",{name:"Sync latest 24 hours"}));
+ expect(await screen.findByRole("alert")).toHaveTextContent(expected);
+ expect(view.container.querySelectorAll("circle")).toHaveLength(1);
+ expect(screen.getByRole("button",{name:"Reconnect Dexcom sandbox"})).toBeEnabled();
+ expect(mocked.mock.calls.filter(([path])=>path.endsWith("/sync"))).toHaveLength(1);
+ expect(mocked.mock.calls.some(([path])=>path.endsWith("/connect"))).toBe(false);
+});
+
 test("timeline preserves censoring and does not connect across missing history",()=>{
  const p=(minute:number,value:number|null,quality:string,display:string)=>({record_id:String(minute),recorded_at:`2026-01-02T12:${String(minute).padStart(2,"0")}:55Z`,glucose_mg_dl:value,quality,display_value:display});
  const {container}=render(<SandboxChart points={[p(0,110,"exact","110"),p(5,null,"missing","Unavailable"),p(10,39,"censored_low","<40"),p(20,120,"exact","120")]}/>);
@@ -48,6 +68,13 @@ test("timeline preserves censoring and does not connect across missing history",
  expect(container.querySelectorAll("svg line")).toHaveLength(1);
  expect(screen.getByText("<40")).toBeInTheDocument();
  expect(screen.getByText("Unavailable")).toBeInTheDocument();
+});
+
+test("glucose table and chart tooltips use the supplied account timezone",()=>{
+ render(<SandboxChart zone="Asia/Kolkata" points={[{record_id:"authored-time",recorded_at:"2026-10-12T20:00:00Z",quality:"exact",glucose_mg_dl:110,display_value:"110"}]}/>);
+ fireEvent.click(screen.getByText(/Read glucose values and quality as a table/));
+ expect(screen.getByRole("cell",{name:/Asia\/Kolkata/})).toBeVisible();
+ expect(screen.getAllByText(/Asia\/Kolkata/).length).toBeGreaterThanOrEqual(2);
 });
 
 test("old owner response is discarded after account switching",async()=>{

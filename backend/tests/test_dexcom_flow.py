@@ -422,7 +422,9 @@ def test_atomic_sync_windows_refresh_and_failure_watermarks(configured, monkeypa
         assert service.sync(configured, key)["state"] == "succeeded"
         windows = [p for resource, _, p in calls if resource == "egvs"]
         assert len(windows) == 2 and windows[0]["endDate"] == windows[1]["startDate"]
-        assert calls[0][2]["lastSyncTime"] == "2026-01-03T12:00:55"
+        # Unlike offset-free provider range fields, the request watermark must
+        # identify UTC explicitly; Dexcom rejects an unqualified lastSyncTime.
+        assert calls[0][2]["lastSyncTime"] == "2026-01-03T12:00:55Z"
         assert len(token_calls) == 2 and token_calls[-1] == {"force": True}
 
 

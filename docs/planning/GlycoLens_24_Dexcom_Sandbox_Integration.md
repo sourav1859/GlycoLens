@@ -1,5 +1,15 @@
 # GlycoLens 24: Dexcom sandbox integration implementation plan
 
+## December 3: account-local forecast times and truthful readiness
+
+December 3 history-button follow-up: the Connections page presents **Saved sandbox trends** as a filled teal button. Each entry in the saved history now has its own **View result** button beside the account-local date and status; unfinished/failed entries offer **View status**. The responsive rows preserve the existing owned detail route and load saved data without rerunning inference. This is a visual discoverability change; saved results and model behavior are unchanged.
+
+December 3 sync follow-up: all current saved accounts now use `America/New_York` after the user-authorized update of the sole UTC disposable test preference. Stored meal/glucose instants are preserved. A repeat-sync bug omitted the UTC suffix on `lastSyncTime`; this is repaired and installed locally with backend/UI regressions passing. During diagnosis, changes exceeding the 48-hour window required same-sandbox-user consent/reconnect and a fresh bounded import. The user subsequently completed that flow; a read-only aggregate check confirmed one succeeded request and one stored prediction. The source-age rule, model capability, pilot scope and formal gates are unchanged. See [sync repair and recovery evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-repeat-sync-repair-and-test-account-timezone-update).
+
+The user chose the saved account timezone for forecast UI, matching meal-day grouping across devices. Review, source choices, simulation starts, Dexcom charts/tables and saved trend/request history now use that timezone consistently. Virtual starts are prefilled from the source and edited as local date/time; conversion to UTC rejects missing/repeated clock-change times instead of guessing. Stored/API timestamps, original meals and glucose, source-time policy and server history/five-minute checks are unchanged.
+
+Complete-but-stale Dexcom history is distinguished from missing/invalid samples, with a link to manual sync and an explanation that availability refresh does not import readings. The existing one-account Chronos pilot remains enabled under the December 1 exception. Selected food does not influence its CGM-only curve: 24 five-minute future points cover two hours after the latest eligible source reading. The 48-hour age rule, conditional LightGBM/meal-response work and partial formal/human/recovery gates remain unchanged. See [UI validation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-account-time-and-readiness-clarity).
+
 ## December 1: Dexcom CGM-only trend engineering, execution disabled
 
 [Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix and local build retain execution **off**. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.
@@ -283,7 +293,12 @@ token failure must not log the app user out. Keep internal provider errors priva
   advances the cursor. Use `lastSyncTime` and bounded overlap to discover late
   updates/backfill, not `max(recorded_at)` as the synchronization cursor. Changes
   outside retention/budget require an explicit bounded follow-up, never a full
-  historical download. Empty changed ranges do not erase prior data.
+  historical download. Empty changed ranges do not erase prior data. Send the
+  incremental request watermark as UTC with an explicit `Z`; offset-free range
+  response system clocks do not define the outgoing parameter format. If changes
+  exceed even the 48-hour option, the test pilot can explicitly reconnect the same
+  sandbox user and import a fresh window. Prior copies remain saved; this does
+  not acknowledge or import old missing changes on the previous connection.
 - Deduplicate on connection/environment/client subject + record type + provider
   record ID. Identical repeats add no version. Changed payloads create a new
   version; delete events add tombstones. Multiple records at the same timestamp

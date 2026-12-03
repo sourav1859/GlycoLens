@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 3: incremental Dexcom sync timestamp repair
+
+The installed local connector now sends the incremental `lastSyncTime` watermark with an explicit UTC `Z`; an offset-free parameter was rejected by Dexcom even though range response system clocks are offset-free. Atomic record/checkpoint commits, 24/48-hour windows, UTC storage and forecast-age admission are unchanged. The user-authorized test preference update uses the existing owner-bound API and saved New York timezone; no schema, topology or API shape changed. The diagnosed greater-than-48-hour gap required same-user reconnect/consent and a fresh bounded import; the user subsequently completed that flow and saved one successful trend. See [repair and recovery checks](../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-repeat-sync-repair-and-test-account-timezone-update).
+
 ## December 1: scoped local Dexcom CGM-only pilot enabled
 
 [Plan 25](GlycoLens_25_Dexcom_Meal_Forecasting_Implementation.md) core engineering now includes versioned alignment, separate source-aware requests/results, meal review, explicit model blockers and owned history. The managed-dev additive schema/forward fix is installed; the shipped template remains default-off, with the approved one-account local exception below. [Actual implementation evidence](../reports/dexcom-meal-forecast-implementation-2026-12-01.md) and the [72-case ledger](../testing/dexcom-meal-forecast-results.json) separate automated checks from partial/unrun acceptance. This is a CGM-only trend with meals as associated context; LightGBM C1 and meaningful meal effects remain conditional. Prior dated checkpoints below retain their original meaning.

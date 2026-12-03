@@ -1,5 +1,6 @@
 :root { --ink: #183b34; --muted: #526c63; --teal: #176b5d; --teal-dark: #104f45; --canvas: #f4f8f6; --line: #dbe6e0; --radius: 1.1rem; --space: clamp(1rem, 2.5vw, 2.5rem); }
 .meal-list { display: grid; gap: .5rem; }
+.sandbox-trend-list { list-style: none; padding: 0; margin-block: 1rem; }
 .meal-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; }
 .meal-row:hover { background: #edf6ee; }
 .scanner-preview { width: 100%; max-height: 280px; border-radius: 12px; margin-top: 16px; }

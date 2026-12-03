@@ -181,6 +181,49 @@
       "outside_owner_denied": true,
       "provider_calls": 0,
       "model_calls": 0
+    },
+    {
+      "id": "GL25-ACCOUNT-TIME-UI-2026-12-03",
+      "kind": "AUTHORED_UI_REGRESSION_NO_GATE_PROMOTION",
+      "frontend_tests": 196,
+      "frontend_files": 29,
+      "browser_journeys": 22,
+      "final_selection_subset": 12,
+      "final_browser_subset": 4,
+      "account_timezone_authoritative": true,
+      "stored_instants_unchanged": true,
+      "source_age_guard_unchanged": true,
+      "model_calls": 0,
+      "provider_calls": 0,
+      "gate_status_changes": false,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-account-time-and-readiness-clarity"
+    },
+    {
+      "id": "GL25-SYNC-REPAIR-2026-12-03",
+      "kind": "OFFLINE_REGRESSION_AND_SCOPED_PROVIDER_OBSERVATION_NO_GATE_PROMOTION",
+      "backend_tests": 189,
+      "focused_ui_tests": 13,
+      "browser_journeys": 2,
+      "model_calls": 0,
+      "bounded_sync_attempts": 2,
+      "read_only_range_probes": 4,
+      "all_saved_account_timezones": "America/New_York",
+      "changed_test_preferences": 1,
+      "stored_records_preserved": true,
+      "live_readiness": "SOURCE_TOO_OLD_PENDING_SAME_USER_RECONNECT_AND_IMPORT",
+      "gate_status_changes": false,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-repeat-sync-repair-and-test-account-timezone-update"
+    },
+    {
+      "id": "GL25-OWNER-SAVED-RESULT-2026-12-03",
+      "kind": "READ_ONLY_AGGREGATE_STORAGE_OBSERVATION_NO_GATE_PROMOTION",
+      "succeeded_requests": 1,
+      "saved_predictions": 1,
+      "succeeded_requests_with_prediction": 1,
+      "model_calls": 0,
+      "provider_calls": 0,
+      "gate_status_changes": false,
+      "evidence": "../reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-completed-owner-recovery-and-saved-result-observation"
     }
   ],
   "cases": [
@@ -1634,5 +1677,5 @@
       "evidence": []
     }
   ],
-  "updated_on": "2026-12-01"
+  "updated_on": "2026-12-03"
 }

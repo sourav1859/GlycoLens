@@ -24,9 +24,28 @@ beforeEach(()=>{mocked.mockReset();mocked.mockImplementation(async path=>path.en
 test("source/model limits are visible before preview and no personal effect is claimed",async()=>{
  render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined/>);
  expect(await screen.findByText("24/24 usable aligned readings. Required history is ready.")).toBeVisible();
- expect(screen.getByText(/does not estimate dinner’s effect/)).toBeVisible();
+ expect(screen.getByText(/does not estimate meal effects/)).toBeVisible();
  expect(screen.getByRole("button",{name:"Review glucose trend inputs"})).toBeEnabled();
  expect(mocked.mock.calls.some(([p])=>p.endsWith("/forecast-previews"))).toBe(false);
+});
+
+test("complete but stale history explains freshness and never suggests missing samples",async()=>{
+ mocked.mockResolvedValue({...caps,history_ready:false,usable_samples:24,lag_seconds:3137*60,
+  options:[{...caps.options[0],available:false,reasons:["SOURCE_TOO_OLD"]}]});
+ render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined zone="Asia/Kolkata"/>);
+ expect(await screen.findByText(/History is complete, but its latest reading is too old/)).toBeVisible();
+ expect(screen.queryByText(/Required history is incomplete/)).not.toBeInTheDocument();
+ expect(screen.getByText(/52h 17m/)).toBeVisible();
+ expect(screen.getByRole("link",{name:"Sync newer glucose history"})).toHaveAttribute("href","/settings/connections");
+ expect(screen.getByRole("button",{name:"Review glucose trend inputs"})).toBeDisabled();
+ expect(mocked.mock.calls.every(([path])=>!path.endsWith("/sync")&&!path.endsWith("/execute"))).toBe(true);
+});
+
+test("source and capture times follow the supplied account timezone",async()=>{
+ render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined zone="Asia/Kolkata"/>);
+ expect(await screen.findByText(/Latest source origin:/)).toHaveTextContent("(Asia/Kolkata)");
+ expect(screen.getByText(/2 hours after the latest glucose reading/)).toBeVisible();
+ expect(screen.getByText(/Account timezone: Asia\/Kolkata/)).toBeVisible();
 });
 
 test("blocked LightGBM has a reason and never silently runs Chronos",async()=>{

@@ -2,6 +2,9 @@ import {expect,test,type Page} from "@playwright/test";
 import {fixture,mid} from "./ui-refresh-fixture";
 import {login} from "./account-fixture";
 
+// Saved account UTC must win over this deliberately different device timezone.
+test.use({timezoneId:"America/Los_Angeles"});
+
 async function selections(page:Page,count=3,failSecond=false){
  const base=await fixture(page);let created=0;const executions:number[]=[];
  const meals=Array.from({length:count},(_,i)=>({id:i===0?mid:`83000000-0000-4000-8000-${String(i+2).padStart(12,"0")}`,workspace:"personal",name:`Saved meal ${i+1} with a long title for portion review`,state:"logged",recorded_at:"2026-11-30T12:00:00Z",consumed_at:"2026-11-30T12:30:00Z",meal_type:"lunch",revision:1,source_session_id:null,calories:200,carbs_g:30,protein_g:10,fat_g:5,fiber_g:2,nutrition_provenance:{food_snapshots:[]}}));
@@ -25,6 +28,8 @@ async function selections(page:Page,count=3,failSecond=false){
 
 test("GL23 complete day selection, dynamic removal, explicit virtual review and responsive geometry",async({page},info)=>{
  const f=await selections(page,45);await page.getByRole("button",{name:"Select meals for this day"}).click();await page.getByRole("button",{name:"Review forecast (45)"}).click();const d=page.getByRole("dialog",{name:"Review selected meals for forecasting"});await expect(d.locator(".forecast-selected-list li")).toHaveCount(45);await d.getByRole("button",{name:/Remove Saved meal 45/}).click();await expect(d.locator(".forecast-selected-list li")).toHaveCount(44);await d.getByLabel("Virtual source",{exact:true}).selectOption(f.source);await d.getByLabel(/I confirm these entries/).check();await expect(d.getByRole("heading",{name:"1 forecast group(s)"})).toBeVisible();await expect(d.getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();
+ await expect(d.getByLabel("Simulation forecast start time")).toHaveValue("2026-01-01T12:00");
+ await expect(d.getByText(/Simulation start:/)).toContainText("(UTC)");
  for(const width of [320,390,768,1024,1440]){await page.setViewportSize({width,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);}
  await page.screenshot({path:`../.cache/meal-forecast/selection-${info.project.name}.png`,fullPage:true});expect(f.created()).toBe(0);expect(f.executions).toEqual([]);await page.keyboard.press("Escape");await expect(d).not.toBeVisible();
 });

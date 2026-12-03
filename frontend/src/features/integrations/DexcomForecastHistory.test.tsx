@@ -3,12 +3,26 @@ import { beforeEach, expect, test, vi } from "vitest";
 import { DexcomForecastHistory } from "./DexcomForecastHistory";
 import { api } from "../../lib/application-api";
 
-const identity=vi.hoisted(()=>({owner:"authored-a"}));
-vi.mock("../auth/AccountProvider",()=>({useAccount:()=>({session:{user:{id:identity.owner}}})}));
+const identity=vi.hoisted(()=>({owner:"authored-a",zone:"UTC"}));
+vi.mock("../auth/AccountProvider",()=>({useAccount:()=>({session:{user:{id:identity.owner}},account:{preferences:{timezone:identity.zone}}})}));
 vi.mock("../../lib/application-api",()=>({api:vi.fn()}));
 const mocked=vi.mocked(api);
 const request=(state:string)=>({id:"authored-request",state,error_code:null,lease_until:null,review:{groups:[]},result:null});
-beforeEach(()=>{identity.owner="authored-a";mocked.mockReset();});
+beforeEach(()=>{identity.owner="authored-a";identity.zone="UTC";mocked.mockReset();});
+
+test("saved history follows account timezone without changing stored timestamps",async()=>{
+ identity.zone="Asia/Kolkata";
+ const rows={requests:[{id:"authored-saved",state:"SUCCEEDED",created_at:"2026-10-12T20:00:00Z"}],has_more:false};
+ mocked.mockResolvedValue(rows);
+ render(<DexcomForecastHistory/>);
+ const result=await screen.findByRole("link",{name:/^View result/});
+ expect(result).toHaveTextContent("View result");
+ expect(result).toHaveAttribute("href","/research/dexcom/forecast-requests/authored-saved");
+ expect(result.closest("li")).toHaveTextContent("(Asia/Kolkata)");
+ expect(result.closest("li")).toHaveTextContent("Status: SUCCEEDED");
+ expect(rows.requests[0].created_at).toBe("2026-10-12T20:00:00Z");
+ expect(mocked.mock.calls.every(([,options])=>!options?.method)).toBe(true);
+});
 
 test.each(["READY","RUNNING","FAILED_RETRYABLE","FAILED_FINAL","INVALIDATED"])("history reads %s without executing or reconnecting",async state=>{
  mocked.mockResolvedValue(request(state));

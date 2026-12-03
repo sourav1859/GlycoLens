@@ -1,5 +1,9 @@
 # GlycoLens
 
+December 3 sync follow-up: the requested test-account timezones now use New York time (EST in winter). The local repeat-sync timestamp bug is fixed. The user completed same-user reconnect/consent and a fresh import after the diagnosed greater-than-48-hour gap, then saved a successful trend. Model/age gates remain intact. [Recovery steps and checks](docs/reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-repeat-sync-repair-and-test-account-timezone-update).
+
+December 3 UI update: forecast review and Dexcom displays use the saved account timezone, local virtual-start input preserves UTC instants, and complete-but-stale CGM history is explained separately from missing samples. [UI evidence](docs/reports/dexcom-meal-forecast-implementation-2026-12-01.md#december-3-account-time-and-readiness-clarity) retains the existing model and partial acceptance boundaries.
+
 ## December 1: Dexcom meal-to-trend implementation
 
 Chronos CGM-only trends are enabled locally for the existing single disposable Dexcom sandbox account under an explicit user-approved exception. Log a meal, select it for forecasting, and choose the Dexcom sandbox trend source. Meals remain associated context and do not change the curve; both LightGBM options stay blocked. The [delivery report](docs/reports/dexcom-meal-forecast-implementation-2026-12-01.md#approved-single-account-local-pilot) records 57 passed, three partial and 12 conditional unrun cases. Human accessibility, off-device/full recovery and formal authored rollout acceptance remain pending; the shipped template stays off.

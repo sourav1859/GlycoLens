@@ -57,3 +57,41 @@ it("a late selection response for the old account cannot populate the new accoun
  await act(async()=>resolveOld({meals:[meal]}));
  expect(screen.getByTestId("count")).toHaveTextContent("0");
 });
+
+it("shows the virtual start in account local time and sends the original UTC instant",async()=>{
+ render(<MealForecastSelectionProvider owner="a" zone="Asia/Kolkata"><Harness/></MealForecastSelectionProvider>);
+ fireEvent.click(screen.getByText("Open saved rice"));
+ const dialog=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(dialog).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(dialog).getByLabelText("Virtual source"),{target:{value:"source"}});
+ const input=within(dialog).getByLabelText("Simulation forecast start time");
+ await waitFor(()=>expect(input).toHaveValue("2026-01-01T17:30"));
+ fireEvent.change(input,{target:{value:"2026-01-01T17:25"}});
+ fireEvent.click(within(dialog).getByLabelText(/I confirm these entries/));
+ await within(dialog).findByRole("heading",{name:"1 forecast group(s)"});
+ const call=vi.mocked(api).mock.calls.filter(([path])=>path==="/forecast-selections/preview").at(-1)!;
+ expect(JSON.parse(String(call[1]?.body)).origin).toBe("2026-01-01T11:55:00.000Z");
+ expect(meal.consumed_at).toBe("2026-01-01T12:30:00Z");
+});
+
+it("an invalid local start blocks preview instead of silently using the source clock",async()=>{
+ render(<MealForecastSelectionProvider owner="a" zone="America/New_York"><Harness/></MealForecastSelectionProvider>);
+ fireEvent.click(screen.getByText("Open saved rice"));
+ const dialog=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(dialog).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(dialog).getByLabelText("Virtual source"),{target:{value:"source"}});
+ fireEvent.click(within(dialog).getByLabelText(/I confirm these entries/));
+ await within(dialog).findByRole("heading",{name:"1 forecast group(s)"});
+ const before=vi.mocked(api).mock.calls.filter(([p])=>p==="/forecast-selections/preview").length;
+ fireEvent.change(within(dialog).getByLabelText("Simulation forecast start time"),{target:{value:"2026-03-08T02:30"}});
+ expect(within(dialog).getByRole("alert")).toHaveTextContent("does not exist");
+ expect(within(dialog).getByRole("button",{name:"Run selected forecasts"})).toBeDisabled();
+ await act(async()=>{await new Promise(resolve=>setTimeout(resolve,400));});
+ expect(vi.mocked(api).mock.calls.filter(([p])=>p==="/forecast-selections/preview")).toHaveLength(before);
+ fireEvent.click(within(dialog).getByRole("button",{name:"Close dialog"}));
+ fireEvent.click(screen.getByRole("button",{name:"Clear forecast selection"}));
+ fireEvent.click(screen.getByText("Open saved rice"));
+ const reopened=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(reopened).getByLabelText("Simulation forecast start time")).toHaveValue("2026-01-01T07:00"));
+ expect(within(reopened).queryByRole("alert")).not.toBeInTheDocument();
+});
