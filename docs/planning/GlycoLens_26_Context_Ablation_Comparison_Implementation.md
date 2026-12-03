@@ -1,5 +1,9 @@
 # GlycoLens Context Comparison Implementation Plan
 
+## December 3: remaining engineering completed
+
+Current acceptance: **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**; visualization: **20 PASS**. All P1–P5 cases are closed with new boundary/Auth/SQL/browser and actual transport/process/reader-rollback evidence. The historical study viewer is installed at `/demo/research-results`. The user has no additional research dataset, so new model training/independent calibration and accuracy cannot be completed. Operational/device prerequisites remain explicitly partial. [Latest completion report](../reports/context-comparison-completion-2026-12-03.md). This supersedes earlier same-day engineering-open counts below.
+
 ## December 3: four human checks confirmed complete
 
 The user confirmed that keyboard navigation, 200% browser zoom, screen-reader use and color differentiation all passed. These four items are recorded as user-verified and removed from the remaining-work list. Current comparison acceptance is 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN; the visual supplement is 19 PASS / 1 PARTIAL (the separate logout/Back matrix remains open). Broader device/journey coverage, scientific evaluation and operational recovery remain separate. [User-reported acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below retain their historical status.
@@ -185,7 +189,7 @@ Proposed initial caps, to freeze or revise before P0 approval and before any tes
 - 50 meal references; 10 independent groups; 4 contexts; 2 model families.
 - At most 8 unique executable variants after canonical deduplication, with at most two model/experiment configurations per batch. Frozen LightGBM diagnostics and separately trained LightGBM profiles use separate batches/study labels; they are not merged under one LightGBM curve label. Reject oversized choices with an explanation; never silently truncate.
 - One global active computation, existing per-variant soft limit 180 seconds, lease 300 seconds and sampled process RSS limit 2 GiB. Soft limits are admission/commit rules, not hard cancellation.
-- Per input snapshot 256 KiB; reviewed request 256 KiB; forecast response 64 KiB; aggregate retained JSON ≤4 MiB/batch; 10 retained batches/owner for this initial pilot.
+- Per input snapshot 256 KiB; reviewed request 256 KiB; forecast response 64 KiB; aggregate stored JSON plus outstanding 64 KiB/executable-result reservations ≤4 MiB/batch; 10 retained batches/owner for this initial pilot.
 - Capacity reservations include projected index/row overhead and outstanding reservations. Admission requires current logical size + reservations + retained-write estimate + existing configured reserve ≤ configured provider limit, all expressed in bytes. Provider physical headroom is separately verified.
 - Count/byte/age boundaries are tested at the limit and one unit beyond. Any changed caps receive a new policy version and review before execution.
 
@@ -387,26 +391,21 @@ All three visualization tasks are installed on the local saved-comparison route.
 
 Original core scientific/operational acceptance remains unchanged. Human accessibility/color perception and additional logout/Back matrix variants remain pending, represented by CA-VIS-007/014/016/018/020 PARTIAL.
 
-## 13. Remaining work after the observed successful run
+## 13. Remaining work after engineering closure
 
-Core engineering and the one-account local pilot are delivered; full acceptance and the complete newly trained two-model research scope are not. The current ledger records **29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. PARTIAL primarily records incomplete required test/evidence variants, not 46 proven product defects. The three visualization tasks are implemented; their separate 20-case supplement records **19 PASS / 1 PARTIAL**.
+Current core ledger: **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. P1–P5 engineering and the **20 PASS** visualization supplement are complete. Actual source/clinical/research qualification is not inferred from authored test success. The four named human checks are closed and will not be requested again.
 
-| Remaining area | Concrete work still required |
+| Remaining area | Required next step / dependency |
 |---|---|
-| Visualization integration | The four named human checks are user-verified PASS. Only the dedicated logout/Back matrix remains open in CA-VIS-016 |
-| P0 data/protocol qualification | Rights/access, cross-source identities/aliases, insulin units and chronology, paired full nutrients, untouched subject roles and precision/sample-size justification |
-| P1/P2 input/output matrix | Complete future/microsecond/event-availability, mixed-session, grid/jitter/censored/unit/DST/hash/mask boundaries; checkpoint/runtime failures; 23/25-point, nonfinite/crossed-band output cases; baseline/report integration |
-| P3 storage/security boundaries | Remaining anonymous/expired-session and child-mutation/link matrices, multi-group DB deduplication, exact-byte/owner/count limits and concurrent-capacity boundaries |
-| P4 recovery/concurrency | Real HTTP disconnect and worker crash/restart, source/access/identity-change timing, mixed retryable/final/unsupported state batches, fifth-attempt and oversized-result limits |
-| P5 existing UI acceptance | Every breakfast/lunch/dinner/snack and entry journey, new-route DST, history pagination/empty/error variants, logout/Back/tab isolation, full slow/failure/resume matrix, matched-evaluation/historical-report UI variants |
-| P6 frozen LightGBM study | Remaining native reload/reference parity and sparse/gapped-source diagnostics; qualified matched-outcome missingness stress study. Frozen C3 is permanently unsupported by these weights, not a pending switch to enable |
-| P7 new LightGBM profiles | Qualify real paired data/unused subjects, freeze splits and development protocol, fit/select four intended schemas, independently calibrate, package/verify/parity-check and admit eligible artifacts alongside old models |
-| P8 scientific evaluation | Establish common eligible matched outcomes and an access-audited untouched holdout; complete metrics/baselines/failure accounting, participant-paired reporting and interval/whole-curve coverage. Current hypothetical app meals do not supply these targets |
-| P9 operations | Physical provider headroom, representative p95/full eight-executable-variant profiling, reader-compatible image rollback/restart, full new-schema restore and off-device recovery. The existing same-computer vault does not satisfy off-device recovery |
-| Conditional later source expansion | Dexcom C1–C3 remains conditional on verified source-specific inputs/adapters and evidence; sandbox C0 behavior is unchanged. C4/activity remains deferred outside this committed increment |
+| P0 qualification | Rights/access/aliases/insulin chronology, paired full nutrients, untouched subject roles and precision justification; no additional dataset is available |
+| P6 scientific missingness study | Source-consistent matched outcomes to evaluate sparse/withheld regimes; native reload/parity and source-rejection engineering are complete. Frozen C3 is permanently unsupported by these weights |
+| P7 newly trained LightGBM | Qualify data/unused people, freeze/purge splits, fit/select the four intended schemas, independently calibrate and package/parity-check/admit artifacts. Authored training scaffolds cannot substitute for real research |
+| P8 fresh accuracy | Common eligible matched outcomes and an access-audited untouched holdout; paired participant inference and interval/whole-curve coverage. Metric/baseline arithmetic and historical viewer are delivered |
+| P9 operations | Provider allocated-disk/WAL telemetry; representative real-data profiling and eight variants only when eligible artifacts exist; complete managed-project/off-device recovery. Supported seven-variant profiling, real crash recovery, previous-image reader rollback and local new-schema fixture restore are done |
+| Broader device evidence | CA-P9-006 retains unspecified device/mobile human observations. Automated desktop/touch journeys and all four user-confirmed human checks pass; the four checks are not reopened |
+| Conditional source expansion | Dexcom C1–C3 needs verified source-specific inputs/adapters/evidence; sandbox remains C0. C4/activity remains deferred outside this increment |
 
-Recommended order: close bounded engineering/security/recovery and device/journey matrix gaps; obtain the pending operational evidence; pursue P7/P8 only after data/subject qualification. No chart feature can substitute for suitable data, matched outcomes or independent calibration.
-
+The existing same-computer vault does not satisfy off-device recovery. The exact one-account local exception remains in place. These dependencies are not silently waived or marked complete. Full details and the explicit remaining case IDs are in the [completion report](../reports/context-comparison-completion-2026-12-03.md) and [ledger](../testing/context-comparison-results.json).
 
 ## 14. December 3 repository delivery checkpoint
 
@@ -423,3 +422,9 @@ The implementation status is **core engineering delivered; visualization enginee
 The user explicitly confirmed that all four named checks passed: keyboard navigation, 200% browser zoom, screen reader and color differentiation. They are recorded as user-reported PASS and removed from section 13's open work. This supersedes the earlier ordinary-visual-approval checkpoint in section 14. CA-VIS-007/014/018/020 and CA-P5-009 are now PASS. CA-VIS-016 still tracks dedicated logout/Back variants; CA-P9-006 is PARTIAL for broader device-specific observations, with the four named checks closed. Current totals are 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN for the core catalog and 19 PASS / 1 PARTIAL for visualizations. No additional device, browser or assistive-tool versions are inferred. [Acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md).
 
 This documentation-only update changes no UI, API, model admission, research-data gate, account scope, stored forecast or recovery requirement. Previous automated checks are reused; evidence/link consistency and the code-only graph are refreshed for the documentation change.
+
+## 16. Final execution-state and validation clarification
+
+The existing parent state expresses scheduling first: RUNNING during work, READY while an eligible pending/retryable variant remains, SUCCEEDED only when all requested variants succeed, and PARTIAL for terminal mixed outcomes with saved successes. Individual blocked/retryable/final reasons remain visible throughout. CA-P4-005 now proves both pending and terminal cases. This clarifies the earlier generic PARTIAL expectation without weakening reservation accounting or marking resumable work complete.
+
+Source integrity and stored-JSON/result-reservation fixes are installed by two additive migrations; six comparison migrations total. Actual final evidence is 574 backend/research tests, 244 frontend tests, 56 desktop/touch browser checks, 43 managed SQL checks, an actual five-minute worker-lease recovery, reader-compatible old-image rollback and matching local restored fixture rows. Offline supported-seven profiling and exact native reload parity are engineering evidence only. The user confirmed no additional dataset, so P7/P8 empirical prerequisites remain unmet.

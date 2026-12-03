@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 3: engineering acceptance closure
+
+Virtual-only source integrity and complete future-result storage reservations now fail closed. Real timeout/crash/reader rollback and isolated authored schema restore pass without existing health-record changes. The same-computer vault does not establish off-device recovery; provider disk/WAL telemetry remains unverified. The user has no additional dataset: new weights/calibration/accuracy stay blocked. All four previously named human checks remain user-verified; no treatment, causal meal-effect or personal accuracy claim is added. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.
+
 ## December 3: four human checks confirmed complete
 
 The user confirmed that keyboard navigation, 200% browser zoom, screen-reader use and color differentiation all passed. These four items are recorded as user-verified and removed from the remaining-work list. Current comparison acceptance is 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN; the visual supplement is 19 PASS / 1 PARTIAL (the separate logout/Back matrix remains open). Broader device/journey coverage, scientific evaluation and operational recovery remain separate. [User-reported acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below retain their historical status.

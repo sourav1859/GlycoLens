@@ -1,5 +1,7 @@
 # Context comparison implementation and validation
 
+Latest checkpoint: P1–P5 engineering and all 20 visualization cases are complete. Current core counts are 61 PASS / 14 PARTIAL / 7 BLOCKED. [Completion report](context-comparison-completion-2026-12-03.md) supersedes earlier open engineering variants; earlier measurements below retain their historical meaning. New data-dependent science and external operations remain conditional.
+
 Current acceptance update: the user confirmed all four named human checks passed. They are removed from the open list; current core totals are 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN and visual totals are 19 PASS / 1 PARTIAL. The logout/Back and broader device/journey matrices remain separate. [User-reported evidence](context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below preserve their original counts.
 
 Date: December 3, 2026. Scope: Plan 26, research-first C0–C3 comparison. Core engineering is implemented; formal acceptance is partial. The new single-account local pilot is enabled under the user's separately approved exception; the shipped template stays off. No public/personal-CGM rollout or new accuracy claim is made.

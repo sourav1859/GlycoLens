@@ -57,6 +57,47 @@ def test_failed_computation_never_finishes_and_releases_local_lock(failure):
     )
 
 
+@pytest.mark.parametrize("failure", ["missing_checkpoint", "runtime_mismatch"])
+def test_real_comparison_loader_fails_offline_without_caching_or_committing(monkeypatch, failure):
+    from backend.app.services.inference import registry
+    from research.models.adapters import chronos2
+
+    session, _, _, _, _ = fixture()
+    variant = prepare()["review"]["variants"][0]
+    writes, loads = [], []
+    original = chronos2._default_pipeline_loader
+    monkeypatch.setattr(registry, "_CACHE", {})
+    monkeypatch.setattr(chronos2, "_package_version", lambda: "unsupported-authored-version")
+
+    def loader(model_id, **kwargs):
+        loads.append((model_id, kwargs))
+        if failure == "missing_checkpoint":
+            raise FileNotFoundError("private-path-or-provider-body-must-not-escape")
+        return original(model_id, **kwargs)
+
+    def storage(session, op, **kwargs):
+        writes.append(op)
+        return (
+            {"claimed": True, "variant_id": str(uuid4()), "variant": variant}
+            if op == "claim"
+            else {}
+        )
+
+    monkeypatch.setattr(chronos2, "_default_pipeline_loader", loader)
+    with (
+        patch.object(s, "require_feature"),
+        patch.object(s, "store", side_effect=storage),
+        patch.object(s, "compute_budget", return_value=nullcontext()),
+    ):
+        with pytest.raises(HTTPException) as error:
+            s.execute_next(session, str(uuid4()))
+    assert writes == ["claim", "fail"] and len(loads) == 1
+    assert loads[0][1]["local_files_only"] is True
+    assert loads[0][1]["revision"] == chronos2.CHRONOS2_MODEL_REVISION
+    assert registry._CACHE == {} and not s.MODEL_LOCK.locked()
+    assert "private-path" not in str(error.value.detail)
+
+
 def test_no_claim_starts_no_model_and_only_reconciles():
     session, *_ = fixture()
     with (
@@ -229,3 +270,48 @@ def test_rss_admission_includes_exact_limit_and_denies_one_byte_beyond(offset):
         else:
             with resources.compute_budget():
                 pass
+
+
+@pytest.mark.parametrize(
+    "route,method",
+    [
+        ("", "GET"),
+        ("/capabilities", "GET"),
+        ("/previews", "POST"),
+        ("/00000000-0000-4000-8000-000000000001", "GET"),
+        ("/00000000-0000-4000-8000-000000000001/execute-next", "POST"),
+    ],
+)
+@pytest.mark.parametrize("auth", ["missing", "expired", "revoked"])
+def test_all_comparison_routes_deny_missing_expired_and_revoked_sessions(
+    monkeypatch, route, method, auth
+):
+    from backend.app.db import client as db
+
+    monkeypatch.setenv("SUPABASE_URL", "https://authored.invalid")
+    monkeypatch.setenv("SUPABASE_ANON_KEY", "authored-public-placeholder")
+    app.dependency_overrides.clear()
+    owner, body, *_ = fixture()
+    with (
+        patch.object(
+            db.httpx,
+            "get",
+            return_value=SimpleNamespace(
+                status_code=401 if auth == "expired" else 200, json=lambda: {"id": owner.user_id}
+            ),
+        ),
+        patch.object(
+            db.httpx, "post", return_value=SimpleNamespace(status_code=200, json=lambda: False)
+        ),
+        patch.object(s, "store") as store,
+    ):
+        response = TestClient(app).request(
+            method,
+            "/api/v1/research/context-comparisons" + route,
+            headers={}
+            if auth == "missing"
+            else {"Authorization": "Bearer authored", "Origin": "http://localhost:3001"},
+            json=body if method == "POST" and route == "/previews" else None,
+        )
+        assert response.status_code == 401
+        store.assert_not_called()

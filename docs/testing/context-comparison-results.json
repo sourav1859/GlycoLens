@@ -8,8 +8,8 @@
   "scope_status": "USER_CONFIRMED_RESEARCH_FIRST_BOTH_LIGHTGBM_EXPERIMENTS_C3_FOUR_NUTRIENTS",
   "summary": {
     "total": 82,
-    "PASS": 29,
-    "PARTIAL": 46,
+    "PASS": 61,
+    "PARTIAL": 14,
     "FAIL": 0,
     "BLOCKED": 7,
     "WAIVED": 0,
@@ -23,7 +23,8 @@
       "status": "PARTIAL",
       "implementation": "CONTRACT_FROZEN_REAL_DATA_RESERVATION_BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
         "PASS": 3,
@@ -35,70 +36,70 @@
       "phase": "P1",
       "title": "Canonical context and source eligibility",
       "count": 10,
-      "status": "PARTIAL",
+      "status": "PASS",
       "implementation": "VIRTUAL_SOURCE_ENGINEERING_IMPLEMENTED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 4,
-        "PARTIAL": 6
+        "PASS": 10
       }
     },
     {
       "phase": "P2",
       "title": "Chronos context adapter and capability",
       "count": 8,
-      "status": "PARTIAL",
+      "status": "PASS",
       "implementation": "IMPLEMENTED_REAL_MODEL_DIAGNOSTIC_PASSED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 5,
-        "PARTIAL": 3
+        "PASS": 8
       }
     },
     {
       "phase": "P3",
       "title": "Immutable storage and ownership",
       "count": 9,
-      "status": "PARTIAL",
+      "status": "PASS",
       "implementation": "IMPLEMENTED_MANAGED_DEV_APPLIED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 5,
-        "PARTIAL": 4
+        "PASS": 9
       }
     },
     {
       "phase": "P4",
       "title": "Execution and recovery",
       "count": 8,
-      "status": "PARTIAL",
+      "status": "PASS",
       "implementation": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 2,
-        "PARTIAL": 6
+        "PASS": 8
       }
     },
     {
       "phase": "P5",
       "title": "Comparison interface and saved history",
       "count": 10,
-      "status": "PARTIAL",
+      "status": "PASS",
       "implementation": "IMPLEMENTED_FOUR_HUMAN_CHECKS_USER_CONFIRMED_ENGINEERING_MATRIX_PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PARTIAL": 8,
-        "PASS": 2
+        "PASS": 10
       }
     },
     {
@@ -108,11 +109,11 @@
       "status": "PARTIAL",
       "implementation": "FROZEN_DIAGNOSTIC_IMPLEMENTED_SCIENTIFIC_STRESS_BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 4,
-        "PARTIAL": 2,
+        "PASS": 6,
         "BLOCKED": 1
       }
     },
@@ -123,7 +124,8 @@
       "status": "PARTIAL",
       "implementation": "TOOLING_IMPLEMENTED_REAL_DATA_FITTING_BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
         "BLOCKED": 3,
@@ -137,12 +139,13 @@
       "status": "PARTIAL",
       "implementation": "METRIC_TOOLING_IMPLEMENTED_CONFIRMATION_BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
         "BLOCKED": 2,
-        "PARTIAL": 4,
-        "PASS": 2
+        "PASS": 3,
+        "PARTIAL": 3
       }
     },
     {
@@ -152,11 +155,12 @@
       "status": "PARTIAL",
       "implementation": "ONE_ACCOUNT_LOCAL_PILOT_ENABLED_EXCEPTION_ACCEPTANCE_PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md"
+        "../reports/context-comparison-implementation-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
       "actual_counts": {
-        "PASS": 2,
-        "PARTIAL": 6
+        "PASS": 4,
+        "PARTIAL": 4
       }
     }
   ],
@@ -198,9 +202,10 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Metadata-only candidate inventory and prior aggregate source review exist; complete cross-source access/identity/units audit is not qualified.",
+      "observed": "Metadata-only inventory remains unqualified for rights/access/cross-source aliases/insulin chronology/paired C3 nutrients. The user explicitly reports no additional dataset available; no outcomes were opened.",
       "required_variants_complete": false
     },
     {
@@ -225,9 +230,10 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Numeric limits, logical reservations and runtime resource observations are recorded; physical provider headroom and rollout evidence remain pending.",
+      "observed": "Actual Free-plan database-quota headroom, exact logical reservations, supported-seven profiling, reader rollback and local schema restore are measured. Provider allocated-disk/WAL telemetry, off-device recovery and conditional future-artifact rollout remain unverified.",
       "required_variants_complete": false
     },
     {
@@ -264,12 +270,13 @@
       "requirements": [
         "R04"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Future glucose and late-available insulin are excluded; the complete microsecond/future-insulin canary matrix is not executed.",
-      "required_variants_complete": false
+      "observed": "All four contexts exclude future CGM and insulin canaries at origin+1 microsecond and +5 minutes; authored held-out metric targets remain separate.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P1-003",
@@ -277,12 +284,13 @@
       "requirements": [
         "R04"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Known late availability is excluded and unknown availability is labelled an occurrence-time proxy; full provider chronology qualification is pending.",
-      "required_variants_complete": false
+      "observed": "Late-available CGM/insulin are excluded at the microsecond boundary; unknown source availability stays explicitly an occurrence-time proxy. Actual source chronology qualification remains a separate P0 prerequisite.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P1-004",
@@ -318,12 +326,13 @@
       "requirements": [
         "R03"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Owned source/workspace checks, composite keys and real other-owner denial pass; complete overlapping-session/Dexcom matrix is not executed.",
-      "required_variants_complete": false
+      "observed": "Overlapping owned-source query oracles, mixed-session/workspace rejection before history reads, nonvirtual source rejection, managed other-owner RLS/composite FKs and real other-owner API denial cover source isolation.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P1-007",
@@ -332,12 +341,13 @@
         "R03",
         "R04"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Exact native grids, missing/duplicate/nonfinite/unit failures pass; all jitter/censored/48-hour Dexcom boundary variants are not new-comparison passes.",
-      "required_variants_complete": false
+      "observed": "Strict virtual 24/288-sample policies and 23/287/252, duplicate, censored, nonfinite, boolean, jitter and long-gap cases pass. Existing Dexcom C0 tolerance/age tests plus one-microsecond-beyond boundaries pass; its distinct source-time policy is preserved.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P1-008",
@@ -359,12 +369,13 @@
       "requirements": [
         "R06"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Canonical group ordering, revision invalidation and full input identity are tested; every unit/mask/generation/hash mutation is not executed.",
-      "required_variants_complete": false
+      "observed": "Record/selection ordering invariance and revision invalidation combine with changed unit/value/nutrient/source generation/account timezone/availability mask/profile-identity digest tests.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P1-010",
@@ -373,12 +384,13 @@
         "R03",
         "R11"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Account-local display and existing DST conversion regressions pass; the full new-route DST/unknown research timezone matrix is not executed.",
-      "required_variants_complete": false
+      "observed": "New York account-time spring/fall DST browser cases use a Los Angeles device zone. Naive app input is rejected; authored research-naive grids and explicitly unknown timezone provenance are retained without attaching an invented timezone.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P2-001",
@@ -400,12 +412,13 @@
       "requirements": [
         "R02"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Pinned offline weights load and existing adapter regressions pass; all new-comparison missing-cache/runtime mismatch variants are not independently repeated.",
-      "required_variants_complete": false
+      "observed": "Actual comparison loader tests reject missing offline checkpoint and incompatible runtime, require local_files_only and the pinned revision, leave no cached failed adapter and never commit a result. Existing real offline loading evidence remains valid.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P2-003",
@@ -441,12 +454,13 @@
       "requirements": [
         "R07"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Wrong identity/grid/median and DB output shape are rejected; the complete 23/25-point/nonfinite/crossed-band mutation matrix remains incomplete.",
-      "required_variants_complete": false
+      "observed": "Wrong identities/grids, 23/25 points, nonfinite medians/latency, crossed bounds and negative latency fail validation; managed SQL rejects malformed shapes and crossed/oversized outputs.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P2-006",
@@ -483,12 +497,13 @@
         "R07",
         "R13"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Existing persistence/metric regressions pass and unmatched app accuracy is absent; a new comparison baseline/report integration is not fully exercised.",
-      "required_variants_complete": false
+      "observed": "Research-only common-target scorer integrates persistence and Chronos interval metrics with independent numeric oracles. Missing predictions are UNSCORED, baseline has no probabilistic coverage, and app scenarios retain NO_MATCHED_OUTCOME.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P3-001",
@@ -524,12 +539,13 @@
         "R06",
         "R12"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Own/other-owner, foreign/revoked session, untagged admission and real API denial pass; every anonymous/expired-session/write variant is not executed.",
-      "required_variants_complete": false
+      "observed": "All five API route classes reject missing/expired/revoked sessions (15 cases); managed SQL covers anonymous grants, all child-table direct-write denial, other-owner reads, foreign/revoked sessions and composite link ownership. No raw payload appears in list/error fixtures.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P3-004",
@@ -537,12 +553,13 @@
       "requirements": [
         "R06"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Request/result immutability and composite ownership references pass; every child-table mutation/cross-request link variant is not independently tested.",
-      "required_variants_complete": false
+      "observed": "Managed SQL rejects immutable request/result and every child mutation, cross-owner references and same-owner cross-request variant links; restored constraints pass again.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P3-005",
@@ -551,12 +568,13 @@
         "R06",
         "R07"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Input-level C0/C1 deduplication and differing C2 inputs pass contract tests; the full multi-group DB dedup matrix is not executed.",
-      "required_variants_complete": false
+      "observed": "Two actual SQL groups share one C0 computation and retain separate C2 inputs: three inputs/variants and four links. Canonical API fixtures independently verify context-sensitive deduplication; equal numeric curves retain distinct identities.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P3-006",
@@ -567,9 +585,10 @@
       ],
       "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Two simultaneous real Auth/API creates return one batch with exactly one reused result; repeated creation and changed-digest conflict probes also pass.",
+      "observed": "Managed idempotency/conflict/atomicity checks pass; two simultaneous restored-PostgreSQL sessions with the same key return exactly one batch and one reused response.",
       "required_variants_complete": true
     },
     {
@@ -606,12 +625,13 @@
         "R06",
         "R14"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Per-object constraints, bounded counts and shared reservations are implemented; every exact-byte/owner/concurrent-capacity boundary is not exercised.",
-      "required_variants_complete": false
+      "observed": "Exact per-object JSON byte caps, oversized denials, ten-owner-batch/eleventh rejection, exact global capacity/+1 and aggregate future-response reservation atomicity pass. Separate real PostgreSQL sessions with room for only one 4MiB reservation admit exactly one and deny the other.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-001",
@@ -632,12 +652,13 @@
       "requirements": [
         "R08"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Client-timeout reconciliation reuses saved status in component tests; a real HTTP disconnect during native compute is not exercised.",
-      "required_variants_complete": false
+      "observed": "Real HTTP read timeout during an authored deterministic adapter call later yields exactly one saved success/attempt. Repeating execute-next does not compute or save again; browser reconciliation resumes the same request.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-003",
@@ -645,12 +666,13 @@
       "requirements": [
         "R08"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "SQL clock-controlled lease expiry recovers and fences stale attempts; a real worker crash/restart matrix is not performed.",
-      "required_variants_complete": false
+      "observed": "Actual isolated worker termination/restart refuses a second claim before the real 300-second lease expires, then resumes to success at attempt two. No durable timestamp was edited in this process test; separate SQL verifies stale-attempt fencing.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-004",
@@ -659,12 +681,13 @@
         "R08",
         "R12"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Operator epoch, revoked session and post-predict model-identity guards pass; all source/access/consent mutation timings are not exercised.",
-      "required_variants_complete": false
+      "observed": "Managed SQL rejects finish after source mode/generation or in-flight session revocation and changed epoch; runtime tests reject post-predict identity changes. Dexcom consent is outside this virtual-only path and remains in its separate connector controls. Historical owned reads survive disabled execution.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-005",
@@ -673,12 +696,13 @@
         "R07",
         "R08"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Real success-plus-unsupported parent is PARTIAL; a combined retryable/final/unsupported batch state matrix remains incomplete.",
-      "required_variants_complete": false
+      "observed": "Managed mixed success/unsupported/retryable/final fixture stays READY while retryable work remains, then PARTIAL when terminal. Variant reasons are retained and it never reports overall success. The plan now documents this existing resumable-state convention explicitly.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-006",
@@ -687,12 +711,13 @@
         "R08",
         "R14"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "180-second and RSS boundary tests plus real bounded runtime pass; the complete oversized-result byte matrix is not exercised.",
-      "required_variants_complete": false
+      "observed": "Exact 180s and 2GiB process boundaries, overrun denial, response 64KiB equality/oversize and whole-batch result reservation checks pass. Soft budget checks are not claimed as hard cancellation.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-007",
@@ -700,12 +725,13 @@
       "requirements": [
         "R08"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Real no-op retry preserves successful attempt counts; every fifth-attempt/final-failure scheduling boundary is not tested.",
-      "required_variants_complete": false
+      "observed": "Real timeout/restart and browser resume reuse prior successes; managed fifth-attempt final failure cannot claim a sixth attempt and does not leak a reservation.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P4-008",
@@ -727,13 +753,14 @@
       "requirements": [
         "R09"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Shared entry/day/slot review contains the comparison button and desktop/mobile dinner flow passes; all four slot browser journeys are not new-case passes. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
-      "required_variants_complete": false
+      "observed": "Breakfast/lunch/dinner/snack selection-to-review/save/run journeys pass on desktop/touch; existing per-entry/selected/day journeys remain covered. Food timestamps, revisions and grouping are retained; saving alone starts zero inference.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-002",
@@ -742,12 +769,13 @@
         "R09",
         "R03"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Unavailable trained option and per-variant blocker rendering pass; every C0-ready/C3-missing actionable-copy fixture is not exercised.",
-      "required_variants_complete": false
+      "observed": "C0-ready/C3-unknown-fibre preview gives actionable nutrition copy, disabled trained-profile explanation and no silent context fallback; all-blocked preview cannot save after acknowledgement.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-003",
@@ -770,12 +798,13 @@
         "R09",
         "R07"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Chart/band/table and differing-origin rejection pass; the complete known-three-point-difference/interval-type fixture matrix is not exercised.",
-      "required_variants_complete": false
+      "observed": "Independent visualization oracles verify known point differences, median/table values, matching band geometry/types, toggles and differing-origin rejection. Display changes do not alter saved points.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-005",
@@ -784,12 +813,13 @@
         "R09",
         "R11"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Account authority wins over a different device timezone; new-route DST boundary browser variants remain unrun.",
-      "required_variants_complete": false
+      "observed": "Both spring-forward and fall-back saved comparison grids render account New York time with a device in Los Angeles, preserving 24 five-minute future points.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-006",
@@ -798,13 +828,14 @@
         "R09",
         "R06"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Saved result buttons, owned URLs, page reload and no-inference history pass desktop/mobile; full pagination/error-state browser variants remain unrun. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
-      "required_variants_complete": false
+      "observed": "Saved-page navigation/reload and zero-inference reads combine with desktop/touch pagination, empty/error and recoverable history refresh cases.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-007",
@@ -813,13 +844,14 @@
         "R09",
         "R08"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation"
+        "../reports/context-comparison-implementation-2026-12-03.md#december-3-ui-follow-up-separated-tasks-and-saved-page-navigation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Sequential execution, timeout reconcile and six desktop/mobile checks including modal-close/in-flight saved progress pass; the complete browser failure/slow-resume matrix is incomplete. December 3 UI follow-up: separated task controls, automatic validated save navigation and sequential saved-page run/resume passed within 225 frontend and 16 authored browser checks; formal untested variants remain as recorded.",
-      "required_variants_complete": false
+      "observed": "Desktop/touch slow scheduling/leave/reopen and interrupted-response reconcile/resume pass; succeeded contexts are not repeated. Real transport/process recovery independently verifies durable status.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-008",
@@ -828,12 +860,13 @@
         "R09",
         "R12"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Late old-owner responses are discarded in components and existing workspace tests pass; all browser logout/Back/tab variants are not new-case passes.",
-      "required_variants_complete": false
+      "observed": "Each Curves/Differences/Matrix/Values view passes logout/Back/next-owner and cross-tab sign-out clearing on desktop/touch. Simulation remains guest-accessible but private data clears to Sign in to continue. Late previous-owner responses remain discarded.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P5-009",
@@ -857,12 +890,13 @@
         "R09",
         "R13"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "App comparisons explicitly have no matched-outcome accuracy; historical-report and genuinely matched evaluation UI variants are not implemented.",
-      "required_variants_complete": false
+      "observed": "Historical matched-cohort report viewer labels dataset, role, source-qualified sample sizes, aggregation, history and intervals; values are checked against retained October reports. Current hypothetical scenarios still show no attached outcome or per-meal accuracy. No matched app-score attachment API was invented.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P6-001",
@@ -927,12 +961,13 @@
         "R02",
         "R07"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Trusted native loading and interval provenance are preserved; a complete new-regime reference export/reload parity study is not performed.",
-      "required_variants_complete": false
+      "observed": "Three withheld regimes reload the unchanged verified native bundle with exact median/quantile parity on authored inputs. Existing trusted reference/export evidence is reused because weights are unchanged. Transfer bands remain labelled unvalidated for the masked regimes.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P6-006",
@@ -941,12 +976,13 @@
         "R02",
         "R03"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Frozen C3 is blocked in real API execution and Dexcom remains unsupported; the full gapped/sparse Dexcom matrix is not executed for this feature.",
-      "required_variants_complete": false
+      "observed": "Frozen C3 remains explicitly unsupported. Native 252/287-point, long-gap and microsecond-jitter inputs fail before computation; existing sparse-event observation-mask oracles pass. Dexcom sources are rejected from this virtual comparison and no native sandbox artifact is admitted.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P6-007",
@@ -956,9 +992,10 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "No qualified matching-outcome cohort is admitted for a new missingness stress accuracy study; no promotion occurs.",
+      "observed": "No qualified matching-outcome cohort is admitted for a new missingness stress accuracy study. The user has no additional dataset; authored sensitivity/parity are engineering evidence only.",
       "required_variants_complete": false
     },
     {
@@ -969,9 +1006,10 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "649 candidate source-qualified IDs are not audited untouched people; rights/access/alias qualification and paired full nutrition remain missing.",
+      "observed": "User confirms no additional dataset. Existing 649 metadata-only candidate IDs lack audited identity/access/rights and paired C3 nutrients; they are not reserved untouched people.",
       "required_variants_complete": false
     },
     {
@@ -1092,12 +1130,13 @@
         "R07",
         "R13"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Existing matched-grid MAE/RMSE/horizon/interval tests and new paired arithmetic pass; the complete new protocol metric/baseline matrix is incomplete.",
-      "required_variants_complete": false
+      "observed": "Independent common-target/baseline arithmetic verifies MAE/RMSE, 30/60/120 errors, within-10, p95, coverage/width/pinball and whole-curve coverage. One uncovered point is not whole-curve success; shifted grid/history and missing contexts cannot be silently scored.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P8-003",
@@ -1202,9 +1241,10 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Logical reservation and no-credential/no-existing-health-fixture checks pass; physical provider capacity and the complete operational matrix remain pending.",
+      "observed": "Managed database is about 298.4MB against the verified Free-plan 500MB database quota; the stricter application retained+pending+100MB reserve guard remains enforced. No raw health data or credentials enter artifacts. Physical allocated-disk/WAL headroom telemetry remains unavailable; database quota is not substituted for it.",
       "required_variants_complete": false
     },
     {
@@ -1215,9 +1255,10 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "One real four-context Chronos/native diagnostic stays within 180s/2GiB; representative p95 and full eight-executable-variant profiling remain incomplete.",
+      "observed": "Five authored offline seven-executable-variant batches (four Chronos, three frozen LightGBM), 38 predictions including reload parity: sampled process RSS 995024896 bytes, batch p95 2.665s. This is not representative real-data latency, continuous whole-container peak or eight admitted variants; the eighth/new profiles do not exist.",
       "required_variants_complete": false
     },
     {
@@ -1227,12 +1268,13 @@
         "R08",
         "R16"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Epoch fencing and disabled execution/readable saved status pass; full reader-compatible image rollback/restart matrix is not performed.",
-      "required_variants_complete": false
+      "observed": "Epoch/disable fencing and immutable pre-fix API image rollback read pass. The isolated old image returns identical saved JSON values with new execution disabled and denied; current saved rows remain unchanged. A pre-feature image is not claimed to supply readers.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P9-005",
@@ -1243,9 +1285,10 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Owned export and fresh-password deletion pass; full new-schema local restore and off-device restoration remain pending.",
+      "observed": "Real owned export/fresh-password fixture deletion and local PostgreSQL 17 restore of all six comparison migrations/five tables pass with matching row fingerprints and 43 post-restore checks. Dependency stubs delimit local fixture scope; full managed-project and off-device recovery remain unproven.",
       "required_variants_complete": false
     },
     {
@@ -1269,14 +1312,15 @@
       "requirements": [
         "R16"
       ],
-      "status": "PARTIAL",
+      "status": "PASS",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
         "../reports/context-comparison-implementation-2026-12-03.md#approved-single-account-local-comparison-pilot",
-        "../reports/context-comparison-human-acceptance-2026-12-03.md"
+        "../reports/context-comparison-human-acceptance-2026-12-03.md",
+        "../reports/context-comparison-completion-2026-12-03.md"
       ],
-      "observed": "Shipped defaults stay off. The separately approved existing one-account local pilot is enabled for Chronos C0–C3 and frozen LightGBM C0–C2 virtual research. Runtime/durable scope, fresh signed test marker and generated unlisted-owner 403 denial pass. The four named human checks are now user-confirmed PASS; off-device recovery remains pending under the explicit exception; full formal variants remain incomplete.",
-      "required_variants_complete": false
+      "observed": "Default-off template, exact signed disposable admission, unlisted/untagged/expired/revoked denial and user-approved one-account exception are verified. Generated validation owners were removed; the original epoch and single local pilot scope are preserved. Off-device recovery remains pending under the existing explicit exception.",
+      "required_variants_complete": true
     },
     {
       "id": "CA-P9-008",
@@ -1453,13 +1497,13 @@
   },
   "visualization_extension": {
     "date": "2026-12-03",
-    "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+    "status": "IMPLEMENTED_ACCEPTANCE_COMPLETE",
     "plan": "../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#12-december-3-result-review-and-visualization-extension",
     "core_case_counts_unchanged": true,
     "summary": {
       "total": 20,
-      "PASS": 19,
-      "PARTIAL": 1,
+      "PASS": 20,
+      "PARTIAL": 0,
       "FAIL": 0,
       "BLOCKED": 0,
       "WAIVED": 0,
@@ -1468,7 +1512,7 @@
     "tasks": [
       {
         "id": "VIS-ZOOM",
-        "status": "IMPLEMENTED_ACCEPTED",
+        "status": "IMPLEMENTED_ACCEPTANCE_COMPLETE",
         "case_ids": [
           "CA-VIS-001",
           "CA-VIS-002",
@@ -1482,7 +1526,7 @@
       },
       {
         "id": "VIS-COMPARE",
-        "status": "IMPLEMENTED_ACCEPTANCE_PARTIAL",
+        "status": "IMPLEMENTED_ACCEPTANCE_COMPLETE",
         "case_ids": [
           "CA-VIS-009",
           "CA-VIS-010",
@@ -1496,7 +1540,7 @@
       },
       {
         "id": "VIS-BANDS",
-        "status": "IMPLEMENTED_ACCEPTED",
+        "status": "IMPLEMENTED_ACCEPTANCE_COMPLETE",
         "case_ids": [
           "CA-VIS-017",
           "CA-VIS-018",
@@ -1841,14 +1885,15 @@
         "fixture": "Existing owned success/partial rows, disabled execution, view changes, reload, logout/Back and owner/scenario switch.",
         "expected": "Existing results render without recomputation or storage rewrites; no stale owner/scenario view state leaks. View changes never start inference; existing save/run/history/retry journeys still pass. Record rollout and human gaps explicitly.",
         "layer": "component/browser",
-        "status": "PARTIAL",
-        "observed": "Saved read/reload, unchanged execution counts, existing save/run/resume/retry flows and component scenario/owner isolation passed. A dedicated logout/Back matrix across every new view remains pending.",
-        "required_variants_complete": false,
+        "status": "PASS",
+        "observed": "All four visualization views pass logout/Back/next-owner and cross-tab private-state clearing on desktop/touch. Reads/view changes make no inference writes; existing result/retry flows pass.",
+        "required_variants_complete": true,
         "evidence": [
           "../reports/context-comparison-visualizations-2026-12-03.md",
           "../../frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
           "../../frontend/src/features/context-comparison/comparison-visuals.test.ts",
-          "../../frontend/e2e/context-visualizations.spec.ts"
+          "../../frontend/e2e/context-visualizations.spec.ts",
+          "../reports/context-comparison-completion-2026-12-03.md"
         ]
       },
       {
@@ -2300,5 +2345,63 @@
     "evidence": [
       "../reports/context-comparison-human-acceptance-2026-12-03.md"
     ]
+  },
+  "completion_cycle": {
+    "date": "2026-12-03",
+    "status": "ENGINEERING_COMPLETED_CONDITIONAL_RESEARCH_AND_OPERATIONS_PENDING",
+    "evidence": [
+      "../reports/context-comparison-completion-2026-12-03.md"
+    ],
+    "additional_dataset": "UNAVAILABLE_USER_CONFIRMED",
+    "human_four_named_checks": "PASS_USER_REPORTED_PREVIOUSLY_RETAINED",
+    "managed_sql_checks": 43,
+    "restore_sql_checks_before_and_after": 43,
+    "browser_checks": 56,
+    "frontend_tests": 244,
+    "backend_research_tests": 574,
+    "schema_migrations": 6,
+    "live_pilot_owners_after_cleanup": 1,
+    "off_device_recovery": "PENDING_SAME_COMPUTER_VAULT_IS_NOT_OFF_DEVICE",
+    "remaining_case_ids": [
+      "CA-P0-003",
+      "CA-P0-004",
+      "CA-P0-005",
+      "CA-P6-007",
+      "CA-P7-001",
+      "CA-P7-002",
+      "CA-P7-003",
+      "CA-P7-004",
+      "CA-P7-005",
+      "CA-P7-006",
+      "CA-P7-007",
+      "CA-P7-008",
+      "CA-P8-001",
+      "CA-P8-003",
+      "CA-P8-006",
+      "CA-P8-007",
+      "CA-P8-008",
+      "CA-P9-002",
+      "CA-P9-003",
+      "CA-P9-005",
+      "CA-P9-006"
+    ],
+    "graphify": {
+      "status": "ACTIVE",
+      "nodes": 5902,
+      "edges": 14216,
+      "communities": 420,
+      "explicit_refreshes_this_cycle": 1,
+      "scope": "CODE_ONLY",
+      "semantic_document_extraction": false,
+      "llm_community_relabeling": false,
+      "limitation": "Optional SQL parser unavailable; 44 SQL files omitted."
+    },
+    "rollback_reader_image": {
+      "tag": "glycolens-api-reader-plan26:f9b6a6a",
+      "image_id": "sha256:87fddf8498d05fcf3e65c76c9a7df0318b75b33a42878969a25780d3345b54ab",
+      "source_commit": "f9b6a6a91566e8e08d8287cdea927bc4dd4ce2af",
+      "execution_disabled": true,
+      "saved_read_parity": "PASS"
+    }
   }
 }

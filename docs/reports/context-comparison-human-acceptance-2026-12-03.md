@@ -17,4 +17,4 @@ The confirmation closes the outstanding human portions of CA-VIS-007/014/018/020
 
 The report does not change scientific evaluation, model admission, suitable-data requirements, pilot scope or off-device recovery. Other dated reports and earlier ledger checkpoints retain their historical counts; this report and the current case summaries supersede their human-check status for this comparison interface.
 
-References: [Plan 26 remaining work](../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-the-observed-successful-run), [current results ledger](../testing/context-comparison-results.json).
+References: [Plan 26 remaining work](../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-engineering-closure), [current results ledger](../testing/context-comparison-results.json).

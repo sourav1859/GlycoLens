@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 3: engineering acceptance closure
+
+Two additive migrations enforce virtual-only reviewed sources and the 4 MiB decomposed stored-JSON budget plus pending 64 KiB result reservations. All six comparison migrations pass 43 managed SQL checks and isolated PostgreSQL restore/concurrency checks. Real HTTP timeout, actual 300-second crash recovery and disabled-execution previous-image reader rollback pass. Local API/web are rebuilt on 8000/3001. Provider physical/WAL and off-device recovery remain separate unverified gates. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.
+
 ## December 3: saved comparison visualizations installed
 
 The visualization increment uses the existing native SVG/React stack with pure domain/delta helpers, separate model panels, semantic HTML data views and ResizeObserver sizing to retain readable axis text. No new dependency, API, migration, inference request or chart-service/CDN transfer was introduced. Only the local web image was rebuilt; managed data and backend inference are unchanged. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).

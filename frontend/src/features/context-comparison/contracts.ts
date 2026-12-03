@@ -9,6 +9,7 @@ export function comparisonReason(code:string):string{
  const messages:Record<string,string>={
   COMBINED_ORIGIN_MISMATCH:"These simulation meals have different start times. Choose independent forecasts.",
   MIXED_SOURCE:"Choose the simulation source these meals belong to. A different source cannot replace their original glucose context.",
+  VIRTUAL_SOURCE_REQUIRED:"Choose a virtual simulation or replay source for this comparison. Dexcom remains a separate CGM-only trend.",
   COMPARISON_VARIANT_LIMIT:"This selection needs more than eight unique computations. Select fewer independent meals or input levels.",
   PREPARE_REVIEWED_48_HOUR_SOURCE:"This LightGBM diagnostic needs the reviewed 48-hour simulation and its 24-hour glucose history.",
   C3_UNSUPPORTED_BY_FROZEN_EVENT_WEIGHTS:"These frozen LightGBM weights have no protein, fat or fibre predictors. Use C0–C2 for this diagnostic.",

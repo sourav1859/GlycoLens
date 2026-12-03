@@ -1,12 +1,16 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 3: engineering acceptance closure
+
+Plan 26 P1–P5 engineering and the full 20-case visualization supplement are closed; core acceptance is 61 PASS / 14 PARTIAL / 7 BLOCKED. Remaining work is data/protocol qualification, missingness/new-profile training and independent outcomes, plus provider physical telemetry, broader device evidence and full managed/off-device recovery. The user has no additional dataset. These dependencies remain explicit rather than being assigned invented completion dates or waived by chart/recovery success. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.
+
 ## December 3: four human checks confirmed complete
 
 The user confirmed that keyboard navigation, 200% browser zoom, screen-reader use and color differentiation all passed. These four items are recorded as user-verified and removed from the remaining-work list. Current comparison acceptance is 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN; the visual supplement is 19 PASS / 1 PARTIAL (the separate logout/Back matrix remains open). Broader device/journey coverage, scientific evaluation and operational recovery remain separate. [User-reported acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below retain their historical status.
 
 ## December 3: saved comparison visualizations installed
 
-December 3 delivery review: the user accepted the revised band presentation and requested GitHub publication. VIS-ZOOM, VIS-COMPARE and VIS-BANDS engineering is complete. This is ordinary visual approval, not a keyboard, 200%-zoom, screen-reader or color-perception acceptance result. Final commit review passed 240 frontend tests and 75 focused offline backend/research tests. Formal counts remain 28 PASS / 46 PARTIAL / 7 BLOCKED / 1 NOT_RUN for the core plan and 15 PASS / 5 PARTIAL for visualization. [Remaining work register](GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-the-observed-successful-run).
+December 3 delivery review: the user accepted the revised band presentation and requested GitHub publication. VIS-ZOOM, VIS-COMPARE and VIS-BANDS engineering is complete. This is ordinary visual approval, not a keyboard, 200%-zoom, screen-reader or color-perception acceptance result. Final commit review passed 240 frontend tests and 75 focused offline backend/research tests. Formal counts remain 28 PASS / 46 PARTIAL / 7 BLOCKED / 1 NOT_RUN for the core plan and 15 PASS / 5 PARTIAL for visualization. [Remaining work register](GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-engineering-closure).
 
 The U0–U2 visualization engineering is installed locally on December 3; automated U3 checks pass. Human accessibility/color-perception acceptance and further logout/Back variants remain pending, separate from completed engineering. The 20 visual cases record 15 PASS / 5 PARTIAL. Earlier 3–5/4–6 focused-day estimates were planning estimates, not new course deadlines; December 6/11 academic dates and data-dependent research gates are unchanged. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).
 

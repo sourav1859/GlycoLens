@@ -209,6 +209,8 @@ def prepare(session, selection):
     if not sources:
         fail("SOURCE_NOT_FOUND", 404)
     source = sources[0]
+    if source.get("mode") not in {"simulation", "replay"}:
+        fail("VIRTUAL_SOURCE_REQUIRED")
     prefs = database_call(session, "user_preferences?select=timezone&limit=1")
     models = {key: checked_identity(key) for key in sorted(selection.models)}
     groups, variants, contexts = {}, {}, {}

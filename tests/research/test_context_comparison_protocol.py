@@ -43,6 +43,26 @@ def test_manifest_is_order_independent_and_preserves_source_identity():
     assert len(freeze(a)["sha256"]) == 64
 
 
+def test_unknown_research_timezone_is_retained_as_provenance_never_guessed():
+    rows = metadata()
+    rows[0]["timezone_provenance"] = "Unknown publisher timezone; naive source timestamps retained"
+    result = freeze(rows)
+    assert result["subjects"][0]["timezone_provenance"] == rows[0]["timezone_provenance"]
+
+
+def test_naive_research_grid_is_not_silently_relabelled_as_account_or_utc_time():
+    from datetime import datetime, timedelta
+    from research.models.adapters.base import ForecastRequest, TimePoint
+
+    origin = datetime(2026, 1, 2, 12)
+    request = ForecastRequest(
+        tuple(TimePoint(origin - timedelta(minutes=5 * i), 120) for i in range(23, -1, -1))
+    )
+    assert request.context_end == origin and request.context_end.tzinfo is None
+    assert request.forecast_timestamps[-1] == origin + timedelta(hours=2)
+    assert all(at.tzinfo is None for at in request.forecast_timestamps)
+
+
 @pytest.mark.parametrize(
     "change",
     [

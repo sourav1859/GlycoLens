@@ -1,12 +1,14 @@
 # Context Comparison Acceptance Test Catalog
 
+Latest December 3 acceptance: **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**; visualization **20 PASS**. P1–P5 engineering is closed. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md) supersedes earlier dated checkpoints.
+
 Date: December 3, 2026. Status: acceptance specification with an executed results ledger; core engineering is implemented and full acceptance remains partial.
 
 [Implementation plan](../planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md) · [Actual results](context-comparison-results.json)
 
 Cases remain specifications; observed complete/partial/blocked/unrun variants are recorded in the linked ledger and implementation report. Frozen research diagnostics, separately trained models and clinical/accuracy claims remain distinct. The user confirmed the plan's three scope choices and authorized implementation on December 3. Missing prerequisites produce BLOCKED/PARTIAL evidence, never an inferred PASS.
 
-December 3 runtime observation: the separately approved existing one-account local pilot is enabled with human accessibility and off-device recovery pending. This does not change unrun cases into passes; CA-P9-007 remains PARTIAL. See the linked results ledger and activation report.
+December 3 runtime observation: the separately approved existing one-account local pilot is enabled with the four named human checks now user-verified and off-device recovery pending under the explicit exception. This does not change unrun cases into passes; CA-P9-007 exact scoped eligibility is now PASS; separate recovery/device cases retain their actual gaps. See the linked results ledger and activation report.
 
 ## Requirements and traceability
 
@@ -106,7 +108,7 @@ For every case record build/commit, command, environment, fixture/run ID, action
 | CA-P4-002 (R08) | Reconcile client timeout with later success. | Client disconnect before a valid in-flight completion. | Timeout does not create a replacement request; status later reports the single saved result; pending variants can resume. | integration |
 | CA-P4-003 (R08) | Recover a server restart and lease expiry. | READY and RUNNING variants, clock-controlled lease expiry and one resumed attempt. | Unstarted work remains pending; expired work is retryable according to policy; attempt fencing prevents duplicate commits. | integration |
 | CA-P4-004 (R08, R12) | Invalidate new work after source or access changes. | Disconnect, consent generation change, revoked session, execution epoch or artifact identity change between review and finish. | New execution/commit fails; saved historical results remain owned/readable according to established retention rules. | integration |
-| CA-P4-005 (R07, R08) | Represent partial batch outcomes. | One success, one unsupported option, one retryable failure and one final failure. | Parent is PARTIAL with per-variant explanations; no overall SUCCEEDED label until all requested executable variants finish and none are blocked/failed. | contract |
+| CA-P4-005 (R07, R08) | Represent partial batch outcomes. | One success, one unsupported option, one retryable failure and one final failure. | Parent is READY/RUNNING while retryable/pending work remains, then PARTIAL for terminal mixed outcomes, with per-variant explanations; never SUCCEEDED while any requested variant is blocked/failed. This preserves scheduling and pending-capacity accounting. | contract |
 | CA-P4-006 (R08, R14) | Reject compute overrun and oversized results. | Controlled 180-second/RSS budget boundary and response size boundary using stub work. | Admission/commit obey versioned limits; soft time budget is not described as cancellation; overrun cannot commit a success. | integration |
 | CA-P4-007 (R08) | Resume without repeating successful variants. | Previously persisted successful variant and remaining pending work; repeated execute-next requests. | Success is reused; only eligible unfinished variants run; retry/final-failure counts and budget reservations stay consistent. | integration |
 | CA-P4-008 (R08, R12) | Validate routes, model allowlists and privacy-safe errors. | Unknown model/context/schema, extra fields, bad UUID/digest and another owner's ID. | Stable validated errors; no dynamic artifact path, arbitrary model execution, provider request or sensitive payload in logs. | API |
@@ -194,7 +196,7 @@ Chronos engineering readiness uses P0–P5 and applicable P9 cases. P6 is condit
 
 ## Supplementary visualization tests planned December 3
 
-The 82-case catalog is unchanged; current core evidence records **29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. The implemented VIS-ZOOM, VIS-COMPARE and VIS-BANDS tasks have 20 separate cases: **19 PASS / 1 PARTIAL** in the actual ledger. The user explicitly confirmed all four named human checks passed; only the separate CA-VIS-016 logout/Back matrix remains partial in this supplement. [User-reported acceptance evidence](../reports/context-comparison-human-acceptance-2026-12-03.md). Use independent authored oracles; the observed application run is not a test fixture.
+The 82-case catalog is unchanged; current core evidence records **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. The implemented VIS-ZOOM, VIS-COMPARE and VIS-BANDS tasks have 20 separate cases, now **20 PASS** after all-view logout/Back/tab coverage. The four named human checks remain user-verified. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md), [user-reported human evidence](../reports/context-comparison-human-acceptance-2026-12-03.md).
 
 | Case / task | Scenario | Fixture | Expected validation | Layer |
 |---|---|---|---|---|

@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 3: engineering acceptance closure
+
+All available seven model/context variants were profiled offline on authored inputs; frozen native C0/C1/C2 reload differences are exactly zero. Chronos remains C0–C3, frozen LightGBM C0–C2 diagnostic, and Dexcom C0-only. The user confirms no additional dataset: paired C3 nutrients, audited identities/access and untouched calibration/test subjects remain unqualified. No new real-data weights were fitted or admitted. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.
+
 ## December 3: result review and planned visualization extension
 
 The latest saved Chronos run shows small differences between supplied context schemas (maximum C3 versus C0 about 1.20 mg/dL). This is distinct from earlier within-schema nutrient/portion perturbations and does not reverse the failed meal-response capability gate. No checkpoint, input definition, source admission or independent accuracy claim changed. New zoom/matrix work derives only from saved results. [Plan and remaining work](GlycoLens_26_Context_Ablation_Comparison_Implementation.md#12-december-3-result-review-and-visualization-extension).

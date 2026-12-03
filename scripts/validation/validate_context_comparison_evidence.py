@@ -46,7 +46,9 @@ def main():
     visual_counts = Counter(c["status"] for c in visual_cases)
     assert extension["summary"] == {
         "total": 20,
-        **{k: visual_counts[k] for k in ("PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN")},
+        **{
+            k: visual_counts[k] for k in ("PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN")
+        },
     }
     tasks = {task["id"]: task for task in extension["tasks"]}
     task_sizes = {"VIS-ZOOM": 8, "VIS-COMPARE": 8, "VIS-BANDS": 4}
@@ -56,9 +58,17 @@ def main():
         assert len(expected_ids) == task_sizes[task_id] and set(task["case_ids"]) == expected_ids
     for case in visual_cases:
         assert case["task"] in tasks and case["status"] in {
-            "PASS", "PARTIAL", "FAIL", "BLOCKED", "WAIVED", "NOT_RUN"
+            "PASS",
+            "PARTIAL",
+            "FAIL",
+            "BLOCKED",
+            "WAIVED",
+            "NOT_RUN",
         }
-        assert all(case[field] for field in ("title", "fixture", "expected", "layer", "observed", "evidence"))
+        assert all(
+            case[field]
+            for field in ("title", "fixture", "expected", "layer", "observed", "evidence")
+        )
         assert set(case["requirements"]) <= {f"R{i:02}" for i in range(1, 17)}
         assert case["required_variants_complete"] == (case["status"] == "PASS")
         for target in case["evidence"]:
@@ -66,6 +76,15 @@ def main():
     if extension["status"] == "PLANNED_NOT_STARTED":
         assert visual_counts == {"NOT_RUN": 20}
         assert all(task["status"] == "PLANNED_NOT_STARTED" for task in tasks.values())
+    if extension["status"] == "IMPLEMENTED_ACCEPTANCE_COMPLETE":
+        assert visual_counts == {"PASS": 20}
+        assert all(task["status"] == "IMPLEMENTED_ACCEPTANCE_COMPLETE" for task in tasks.values())
+    completion = ledger.get("completion_cycle")
+    if completion:
+        assert completion["remaining_case_ids"] == [
+            case["id"] for case in cases if case["status"] != "PASS"
+        ]
+        assert completion["additional_dataset"] == "UNAVAILABLE_USER_CONFIRMED"
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -76,6 +95,7 @@ def main():
         ROOT / "docs/testing/context-comparison-test-cases.md",
         ROOT / "docs/reports/context-comparison-implementation-2026-12-03.md",
         ROOT / "docs/reports/context-comparison-visualizations-2026-12-03.md",
+        ROOT / "docs/reports/context-comparison-completion-2026-12-03.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]
     checked = 0
@@ -88,7 +108,7 @@ def main():
             assert (file.parent / target).exists(), f"Broken local link in {file.name}: {target}"
             checked += 1
     migrations = list((ROOT / "supabase/migrations").glob("*context_comparison*.sql"))
-    assert len(migrations) == 4 and all(
+    assert len(migrations) == 6 and all(
         "commit;" in f.read_text(encoding="utf-8").lower() for f in migrations
     )
     assert not any("epoch_invalidation" in f.name for f in migrations)
@@ -99,7 +119,7 @@ def main():
                 cases=82,
                 counts=dict(counts),
                 local_links_checked=checked,
-                migrations=4,
+                migrations=len(migrations),
                 planned_visualization_cases=len(visual_cases),
                 visualization_status=extension["status"],
             )

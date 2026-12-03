@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 3: engineering acceptance closure
+
+The research-only common-target scorer now integrates persistence, horizon/trajectory errors, pinball, marginal/whole-curve coverage and explicit unscored predictions with independent arithmetic oracles. The app historical viewer presents retained October matched-cohort aggregates with population/history/failure limitations; those outcomes are already consumed. App sensitivity curves still have NO_MATCHED_OUTCOME. No additional dataset is available for newly trained profiles or new independent confirmation. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.
+
 ## December 3: saved comparison visualizations installed
 
 Installed difference graphs, summaries and matrices derive unrounded paired predictions relative to C0; they do not measure forecast errors or nutrient causality. Each colored band preserves its saved individual interval. Chronos scenario coverage and legacy native calibration transfer remain unvalidated; no calibrated difference interval is invented by subtracting marginal quantiles. The earlier NO_MATCHED_OUTCOME observation and failed meal-response gate remain unchanged. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).

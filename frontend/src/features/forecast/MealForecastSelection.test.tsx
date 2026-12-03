@@ -69,7 +69,7 @@ it("a completed single forecast opens its result page",async()=>{
  fireEvent.click(within(d).getByLabelText(/I reviewed these exact/));
  fireEvent.click(within(d).getByRole("button",{name:"Run single forecast"}));
  await waitFor(()=>expect(navigation.push).toHaveBeenCalledWith("/demo/forecasts/single-result"));
- expect(d).not.toHaveAttribute("open");
+ await waitFor(()=>expect(d).not.toHaveAttribute("open"));
 });
 
 it.each(["conflict","closed"])("single-forecast %s cannot redirect to a result that is not ready",async scenario=>{

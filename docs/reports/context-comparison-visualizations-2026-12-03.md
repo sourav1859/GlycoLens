@@ -1,5 +1,7 @@
 # Saved comparison visualization delivery
 
+Latest checkpoint: P1–P5 engineering and all 20 visualization cases are complete. Current core counts are 61 PASS / 14 PARTIAL / 7 BLOCKED. [Completion report](context-comparison-completion-2026-12-03.md) supersedes earlier open engineering variants; earlier measurements below retain their historical meaning. New data-dependent science and external operations remain conditional.
+
 Current acceptance update: the user confirmed all four named human checks passed. They are removed from the open list; current core totals are 29 PASS / 46 PARTIAL / 7 BLOCKED / 0 NOT_RUN and visual totals are 19 PASS / 1 PARTIAL. The logout/Back and broader device/journey matrices remain separate. [User-reported evidence](context-comparison-human-acceptance-2026-12-03.md). Earlier checkpoints below preserve their original counts.
 
 Date: December 3, 2026. VIS-ZOOM, VIS-COMPARE and VIS-BANDS engineering is implemented and installed locally at http://localhost:3001. Formal visual acceptance is partial: 15 PASS / 5 PARTIAL supplementary cases, with human and further logout/Back observations pending. The original 82-case research acceptance counts remain unchanged.

@@ -70,3 +70,28 @@ test("execution timeout reconciles the same saved request without creating anoth
 test("history uses a visible result button and never starts computation",async()=>{mocked.mockResolvedValue({requests:[{id:"authored-request",created_at:"2026-01-02T12:00:00Z",state:"SUCCEEDED"}],has_more:false});render(<ComparisonHistory/>);expect(await screen.findByRole("link",{name:"View comparison result"})).toHaveAttribute("href","/demo/context-comparisons/authored-request");expect(mocked.mock.calls.every(([,options])=>!options?.method)).toBe(true);});
 test("closing unfinished work is explicit and scoped to the saved request",async()=>{const change=vi.fn();mocked.mockResolvedValue({...authoredComparison(),state:"INVALIDATED",variants:authoredComparison().variants.map(v=>({...v,state:"INVALIDATED"}))});render(<ComparisonRun request={authoredComparison()} onChange={change}/>);fireEvent.click(screen.getByText("Close this unfinished comparison"));expect(screen.getByRole("button",{name:"Close unfinished comparison"})).toBeDisabled();fireEvent.click(screen.getByLabelText(/I want to stop future runs/));fireEvent.click(screen.getByRole("button",{name:"Close unfinished comparison"}));await waitFor(()=>expect(change).toHaveBeenCalledWith(expect.objectContaining({state:"INVALIDATED"})));expect(mocked).toHaveBeenCalledWith(`${COMPARISON_BASE}/authored-request/invalidate`,{method:"POST",body:JSON.stringify({confirmed:true})});});
 test("late history for a previous owner cannot populate the next account",async()=>{let resolve!:(value:unknown)=>void;mocked.mockImplementation(async()=>identity.owner==="authored-owner"?new Promise(r=>{resolve=r;}):{requests:[],has_more:false});const view=render(<ComparisonHistory/>);await waitFor(()=>expect(mocked).toHaveBeenCalledTimes(1));identity.owner="next-owner";view.rerender(<ComparisonHistory/>);await screen.findByText("No saved input comparisons yet.");await act(async()=>resolve({requests:[{id:"private",created_at:"2026-01-02T12:00:00Z",state:"FAILED"}],has_more:false}));expect(screen.queryByText(/FAILED/)).not.toBeInTheDocument();});
+
+test("C0 eligibility does not hide missing C3 nutrition or offer an unadmitted trained model",async()=>{
+ const preview=authoredPreview();preview.review.variants[3].reason="INCOMPLETE_NUTRITION_FIBER_G";
+ mocked.mockImplementation(async path=>path.endsWith("/capabilities")?caps:preview);
+ render(<ComparisonReview selection={selection} zone="UTC" alwaysOpen/>);
+ fireEvent.click(await screen.findByRole("button",{name:"Review comparison inputs"}));
+ expect(await screen.findByText(/unknown fiber.*Review their nutrition/)).toBeVisible();
+ expect(screen.getAllByText(/Inputs eligible/)).toHaveLength(3);
+ expect(screen.getByLabelText(/Trained LightGBM/)).toBeDisabled();
+ expect(screen.getByText(/qualified data, independent evaluation and verified artifacts/)).toBeVisible();
+ fireEvent.click(screen.getByLabelText(/I reviewed these saved portions/));
+ expect(screen.getByRole("button",{name:"Save comparison request"})).toBeEnabled();
+ const body=JSON.parse(mocked.mock.calls.find(([path])=>path.endsWith("/previews"))![1]!.body as string);
+ expect(body.contexts).toEqual(["C0","C1","C2","C3"]);
+ expect(mocked.mock.calls.some(([path])=>path.endsWith("/execute-next"))).toBe(false);
+});
+
+test("an entirely blocked preview cannot be saved after acknowledgement",async()=>{
+ const preview=authoredPreview();for(const variant of preview.review.variants)variant.reason="PREPARE_REVIEWED_48_HOUR_SOURCE";
+ mocked.mockImplementation(async path=>path.endsWith("/capabilities")?caps:preview);
+ render(<ComparisonReview selection={selection} zone="UTC" alwaysOpen/>);
+ fireEvent.click(await screen.findByRole("button",{name:"Review comparison inputs"}));
+ fireEvent.click(await screen.findByLabelText(/I reviewed these saved portions/));
+ expect(screen.getByRole("button",{name:"Save comparison request"})).toBeDisabled();
+});

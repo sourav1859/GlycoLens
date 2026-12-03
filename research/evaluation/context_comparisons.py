@@ -203,3 +203,62 @@ def paired_summary(rows, earlier, later, *, protocol=None):
         "demonstrated_incremental_benefit": False,
         "limitation": "Statistical direction is not confirmation or clinical validation; cohort precision/access eligibility must be independently established.",
     }
+
+
+def score_context_examples(examples, forecasts):
+    """Research-only common-outcome metric integration; never admits app accuracy.
+
+    Calling this on authored examples verifies arithmetic, not data eligibility.
+    Real study use still requires the separately frozen source/subject protocol.
+    Missing predictions remain explicitly unscored, never zero-error results.
+    """
+    from research.evaluation.metrics import score_forecast
+    from research.models.adapters.persistence import PersistenceForecastAdapter
+
+    levels = ("C0", "C1", "C2", "C3")
+    if set(examples) != set(levels) or set(forecasts) != set(levels):
+        raise ValueError("explicit C0–C3 examples and prediction availability required")
+    reference = examples["C0"]
+    for example in examples.values():
+        if (
+            example.target != reference.target
+            or example.request.target_history != reference.request.target_history
+        ):
+            raise ValueError(
+                "comparison requires the identical history, origin and held-out target"
+            )
+    baseline = PersistenceForecastAdapter()
+    baseline.load()
+    baseline_metrics = score_forecast(reference, baseline.predict(reference.request))
+    rows = {}
+    for level in levels:
+        result = forecasts[level]
+        if result is None:
+            rows[level] = {"status": "UNSCORED", "metrics": None}
+            continue
+        if result.context_start != examples[level].request.context_start:
+            raise ValueError("result history start differs from the reviewed request")
+        metrics = score_forecast(examples[level], result)
+        errors = tuple(
+            predicted - point.value
+            for predicted, point in zip(result.median, reference.target.points)
+        )
+        metrics["within_10_mg_dl"] = sum(abs(error) <= 10 for error in errors) / len(errors)
+        metrics["p95_absolute_error"] = float(np.quantile(np.abs(errors), 0.95))
+        if dict(result.metadata).get("deterministic") != "true":
+            low, high = result.quantile_values(0.1), result.quantile_values(0.9)
+            metrics["whole_curve_covered"] = float(
+                all(
+                    a <= point.value <= b for a, point, b in zip(low, reference.target.points, high)
+                )
+            )
+        rows[level] = {"status": "SCORED", "metrics": metrics}
+    return {
+        "status": "RESEARCH_METRICS_ONLY",
+        "requested_contexts": 4,
+        "scored_contexts": sum(row["status"] == "SCORED" for row in rows.values()),
+        "unscored_contexts": sum(row["status"] == "UNSCORED" for row in rows.values()),
+        "baseline": {"kind": "persistence", "metrics": baseline_metrics},
+        "contexts": rows,
+        "accuracy_admission": "NOT_ESTABLISHED_BY_SCORING",
+    }
