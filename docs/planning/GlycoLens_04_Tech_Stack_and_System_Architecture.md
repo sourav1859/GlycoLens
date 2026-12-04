@@ -1,5 +1,10 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: Dexcom source readiness implemented
+
+Added strict GET /api/v1/integrations/dexcom/sandbox/context-readiness behind existing configured owner/RLS and trusted disposable-tag checks. A separate retrospective adapter returns aggregates only, rechecks connection identity/revision/state and cannot express execution. No provider call, model load, persistence, schema, dependency or permission change. API/web are rebuilt for the local app only. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 Provider audit uses read-only aggregate SQL, connector metadata and allowlisted Metrics API fields. Data-directory/mount/WAL observations agree; actual CLI 2.31.4 backup listing requires authentication. Recovery preparation explicitly includes settings/secrets/files beyond PostgreSQL and a distinct managed target. No hosted schema, runtime, project, quota or configuration changes. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

@@ -5,6 +5,8 @@ import type { Meal } from "../../lib/meal-facts";
 import { DexcomForecastReview, isTrendRequest } from "./DexcomForecastReview";
 import { SandboxChart } from "./DexcomSandbox";
 vi.mock("../../lib/application-api",()=>({api:vi.fn()}));
+// Keep C0 workflow oracles independent of the separately tested read-only assessment.
+vi.mock("./DexcomContextReadiness",()=>({DexcomContextReadiness:()=>null}));
 const mocked=vi.mocked(api);
 const meal={id:"00000000-0000-4000-8000-000000000001",revision:1,name:"Authored dinner",state:"logged",workspace:"personal",source_session_id:null,recorded_at:"2026-10-12T19:00:00Z",consumed_at:"2026-10-12T19:00:00Z",carbs_g:15.4,calories:null,protein_g:null,fat_g:null,fiber_g:null,nutrition_provenance:{food_snapshots:[]}} as unknown as Meal;
 const caps={origin:"2026-10-12T18:50:00Z",captured_at:"2026-10-12T19:00:00Z",lag_seconds:600,history_ready:true,usable_samples:24,required_samples:24,options:[{key:"chronos_dexcom_trend_v1",label:"Chronos · CGM-only trend",available:true,reasons:[]},{key:"lightgbm_cgm",label:"LightGBM · CGM-only trend",available:false,reasons:["NO_COMPATIBLE_CGM_ONLY_ARTIFACT"]}]};

@@ -1,6 +1,7 @@
 import {expect,test,type Page} from "@playwright/test";
 import {login} from "./account-fixture";
 import {fixture,mid} from "./ui-refresh-fixture";
+import {readinessFixture} from "./dexcom-context-fixture";
 
 // Independently authored fixtures; no captured provider data or real credentials.
 async function sandbox(page:Page,connected=true){
@@ -12,6 +13,7 @@ async function sandbox(page:Page,connected=true){
   if(p.endsWith("/forecast-selections/capabilities"))return route.fulfill({json:{enabled:true}});
   if(p.endsWith("/forecast-selections/resolve"))return route.fulfill({json:{meals}});
   if(!p.includes("/integrations/dexcom/sandbox/"))return route.fallback();
+  if(p.endsWith("/context-readiness"))return route.fulfill({json:readinessFixture()});
   if(p.endsWith("/status"))return route.fulfill({json:{enabled:true,connected,source:{id:"authored-source",state:"active",last_sync_at:"2026-01-02T13:00:00Z"},origin:"2026-01-02T12:10:55Z",lag_seconds:7200,eligibility:{}}});
   if(p.endsWith("/forecast-capabilities"))return route.fulfill({json:{origin:"2026-01-02T12:10:55Z",captured_at:"2026-01-02T13:00:00Z",lag_seconds:2945,history_ready:true,usable_samples:24,required_samples:24,options:[{key:"chronos_dexcom_trend_v1",label:"Chronos · CGM-only trend",available:false,reasons:["FORECAST_EXECUTION_DISABLED"]}]}});
   if(p.endsWith("/timeline"))return route.fulfill({json:{points:[{record_id:"authored-1",recorded_at:"2026-01-02T12:05:55Z",quality:"exact",glucose_mg_dl:110,display_value:"110"},{record_id:"authored-2",recorded_at:"2026-01-02T12:10:55Z",quality:"censored_low",glucose_mg_dl:39,display_value:"<40"}],next_cursor:null}});
@@ -60,7 +62,7 @@ test("DX saved meals expose the default-off trend boundary after selection and r
  await expect(dialog.getByRole("button",{name:"Review glucose trend inputs"})).toBeDisabled();expect(f.saves()).toBe(0);
  await dialog.getByRole("button",{name:/Remove Authored food 1 from forecast/}).click();
  await dialog.getByLabel(/I confirm these entries/).check();await page.clock.runFor(600);
- await expect(dialog.getByRole("region",{name:"Dexcom glucose trend review"}).getByText(/does not estimate dinner’s effect/)).toBeVisible();
+ await expect(dialog.getByRole("region",{name:"Dexcom glucose trend review"}).getByText(/does not estimate meal effects/)).toBeVisible();
  await expect(dialog.getByRole("button",{name:"Run glucose trend"})).toHaveCount(0);
  await page.keyboard.press("Escape");await expect(dialog).not.toBeVisible();
 });

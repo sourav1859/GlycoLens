@@ -1,5 +1,10 @@
 # GlycoLens App Product Specification and UX
 
+## December 4: Dexcom source readiness implemented
+
+Connections and Dexcom meal review now show Additional input readiness (C1–C3), with expandable source requirements and a visible read-only refresh. Source/check times use the saved account timezone. Counts and blocked reasons are separated from existing CGM-only capability; owner/source changes discard stale responses and refresh failures clear previous evidence. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: local engineering hardening delivered
 
 No UI/runtime changes accompany local validation hardening. Existing saved comparisons and research viewers remain unchanged. The future-source contract is assessment-only and not exposed as a user capability. Chrome remains blocked at launch; four confirmed human checks stay passed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

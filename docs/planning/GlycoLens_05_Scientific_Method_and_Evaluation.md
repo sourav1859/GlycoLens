@@ -1,5 +1,10 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 4: Dexcom source readiness implemented
+
+The new readiness API/UI measures saved-record availability only. Capture-time availability differs from prospective availability at source origin, and event occurrence cannot pass the glucose origin. Authored timing/unit/scope tests are engineering evidence; no new outcome analysis, accuracy, calibration or source transfer is claimed. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: local engineering hardening delivered
 
 Local resource/integrity/source-contract checks are engineering evidence, not additional accuracy evaluation or source transfer validation. Existing retrospective results are now referenced in original case observations without promoting independent-data gates. No clinical rows, fitting, recalibration or new outcome analysis is performed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

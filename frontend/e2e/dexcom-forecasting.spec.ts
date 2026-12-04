@@ -1,6 +1,7 @@
 import {expect,test,type Page} from "@playwright/test";
 import {fixture,mid} from "./ui-refresh-fixture";
 import {login} from "./account-fixture";
+import {readinessFixture} from "./dexcom-context-fixture";
 
 test.use({timezoneId:"America/Los_Angeles"});
 
@@ -21,6 +22,7 @@ async function setup(page:Page,ready=true){
    return route.fulfill({json:{meals:selected?meals.filter(m=>selected.includes(m.id)):meals}});
   }
   if(!path.includes("/integrations/dexcom/sandbox/"))return route.fallback();
+  if(path.endsWith("/context-readiness"))return route.fulfill({json:readinessFixture()});
   if(path.endsWith("/status"))return route.fulfill({json:{enabled:true,connected:true}});
   if(path.endsWith("/forecast-capabilities"))return route.fulfill({json:{origin,captured_at:captured,lag_seconds:600,history_ready:ready,usable_samples:ready?24:23,required_samples:24,options:[{key:"chronos_dexcom_trend_v1",label:"Chronos · CGM-only trend",available:ready,reasons:ready?[]:["MISSING_SLOT"]},{key:"lightgbm_cgm",label:"LightGBM · CGM-only trend",available:false,reasons:["NO_COMPATIBLE_CGM_ONLY_ARTIFACT"]}]}});
   if(path.endsWith("/forecast-previews")){

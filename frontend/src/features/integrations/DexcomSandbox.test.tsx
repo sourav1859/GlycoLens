@@ -7,6 +7,8 @@ import type { Meal } from "../../lib/meal-facts";
 const state=vi.hoisted(()=>({owner:"authored-owner-a"}));
 vi.mock("../auth/AccountProvider",()=>({useAccount:()=>({session:{user:{id:state.owner}}})}));
 vi.mock("../../lib/application-api",()=>({api:vi.fn()}));
+// This suite isolates connection lifecycle; readiness has its own tests and browser journey.
+vi.mock("./DexcomContextReadiness",()=>({DexcomContextReadiness:()=>null}));
 const mocked=vi.mocked(api);
 
 beforeEach(()=>{mocked.mockReset();state.owner="authored-owner-a";window.history.replaceState(null,"","/");});

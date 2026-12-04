@@ -1,5 +1,10 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: Dexcom source readiness implemented
+
+The approved Dexcom observation/timing adapter and owner-scoped read-only readiness API/UI are implemented. Connections and meal review explain C1–C3 history, insulin and source-nutrition blockers in account time. Every context remains non-executable; existing C0, independent scientific gates and the scoped pilot are unchanged. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 Read-only provider audit and whole-project recovery preparation are complete. Provider /data available space is measured (1,452,068,864 bytes), WAL agrees across SQL/metrics, and the stricter app additional budget is 9,749,248 bytes at capture. An eleven-component manifest/runbook identifies remaining access, capture, off-device, target and deletion-reconciliation dependencies. No export/restore/provider change; Chrome is deferred by the user. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

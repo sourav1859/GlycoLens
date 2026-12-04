@@ -60,7 +60,7 @@ function ConnectionPanel({zone}:{zone:string}){
  <button className="button secondary" disabled={busy} onClick={()=>void action(async()=>{await api(BASE+"/disconnect",{method:"POST",body:JSON.stringify({connection_id:status.source?.id})});if(active.current){setMessage("Disconnected locally. Imported research copies remain in your account export until account deletion.");await load();}})}>Disconnect sandbox</button></div>
  {status.origin?<p>Latest source reading: {formatAccountTime(status.origin,zone)}. Source lag: {Math.round((status.lag_seconds??0)/60)} minutes. Last successful sync: {status.source?.last_sync_at?formatAccountTime(status.source.last_sync_at,zone):"None"}.</p>:<p>No glucose history imported yet.</p>}
  <p className="small">Account timezone: {zone}. Glucose readings and sync times use this timezone.</p><SandboxChart points={points} zone={zone}/>{cursor&&<button className="button secondary" disabled={busy} onClick={()=>void action(async()=>{const next=await api(BASE+"/timeline?cursor="+encodeURIComponent(cursor));if(active.current){setPoints(old=>[...old,...next.points]);setCursor(next.next_cursor);}})}>Load more readings</button>}
- <SandboxTrendAvailability/><Link className="button secondary" href="/meals">Review saved meals</Link></>}
+ <SandboxTrendAvailability key={JSON.stringify([status.source?.id,status.source?.state,status.source?.last_sync_at])} zone={zone}/><Link className="button secondary" href="/meals">Review saved meals</Link></>}
  </>}
  <button className="button secondary" disabled={busy} onClick={()=>void action(load)}>Refresh connection status</button>
  </section>;

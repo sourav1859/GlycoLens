@@ -1,5 +1,10 @@
 # GlycoLens
 
+## December 4: Dexcom C1–C3 readiness
+
+Connections and Dexcom meal review now show an assessment-only source-readiness panel. It explains missing insulin/basal/nutrition and model-transfer requirements using saved records; C1–C3 execution stays disabled. [Locations, validation and remaining gates](docs/reports/dexcom-context-readiness-2026-12-04.md).
+
+
 December 4 operational audit: physical /data/WAL telemetry is verified and an eleven-component full-recovery inventory/runbook is prepared. Actual app budget remains separate; full export/off-device/managed restore prerequisites remain. Chrome is deferred. [Findings and next steps](docs/reports/provider-recovery-readiness-2026-12-04.md).
 
 December 4 local hardening: 114 authored offline resource predictions, fresh-cluster integrity/restore and application-reader checks, reconciled evidence, and draft source-context contracts are delivered. Installed Chrome remains OS-launch-blocked; independent/profile/provider/off-device gates remain. Four human checks stay passed. [Status and reproducible checks](docs/reports/context-local-hardening-2026-12-04.md).

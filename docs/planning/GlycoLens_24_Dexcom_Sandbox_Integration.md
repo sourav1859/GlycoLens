@@ -1,5 +1,10 @@
 # GlycoLens 24: Dexcom sandbox integration implementation plan
 
+## December 4: Dexcom source readiness implemented
+
+Saved Dexcom records now feed a separate versioned retrospective assessment adapter and visible C1–C3 readiness. It preserves source and capture clocks, typed dose/carbohydrate units and revision/deletion semantics without a duplicate importer or provider request. No C1–C3 execution is enabled. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 3: account-local forecast times and truthful readiness
 
 December 3 history-button follow-up: the Connections page presents **Saved sandbox trends** as a filled teal button. Each entry in the saved history now has its own **View result** button beside the account-local date and status; unfinished/failed entries offer **View status**. The responsive rows preserve the existing owned detail route and load saved data without rerunning inference. This is a visual discoverability change; saved results and model behavior are unchanged.

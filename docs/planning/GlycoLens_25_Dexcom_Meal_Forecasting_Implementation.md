@@ -1,5 +1,10 @@
 # Dexcom sandbox forecasting after meal logging
 
+## December 4: Dexcom source readiness implemented
+
+Existing CGM-only trend execution is unchanged. An additive readiness GET and Connections/meal-review panel explain why insulin/nutrition contexts remain blocked, using current owned imported records and account-local times. A completed glucose history does not admit Chronos event contexts or either LightGBM path. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 Current provider /data/WAL snapshot is verified and local Dexcom key backup passes an authored recovery oracle again. This does not decrypt/refresh stored tokens, prove all historical key coverage, provide an off-device copy or enable any new Dexcom context. Physical snapshot freshness must be rechecked before retained operations. Full project recovery and deletion/session reconciliation remain required. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

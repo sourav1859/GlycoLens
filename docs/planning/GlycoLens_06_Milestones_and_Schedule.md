@@ -1,5 +1,10 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: Dexcom source readiness implemented
+
+The conditional Dexcom preparation increment is delivered: source/timing observation adapter, strict read-only API, visible C1–C3 blockers and regressions. Activation remains dependent on verified source insulin/basal/nutrition and reviewed model transfer; independent data, device and recovery tasks retain their gates. Chrome remains deferred. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 The operational-audit and recovery-preparation milestones are delivered with 21 new focused tests and 57 combined local regressions. Full capture/off-device/managed restore remains conditional on authenticated access, destination, target and reviewed deletion policy. Chrome is deferred by the user rather than retried; no unsupported completion dates are assigned. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

@@ -1,5 +1,10 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 4: Dexcom source readiness implemented
+
+A separate Dexcom observation adapter preserves source-origin/capture-cutoff semantics, revisions/deletions, units and unknown values. It is not a model-input execution adapter. Chronos/native history completeness is reported separately from source/model admission; native LightGBM C3 remains structurally unsupported. Frozen research/model implementations and registry admission are unchanged. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: local resource and future-source contract validation
 
 Existing seven-variant and separate twelve-fold quarantine families pass authored offline resource checks in fresh containers; no clinical rows, refits or new model admission are involved. A strict draft source-context schema tests identity, units, grid, availability, insulin coverage and same-origin nutrients without converting or filling values. All draft contexts remain non-executable, and no source/model registry wiring changes. Source qualification and independent transfer/calibration gates remain. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

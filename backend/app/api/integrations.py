@@ -19,6 +19,8 @@ from backend.app.services.integrations.dexcom.security import (
 )
 from backend.app.services.integrations.dexcom.normalization import timestamp
 from backend.app.services.integrations.dexcom import forecasting as trends
+from backend.app.services.integrations.dexcom.source_assessment import readiness
+from backend.app.models.dexcom_readiness import ContextReadiness
 from backend.app.models.sandbox_forecast import (
     TrendSelection,
     CreateTrend,
@@ -325,6 +327,11 @@ def unavailable(session: UserSession = Depends(user_session)):
     fail(
         "CONTEXT_INELIGIBLE: Source-specific model adapters are not enabled. Connecting CGM does not establish insulin coverage or meal-response accuracy."
     )
+
+
+@router.get("/context-readiness", response_model=ContextReadiness)
+def context_readiness(session: UserSession = Depends(user_session)):
+    return readiness(session)
 
 
 @router.get("/forecast-capabilities", response_model=TrendCapabilities)

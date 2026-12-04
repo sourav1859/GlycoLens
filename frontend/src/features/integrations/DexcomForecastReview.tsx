@@ -6,6 +6,7 @@ import Link from "next/link";
 import { api } from "../../lib/application-api";
 import { displayNutrient, nutrientFields, type Meal } from "../../lib/meal-facts";
 import { FrozenMealFacts } from "../forecast/FrozenMealFacts";
+import { DexcomContextReadiness } from "./DexcomContextReadiness";
 
 export const TREND_BASE = "/integrations/dexcom/sandbox";
 type Option = {key:string;label:string;available:boolean;reasons:string[]};
@@ -40,10 +41,10 @@ export function isTrendRequest(value:unknown):value is TrendRequest {
 function message(error:unknown){const value=error instanceof Error?error.message:"Sandbox trend unavailable";if(value.includes("MEAL_INPUT_BYTE_LIMIT"))return "Selected saved-food details exceed this pilot’s limit. Choose fewer entries; no meal was changed";if(value.includes("CAPACITY_OR_FORECAST_LIMIT"))return "The development forecast storage or request limit was reached. Existing meals and results are preserved";if(value.includes("STALE_")||value.includes("MODEL_IDENTITY_CHANGED"))return "Meals, source or model changed. Refresh saved revisions and trend availability, then review again";return value;}
 function reason(code:string){return ({FORECAST_EXECUTION_DISABLED:"Glucose-trend execution is disabled for this development pilot.",ACTIVE_CONNECTION_REQUIRED:"Connect and sync the sandbox account first.",PINNED_LOCAL_MODEL_UNAVAILABLE:"The pinned local Chronos model is unavailable.",NO_COMPATIBLE_CGM_ONLY_ARTIFACT:"A compatible CGM-only LightGBM artifact has not been admitted.",EVENTS_MODEL_UNSUPPORTED_FOR_DEXCOM:"The existing LightGBM model needs verified event inputs that this source does not supply.",MISSING_SLOT:"Required five-minute history contains missing slots.",AMBIGUOUS_SLOT:"Multiple readings conflict in a required history slot.",QUALITY_OR_IDENTITY_CONFLICT:"Required history contains a quality or identity conflict.",SOURCE_TOO_OLD:"Source history is older than the 48-hour retrospective limit. Sync and review again.",NO_EXACT_SOURCE:"No eligible exact glucose history is available."} as Record<string,string>)[code]??code;}
 
-export function SandboxTrendAvailability(){
+export function SandboxTrendAvailability({zone="UTC"}:{zone?:string}){
  const [value,setValue]=useState<TrendCapabilities>(),[failed,setFailed]=useState(false);
  useEffect(()=>{let active=true;void api(TREND_BASE+"/forecast-capabilities").then(v=>{if(active){if(Array.isArray(v.options))setValue(v);else setFailed(true);}}).catch(()=>{if(active)setFailed(true);});return()=>{active=false;};},[]);
- return <section aria-label="Sandbox trend availability"><h3>Glucose-trend availability</h3><p>CGM-only trends associate your saved food with simulated glucose. They do not estimate meal effects.</p>{value&&<><p>{value.usable_samples}/{value.required_samples} usable aligned readings.</p>{value.options.map(o=><div key={o.key}><strong>{o.label}</strong><p>{o.available?"Available for source-time research.":o.reasons.map(reason).join(" ")}</p></div>)}</>}{failed&&<p>Trend availability could not be checked. Review saved meals to retry.</p>}<div className="intro-actions"><Link className="button" href="/research/dexcom/forecast-requests">Saved sandbox trends</Link></div></section>;
+ return <section aria-label="Sandbox trend availability"><h3>Glucose-trend availability</h3><p>CGM-only trends associate your saved food with simulated glucose. They do not estimate meal effects.</p>{value&&<><p>{value.usable_samples}/{value.required_samples} usable aligned readings.</p>{value.options.map(o=><div key={o.key}><strong>{o.label}</strong><p>{o.available?"Available for source-time research.":o.reasons.map(reason).join(" ")}</p></div>)}</>}{failed&&<p>Trend availability could not be checked. Review saved meals to retry.</p>}<div className="intro-actions"><Link className="button" href="/research/dexcom/forecast-requests">Saved sandbox trends</Link></div><DexcomContextReadiness zone={zone} scopeKey="connections"/></section>;
 }
 
 type Props={meals:Meal[];mode:"combined_meal"|"independent";combined:boolean;zone?:string};
@@ -85,6 +86,7 @@ function TrendReview({meals,mode,combined,zone="UTC"}:Props){
    {caps.options.some(o=>o.reasons.includes("SOURCE_TOO_OLD"))&&<p><Link href="/settings/connections">Sync newer glucose history</Link>, then refresh availability here. Refreshing availability only checks readings already saved in GlycoLens; it does not fetch new readings from Dexcom.</p>}
    {!!selected?.reasons.length&&<ul aria-label="Selected model availability">{selected.reasons.map(r=><li key={r}>{reason(r)}</li>)}</ul>}
   </>}
+  {caps&&<DexcomContextReadiness zone={zone} scopeKey={caps.captured_at}/>}
   <p>This research forecast covers the 2 hours after the latest glucose reading shown above. It does not start at the selected meal time or at the current time. Selected foods do not change the curve.</p>
   <button className="button secondary" disabled={busy||!valid||!selected?.available||!!saved} onClick={()=>void action(async()=>{setPreview(undefined);setConfirmed(false);key.current="";requestId.current="";const value=await api(TREND_BASE+"/forecast-previews",{method:"POST",body:JSON.stringify(selection)});if(active.current)setPreview(value);})}>Review glucose trend inputs</button>
   {!valid&&<p>Choose saved meals and confirm their grouping above. At most 10 independent groups are supported.</p>}

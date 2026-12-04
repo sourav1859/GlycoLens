@@ -1,5 +1,10 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: Dexcom source readiness implemented
+
+Readiness is assessment-only with literal-false execution/admission fields. Wrong owner/connection, unavailable revisions, future context events and conflicting identities do not count. No dose/rate conversion, zero filling, patient-meal assumption or privacy-sensitive rows are returned. Existing medical/research limits and pilot scope remain intact. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 Provider receipts contain aggregate counts/bytes only; credentials and health/token contents are not exported. Filesystem measurements do not relax application reserve limits or guarantee future capacity. Full restore must keep restored data isolated pending session/deletion reconciliation under ADR 0020. No new account tombstones, retention window, root-key retrieval, paid feature or wider pilot is introduced. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

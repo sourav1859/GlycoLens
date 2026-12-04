@@ -1,5 +1,10 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: Dexcom source readiness implemented
+
+Dexcom now has a visible assessment-only C1–C3 readiness panel in Connections and meal review. Source occurrence and capture availability are preserved separately; recorded doses never prove basal coverage, and personal food is not assumed to belong to the sandbox patient. C1–C3 execution remains disabled. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).
+
+
 ## December 4: provider audit and recovery preparation
 
 Provider filesystem/WAL snapshots now replace earlier unavailable-telemetry wording. Recovery inventory covers database/Auth/settings, keys, local source/model files, empty Storage/Edge Functions and deletion reconciliation. The key backup remains local; full backup catalogue needs CLI authentication. No managed export, off-device copy or restore occurs. Chrome is deferred; four human checks stay closed. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).

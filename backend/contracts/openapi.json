@@ -296,6 +296,191 @@
         "title": "ConnectionAction",
         "type": "object"
       },
+      "ContextBlockers": {
+        "additionalProperties": false,
+        "properties": {
+          "executable": {
+            "const": false,
+            "default": false,
+            "title": "Executable",
+            "type": "boolean"
+          },
+          "level": {
+            "enum": [
+              "C1",
+              "C2",
+              "C3"
+            ],
+            "title": "Level",
+            "type": "string"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          }
+        },
+        "required": [
+          "level",
+          "reasons"
+        ],
+        "title": "ContextBlockers",
+        "type": "object"
+      },
+      "ContextReadiness": {
+        "additionalProperties": false,
+        "properties": {
+          "assessment_only": {
+            "const": true,
+            "title": "Assessment Only",
+            "type": "boolean"
+          },
+          "basal_delivery_stream_verified": {
+            "const": false,
+            "title": "Basal Delivery Stream Verified",
+            "type": "boolean"
+          },
+          "captured_at": {
+            "format": "date-time",
+            "title": "Captured At",
+            "type": "string"
+          },
+          "connection_state": {
+            "enum": [
+              "none",
+              "active",
+              "refreshing",
+              "reauth_required"
+            ],
+            "title": "Connection State",
+            "type": "string"
+          },
+          "contexts": {
+            "items": {
+              "$ref": "#/components/schemas/ContextBlockers"
+            },
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Contexts",
+            "type": "array"
+          },
+          "coverage_labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Coverage Labels",
+            "type": "array"
+          },
+          "events": {
+            "$ref": "#/components/schemas/EventCounts"
+          },
+          "excluded": {
+            "$ref": "#/components/schemas/ExcludedCounts"
+          },
+          "executable": {
+            "const": false,
+            "title": "Executable",
+            "type": "boolean"
+          },
+          "frozen_lightgbm_C3_supported": {
+            "const": false,
+            "title": "Frozen Lightgbm C3 Supported",
+            "type": "boolean"
+          },
+          "histories": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/HistoryReadiness"
+            },
+            "propertyNames": {
+              "enum": [
+                "chronos",
+                "native_lightgbm"
+              ]
+            },
+            "title": "Histories",
+            "type": "object"
+          },
+          "insulin_coverage_verified": {
+            "const": false,
+            "title": "Insulin Coverage Verified",
+            "type": "boolean"
+          },
+          "native_lightgbm_transfer_reviewed": {
+            "const": false,
+            "title": "Native Lightgbm Transfer Reviewed",
+            "type": "boolean"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Origin"
+          },
+          "retrospective": {
+            "const": true,
+            "title": "Retrospective",
+            "type": "boolean"
+          },
+          "schema_version": {
+            "const": "dexcom_context_readiness_2",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "source_age_seconds": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Age Seconds"
+          },
+          "source_meal_link_verified": {
+            "const": false,
+            "title": "Source Meal Link Verified",
+            "type": "boolean"
+          },
+          "timing_policy": {
+            "const": "dexcom_source_origin_capture_cutoff_v1",
+            "title": "Timing Policy",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "assessment_only",
+          "executable",
+          "retrospective",
+          "timing_policy",
+          "connection_state",
+          "origin",
+          "captured_at",
+          "source_age_seconds",
+          "histories",
+          "events",
+          "excluded",
+          "coverage_labels",
+          "insulin_coverage_verified",
+          "basal_delivery_stream_verified",
+          "source_meal_link_verified",
+          "native_lightgbm_transfer_reviewed",
+          "frozen_lightgbm_C3_supported",
+          "contexts"
+        ],
+        "title": "ContextReadiness",
+        "type": "object"
+      },
       "Create": {
         "additionalProperties": false,
         "properties": {
@@ -788,6 +973,90 @@
           "enabled"
         ],
         "title": "DiscoveryFavoriteRequest",
+        "type": "object"
+      },
+      "EventCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "carbs_2h": {
+            "minimum": 0.0,
+            "title": "Carbs 2H",
+            "type": "integer"
+          },
+          "carbs_6h": {
+            "minimum": 0.0,
+            "title": "Carbs 6H",
+            "type": "integer"
+          },
+          "fast_acting_6h": {
+            "minimum": 0.0,
+            "title": "Fast Acting 6H",
+            "type": "integer"
+          },
+          "insulin_2h": {
+            "minimum": 0.0,
+            "title": "Insulin 2H",
+            "type": "integer"
+          },
+          "insulin_6h": {
+            "minimum": 0.0,
+            "title": "Insulin 6H",
+            "type": "integer"
+          },
+          "long_acting_6h": {
+            "minimum": 0.0,
+            "title": "Long Acting 6H",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "insulin_2h",
+          "insulin_6h",
+          "carbs_2h",
+          "carbs_6h",
+          "fast_acting_6h",
+          "long_acting_6h"
+        ],
+        "title": "EventCounts",
+        "type": "object"
+      },
+      "ExcludedCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "after_source_origin": {
+            "minimum": 0.0,
+            "title": "After Source Origin",
+            "type": "integer"
+          },
+          "foreign_scope": {
+            "minimum": 0.0,
+            "title": "Foreign Scope",
+            "type": "integer"
+          },
+          "identity_conflict": {
+            "minimum": 0.0,
+            "title": "Identity Conflict",
+            "type": "integer"
+          },
+          "invalid_record": {
+            "minimum": 0.0,
+            "title": "Invalid Record",
+            "type": "integer"
+          },
+          "not_available_at_capture": {
+            "minimum": 0.0,
+            "title": "Not Available At Capture",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "foreign_scope",
+          "invalid_record",
+          "not_available_at_capture",
+          "identity_conflict",
+          "after_source_origin"
+        ],
+        "title": "ExcludedCounts",
         "type": "object"
       },
       "FavoriteRequest": {
@@ -1350,6 +1619,44 @@
           "value_mg_dl"
         ],
         "title": "HistoryPoint",
+        "type": "object"
+      },
+      "HistoryReadiness": {
+        "additionalProperties": false,
+        "properties": {
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Reasons",
+            "type": "array"
+          },
+          "required_samples": {
+            "enum": [
+              24,
+              288
+            ],
+            "title": "Required Samples",
+            "type": "integer"
+          },
+          "usable_samples": {
+            "maximum": 288.0,
+            "minimum": 0.0,
+            "title": "Usable Samples",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "usable_samples",
+          "required_samples",
+          "ready",
+          "reasons"
+        ],
+        "title": "HistoryReadiness",
         "type": "object"
       },
       "InvalidateComparison": {
@@ -6043,6 +6350,55 @@
           }
         },
         "summary": "Connect",
+        "tags": [
+          "dexcom-sandbox"
+        ]
+      }
+    },
+    "/api/v1/integrations/dexcom/sandbox/context-readiness": {
+      "get": {
+        "operationId": "context_readiness_api_v1_integrations_dexcom_sandbox_context_readiness_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContextReadiness"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Context Readiness",
         "tags": [
           "dexcom-sandbox"
         ]
