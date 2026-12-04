@@ -13,7 +13,7 @@ const titles: Record<Mode,string> = { "sign-in":"Welcome back", "sign-up":"A cle
 
 export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
-  const { session, recovery } = useAccount();
+  const { session, recovery, initializing } = useAccount();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -23,7 +23,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const emailUnavailable = mode === "forgot-password" && !passwordResetEnabled;
   const invalidRecovery = mode === "reset-password" && (!session || !recovery);
   async function submit(event: FormEvent) {
-    event.preventDefault(); setError(""); setNotice(""); setBusy(true);
+    event.preventDefault();
+    if (initializing || busy) return;
+    setError(""); setNotice(""); setBusy(true);
     try {
       const connection = supabase();
       if (mode !== "sign-in" && mode !== "forgot-password" && !passwordIsValid(password)) throw new Error("Use a password or passphrase with 12–128 characters.");
@@ -56,10 +58,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
     {emailUnavailable && <p className="notice-panel">Password recovery email isn’t configured yet. This flow will be enabled after delivery is configured and tested.</p>}
     {invalidRecovery && <p className="notice-panel">This isn’t an active recovery session. Request a new recovery link when email delivery is available.</p>}
     {error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="notice-panel" role="status">{notice}</p>}
-    <form onSubmit={submit} aria-busy={busy}>
-      {mode !== "reset-password" && <label className="field">Email address<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} disabled={busy || emailUnavailable || !!anonymous} /></label>}
-      {mode !== "forgot-password" && <label className="field">{mode === "reset-password" ? "New password" : "Password"}<input type="password" autoComplete={mode === "sign-in" ? "current-password" : "new-password"} required minLength={mode === "sign-in" ? 1 : 12} maxLength={128} value={password} onChange={event => setPassword(event.target.value)} disabled={busy || invalidRecovery || !!anonymous} />{mode !== "sign-in" && <small>Use 12–128 characters. A memorable passphrase works well.</small>}</label>}
+    <form onSubmit={submit} aria-busy={busy || initializing}>
+      {mode !== "reset-password" && <label className="field">Email address<input type="email" autoComplete="email" required maxLength={254} value={email} onChange={event => setEmail(event.target.value)} disabled={initializing || busy || emailUnavailable || !!anonymous} /></label>}
+      {mode !== "forgot-password" && <label className="field">{mode === "reset-password" ? "New password" : "Password"}<input type="password" autoComplete={mode === "sign-in" ? "current-password" : "new-password"} required minLength={mode === "sign-in" ? 1 : 12} maxLength={128} value={password} onChange={event => setPassword(event.target.value)} disabled={initializing || busy || invalidRecovery || !!anonymous} />{mode !== "sign-in" && <small>Use 12–128 characters. A memorable passphrase works well.</small>}</label>}
       {mode === "sign-in" && <p className="small" style={{textAlign:"right"}}><Link className="text-link" href="/auth/forgot-password">Forgot password?</Link></p>}
-      <button className="button" type="submit" disabled={busy || emailUnavailable || invalidRecovery || !!anonymous}>{busy ? "Please wait…" : mode === "sign-in" ? "Sign in" : mode === "sign-up" ? "Create account" : mode === "forgot-password" ? "Request reset link" : "Save new password"}<Icon name="arrow" /></button>
+      <button className="button" type="submit" disabled={initializing || busy || emailUnavailable || invalidRecovery || !!anonymous}>{initializing || busy ? "Please wait…" : mode === "sign-in" ? "Sign in" : mode === "sign-up" ? "Create account" : mode === "forgot-password" ? "Request reset link" : "Save new password"}<Icon name="arrow" /></button>
     </form><p className="small muted" style={{textAlign:"center",marginTop:24}}>{mode === "sign-in" ? <>New to GlycoLens? <Link className="text-link" href="/auth/sign-up">Create an account</Link></> : <Link className="text-link" href="/auth/sign-in">Back to sign in</Link>}</p><p className="small muted" style={{textAlign:"center"}}><Link className="text-link" href="/privacy">Development data notice</Link> · <Link className="text-link" href="/help">Help</Link></p></div></main></div>;
 }

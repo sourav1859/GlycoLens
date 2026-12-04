@@ -3,12 +3,19 @@ import {render,screen} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {AuthForm} from "./AuthForm";
 
-const mock=vi.hoisted(()=>({enabled:true,session:null as object|null,recovery:false,reset:vi.fn(),update:vi.fn(),signOut:vi.fn(),replace:vi.fn()}));
+const mock=vi.hoisted(()=>({initializing:false,enabled:true,session:null as object|null,recovery:false,reset:vi.fn(),update:vi.fn(),signOut:vi.fn(),replace:vi.fn()}));
 vi.mock("next/navigation",()=>({useRouter:()=>({replace:mock.replace}),usePathname:()=>"/auth/forgot-password"}));
-vi.mock("./AccountProvider",()=>({useAccount:()=>({session:mock.session,recovery:mock.recovery})}));
+vi.mock("./AccountProvider",()=>({useAccount:()=>({initializing:mock.initializing,session:mock.session,recovery:mock.recovery})}));
 vi.mock("../../lib/supabase",()=>({supabase:()=>({auth:{resetPasswordForEmail:mock.reset,updateUser:mock.update,signOut:mock.signOut}})}));
 vi.mock("../../lib/auth-policy",async importOriginal=>({...await importOriginal<typeof import("../../lib/auth-policy")>(),emailDeliveryEnabled:false,get passwordResetEnabled(){return mock.enabled;}}));
-beforeEach(()=>{vi.clearAllMocks();mock.enabled=true;mock.session=null;mock.recovery=false;mock.reset.mockResolvedValue({error:null});mock.update.mockResolvedValue({error:null});mock.signOut.mockResolvedValue({error:null});});
+beforeEach(()=>{vi.clearAllMocks();mock.initializing=false;mock.enabled=true;mock.session=null;mock.recovery=false;mock.reset.mockResolvedValue({error:null});mock.update.mockResolvedValue({error:null});mock.signOut.mockResolvedValue({error:null});});
+
+it("keeps credentials unavailable until account initialization attaches the form handlers",()=>{
+ mock.initializing=true;const {rerender}=render(<AuthForm mode="sign-in"/>);
+ expect(screen.getByLabelText("Email address")).toBeDisabled();expect(screen.getByLabelText("Password",{exact:true})).toBeDisabled();expect(screen.getByRole("button",{name:/Please wait/})).toBeDisabled();
+ mock.initializing=false;rerender(<AuthForm mode="sign-in"/>);
+ expect(screen.getByLabelText("Email address")).toBeEnabled();expect(screen.getByLabelText("Password",{exact:true})).toBeEnabled();expect(screen.getByRole("button",{name:"Sign in"})).toBeEnabled();
+});
 
 it("enables recovery independently of deferred signup email verification",async()=>{
  render(<AuthForm mode="forgot-password"/>);expect(screen.getByRole("button",{name:"Request reset link"})).toBeEnabled();await userEvent.type(screen.getByLabelText("Email address"),"synthetic@example.invalid");await userEvent.click(screen.getByRole("button",{name:"Request reset link"}));

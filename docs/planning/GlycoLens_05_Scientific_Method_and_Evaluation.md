@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 3: exploratory withheld-input outcomes measured
+
+The frozen v2 bounded diagnostic completed 324 predictions across 36 meals/18 previously used validation subjects, with own-population and explicit matched-cohort summaries. It measures participant-macro errors, marginal/whole-curve coverage and width, with descriptive 20,000-draw participant bootstrap intervals; all four incremental C1/C2 MAE intervals include zero. These are unadjusted exploratory intervals, not confirmatory tests in the planned six-comparison family. Native legacy bands and Chronos q10–q90 estimates show limited coverage; no recalibration was fitted. The report preserves the superseded v1 harness defects and corrected denominators. Independent confirmation, paired C3 outcomes and app meal accuracy remain unestablished. [Full methods/results](../reports/context-withholding-exploratory-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 The research-only common-target scorer now integrates persistence, horizon/trajectory errors, pinball, marginal/whole-curve coverage and explicit unscored predictions with independent arithmetic oracles. The app historical viewer presents retained October matched-cohort aggregates with population/history/failure limitations; those outcomes are already consumed. App sensitivity curves still have NO_MATCHED_OUTCOME. No additional dataset is available for newly trained profiles or new independent confirmation. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

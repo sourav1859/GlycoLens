@@ -1,0 +1,18 @@
+{
+  "version": "context_withholding_exploratory_v2",
+  "purpose": "previously_used_development_only",
+  "split": "validation",
+  "history_hours": 24,
+  "chronos_history_hours": 2,
+  "carb_delay_minutes": 5,
+  "max_subjects": 20,
+  "max_events_per_subject": 2,
+  "selection_seed": 20261203,
+  "bootstrap_seed": 20261203,
+  "bootstrap_draws": 20000,
+  "native_regimes": ["C0", "C1", "C2", "C2_sparse25", "C2_recent60_missing"],
+  "chronos_regimes": ["C0", "C1", "C2"],
+  "calibration_policy": "reuse_frozen_bands_descriptively_no_refitting",
+  "missingness_policy": "event_channels_only_keep_CGM_and_targets_unchanged",
+  "claims": "exploratory_only_no_independent_confirmation_or_app_promotion"
+}

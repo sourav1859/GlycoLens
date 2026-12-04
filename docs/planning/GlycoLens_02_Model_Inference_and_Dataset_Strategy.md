@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 3: consumed-development withholding diagnostic
+
+The bounded frozen-model study now measures C0–C2 and two artificial LightGBM event-missingness regimes on 36 validation meals from 18 previously used subjects. Chronos retains two-hour history, native LightGBM 24-hour history, fixed targets and explicit observation masks. No weights/calibration changed, no unused outcomes were opened, no app option was promoted and C3 paired outcomes remain unavailable. Metadata audit found 649 candidate IDs, all in publisher training metadata, with rights/alias/access attestations absent; none is qualified fresh confirmation yet. [Protocol, results and limits](../reports/context-withholding-exploratory-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 All available seven model/context variants were profiled offline on authored inputs; frozen native C0/C1/C2 reload differences are exactly zero. Chronos remains C0–C3, frozen LightGBM C0–C2 diagnostic, and Dexcom C0-only. The user confirms no additional dataset: paired C3 nutrients, audited identities/access and untouched calibration/test subjects remain unqualified. No new real-data weights were fitted or admitted. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

@@ -85,6 +85,23 @@ def main():
             case["id"] for case in cases if case["status"] != "PASS"
         ]
         assert completion["additional_dataset"] == "UNAVAILABLE_USER_CONFIRMED"
+    followup = ledger.get("exploratory_readiness_followup")
+    if followup:
+        assert followup["successful_predictions"] == followup["meals"] * followup["variants"]
+        assert followup["subjects_with_eligible_windows"] <= followup["selected_subject_metadata"]
+        assert followup["opened_role"] == "PREVIOUSLY_USED_VALIDATION"
+        assert not any(
+            followup[key]
+            for key in (
+                "candidate_or_test_outcomes_opened",
+                "new_weights_fitted",
+                "calibration_refitted",
+                "app_promotion",
+                "independent_confirmation",
+                "pilot_expanded",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in followup["evidence"])
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -96,6 +113,8 @@ def main():
         ROOT / "docs/reports/context-comparison-implementation-2026-12-03.md",
         ROOT / "docs/reports/context-comparison-visualizations-2026-12-03.md",
         ROOT / "docs/reports/context-comparison-completion-2026-12-03.md",
+        ROOT / "docs/reports/context-withholding-exploratory-2026-12-03.md",
+        ROOT / "docs/reports/context-device-readiness-2026-12-03.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]
     checked = 0

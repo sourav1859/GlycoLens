@@ -1,5 +1,9 @@
 # GlycoLens Context Comparison Implementation Plan
 
+## December 3: exploratory study and browser follow-up completed
+
+The metadata audit, bounded previously used validation diagnostic, added browser coverage and conditional Dexcom assessment are delivered. V2 completed **324 predictions / 36 meals / 18 subjects** without fitting/promoting models or opening unused outcomes. Added-input benefit is not established; new profiles/independent confirmation remain blocked. CA-P6-007 moves from BLOCKED to PARTIAL for the completed bounded study, leaving **61 PASS / 15 PARTIAL / 6 BLOCKED**, visualization **20 PASS**. Auth readiness is repaired locally; 248 frontend tests and 27 Edge/Firefox/mobile-WebKit journeys pass. Installed Chrome launch and physical-phone evidence remain incomplete. [Research findings](../reports/context-withholding-exploratory-2026-12-03.md), [browser evidence](../reports/context-device-readiness-2026-12-03.md). This supersedes earlier same-day backlog counts.
+
 ## December 3: remaining engineering completed
 
 Current acceptance: **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**; visualization: **20 PASS**. All P1–P5 cases are closed with new boundary/Auth/SQL/browser and actual transport/process/reader-rollback evidence. The historical study viewer is installed at `/demo/research-results`. The user has no additional research dataset, so new model training/independent calibration and accuracy cannot be completed. Operational/device prerequisites remain explicitly partial. [Latest completion report](../reports/context-comparison-completion-2026-12-03.md). This supersedes earlier same-day engineering-open counts below.
@@ -393,17 +397,17 @@ Original core scientific/operational acceptance remains unchanged. Human accessi
 
 ## 13. Remaining work after engineering closure
 
-Current core ledger: **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 NOT_RUN**. P1–P5 engineering and the **20 PASS** visualization supplement are complete. Actual source/clinical/research qualification is not inferred from authored test success. The four named human checks are closed and will not be requested again.
+Current core ledger: **61 PASS / 15 PARTIAL / 6 BLOCKED / 0 NOT_RUN** after the bounded exploratory follow-up. P1–P5 engineering and the **20 PASS** visualization supplement are complete. Actual source/clinical/research qualification is not inferred from authored test success. The four named human checks are closed and will not be requested again.
 
 | Remaining area | Required next step / dependency |
 |---|---|
-| P0 qualification | Rights/access/aliases/insulin chronology, paired full nutrients, untouched subject roles and precision justification; no additional dataset is available |
-| P6 scientific missingness study | Source-consistent matched outcomes to evaluate sparse/withheld regimes; native reload/parity and source-rejection engineering are complete. Frozen C3 is permanently unsupported by these weights |
+| P0 qualification | Metadata audit completed: 649 candidate IDs, zero qualified fresh subjects, 13 cross-namespace raw-ID reuses requiring identity review. Rights/access/aliases/insulin chronology, paired full nutrients, untouched roles and precision justification remain; no additional dataset is available |
+| P6 scientific missingness study | Bounded consumed-development observed/withheld/sparse/recent-event diagnostic completed, with errors/failures/coverage and matched cohorts. Broader prespecified regimes, qualified independent replication and calibrated/per-horizon evidence remain. Frozen C3 is permanently unsupported by these weights |
 | P7 newly trained LightGBM | Qualify data/unused people, freeze/purge splits, fit/select the four intended schemas, independently calibrate and package/parity-check/admit artifacts. Authored training scaffolds cannot substitute for real research |
 | P8 fresh accuracy | Common eligible matched outcomes and an access-audited untouched holdout; paired participant inference and interval/whole-curve coverage. Metric/baseline arithmetic and historical viewer are delivered |
 | P9 operations | Provider allocated-disk/WAL telemetry; representative real-data profiling and eight variants only when eligible artifacts exist; complete managed-project/off-device recovery. Supported seven-variant profiling, real crash recovery, previous-image reader rollback and local new-schema fixture restore are done |
-| Broader device evidence | CA-P9-006 retains unspecified device/mobile human observations. Automated desktop/touch journeys and all four user-confirmed human checks pass; the four checks are not reopened |
-| Conditional source expansion | Dexcom C1–C3 needs verified source-specific inputs/adapters/evidence; sandbox remains C0. C4/activity remains deferred outside this increment |
+| Broader device evidence | User has Windows PC/Chrome; 27 additional installed-Edge/Firefox-engine/mobile-WebKit-emulation journeys pass after sign-in readiness repair. Installed Chrome launch is EACCES and physical-phone observations remain absent. CA-P9-006 stays partial; the four confirmed human checks are not reopened |
+| Conditional source expansion | Read-only Dexcom assessment completed: entered/incomplete insulin, no imported carbs/basal/full nutrients or matched outcomes. C1–C3 still needs verified source-specific inputs/adapters/transfer evidence; sandbox remains C0. C4/activity remains deferred |
 
 The existing same-computer vault does not satisfy off-device recovery. The exact one-account local exception remains in place. These dependencies are not silently waived or marked complete. Full details and the explicit remaining case IDs are in the [completion report](../reports/context-comparison-completion-2026-12-03.md) and [ledger](../testing/context-comparison-results.json).
 
@@ -436,3 +440,13 @@ The December 3 user follow-up exposed a preference-reset defect: the source-spec
 Hide/Compare bands use identical saved medians. Automatic fit includes enabled intervals, while Overview additionally includes earlier glucose and extends the horizontal range. These intentional coordinate changes can alter apparent slopes and separation. The installed UI provides **Keep glucose scale fixed**, explanatory copy, and preserves manually set glucose limits across time-focus changes. It retains clipping warnings and explicit Fit/Reset/unlock actions. Overview still compresses the forecast horizontally to make room for history. Saved predictions are neither shifted nor recomputed to force matching screen geometry.
 
 Supplemental acceptance: preserve model/context selections after source preparation, reject stale review approval, reconstruct identical saved median values in all four view combinations, preserve fixed glucose limits, retain clipping warnings, and issue no execution calls from chart controls. These are engineering regressions, separate from the existing formal and scientific gates. [Actual findings and verification](../reports/context-comparison-selection-scale-followup-2026-12-03.md).
+
+## 18. Bounded research and device readiness follow-up
+
+The checked-in v2 diagnostic freezes subject/protocol/code metadata before previously used validation-role iteration. Twenty selected metadata subjects yield 18 eligible subjects/36 meals; two are not replaced. Native C0–C2 plus sparse25/recent60 missingness, Chronos C0–C2 and persistence yield 324 successful predictions. Explicit masks keep unknown events distinct from zero, redundant insulin totals cannot leak into C0, and sparse failures cannot shrink the complete-context cohort. The superseded v1 harness problems and corrections are retained in the report. No unused/test outcomes, new weights/calibration or app promotion occur.
+
+Participant-macro MAE is 35.841/33.812/36.151 mg/dL for native C0/C1/C2 and 48.941/47.490/46.363 for Chronos, under different native histories. All four descriptive paired incremental MAE intervals include zero. Point coverage ranges from 65.05–73.38% for native regimes and 54.17–55.32% for Chronos; interval transfer remains unvalidated. These exploratory findings do not satisfy independent confirmation or establish meal causality. Full aggregate methods/results and data/Dexcom qualification blockers are in the [research report](../reports/context-withholding-exploratory-2026-12-03.md).
+
+The new readiness helper is assessment-only, grants no execution and has no API/UI exposure. Current app scenarios retain NO_MATCHED_OUTCOME; the research study does not attach accuracy to their curves. The exact one-owner pilot and defaults are unchanged.
+
+The new browser matrix records actual installed Edge and Playwright Firefox/WebKit engines, including versions and corrected performance attachments. A reproduced early-input-loss regression is fixed using the existing account initialization guard; 248 frontend tests, 27 complete browser journeys and three corrected performance probes pass. Chrome's OS launch permission failure and physical-device gaps remain explicit. See [device evidence](../reports/context-device-readiness-2026-12-03.md). The public-file/evidence review is recorded in the supplemental ledger; the final code-only Graphify outcome is reported at delivery and does not imply semantic extraction.

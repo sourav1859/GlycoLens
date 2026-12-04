@@ -125,7 +125,7 @@ test("VIS matrix reaches every reading at small widths and retains readable alte
   await page.screenshot({ path: `../.cache/context-comparison/visual-narrow-${info.project.name}.png`, fullPage: true });
 });
 
-test("VIS eight-curve fixture has isolated model panels and measured interaction latency", async ({ page }, info) => {
+test("VIS eight-curve fixture has isolated model panels and measured interaction latency", async ({ page, browser, browserName }, info) => {
   await open(page, true);
   const writes: string[] = [];
   page.on("request", request => { if (new URL(request.url()).pathname.startsWith("/api/v1/") && request.method() !== "GET") writes.push(request.url()); });
@@ -145,7 +145,7 @@ test("VIS eight-curve fixture has isolated model panels and measured interaction
     return values.sort((a, b) => a - b);
   });
   const p95 = samples[Math.ceil(samples.length * 0.95) - 1];
-  await info.attach("visualization-performance", { body: JSON.stringify({ p95_ms: p95, samples, forecast_points: 192, browser: "Chromium", platform: platform(), cpu: cpus()[0].model, logical_cpus: cpus().length }), contentType: "application/json" });
+  await info.attach("visualization-performance", { body: JSON.stringify({ p95_ms: p95, samples, forecast_points: 192, browser: browserName, browser_version: browser.version(), channel: info.project.use.channel ?? "playwright-engine", project: info.project.name, platform: platform(), cpu: cpus()[0].model, logical_cpus: cpus().length }), contentType: "application/json" });
   expect(p95).toBeLessThanOrEqual(100);
   expect(writes).toEqual([]);
   await expect(panels.nth(1).getByRole("status", { name: "Chart range" })).toContainText("Fitted view");

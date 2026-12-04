@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 3: exploratory evidence and browser follow-up
+
+A frozen development-only diagnostic now records C0–C2 withholding plus artificial sparse/recent-event missingness: **36 meals / 18 previously used subjects / 324 successful predictions**. Descriptive paired intervals include zero; this does not establish added-input benefit, independent accuracy or calibrated interval transfer. Metadata-only audit qualifies no fresh subjects yet; new profiles and Dexcom C1–C3 stay unavailable. The local sign-in readiness fix passes 248 frontend tests and 27 additional Edge/Firefox/mobile-WebKit journeys. Installed Chrome launch and physical-phone evidence remain incomplete; the four user-confirmed human checks remain passed. [Research report](../reports/context-withholding-exploratory-2026-12-03.md) and [device report](../reports/context-device-readiness-2026-12-03.md) supersede earlier unstarted-development-study wording without closing independent gates.
+
 ## December 3: comparison preferences and scale interpretation
 
 The 48-hour source-preparation flow preserves comparison model/input preferences within the existing account scope and invalidates the previous source's review/acknowledgement. Chart modes render the same saved predictions with different automatic axis ranges; the UI explains this and offers **Keep glucose scale fixed**, preserving manual glucose limits across history-focus switches. Read-only checks confirmed the latest approved LightGBM C0–C2 comparison saved all three variants with complete horizons and consistent history/model identity. This establishes engineering completion only. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).

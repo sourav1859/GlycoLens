@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 3: sign-in readiness and wider browser evidence
+
+The sign-in form now waits for account initialization before enabling credentials/submit, preventing the reproduced early-input loss in mobile WebKit. No forecast calculation, source authority or result layout changed. The rebuilt local web passes 248 frontend tests and 27 additional Edge/Firefox/mobile-WebKit comparison/visualization journeys. The study remains a report, not a per-meal accuracy badge. Installed Chrome launch and physical-mobile observations remain incomplete; the four previously user-confirmed human checks remain closed. [Device evidence](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 All 20 visual cases and P5 UI cases pass, including every meal slot, New York DST, pagination/errors, resume and logout/Back/tab clearing across Curves/Differences/Matrix/Values. **View historical research evaluation** opens `/demo/research-results`, showing labelled October cohort aggregates separately from current unmatched meal scenarios. The four named human checks stay user-verified PASS; no new per-meal accuracy badge is introduced. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

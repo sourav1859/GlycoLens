@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 3: exploratory withholding and browser readiness follow-up
+
+The authorized bounded development study completed **324 predictions / 36 meals / 18 previously used subjects**, with descriptive errors and interval coverage reported separately from independent confirmation. No added-input benefit was established. Metadata audit leaves 649 candidate IDs unqualified; Dexcom C1–C3 remains blocked on verified source context. A reproduced WebKit sign-in readiness defect is fixed locally; 248 frontend tests and 27 additional Edge/Firefox/mobile-WebKit journeys pass. Installed Chrome launch and physical-mobile evidence remain incomplete. Formal totals are **61 PASS / 15 PARTIAL / 6 BLOCKED**, visualization **20 PASS**; the bounded P6 study is now partial. [Research findings](../reports/context-withholding-exploratory-2026-12-03.md), [device evidence](../reports/context-device-readiness-2026-12-03.md), [remaining work](GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-engineering-closure).
+
 ## December 3: comparison preferences and chart-scale clarity
 
 Preparing a new 48-hour virtual source now preserves chosen comparison models/input levels while clearing the old source review and acknowledgement. Saved charts explain automatic axis fitting and offer **Keep glucose scale fixed**; manual glucose limits survive Overview/Forecast switches. The latest approved test comparison's C0–C2 LightGBM variants were verified by read-only aggregate checks. This confirms saved execution structure, not accuracy. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).

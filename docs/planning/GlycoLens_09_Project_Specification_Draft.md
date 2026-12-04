@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 3: exploratory context evidence added
+
+The C0–C2 frozen-model development diagnostic now has 36 matched meal outcomes from 18 previously used subjects, including artificial event-missingness and descriptive coverage. It does not demonstrate an incremental accuracy benefit, qualify a fresh cohort or complete intended LightGBM C0–C3 training. Independent scientific deliverables and conditional Dexcom contexts remain open; P1–P5/visualization engineering stays complete. Additional browser evidence and the local sign-in readiness correction do not establish physical-phone or installed Chrome acceptance. [Research report](../reports/context-withholding-exploratory-2026-12-03.md), [browser report](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 The research-first comparison increment now completes P1–P5 engineering, all 20 visualization cases, recovery/reader rollback/local schema rehearsal and a labelled historical evaluation viewer. Actual core acceptance is 61 PASS / 14 PARTIAL / 7 BLOCKED. User-confirmed absence of additional data leaves new intended LightGBM profiles and fresh independent evaluation conditional. Existing consumed-cohort results and authored sensitivity tests do not satisfy those deliverables. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

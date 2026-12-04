@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 3: offline diagnostic and form-readiness follow-up
+
+The new bounded offline runner freezes consumed-development protocol/source metadata before outcome iteration and keeps private rows under ignored evaluation artifacts. A pure Dexcom context-readiness helper reports blockers but is not exposed through an API or connected to eligibility. No schema, SDK or model-admission change occurred. AuthForm uses the existing AccountProvider initialization state to guard early input/submit; only the local web image was rebuilt/recreated on 3001, with API 8000 unchanged and healthy. [Research](../reports/context-withholding-exploratory-2026-12-03.md) and [browser evidence](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 Two additive migrations enforce virtual-only reviewed sources and the 4 MiB decomposed stored-JSON budget plus pending 64 KiB result reservations. All six comparison migrations pass 43 managed SQL checks and isolated PostgreSQL restore/concurrency checks. Real HTTP timeout, actual 300-second crash recovery and disabled-execution previous-image reader rollback pass. Local API/web are rebuilt on 8000/3001. Provider physical/WAL and off-device recovery remain separate unverified gates. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

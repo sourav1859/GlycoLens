@@ -1,5 +1,7 @@
 # Plan 26 engineering completion and remaining prerequisites
 
+Later December 3 follow-up: the bounded consumed-development withholding study and additional browser/readiness work are now delivered. CA-P6-007 is PARTIAL, giving **61 PASS / 15 PARTIAL / 6 BLOCKED**. The [research follow-up](context-withholding-exploratory-2026-12-03.md) and [device report](context-device-readiness-2026-12-03.md) supersede this report's earlier unstarted-study/device observations; independent scientific and operational gates remain open. The figures below retain the original engineering-completion checkpoint.
+
 Date: December 3, 2026. This is the latest acceptance checkpoint and supersedes earlier same-day open engineering matrices. The 82-case ledger now records **61 PASS / 14 PARTIAL / 7 BLOCKED / 0 FAIL / 0 NOT_RUN**. All **20 visualization cases PASS**, including the user's previously confirmed four human checks and the newly completed logout/Back/tab matrix. Counts describe acceptance cases, not a claim of scientific or public-release completion.
 
 The user explicitly confirmed **no additional research dataset is available**. No new real-data LightGBM model, independent calibration cohort or untouched confirmation cohort was invented. The existing single disposable local pilot is preserved; shipped configuration stays default-off. Dexcom remains a separate C0 glucose-only trend, and app meal scenarios retain `NO_MATCHED_OUTCOME`.

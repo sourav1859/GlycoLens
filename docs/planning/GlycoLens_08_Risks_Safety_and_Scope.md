@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 3: exploratory evidence does not waive independent gates
+
+The bounded previously used validation diagnostic found no demonstrated incremental input benefit and measured limited interval coverage; original weights/calibration and uncertainty warnings remain unchanged. Candidate identities are unqualified, not proven fresh. Dexcom's imported entered dose does not establish basal/full insulin or matched meal coverage; the new read-only helper grants no eligibility. Private rows remain ignored; no unused/test outcomes or cloud writes were used in this follow-up. Installed Chrome permission failure and physical-device gaps are documented without bypass or fabricated passes. All four user-reported human checks stay closed; same-computer vault/off-device and provider telemetry limitations remain. [Research limits](../reports/context-withholding-exploratory-2026-12-03.md), [device limits](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 Virtual-only source integrity and complete future-result storage reservations now fail closed. Real timeout/crash/reader rollback and isolated authored schema restore pass without existing health-record changes. The same-computer vault does not establish off-device recovery; provider disk/WAL telemetry remains unverified. The user has no additional dataset: new weights/calibration/accuracy stay blocked. All four previously named human checks remain user-verified; no treatment, causal meal-effect or personal accuracy claim is added. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

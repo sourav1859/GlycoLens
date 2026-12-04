@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 3: form initialization regression and browser expansion
+
+An isolated WebKit test reproduced loss of early email input during sign-in. AuthForm now disables credential fields/submit until the existing AccountProvider initialization finishes and ignores early/duplicate submit. Synthetic unit/browser regressions pass; the local production web was rebuilt/recreated on 3001. Latest checks: 248 frontend tests, focused lint/TypeScript and 27 comparison/visualization journeys across installed Edge, Firefox engine and touch/mobile WebKit, plus three corrected browser-version/performance receipts. Chrome launch remains EACCES and no physical-phone evidence is claimed. No auth provider/API/schema/pilot change occurred. [Actual evidence and limits](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 P5 comparison UI acceptance is complete: 244 frontend tests and 56 desktop/touch browser journeys pass, covering all meal slots, save/run/history, DST, failures/resume and all-view logout/Back/tab clearing. The new historical results page uses public retained aggregate reports, never current account outcome contents. Core Plan 26 acceptance is 61 PASS / 14 PARTIAL / 7 BLOCKED; model/recovery prerequisites remain explicit. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

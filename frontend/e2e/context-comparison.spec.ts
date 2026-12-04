@@ -1,6 +1,21 @@
 import { expect,test } from "@playwright/test";
 import { comparisonFixture } from "./context-comparison-fixture";
 import { succeededComparison } from "../src/features/context-comparison/authored-fixture";
+import { mockAccount } from "./account-fixture";
+
+test("CA sign-in retains both fields before the first authenticated navigation",async({page})=>{
+ await mockAccount(page);
+ await page.goto("/auth/sign-in");
+ const email=page.getByLabel("Email address"),password=page.getByLabel("Password",{exact:true});
+ await email.fill("synthetic@example.invalid");
+ await password.fill("synthetic passphrase only");
+ await expect(email).toHaveValue("synthetic@example.invalid");
+ await expect(password).toHaveValue("synthetic passphrase only");
+ const token=page.waitForRequest(r=>new URL(r.url()).pathname.endsWith("/auth/v1/token"));
+ await page.getByRole("button",{name:"Sign in",exact:true}).click();
+ expect((await token).postDataJSON().email).toBe("synthetic@example.invalid");
+ await expect(page).not.toHaveURL(/\/auth\/sign-in/);
+});
 
 test("CA source preparation retains model choices and requires a new review",async({page})=>{
  const f=await comparisonFixture(page);

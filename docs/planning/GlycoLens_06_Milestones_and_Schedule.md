@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 3: bounded follow-up completed within current data limits
+
+The ordered metadata audit, consumed-development withholding/coverage diagnostic, additional browser journeys and Dexcom readiness assessment are delivered. P6 now has an exploratory observed-outcome result, while formal scientific acceptance stays partial. New profiles/independent confirmation need qualified data; Dexcom C1–C3 needs source context/adapters. Installed Chrome launch/physical-device evidence, provider physical/WAL telemetry and full managed/off-device recovery remain open. No new completion date or model promotion is inferred. [Findings](../reports/context-withholding-exploratory-2026-12-03.md), [device evidence](../reports/context-device-readiness-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 Plan 26 P1–P5 engineering and the full 20-case visualization supplement are closed; core acceptance is 61 PASS / 14 PARTIAL / 7 BLOCKED. Remaining work is data/protocol qualification, missingness/new-profile training and independent outcomes, plus provider physical telemetry, broader device evidence and full managed/off-device recovery. The user has no additional dataset. These dependencies remain explicit rather than being assigned invented completion dates or waived by chart/recovery success. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

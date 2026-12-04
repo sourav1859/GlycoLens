@@ -37,6 +37,26 @@ def inventory(path):
             sorted(Counter(f"{r['source']}:{r['split']}" for r in candidates).items())
         ),
         source_qualified_overlap=0,
+        candidate_metadata_audit=dict(
+            duplicate_candidate_keys=len(candidates) - len(keys),
+            invalid_time_ranges=sum(r["first_ns"] > r["last_ns"] for r in candidates),
+            publisher_training_ids=sum(
+                r["sid"] in manifest.get("publisher_training_sids", []) for r in candidates
+            ),
+            raw_id_reuse_across_sources=sum(
+                len(sources) > 1
+                for sources in (
+                    {r["source"] for r in candidates if str(r["id"]) == identifier}
+                    for identifier in {str(r["id"]) for r in candidates}
+                )
+            ),
+            alias_identity_attestations=0,
+            rights_attestations=0,
+            outcome_access_attestations=0,
+            candidate_outcomes_opened=False,
+            eligible_fresh_confirmation_subjects=0,
+            zero_eligible_means_unqualified_not_proven_unsuitable=True,
+        ),
         qualification="BLOCKED_PENDING_AUDIT",
         blockers=[
             "Source-qualified IDs are not proven unique people across aliases/datasets.",
