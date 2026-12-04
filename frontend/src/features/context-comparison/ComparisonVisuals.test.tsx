@@ -3,6 +3,58 @@ import { expect, test } from "vitest";
 import { ComparisonChart } from "./ComparisonChart";
 import { succeededComparison } from "./authored-fixture";
 
+test("band and history views change axes, never the saved median predictions", () => {
+  const variants = succeededComparison().variants.slice(0, 3);
+  for (const [i,v] of variants.entries()) for (const [j,p] of v.response!.forecast.entries()) {
+    p.q50_mg_dl = 120 + i * 3 + j / 4;
+    p.q10_mg_dl = p.q50_mg_dl - j * 2 - 2;
+    p.q90_mg_dl = p.q50_mg_dl + j * 2 + 2;
+  }
+  const snapshot = JSON.stringify(variants);
+  render(<ComparisonChart variants={variants} zone="UTC" />);
+  function assertSavedPoints() {
+    const input = (name:string) => Number((screen.getByLabelText(name) as HTMLInputElement).value);
+    const low = input("Glucose lower (mg/dL)"), high = input("Glucose upper (mg/dL)");
+    const start = input("Time start (min)"), end = input("Time end (min)");
+    for (const v of variants) {
+      const line = document.querySelector(`polyline[data-context="${v.definition.context}"]`)!;
+      const points = line.getAttribute("points")!.split(" ").map(pair=>pair.split(",").map(Number));
+      expect(points).toHaveLength(24);
+      points.forEach(([x,y],i)=>{
+        expect(start + (x - 65) / 640 * (end - start)).toBeCloseTo(v.response!.forecast[i].minute,8);
+        expect(high - (y - 25) / 250 * (high - low)).toBeCloseTo(v.response!.forecast[i].q50_mg_dl,8);
+      });
+    }
+  }
+  const originalGeometry = document.querySelector("polyline[data-context]")!.getAttribute("points");
+  assertSavedPoints();
+  for (const focus of ["forecast","overview"]) for (const band of ["hidden","compare"]) {
+    fireEvent.change(screen.getByLabelText("Time focus"),{target:{value:focus}});
+    fireEvent.change(screen.getByLabelText("Uncertainty bands"),{target:{value:band}});
+    assertSavedPoints();
+  }
+  expect(document.querySelector("polyline[data-context]")!.getAttribute("points")).not.toBe(originalGeometry);
+  expect(JSON.stringify(variants)).toBe(snapshot);
+});
+
+test("locking glucose scale preserves median heights through band and overview changes", () => {
+  render(<ComparisonChart variants={succeededComparison().variants} zone="UTC" />);
+  const limits = () => ["Glucose lower (mg/dL)","Glucose upper (mg/dL)"].map(name=>(screen.getByLabelText(name) as HTMLInputElement).value);
+  const original = limits();
+  fireEvent.click(screen.getByLabelText("Keep glucose scale fixed"));
+  fireEvent.change(screen.getByLabelText("Uncertainty bands"),{target:{value:"compare"}});
+  expect(limits()).toEqual(original);
+  expect(screen.getByText(/values extend beyond/)).toBeVisible();
+  fireEvent.change(screen.getByLabelText("Time focus"),{target:{value:"overview"}});
+  expect(limits()).toEqual(original);
+  expect(screen.getByText(/Time -115 to \+120/)).toBeVisible();
+  fireEvent.click(screen.getByLabelText("Keep glucose scale fixed"));
+  expect(limits()).not.toEqual(original);
+  fireEvent.click(screen.getByLabelText("Keep glucose scale fixed"));
+  fireEvent.click(screen.getByRole("button",{name:"Fit forecast"}));
+  expect(screen.getByLabelText("Keep glucose scale fixed")).not.toBeChecked();
+});
+
 test("offers zoom, difference, matrix and numeric views without changing saved data", () => {
   const variants = succeededComparison().variants;
   const before = JSON.stringify(variants);

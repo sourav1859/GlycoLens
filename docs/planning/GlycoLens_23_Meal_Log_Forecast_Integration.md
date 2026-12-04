@@ -1,5 +1,9 @@
 # Meal log forecast integration implementation plan
 
+## December 3: retain comparison preferences during source preparation
+
+Preparing the comparison's 48-hour virtual source preserves selected foods, original personal meal dates and chosen model/context preferences. It clears the old source-specific review and acknowledgement, requiring another input review before saving. Preferences remain scoped to the existing account/timezone/workspace. Saved charts now explain axis fitting and provide an explicit glucose-scale lock. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 Breakfast/lunch/dinner/snack review/save/run journeys pass on desktop/touch, alongside existing entry/day selection. Comparison history offers **View historical research evaluation** for labelled prior research aggregates; the selected meal scenario still has no matching outcome score. Source ownership, immutable portions and account-local times are preserved. Dexcom food remains associated C0 context and does not alter the glucose-only curve. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

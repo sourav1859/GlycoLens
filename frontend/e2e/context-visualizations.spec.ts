@@ -32,6 +32,27 @@ async function open(page: Page, twoModels = false) {
   await expect(page.getByText("Comparison status: SUCCEEDED.")).toBeVisible();
 }
 
+test("VIS locked glucose scale survives band and history switches without computation", async ({page}) => {
+  await open(page);
+  const panel=page.getByRole("region",{name:"Chronos comparison visualizations"});
+  const writes:string[]=[];
+  page.on("request",r=>{if(new URL(r.url()).pathname.startsWith("/api/v1/")&&r.method()!=="GET")writes.push(r.url());});
+  await panel.getByText("Set exact axis limits").click();
+  const lower=panel.getByLabel("Glucose lower (mg/dL)"),upper=panel.getByLabel("Glucose upper (mg/dL)");
+  const original=[await lower.inputValue(),await upper.inputValue()];
+  await panel.getByLabel("Keep glucose scale fixed").check();
+  await panel.getByLabel("Uncertainty bands").selectOption("compare");
+  expect([await lower.inputValue(),await upper.inputValue()]).toEqual(original);
+  await expect(panel.getByText(/values extend beyond/)).toBeVisible();
+  await panel.getByLabel("Time focus").selectOption("overview");
+  expect([await lower.inputValue(),await upper.inputValue()]).toEqual(original);
+  await expect(panel.getByRole("status",{name:"Chart range"})).toContainText("Time -115 to +120");
+  await panel.getByLabel("Keep glucose scale fixed").uncheck();
+  expect([await lower.inputValue(),await upper.inputValue()]).not.toEqual(original);
+  await expect(panel.getByText(/Forecast values stay unchanged/)).toBeVisible();
+  expect(writes).toEqual([]);
+});
+
 test("VIS zoom, shared cursor, matched bands and linked views are read-only", async ({ page }, info) => {
   await open(page);
   const writes: string[] = [];

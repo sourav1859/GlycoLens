@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 3: comparison preferences and chart-scale clarity
+
+Preparing a new 48-hour virtual source now preserves chosen comparison models/input levels while clearing the old source review and acknowledgement. Saved charts explain automatic axis fitting and offer **Keep glucose scale fixed**; manual glucose limits survive Overview/Forecast switches. The latest approved test comparison's C0–C2 LightGBM variants were verified by read-only aggregate checks. This confirms saved execution structure, not accuracy. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 Plan 26 now records **61 PASS / 14 PARTIAL / 7 BLOCKED**, with all **20 visualization cases PASS**. P1–P5 engineering, real timeout/restart recovery, reader-compatible rollback, local new-schema restore and the historical study viewer are completed. The user has no additional dataset; new trained profiles/independent accuracy and external operational prerequisites remain open. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

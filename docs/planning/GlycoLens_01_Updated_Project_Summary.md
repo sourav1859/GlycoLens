@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 3: comparison preferences and scale interpretation
+
+The 48-hour source-preparation flow preserves comparison model/input preferences within the existing account scope and invalidates the previous source's review/acknowledgement. Chart modes render the same saved predictions with different automatic axis ranges; the UI explains this and offers **Keep glucose scale fixed**, preserving manual glucose limits across history-focus switches. Read-only checks confirmed the latest approved LightGBM C0–C2 comparison saved all three variants with complete horizons and consistent history/model identity. This establishes engineering completion only. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).
+
 ## December 3: engineering acceptance closure
 
 The saved comparison workflow now has completed source/security/recovery and UI engineering acceptance, plus **View historical research evaluation** at `/demo/research-results`. Core acceptance is **61 PASS / 14 PARTIAL / 7 BLOCKED**; visualization is **20 PASS**. The one-account pilot remains scoped. No additional dataset is available, so new LightGBM profiles and fresh independent accuracy/calibration are not claimed. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

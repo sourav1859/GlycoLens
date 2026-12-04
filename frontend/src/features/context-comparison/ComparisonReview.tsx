@@ -7,8 +7,11 @@ import { COMPARISON_BASE,comparisonReason,contextLabels,isPreview,levels,type Ca
 import { ComparisonRun,readComparison } from "./ComparisonRun";
 import { ComparisonView } from "./ComparisonView";
 
-export function ComparisonReview({selection,zone,disabled=false,prepareLongSource,onNavigate,onSaved,onBusyChange,alwaysOpen=false}:{selection:Selection;zone:string;disabled?:boolean;prepareLongSource?:()=>void;onNavigate?:()=>void;onSaved?:(id:string)=>void;onBusyChange?:(busy:boolean)=>void;alwaysOpen?:boolean}){
- const [expanded,setExpanded]=useState(false),[caps,setCaps]=useState<Capabilities>(),[contexts,setContexts]=useState<Level[]>([...levels]),[models,setModels]=useState(["chronos"]);
+export type ComparisonChoices={contexts:Level[];models:string[]};
+export function ComparisonReview({selection,zone,disabled=false,prepareLongSource,onNavigate,onSaved,onBusyChange,alwaysOpen=false,choices,onChoicesChange}:{selection:Selection;zone:string;disabled?:boolean;prepareLongSource?:()=>void;onNavigate?:()=>void;onSaved?:(id:string)=>void;onBusyChange?:(busy:boolean)=>void;alwaysOpen?:boolean;choices?:ComparisonChoices;onChoicesChange?:(value:ComparisonChoices)=>void}){
+ const [expanded,setExpanded]=useState(false),[caps,setCaps]=useState<Capabilities>();
+ const [localChoices,setLocalChoices]=useState<ComparisonChoices>({contexts:[...levels],models:["chronos"]});
+ const {contexts,models}=choices??localChoices;
  const open=alwaysOpen||expanded;
  const [preview,setPreview]=useState<Preview>(),[saved,setSaved]=useState<SavedComparison>(),[ack,setAck]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const alive=useRef(true),lock=useRef(false),key=useRef<{digest:string;value:string}|undefined>(undefined);
@@ -16,6 +19,7 @@ export function ComparisonReview({selection,zone,disabled=false,prepareLongSourc
  useEffect(()=>{onBusyChange?.(busy);return()=>onBusyChange?.(false);},[busy,onBusyChange]);
  useEffect(()=>{if(!open)return;let active=true;const controller=new AbortController();void api(`${COMPARISON_BASE}/capabilities`,{signal:controller.signal}).then((value:Capabilities)=>{if(active&&Array.isArray(value.models)&&typeof value.enabled==="boolean")setCaps(value);}).catch(()=>{if(active)setError("Comparison availability could not be loaded.");});return()=>{active=false;controller.abort();};},[open]);
  function reset(){setPreview(undefined);setAck(false);setError("");}
+ function changeChoices(value:ComparisonChoices){reset();if(!choices)setLocalChoices(value);onChoicesChange?.(value);}
  async function review(){if(lock.current)return;lock.current=true;setBusy(true);reset();try{const value:unknown=await api(`${COMPARISON_BASE}/previews`,{method:"POST",body:JSON.stringify({...selection,contexts,models})});if(!isPreview(value))throw new Error("Comparison inputs failed validation.");if(alive.current)setPreview(value);}catch(e){if(alive.current)setError(e instanceof Error?e.message:"Input review unavailable");}finally{lock.current=false;if(alive.current)setBusy(false);}}
  async function save(){if(lock.current||!preview||!ack)return;lock.current=true;setBusy(true);setError("");
   if(key.current?.digest!==preview.digest)key.current={digest:preview.digest,value:crypto.randomUUID()};
@@ -30,8 +34,8 @@ export function ComparisonReview({selection,zone,disabled=false,prepareLongSourc
   {disabled&&<p role="status">Choose a virtual source, confirm the meal grouping and check the simulation start time before reviewing comparison inputs.</p>}
   <Link className="button secondary" href="/demo/context-comparisons" onClick={onNavigate}>Saved input comparisons</Link>
   {!caps?<p role="status">Checking comparison availability…</p>:!caps.enabled?<p role="status">The scoped comparison pilot is disabled for this account. Existing forecasts and saved comparison history remain available.</p>:<>
-   <fieldset disabled={disabled||busy||!!saved}><legend>Input levels</legend>{levels.map(level=><label className="filter-check" key={level}><input type="checkbox" checked={contexts.includes(level)} onChange={e=>{reset();setContexts(old=>e.target.checked?[...old,level]:old.filter(v=>v!==level));}}/>{contextLabels[level]}</label>)}</fieldset>
-   <fieldset disabled={disabled||busy||!!saved}><legend>Model experiment</legend>{caps.models.map(model=><label className="filter-check" key={model.key}><input type="checkbox" checked={models.includes(model.key)} disabled={!model.available} onChange={e=>{reset();setModels(old=>e.target.checked?[...old,model.key]:old.filter(v=>v!==model.key));}}/>{model.label}{!model.available&&` · unavailable (${comparisonReason(model.reason??"not admitted")})`}</label>)}</fieldset>
+   <fieldset disabled={disabled||busy||!!saved}><legend>Input levels</legend>{levels.map(level=><label className="filter-check" key={level}><input type="checkbox" checked={contexts.includes(level)} onChange={e=>changeChoices({models,contexts:e.target.checked?[...contexts,level]:contexts.filter(v=>v!==level)})}/>{contextLabels[level]}</label>)}</fieldset>
+   <fieldset disabled={disabled||busy||!!saved}><legend>Model experiment</legend>{caps.models.map(model=><label className="filter-check" key={model.key}><input type="checkbox" checked={models.includes(model.key)} disabled={!model.available} onChange={e=>changeChoices({contexts,models:e.target.checked?[...models,model.key]:models.filter(v=>v!==model.key)})}/>{model.label}{!model.available&&` · unavailable (${comparisonReason(model.reason??"not admitted")})`}</label>)}</fieldset>
    <p className="small">Chronos uses two hours of history; the frozen LightGBM diagnostic uses 24 hours. Compare input levels within each model. Their native-history comparison does not isolate the effect of model choice. LightGBM C3 is unsupported by the existing weights.</p>
    {prepareLongSource&&!saved&&<button className="button secondary" disabled={busy||disabled} onClick={prepareLongSource}>Prepare 48-hour source for comparison</button>}
    {selection.source_policy==="original_simulation"&&!saved&&<p className="small">Simulation meals stay with their original glucose source. To compare LightGBM, start the 48-hour protocol and log meals in that simulation. <Link href="/demo" className="button secondary" onClick={onNavigate}>Open simulation setup</Link></p>}

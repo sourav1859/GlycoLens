@@ -2,6 +2,35 @@ import { expect,test } from "@playwright/test";
 import { comparisonFixture } from "./context-comparison-fixture";
 import { succeededComparison } from "../src/features/context-comparison/authored-fixture";
 
+test("CA source preparation retains model choices and requires a new review",async({page})=>{
+ const f=await comparisonFixture(page);
+ const newSource="84000000-0000-4000-8000-000000000002";
+ await page.route("**/api/v1/research/context-comparisons/capabilities",r=>r.fulfill({json:{enabled:true,models:[{key:"chronos",label:"Chronos",available:true},{key:"lightgbm_withholding",label:"LightGBM diagnostic",available:true}]}}));
+ await page.route("**/api/v1/simulation/scenario",r=>r.fulfill({json:{source_session_id:newSource,forecast_origin:"2026-01-02T12:10:00Z"}}));
+ await page.getByRole("button",{name:"Select meals for this day"}).click();
+ await page.getByRole("button",{name:"Review forecast (1)"}).click();
+ const modal=page.getByRole("dialog");
+ await modal.getByLabel("Virtual source",{exact:true}).selectOption(f.source);
+ await modal.getByLabel(/I confirm these entries/).check();
+ await modal.getByRole("radio",{name:"Compare C0–C3 inputs"}).check();
+ await modal.getByLabel("LightGBM diagnostic",{exact:true}).check();
+ await modal.getByLabel("Chronos",{exact:true}).uncheck();
+ await modal.getByLabel(/C3 · Add protein/).uncheck();
+ await modal.getByRole("button",{name:"Review comparison inputs"}).click();
+ await modal.getByLabel(/I reviewed these saved portions/).check();
+ await modal.getByRole("button",{name:"Prepare 48-hour source for comparison"}).click();
+ await expect(modal.getByLabel("Virtual source",{exact:true})).toHaveValue(newSource);
+ await expect(modal.getByLabel("LightGBM diagnostic",{exact:true})).toBeChecked();
+ await expect(modal.getByLabel("Chronos",{exact:true})).not.toBeChecked();
+ await expect(modal.getByLabel(/C3 · Add protein/)).not.toBeChecked();
+ await expect(modal.getByRole("button",{name:"Save and open comparison"})).toHaveCount(0);
+ const preview=page.waitForRequest("**/research/context-comparisons/previews");
+ await modal.getByRole("button",{name:"Review comparison inputs"}).click();
+ expect((await preview).postDataJSON()).toMatchObject({execution_source_id:newSource,contexts:["C0","C1","C2"],models:["lightgbm_withholding"]});
+ await expect(modal.getByLabel(/I reviewed these saved portions/)).not.toBeChecked();
+ expect(f.created()).toBe(0);expect(f.executed()).toBe(0);
+});
+
 test("CA task selection, automatic saved-page navigation and sequential results",async({page},info)=>{
  const f=await comparisonFixture(page);
  let singleRequests=0;page.on("request",r=>{if(new URL(r.url()).pathname==="/api/v1/forecast-requests")singleRequests++;});

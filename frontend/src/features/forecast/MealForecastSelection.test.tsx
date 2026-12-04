@@ -13,6 +13,42 @@ vi.mock("../simulation/Workspace",()=>({useWorkspace:()=>workspaceState}));
 const meal:Meal={id:"one",name:"Rice",workspace:"personal",source_session_id:null,meal_type:"lunch",state:"logged",revision:1,recorded_at:"2026-01-01T12:00:00Z",consumed_at:"2026-01-01T12:30:00Z",calories:190,carbs_g:40,protein_g:4,fat_g:1,fiber_g:1,nutrition_provenance:{food_snapshots:[]}};
 function Harness(){const s=useForecastSelection();return <><button disabled={!s.enabled} onClick={()=>s.toggle(meal)}>Toggle rice</button><button onClick={()=>void s.addIds(["one"],true)}>Open saved rice</button><button onClick={()=>void s.selectDay("2026-01-01","lunch")}>Select lunch</button><span data-testid="count">{s.meals.length}</span></>;}
 function mount(owner="a"){return render(<MealForecastSelectionProvider owner={owner} zone="UTC"><Harness/></MealForecastSelectionProvider>);}
+
+it("preparing a long source preserves comparison choices but invalidates the old review",async()=>{
+ const original=vi.mocked(api).getMockImplementation()!;
+ vi.mocked(api).mockImplementation(async(path,options)=>{
+  if(path===`${COMPARISON_BASE}/capabilities`)return {enabled:true,models:[{key:"chronos",label:"Chronos",available:true},{key:"lightgbm_withholding",label:"LightGBM diagnostic",available:true}]};
+  if(path===`${COMPARISON_BASE}/previews`)return authoredPreview();
+  if(path==="/simulation/scenario")return {source_session_id:"long-source",forecast_origin:"2026-01-02T12:10:00Z"};
+  return original(path,options);
+ });
+ mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");
+ await waitFor(()=>expect(within(d).getByRole("option",{name:/simulation/})).toBeInTheDocument());
+ fireEvent.change(within(d).getByLabelText("Virtual source"),{target:{value:"source"}});
+ fireEvent.click(within(d).getByLabelText(/I confirm these entries/));
+ fireEvent.click(within(d).getByRole("radio",{name:"Compare C0–C3 inputs"}));
+ fireEvent.click(await within(d).findByLabelText("LightGBM diagnostic"));
+ fireEvent.click(within(d).getByLabelText("Chronos"));
+ fireEvent.click(within(d).getByLabelText(/C3 · Add protein/));
+ fireEvent.click(within(d).getByRole("button",{name:"Review comparison inputs"}));
+ fireEvent.click(await within(d).findByLabelText(/I reviewed these saved portions/));
+ expect(within(d).getByRole("button",{name:"Save and open comparison"})).toBeEnabled();
+ fireEvent.click(within(d).getByRole("button",{name:"Prepare 48-hour source for comparison"}));
+ await waitFor(()=>expect(within(d).getByLabelText("Virtual source")).toHaveValue("long-source"));
+ expect(await within(d).findByLabelText("LightGBM diagnostic")).toBeChecked();
+ expect(within(d).getByLabelText("Chronos")).not.toBeChecked();
+ expect(within(d).getByLabelText(/C3 · Add protein/)).not.toBeChecked();
+ for(const level of ["C0","C1","C2"])expect(within(d).getByLabelText(new RegExp(`${level} ·`))).toBeChecked();
+ expect(within(d).queryByRole("button",{name:"Save and open comparison"})).not.toBeInTheDocument();
+ expect(within(d).getByLabelText(/I confirm these entries/)).toBeChecked();
+ expect(within(d).getByLabelText("Simulation forecast start time")).toHaveValue("2026-01-02T12:10");
+ fireEvent.click(within(d).getByRole("button",{name:"Review comparison inputs"}));
+ expect(await within(d).findByLabelText(/I reviewed these saved portions/)).not.toBeChecked();
+ const body=JSON.parse(String(vi.mocked(api).mock.calls.filter(([p])=>p.endsWith("/previews")).at(-1)![1]?.body));
+ expect(body).toMatchObject({execution_source_id:"long-source",contexts:["C0","C1","C2"],models:["lightgbm_withholding"],meals:[{meal_id:"one",expected_revision:1}]});
+ expect(meal.consumed_at).toBe("2026-01-01T12:30:00Z");
+ expect(vi.mocked(api).mock.calls.some(([p])=>p.endsWith("/execute-next"))).toBe(false);
+});
 beforeEach(()=>{
  navigation.push.mockReset();
  workspaceState.workspace="personal";workspaceState.source=null;

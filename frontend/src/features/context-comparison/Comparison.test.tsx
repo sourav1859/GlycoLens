@@ -1,4 +1,4 @@
-import { act,fireEvent,render,screen,waitFor } from "@testing-library/react";
+import { act,fireEvent,render,screen,waitFor,within } from "@testing-library/react";
 import { beforeEach,expect,test,vi } from "vitest";
 import { useState } from "react";
 import { AdaptiveDialog } from "../../components/ui/AdaptiveDialog";
@@ -20,8 +20,9 @@ test("shows genuine overlapping curves, independent toggles and local-time table
  render(<ComparisonChart variants={succeededComparison().variants} zone="America/New_York"/>);
  expect(screen.getByText(/Some curves overlap/)).toBeVisible();
  expect(screen.getByText(/Forecast start:.*7:00:00.*America\/New_York/i)).toBeVisible();
- expect(screen.getAllByRole("checkbox")).toHaveLength(4);
- fireEvent.click(screen.getAllByRole("checkbox")[0]);
+ const curves=within(screen.getByRole("group",{name:"Visible forecast curves"}));
+ expect(curves.getAllByRole("checkbox")).toHaveLength(4);
+ fireEvent.click(curves.getAllByRole("checkbox")[0]);
  expect(document.querySelectorAll("polyline[data-context]")).toHaveLength(3);
  fireEvent.change(screen.getByLabelText("Uncertainty bands"),{target:{value:"single"}});
  fireEvent.change(screen.getByLabelText("Band for curve"),{target:{value:"variant-1"}});
