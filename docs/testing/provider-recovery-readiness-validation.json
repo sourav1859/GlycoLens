@@ -1,0 +1,194 @@
+{
+  "status": "READ_ONLY_PROVIDER_AUDIT_AND_RECOVERY_PREPARATION_COMPLETE",
+  "source_project": "ecynkzptuslkuhjikzfc",
+  "provider_status": "ACTIVE_HEALTHY",
+  "plan": "free",
+  "postgres_release": "17.11.0.018",
+  "branches_visible": 0,
+  "edge_functions_visible": 0,
+  "sql_snapshot": {
+    "auth_users": 2,
+    "captured_at": "2026-12-04T21:05:15.914381+00:00",
+    "auth_sessions": 3,
+    "database_bytes": 298596019,
+    "migration_count": 33,
+    "source_sessions": 10,
+    "storage_buckets": 0,
+    "storage_objects": 0,
+    "postgres_version": "17.11",
+    "schema_inventory": [
+      {
+        "schema_name": "auth",
+        "relation_bytes": 1712128,
+        "relation_count": 27
+      },
+      {
+        "schema_name": "catalog",
+        "relation_bytes": 35848192,
+        "relation_count": 3
+      },
+      {
+        "schema_name": "catalog_discovery",
+        "relation_bytes": 31399936,
+        "relation_count": 4
+      },
+      {
+        "schema_name": "catalog_source",
+        "relation_bytes": 210141184,
+        "relation_count": 16
+      },
+      {
+        "schema_name": "private",
+        "relation_bytes": 458752,
+        "relation_count": 9
+      },
+      {
+        "schema_name": "public",
+        "relation_bytes": 5808128,
+        "relation_count": 36
+      },
+      {
+        "schema_name": "realtime",
+        "relation_bytes": 57344,
+        "relation_count": 2
+      },
+      {
+        "schema_name": "storage",
+        "relation_bytes": 344064,
+        "relation_count": 10
+      },
+      {
+        "schema_name": "supabase_migrations",
+        "relation_bytes": 262144,
+        "relation_count": 1
+      },
+      {
+        "schema_name": "vault",
+        "relation_bytes": 24576,
+        "relation_count": 1
+      }
+    ],
+    "default_read_only": "off",
+    "publication_count": 1,
+    "vault_secret_rows": 0,
+    "referenced_key_ids": 1,
+    "wal_directory_bytes": 134218128,
+    "counted_relation_bytes": 286056448,
+    "reserved_pending_bytes": 4194304,
+    "postgres_data_directory": "/data/pgdata",
+    "encrypted_credential_rows": 1,
+    "pending_deleted_source_cleanup": 0
+  },
+  "metrics_captured_at": "2026-12-04T21:02:37.146054+00:00",
+  "metrics_http_status": 200,
+  "data_filesystem": {
+    "mountpoint": "/data",
+    "metrics": {
+      "node_filesystem_free_bytes": 1573703680.0,
+      "node_filesystem_readonly": 0.0,
+      "node_filesystem_size_bytes": 2077073408.0,
+      "node_filesystem_device_error": 0.0,
+      "node_filesystem_avail_bytes": 1452068864.0,
+      "pg_wal_size_mb": 128.00038146972656
+    },
+    "reasons": [],
+    "physical_snapshot_verified": true,
+    "future_capacity_guaranteed": false,
+    "provider_quota_inferred": false
+  },
+  "wal_sql_metrics_difference_bytes": 0.0,
+  "application_capacity": {
+    "counted_relation_bytes": 286056448,
+    "pending_bytes": 4194304,
+    "reserve_bytes": 100000000,
+    "limit_bytes": 400000000,
+    "additional_bytes": 9749248,
+    "admission_possible": true
+  },
+  "local_inventory": {
+    "captured_at": "2026-12-04T21:02:35.462345+00:00",
+    "scope": "presence and filesystem metadata only; no backup created",
+    "configuration_presence": {
+      "database_api_access": {
+        "SUPABASE_URL": true,
+        "SUPABASE_SECRET_KEY": true,
+        "SUPABASE_SERVICE_ROLE_KEY": false
+      },
+      "dexcom": {
+        "DEXCOM_CLIENT_ID": true,
+        "DEXCOM_CLIENT_SECRET": true,
+        "DEXCOM_REDIRECT_URI": true,
+        "GLYCOLENS_DEXCOM_KEYS": true,
+        "GLYCOLENS_DEXCOM_KEY_ID": true
+      },
+      "recipe_provider": {
+        "LLM_API_KEY": true,
+        "LLM_MODEL": true,
+        "USDA_FDC_API_KEY": true
+      },
+      "management_or_dump_access": {
+        "SUPABASE_ACCESS_TOKEN": false,
+        "SUPABASE_DB_URL": false,
+        "DATABASE_URL": false
+      }
+    },
+    "artifacts": {
+      "simulation_and_owned_sources": {
+        "present": true,
+        "files": 28,
+        "bytes": 442298
+      },
+      "native_serving_bundle": {
+        "present": true,
+        "files": 4,
+        "bytes": 558515
+      },
+      "cached_chronos": {
+        "present": true,
+        "files": 8,
+        "bytes": 1800832040
+      },
+      "quarantine_research_models": {
+        "present": true,
+        "files": 49,
+        "bytes": 3284288
+      }
+    },
+    "env_file_present": true,
+    "secret_values_returned": false,
+    "file_contents_returned": false,
+    "provider_calls": 0,
+    "database_writes": 0,
+    "recovery_complete": false,
+    "limitation": "Local configuration presence is not a secure settings export. Reviewed locations do not prove no other backup exists."
+  },
+  "private_key_revalidation": {
+    "status": "PASS_LOCAL_KEY_RECOVERY",
+    "backup_matches_active_keyring": true,
+    "authored_ciphertext_restored": true,
+    "off_device": false,
+    "secret_values_returned": false
+  },
+  "backup_catalog": {
+    "scope": "provider backup metadata only",
+    "cli_version": "2.31.4",
+    "returncode": 1,
+    "raw_output_retained": false,
+    "status": "AUTHENTICATION_REQUIRED"
+  },
+  "focused_tests_passed": 21,
+  "combined_local_regression_tests_passed": 57,
+  "provider_changes": false,
+  "database_writes": 0,
+  "raw_rows_or_secrets_exported": false,
+  "backup_created": false,
+  "off_device_copy": false,
+  "managed_restore_executed": false,
+  "whole_project_recovery_proven": false,
+  "chrome": "DEFERRED_BY_USER",
+  "human_checks_reopened": false,
+  "scope": "Point-in-time aggregate audit and preparation only. No future capacity guarantee, full backup or source/target restore.",
+  "migration_versions_match": true,
+  "migration_version_count": 33,
+  "migration_body_equivalence_claimed": false
+}

@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: provider audit and recovery preparation
+
+The operational-audit and recovery-preparation milestones are delivered with 21 new focused tests and 57 combined local regressions. Full capture/off-device/managed restore remains conditional on authenticated access, destination, target and reviewed deletion policy. Chrome is deferred by the user rather than retried; no unsupported completion dates are assigned. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 The five local-work tasks have delivered evidence reconciliation, resource and recovery hardening, and source-contract preparation. Installed Chrome app journeys remain blocked at OS process launch. External storage/provider/device and independent scientific gates retain explicit dependencies; no unsupported completion date is assigned. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

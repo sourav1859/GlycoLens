@@ -1,5 +1,9 @@
 # Dexcom sandbox forecasting after meal logging
 
+## December 4: provider audit and recovery preparation
+
+Current provider /data/WAL snapshot is verified and local Dexcom key backup passes an authored recovery oracle again. This does not decrypt/refresh stored tokens, prove all historical key coverage, provide an off-device copy or enable any new Dexcom context. Physical snapshot freshness must be rechecked before retained operations. Full project recovery and deletion/session reconciliation remain required. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 A strict draft source-evidence contract and synthetic tests prepare future C1-C3 checks: aware occurrence/availability times, source/person identity, separate bolus U/basal-rate U/h, reviewed coverage and same-origin nutrients. It is not a connector/API/adapter change: every context remains non-executable in this assessment, and current sandbox remains C0 only. No source assertions become eligibility merely by carrying a hash or verification flag. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

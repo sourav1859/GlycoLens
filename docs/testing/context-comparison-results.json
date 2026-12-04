@@ -240,10 +240,19 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-completion-2026-12-03.md"
+        "../reports/context-comparison-completion-2026-12-03.md",
+        "../reports/provider-recovery-readiness-2026-12-04.md",
+        "provider-recovery-readiness-validation.json",
+        "managed-recovery-preparation-validation.json"
       ],
-      "observed": "Actual Free-plan database-quota headroom, exact logical reservations, supported-seven profiling, reader rollback and local schema restore are measured. Provider allocated-disk/WAL telemetry, off-device recovery and conditional future-artifact rollout remain unverified.",
-      "required_variants_complete": false
+      "observed": "Current read-only audit measures provider /data filesystem and WAL plus exact app retained/pending/reserve budget. This snapshot changes no admission policy and is not a historical pre-write check. Off-device/full managed recovery and eligible future-artifact rollout remain unverified.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-provider-audit",
+          "observed": "Actual Free-plan database-quota headroom, exact logical reservations, supported-seven profiling, reader rollback and local schema restore are measured. Provider allocated-disk/WAL telemetry, off-device recovery and conditional future-artifact rollout remain unverified."
+        }
+      ]
     },
     {
       "id": "CA-P0-006",
@@ -1339,10 +1348,19 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-completion-2026-12-03.md"
+        "../reports/context-comparison-completion-2026-12-03.md",
+        "../reports/provider-recovery-readiness-2026-12-04.md",
+        "provider-recovery-readiness-validation.json",
+        "managed-recovery-preparation-validation.json"
       ],
-      "observed": "Managed database is about 298.4MB against the verified Free-plan 500MB database quota; the stricter application retained+pending+100MB reserve guard remains enforced. No raw health data or credentials enter artifacts. Physical allocated-disk/WAL headroom telemetry remains unavailable; database quota is not substituted for it.",
-      "required_variants_complete": false
+      "observed": "Provider physical snapshot now measured: /data size 2077073408, available 1452068864 bytes, read-only/device-error zero; PostgreSQL directory /data/pgdata. SQL WAL 134218128 bytes matches metrics. Exact app additional budget is 9749248 bytes after reserve/pending. No secrets/raw rows exported and no writes/limits changed. Prior pre-write/full integration conditions are not retroactively passed; freshness must be rechecked before retained operations.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-provider-audit",
+          "observed": "Managed database is about 298.4MB against the verified Free-plan 500MB database quota; the stricter application retained+pending+100MB reserve guard remains enforced. No raw health data or credentials enter artifacts. Physical allocated-disk/WAL headroom telemetry remains unavailable; database quota is not substituted for it."
+        }
+      ]
     },
     {
       "id": "CA-P9-003",
@@ -1393,14 +1411,21 @@
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
         "../reports/context-comparison-completion-2026-12-03.md",
         "../reports/context-local-hardening-2026-12-04.md",
-        "context-local-restore-validation.json"
+        "context-local-restore-validation.json",
+        "../reports/provider-recovery-readiness-2026-12-04.md",
+        "provider-recovery-readiness-validation.json",
+        "managed-recovery-preparation-validation.json"
       ],
-      "observed": "Existing managed fixture export/deletion and crash/rollback checks remain valid. Hardened authored local backup verifies an externally anchored manifest/dump before restoring six migrations/five tables into a separate fresh cluster: fingerprints match, 43 checks pass, actual application reader recovers owner result and denies foreign owner. Managed Auth/PostgREST/project/storage and off-device recovery remain unproven.",
+      "observed": "Existing authored fresh-container restore/ownership and managed fixture export/deletion remain valid. Eleven-component whole-project inventory/runbook prepared, 33 migration versions match, Storage/Edge Functions empty at capture, local key backup revalidated. Full backup catalogue requires CLI authentication; no full managed export, off-device copy, deletion reconciliation or isolated managed restore is executed.",
       "required_variants_complete": false,
       "observation_history": [
         {
           "date": "before-2026-12-04-local-hardening",
           "observed": "Real owned export/fresh-password fixture deletion and local PostgreSQL 17 restore of all six comparison migrations/five tables pass with matching row fingerprints and 43 post-restore checks. Dependency stubs delimit local fixture scope; full managed-project and off-device recovery remain unproven."
+        },
+        {
+          "date": "before-2026-12-04-provider-audit",
+          "observed": "Existing managed fixture export/deletion and crash/rollback checks remain valid. Hardened authored local backup verifies an externally anchored manifest/dump before restoring six migrations/five tables into a separate fresh cluster: fingerprints match, 43 checks pass, actual application reader recovers owner result and denies foreign owner. Managed Auth/PostgREST/project/storage and off-device recovery remain unproven."
         }
       ]
     },
@@ -1426,7 +1451,8 @@
           "date": "before-2026-12-04-local-hardening",
           "observed": "User confirms Windows PC/Chrome; four earlier named human checks remain PASS_USER_REPORTED. Additional 27 comparison/visualization journeys pass across installed Edge 158.0.4370.45, Firefox 157.0 engine and WebKit 27.2 mobile emulation after a reproduced sign-in readiness fix. Three corrected version/performance receipts pass. Installed Chrome process launch is EACCES; physical-mobile/complete versioned human-device evidence remains absent. No human checks reopened."
         }
-      ]
+      ],
+      "chrome_disposition": "DEFERRED_BY_USER_2026_12_04"
     },
     {
       "id": "CA-P9-007",
@@ -2751,5 +2777,27 @@
     "source_contract_assessment_only": true,
     "installed_chrome_status": "BLOCKED_SPAWN_EACCES",
     "off_device_recovery": false
+  },
+  "provider_recovery_followup": {
+    "date": "2026-12-04",
+    "status": "READ_ONLY_AUDIT_AND_RECOVERY_PREPARATION_COMPLETE",
+    "evidence": [
+      "../reports/provider-recovery-readiness-2026-12-04.md",
+      "provider-recovery-readiness-validation.json",
+      "managed-recovery-preparation-validation.json"
+    ],
+    "physical_telemetry_measured": true,
+    "backup_catalog_status": "AUTHENTICATION_REQUIRED",
+    "new_tests_passed": 21,
+    "combined_regression_tests_passed": 57,
+    "components": 11,
+    "managed_restore_executed": false,
+    "off_device_copy": false,
+    "provider_changes": false,
+    "database_writes": 0,
+    "raw_rows_or_secrets_exported": false,
+    "core_case_statuses_changed": false,
+    "chrome": "DEFERRED_BY_USER",
+    "human_checks_reopened": false
   }
 }

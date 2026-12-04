@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: provider audit and recovery preparation
+
+Provider filesystem/WAL snapshots now replace earlier unavailable-telemetry wording. Recovery inventory covers database/Auth/settings, keys, local source/model files, empty Storage/Edge Functions and deletion reconciliation. The key backup remains local; full backup catalogue needs CLI authentication. No managed export, off-device copy or restore occurs. Chrome is deferred; four human checks stay closed. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 Local validation now includes whole-cgroup/process resource evidence for existing and quarantined model families, backup integrity and separate-cluster recovery, and synthetic future-source eligibility contracts. Older case observations have been reconciled with completed studies. Chrome launch remains OS-blocked. New independent data, final serving admission, live Dexcom C1-C3 and off-device/provider/device requirements are not waived. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

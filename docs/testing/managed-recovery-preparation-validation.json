@@ -1,0 +1,23 @@
+{
+  "status": "PASS_RECOVERY_PREPARATION_STRUCTURE_ONLY",
+  "components": 11,
+  "recovery_complete": false,
+  "transfer_ready": false,
+  "restore_ready": false,
+  "unresolved": [
+    "database_full_export",
+    "hosted_settings",
+    "application_secrets",
+    "dexcom_keyring",
+    "owned_source_files",
+    "serving_models_and_runtime",
+    "deletion_reconciliation",
+    "off_device_destination",
+    "isolated_restore_target"
+  ],
+  "empty_at_capture": [
+    "storage_objects",
+    "edge_functions"
+  ],
+  "limitation": "Local/authored/metadata checks and empty services do not prove a managed or off-device restore."
+}

@@ -1,5 +1,9 @@
 # Cloud Supabase setup and prerequisite handoff
 
+## December 4: audited recovery preparation
+
+Read the [whole-project recovery runbook](managed-project-recovery.md) and [current audit](../reports/provider-recovery-readiness-2026-12-04.md) before backup/restore work. Physical filesystem/WAL telemetry is now measured. Full export/settings access, off-device storage, an isolated target and deletion reconciliation remain prerequisites; no backup/restore or provider changes are performed by preparation.
+
 ## November 27 follow-up: dashboard recovery redirect
 
 The user-observed dashboard recovery redirect still targeted `localhost:3000`,

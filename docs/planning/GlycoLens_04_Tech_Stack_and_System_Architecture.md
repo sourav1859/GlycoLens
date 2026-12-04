@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: provider audit and recovery preparation
+
+Provider audit uses read-only aggregate SQL, connector metadata and allowlisted Metrics API fields. Data-directory/mount/WAL observations agree; actual CLI 2.31.4 backup listing requires authentication. Recovery preparation explicitly includes settings/secrets/files beyond PostgreSQL and a distinct managed target. No hosted schema, runtime, project, quota or configuration changes. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 Offline resource probes use fresh cached API containers without network/provider credentials and with read-only mounts/CPU/memory limits. Local authored restore now uses a second fresh PostgreSQL cluster, externally anchored byte checks and the actual app reader over a narrow SQL transport shim. No managed schema, API, environment flags or deployed image changes. Future source validation remains outside app wiring. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

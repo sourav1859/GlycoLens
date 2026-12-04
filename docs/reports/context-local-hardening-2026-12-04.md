@@ -74,6 +74,8 @@ The public restore receipt omits generated owner IDs, rows, dump contents and lo
 
 ## What remains
 
+Later December 4 follow-up: the [provider audit and recovery inventory](provider-recovery-readiness-2026-12-04.md) now measure physical `/data`/WAL telemetry and prepare the whole-project runbook. Chrome is deferred by the user. The list below is the earlier checkpoint; full/off-device managed recovery and scientific/device prerequisites remain open as specified in the follow-up.
+
 1. Installed Chrome needs an approved launchable environment; the elevated probe still fails before app assertions. Existing Edge/Firefox/mobile-WebKit engine observations are not relabelled Chrome or physical-phone evidence.
 2. Physical Android/iOS evidence needs a device. The four already-passed human checks are not reopened.
 3. Provider physical disk/WAL telemetry needs provider access; local cgroup metrics are not a substitute.

@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: provider audit and recovery preparation
+
+Read-only provider audit and whole-project recovery preparation are complete. Provider /data available space is measured (1,452,068,864 bytes), WAL agrees across SQL/metrics, and the stricter app additional budget is 9,749,248 bytes at capture. An eleven-component manifest/runbook identifies remaining access, capture, off-device, target and deletion-reconciliation dependencies. No export/restore/provider change; Chrome is deferred by the user. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 The user-approved work independent of new data is delivered: acceptance observations reconciled, two offline resource runs (114 authored predictions), externally anchored backup verification and fresh-container restore/application-reader checks, and a strict assessment-only source-context contract. Installed Chrome still fails before app launch with OS EACCES. No runtime/pilot/model admission changes. Core 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS remain; human checks stay closed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

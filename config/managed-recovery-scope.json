@@ -1,0 +1,23 @@
+{
+  "schema_version": "managed-recovery-preparation-1",
+  "purpose": "INVENTORY_AND_PREPARATION_ONLY",
+  "source_target_verified": true,
+  "captured_date": "2026-12-04",
+  "components": [
+    {"key": "database_full_export", "required": true, "state": "NOT_VERIFIED", "need": "Consistent full roles/schema/data export including app, catalog, managed Auth customizations, private encrypted records and migration history; current authored fixture dump is insufficient."},
+    {"key": "hosted_settings", "required": true, "state": "NOT_VERIFIED", "need": "Private verified Auth/email/redirect, Realtime/publication, extension, integration and network/configuration inventory; do not substitute local config.toml."},
+    {"key": "application_secrets", "required": true, "state": "LOCAL_ONLY", "need": "Private encrypted export or verified reissue procedure for application/provider secrets; new target gets its own API keys."},
+    {"key": "dexcom_keyring", "required": true, "state": "LOCAL_AUTHORED_CHECK_PASSED", "need": "Existing backup matches active configuration and decrypts authored ciphertext; off-device/historical stored-key completeness remains separate."},
+    {"key": "owned_source_files", "required": true, "state": "METADATA_ONLY", "need": "Consistent private copy and hashes of live mounted simulation/source files, reconciled with source_sessions and deletion jobs."},
+    {"key": "serving_models_and_runtime", "required": true, "state": "METADATA_ONLY", "need": "Verified serving-model/cache hashes, trusted manifests, dependency locks, simulator commit, container identities and rebuild inputs; staged research folds cannot replace serving models."},
+    {"key": "storage_objects", "required": true, "state": "EMPTY_AT_CAPTURE", "need": "Zero buckets/objects observed; recheck at export time and transfer privately if this changes."},
+    {"key": "edge_functions", "required": true, "state": "EMPTY_AT_CAPTURE", "need": "No deployed functions observed; recheck deployment/secrets inventory at export time."},
+    {"key": "deletion_reconciliation", "required": true, "state": "NOT_VERIFIED", "need": "Reviewed process prevents restoring accounts/files deleted after backup, revokes restored sessions and preserves ADR 0020; no new user tombstones introduced by this plan."},
+    {"key": "off_device_destination", "required": true, "state": "NOT_AVAILABLE", "need": "Private external drive or cloud destination outside this computer, encryption/access controls and separately recoverable key custody."},
+    {"key": "isolated_restore_target", "required": true, "state": "NOT_AVAILABLE", "need": "Explicit separate managed target, supported PostgreSQL/service versions and reviewed provisioning costs; never restore onto the active project."}
+  ],
+  "full_restore_executed": false,
+  "off_device_copy_executed": false,
+  "provider_changes": false,
+  "chrome": "DEFERRED_BY_USER"
+}

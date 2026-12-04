@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 4: provider audit and recovery preparation
+
+Operational recovery inventory/runbook is prepared; it does not change application behavior. Read-only physical telemetry is now available, with app logical admission independently enforced. Full managed backup/restore and off-device verification are not proven by local fixtures or this preparation. Chrome is deferred; current acceptance counts remain unchanged. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 No app runtime change: local authored resource/restore and source-contract evidence strengthen comparison acceptance subchecks. Original core/visual statuses remain unchanged, and installed Chrome is OS-launch-blocked. Authored SQL dependencies/transport are not managed Auth/PostgREST recovery; physical device/off-device/provider gates remain. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: provider audit and recovery preparation
+
+Provider receipts contain aggregate counts/bytes only; credentials and health/token contents are not exported. Filesystem measurements do not relax application reserve limits or guarantee future capacity. Full restore must keep restored data isolated pending session/deletion reconciliation under ADR 0020. No new account tombstones, retention window, root-key retrieval, paid feature or wider pilot is introduced. [Evidence and next prerequisites](../reports/provider-recovery-readiness-2026-12-04.md).
+
 ## December 4: local engineering hardening delivered
 
 Hardening checks are authored/offline. Unknown insulin/nutrients remain absent, dose/rate units cannot be interchanged, availability/person/source identity is checked, and every draft context remains non-executable pending admission. Backup integrity is not encryption or whole-project/off-device recovery. The local pilot and four confirmed human checks remain unchanged. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).

@@ -243,6 +243,68 @@ def main():
         )
         assert chrome["status"] == local["installed_chrome_status"] == "BLOCKED_SPAWN_EACCES"
         assert chrome["app_assertions_executed"] == 0
+    provider = ledger.get("provider_recovery_followup")
+    if provider:
+        assert provider["physical_telemetry_measured"] is True
+        assert provider["chrome"] == "DEFERRED_BY_USER"
+        assert (
+            provider["new_tests_passed"] == 21
+            and provider["combined_regression_tests_passed"] == 57
+        )
+        assert not any(
+            provider[k]
+            for k in (
+                "managed_restore_executed",
+                "off_device_copy",
+                "provider_changes",
+                "database_writes",
+                "raw_rows_or_secrets_exported",
+                "core_case_statuses_changed",
+                "human_checks_reopened",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in provider["evidence"])
+        audit = json.loads(
+            (ledger_path.parent / "provider-recovery-readiness-validation.json").read_text()
+        )
+        assert (
+            audit["metrics_http_status"] == 200
+            and audit["data_filesystem"]["physical_snapshot_verified"]
+        )
+        assert audit["sql_snapshot"]["postgres_data_directory"].startswith(
+            audit["data_filesystem"]["mountpoint"] + "/"
+        )
+        capacity = audit["application_capacity"]
+        assert (
+            capacity["additional_bytes"]
+            == capacity["limit_bytes"]
+            - capacity["counted_relation_bytes"]
+            - capacity["pending_bytes"]
+            - capacity["reserve_bytes"]
+        )
+        assert audit["wal_sql_metrics_difference_bytes"] <= 1
+        assert audit["migration_versions_match"] and audit["migration_version_count"] == 33
+        assert not audit["migration_body_equivalence_claimed"]
+        assert audit["backup_catalog"]["status"] == "AUTHENTICATION_REQUIRED"
+        assert not any(
+            audit[k]
+            for k in (
+                "provider_changes",
+                "database_writes",
+                "raw_rows_or_secrets_exported",
+                "backup_created",
+                "off_device_copy",
+                "managed_restore_executed",
+                "whole_project_recovery_proven",
+            )
+        )
+        preparation = json.loads(
+            (ledger_path.parent / "managed-recovery-preparation-validation.json").read_text()
+        )
+        assert preparation["components"] == 11
+        assert not any(
+            preparation[k] for k in ("transfer_ready", "restore_ready", "recovery_complete")
+        )
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -261,6 +323,8 @@ def main():
         ROOT / "docs/reports/uom-missing-input-study-2026-12-04.md",
         ROOT / "docs/reports/context-profile-packaging-2026-12-04.md",
         ROOT / "docs/reports/context-local-hardening-2026-12-04.md",
+        ROOT / "docs/reports/provider-recovery-readiness-2026-12-04.md",
+        ROOT / "docs/tooling/managed-project-recovery.md",
         ROOT / "docs/decisions/0034-quarantined-context-profile-packages.md",
         ROOT / "docs/decisions/0033-retrospective-uom-context-study.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
