@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: quarantined context-profile packages verified
+
+The available retrospective-family quarantine packaging/reload milestone is complete with real export/parity and reusable dataset-free verification. Intended deployable-profile qualification/admission remains conditional on suitable independent data and source/application contracts. Device and provider/off-device gates retain their prior state; no unsupported delivery date is assigned. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 The approved expanded retrospective missingness increment is delivered with actual model execution, aggregate viewer and endpoint/weight consistency evidence. P6 now covers eight prespecified artificial availability conditions; natural missingness/arrival provenance and independent replication remain. No original independent/profile-admission milestone is silently marked complete or assigned an unsupported date. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

@@ -46,6 +46,28 @@ exported; raw predictions/references/endpoints stay private. UI:
 `/demo/research-results/retrospective/missing-inputs`. Input absence is not zero;
 the original LightGBM calibration is deliberately retained to test transfer.
 
+## Quarantined context-profile packaging
+
+The available UOM fold weights can be exported as private native-only packages,
+separate from intended app serving profiles. See [ADR 0034](../docs/decisions/0034-quarantined-context-profile-packages.md)
+and [actual parity/guard evidence](../docs/reports/context-profile-packaging-2026-12-04.md).
+No fit, recalibration or application registration occurs. Use a new private destination:
+
+```powershell
+python -m research.pipelines.package_context_profiles --parent artifacts/evaluation-results/uom-retrospective-v1-repaired --stress artifacts/evaluation-results/uom-missingness-v1 --archive $env:GLYCOLENS_UOM_ARCHIVE --output artifacts/models/context-profile-staging/uom-new --evidence artifacts/evaluation-results/context-profile-packaging-new
+```
+
+The published private export is `artifacts/models/context-profile-staging/uom-v1`.
+Recheck it without the research dataset using the trusted index digest recorded in
+the report (do not auto-trust a checksum supplied alongside unknown weights):
+
+```powershell
+python -m scripts.validation.validate_context_profile_packages artifacts/models/context-profile-staging/uom-v1 --completion-sha256 de7f23be1b292c5bbbf2fb419b655bc9f47575d03884c3de51d9c6bcaf5ab432
+```
+
+Only aggregate receipts are committed; weights/calibration remain ignored. Native
+24-hour and Dexcom input families are not made compatible by this packaging.
+
 ## Implemented Milestone 1 slice
 
 The repository includes a dependency-free T1D-UOM V1.0.4 adapter, aggregate audit, meal-window

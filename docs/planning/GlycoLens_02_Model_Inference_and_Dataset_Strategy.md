@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 4: quarantined context-profile packages verified
+
+ADR 0034 adds the quarantined glycolens-staged-context-1 format for existing uom_recorded_profile_v1 folds. Its 30/49/51/57 features plus horizon remain distinct from intended 24-hour context_profiles_v1 and the original 127-feature app event model. Strict history/frequency/units/origin/lookback, NaN/presence, calibration and implementation hashes prevent silent substitution. Original weights/calibration are preserved; app loaders/registry remain unchanged and reject staged packages. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 The expanded retrospective runner reuses the original 12 LightGBM fold models and frozen Chronos, verifying original weights, parent code/cohort and exact observed replay. Missing insulin observations are removed, while fixed-schema nutrient features use NaN/presence=0; recorded zero stays distinct. No training, calibration or original feature schema is changed. Eight regimes and C0-C3 produce 64 options; unchanged-input controls are explicitly reused rather than counted as fresh inference. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

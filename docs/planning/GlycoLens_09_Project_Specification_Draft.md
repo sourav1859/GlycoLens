@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 4: quarantined context-profile packages verified
+
+The approved packaging increment now exports twelve unchanged UOM fold models with versioned contracts and exact feature/endpoint parity, followed by an authored-only integrity recheck. It closes quarantine engineering for that family, while intended serving models, independent scientific confirmation and conditional Dexcom remain incomplete. Current application controls remain unchanged. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 The approved missing-input deliverable now has actual retrospective evidence for both models/C0-C3 across eight availability conditions, with matched errors, coverage, failures and a separate read-only UI. Frozen-source/weight/replay and endpoint checks pass. This does not complete independent scientific validation, intended serving admission or natural missingness/arrival capture. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

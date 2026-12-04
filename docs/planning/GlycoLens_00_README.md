@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: quarantined context-profile packages verified
+
+Quarantine packaging engineering is complete for twelve UOM C0-C3 fold models: strict native manifests, feature/unit/missing-value contracts, retained calibration, 24 cold loads and exact parity across 7,456 requests / 536,832 endpoint values. All source weights remain unchanged and all twelve legacy app loads are rejected. A separate dataset-free recheck verifies completed packages. This does not admit application serving profiles; original core 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS remain unchanged. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 The approved missing-input continuation is complete: eight frozen availability regimes, both models and C0-C3, 14,912 scored rows / 233 meals / 15 reused participants, zero failures. Recorded-context medians replay exactly and all 12 LightGBM weight hashes are unchanged. Every retained interval is independently recomputed. The read-only viewer is `/demo/research-results/retrospective/missing-inputs`. This extends retrospective P6 evidence without independent confirmation or model admission; original 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS stay unchanged. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

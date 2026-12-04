@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 4: quarantined context-profile packages verified
+
+Packaging parity is engineering evidence: 7,456 same-cohort LightGBM stress requests reproduce features and all 536,832 median/lower/upper values exactly, with original max-curve radii. It is not another accuracy estimate, new independent holdout or calibration validation. No best fold is promoted; qualified prospective/source-independent evidence, sufficient precision and final-fit/calibration design remain necessary. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 A frozen 56-contrast exploratory family compares seven availability interventions against recorded context within each model/C0-C3 level. Participant bootstrap uses 20,000 draws and explicit successful/paired counts; all 14,912 rows succeed. Calibration radii stay fixed to measure missingness transfer; native endpoints are retained and independently checked. Two LightGBM sparse-insulin contrasts favour missing inputs descriptively, but this reused small cohort establishes neither prospective benefit nor valid missingness calibration. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

@@ -159,6 +159,31 @@ def main():
             )
         )
         assert all((ledger_path.parent / path).is_file() for path in stress["evidence"])
+    packaging = ledger.get("context_profile_packaging_extension")
+    if packaging:
+        assert packaging["status"] == "PASS_QUARANTINED_PACKAGE_ENGINEERING"
+        assert (
+            packaging["packages"]
+            == packaging["unchanged_source_weights"]
+            == packaging["legacy_app_loader_rejections"]
+            == 12
+        )
+        assert packaging["saved_parity_requests"] == 233 * 4 * 8
+        assert packaging["endpoint_values_compared"] == packaging["saved_parity_requests"] * 24 * 3
+        assert packaging["maximum_endpoint_difference_mg_dl"] == 0
+        assert not any(
+            packaging[k]
+            for k in (
+                "app_admitted",
+                "independent_confirmation",
+                "models_fitted",
+                "calibration_refitted",
+                "api_or_cloud_changed",
+                "runtime_deployed",
+                "human_checks_reopened",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in packaging["evidence"])
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -175,6 +200,8 @@ def main():
         ROOT / "docs/reports/context-data-qualification-2026-12-03.md",
         ROOT / "docs/reports/uom-retrospective-context-study-2026-12-04.md",
         ROOT / "docs/reports/uom-missing-input-study-2026-12-04.md",
+        ROOT / "docs/reports/context-profile-packaging-2026-12-04.md",
+        ROOT / "docs/decisions/0034-quarantined-context-profile-packages.md",
         ROOT / "docs/decisions/0033-retrospective-uom-context-study.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]

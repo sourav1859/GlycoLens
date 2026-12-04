@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 4: quarantined context-profile packages verified
+
+No application runtime or UI deployment occurs in this offline increment. Focused registry/native-loader tests prove that staged fold packages cannot replace the existing app event model through environment configuration and cannot enable separately trained profiles. Existing frontend/browser/runtime evidence is retained without rerunning or upgrading it. The new offline package/recheck tools are research/developer workflows. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 Added a discoverable read-only missing-input research viewer with native model/context controls, compact score/coverage tables and MAE bars. Data is aggregate-only; selection/reload makes no inference calls. Original saved meal comparisons and app admissions remain unchanged. Actual frontend/browser/local deployment checks are recorded in the report. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

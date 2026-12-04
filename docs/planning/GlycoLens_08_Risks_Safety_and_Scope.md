@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: quarantined context-profile packages verified
+
+Staged artifacts explicitly remain offline-validation-only and reject self-declared app admission even with recomputed digests. Hashes prove byte identity under an external trust anchor, not scientific eligibility. Unknown data is NaN/presence=0; zero, source units and signed intervals are preserved. No clinical claims, source conversion, new cloud state or expanded pilot. Private weights/calibration/records remain excluded from Git, images and Graphify. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 Unavailable records are absent/NaN with observation markers, never invented zero doses/nutrients or shifted event times. Sparse removal is value/target independent. The study preserves the same cohort/targets and frozen model/calibration, reports limited/unstable context effects and unvalidated interval transfer, and exports no individual records. No broader pilot, Dexcom C1-C3, clinical claim or reopened human acceptance. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

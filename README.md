@@ -1,5 +1,7 @@
 # GlycoLens
 
+December 4 packaging: twelve retrospective UOM fold packages pass strict contracts and exact reload parity (7,456 requests / 536,832 endpoint values). They remain private/offline-only and cannot enable app profiles. [Engineering evidence and remaining admission gates](docs/reports/context-profile-packaging-2026-12-04.md).
+
 December 4 follow-up: eight-condition missing-input research is available at `/demo/research-results/retrospective/missing-inputs` (14,912 scored rows, no refit/recalibration or app promotion). [Findings and limits](docs/reports/uom-missing-input-study-2026-12-04.md).
 
 December 4: the approved retrospective Manchester C0-C3 study is completed (15 participants / 233 meals / 2,097 successful forecasts). Open `/demo/research-results` then **View retrospective Manchester evaluation**. These reused-cohort results and newly fitted fold models are separate from app scenario accuracy, independent confirmation and serving admission. [Methods and findings](docs/reports/uom-retrospective-context-study-2026-12-04.md).

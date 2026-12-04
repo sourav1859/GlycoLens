@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 4: quarantined context-profile packages verified
+
+Packaging work is offline only: the existing separately trained application-profile option remains unavailable and no new UI flow is added. The available UOM artifacts are held-out-fold research models, not final serving models. Their aggregate engineering receipt/report is separate from the existing per-meal result and research evaluation viewers; no user-visible accuracy/admission badge is added. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 The Manchester research page now links to **View missing-input evaluation**. A separate read-only page offers model/context selectors, eight-condition MAE bars, compact errors/coverage/failure and matched-delta tables, and expandable horizon/family intervals. C0 explains invariant predictions. Loading and selection make no inference requests. Missingness evidence is cohort-level retrospective research, not personal snack accuracy or enabled serving profiles. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

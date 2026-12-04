@@ -1,0 +1,11 @@
+{
+  "app_admitted": false,
+  "application_usage_rejections": 12,
+  "authored_requests": 24,
+  "calibration_refitted": false,
+  "clinical_rows_read": false,
+  "completion_sha256": "de7f23be1b292c5bbbf2fb419b655bc9f47575d03884c3de51d9c6bcaf5ab432",
+  "models_fitted": false,
+  "packages_verified": 12,
+  "status": "PASS_EXISTING_QUARANTINE_INTEGRITY"
+}

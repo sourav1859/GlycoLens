@@ -1,0 +1,34 @@
+{
+  "app_admitted": false,
+  "authored_reload_requests": 48,
+  "blockers": [
+    "RETROSPECTIVE_FOLD_ONLY",
+    "NO_UNTOUCHED_INDEPENDENT_CONFIRMATION",
+    "AMBIGUOUS_SOURCE_BASAL_UNITS",
+    "FOUR_SUBJECT_CALIBRATION",
+    "NO_VALIDATED_APPLICATION_INPUT_MAPPING"
+  ],
+  "calibration_refitted": false,
+  "cohort_meals": 233,
+  "cohort_subjects": 15,
+  "completion_sha256": "de7f23be1b292c5bbbf2fb419b655bc9f47575d03884c3de51d9c6bcaf5ab432",
+  "contexts": [
+    "C0",
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "feature_vectors_checked": 7456,
+  "independent_confirmation": false,
+  "legacy_loader_rejections": 12,
+  "maximum_endpoint_difference_mg_dl": 0.0,
+  "models_fitted": false,
+  "native_cold_loads": 24,
+  "packages": 12,
+  "protocol_sha256": "a573bacdc9a4a2ab42473c11495b23694431571b95d56cac0a75f538c8e972d0",
+  "saved_endpoint_values_compared": 536832,
+  "saved_parity_requests": 7456,
+  "source_weights_unchanged": 12,
+  "status": "PASS_QUARANTINED_PACKAGE_ENGINEERING",
+  "wall_seconds": 30.742467700009
+}

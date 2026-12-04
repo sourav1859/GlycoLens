@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: quarantined context-profile packages verified
+
+The twelve retrospective UOM fold models now have versioned private native packages and an offline contract loader. Packaging/refeature/reload parity is exact; no weights or calibration are refitted. A completed-package integrity command uses authored inputs without clinical rows. The current app still rejects this family, and independent data/input qualification/final serving admission remain unmet. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 Eight artificial missing/delayed/sparse insulin/nutrition conditions are now evaluated against recorded context on the exact original cohort and frozen models. No fitting/recalibration occurs. The study records negative and positive findings, C0 controls, all failures/paired denominators and retained endpoints. Some missing-input conditions lower descriptive error, so reliable physiological context use is not established. The separate research viewer changes no saved-meal accuracy or app model availability. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

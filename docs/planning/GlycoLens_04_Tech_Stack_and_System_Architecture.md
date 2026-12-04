@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: quarantined context-profile packages verified
+
+Private native packages use a fixed file allowlist, externally supplied manifest/index digests, bounded resolved paths, strict JSON/dependency/feature contracts and native text loading without pickle/joblib. A separate research-only loader is outside app adapter/registry wiring. No API, schema, worker, environment control or container image changes. Existing app/native loader and profile-identity guards reject staged packages; no backend/web rebuild is needed. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
+
 ## December 4: expanded missing-input study delivered
 
 An offline frozen-weight study adds a static aggregate JSON viewer under the existing research route. Raw endpoints/targets/identities remain private under ignored artifacts. The independent validator checks all 14,912 intervals, source/weight hashes and exact public parity. No API, cloud schema, serving registry or worker changes; only the local web image is rebuilt. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).

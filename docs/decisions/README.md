@@ -41,3 +41,5 @@ Use this directory for concise records of important technical decisions. Name re
 - [0032 - Owned research input comparisons](0032-research-context-comparisons.md)
 
 - [0033 - Separate retrospective UOM context study (ACCEPTED; no independent/app promotion)](0033-retrospective-uom-context-study.md)
+
+- [0034 - Quarantined native context-profile packages (ACCEPTED; no app admission)](0034-quarantined-context-profile-packages.md)

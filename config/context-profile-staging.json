@@ -1,0 +1,14 @@
+{
+  "version": "context_profile_staging_v1",
+  "format_version": "glycolens-staged-context-1",
+  "parent_summary_sha256": "8a512da129873c038a5212055c38bdb47501dbeca0c8168909e407ae2178bef4",
+  "stress_summary_sha256": "21a4ef58a4b3c97611fa20a2ce8f09a79238f7af4cc7531f2efe69be56ea9d48",
+  "contexts": ["C0", "C1", "C2", "C3"],
+  "folds": [0, 1, 2],
+  "parity_tolerance_mg_dl": 0.000001,
+  "feature_version": "uom_recorded_profile_v1",
+  "purpose": "quarantined_offline_package_validation",
+  "app_admitted": false,
+  "refit": false,
+  "recalibration": false
+}

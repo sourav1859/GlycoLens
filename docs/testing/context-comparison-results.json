@@ -2584,5 +2584,39 @@
       "Firefox engine",
       "mobile WebKit emulation"
     ]
+  },
+  "context_profile_packaging_extension": {
+    "date": "2026-12-04",
+    "status": "PASS_QUARANTINED_PACKAGE_ENGINEERING",
+    "evidence": [
+      "../reports/context-profile-packaging-2026-12-04.md",
+      "context-profile-packaging-validation.json",
+      "context-profile-package-recheck.json"
+    ],
+    "packages": 12,
+    "contexts": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "cold_native_loads": 24,
+    "authored_reload_cases": 48,
+    "saved_parity_requests": 7456,
+    "endpoint_values_compared": 536832,
+    "maximum_endpoint_difference_mg_dl": 0.0,
+    "legacy_app_loader_rejections": 12,
+    "unchanged_source_weights": 12,
+    "focused_tests_passed": 86,
+    "dataset_free_recheck_requests": 24,
+    "app_admitted": false,
+    "independent_confirmation": false,
+    "models_fitted": false,
+    "calibration_refitted": false,
+    "api_or_cloud_changed": false,
+    "runtime_deployed": false,
+    "human_checks_reopened": false,
+    "protocol_sha256": "a573bacdc9a4a2ab42473c11495b23694431571b95d56cac0a75f538c8e972d0",
+    "completion_sha256": "de7f23be1b292c5bbbf2fb419b655bc9f47575d03884c3de51d9c6bcaf5ab432"
   }
 }
