@@ -1,0 +1,203 @@
+{
+  "status": "PASS_AUTHORED_ISOLATED_RESOURCE_CHECKS",
+  "image_id": "sha256:4c41fb34d8f939926b9e2eada7424fb4ce0b46807798a72eca10f9952874da7d",
+  "network": "none",
+  "memory_limit_bytes": 2147483648,
+  "cpu_limit": 2,
+  "fresh_containers": 2,
+  "families": {
+    "existing-seven": {
+      "result": "PASS_AUTHORED_OFFLINE_RESOURCES",
+      "family": "existing-seven",
+      "process_cold": true,
+      "repetitions": 6,
+      "variants": 7,
+      "predictions": 42,
+      "load_seconds": 13.510012191007263,
+      "timings": {
+        "chronos_C0": {
+          "first_seconds": 2.471287509004469,
+          "warm_p95_seconds": 0.06867996499931905,
+          "maximum_seconds": 2.471287509004469,
+          "repeated_median_max_difference": 0.0
+        },
+        "chronos_C1": {
+          "first_seconds": 0.09300253000401426,
+          "warm_p95_seconds": 0.1019092099973932,
+          "maximum_seconds": 0.10329897599876858,
+          "repeated_median_max_difference": 0.0
+        },
+        "chronos_C2": {
+          "first_seconds": 0.09368715500750113,
+          "warm_p95_seconds": 0.10094598620489706,
+          "maximum_seconds": 0.10186094000528101,
+          "repeated_median_max_difference": 0.0
+        },
+        "chronos_C3": {
+          "first_seconds": 0.12314394299755804,
+          "warm_p95_seconds": 0.12580696779768913,
+          "maximum_seconds": 0.1258566089964006,
+          "repeated_median_max_difference": 0.0
+        },
+        "lightgbm_C0": {
+          "first_seconds": 0.00548481399891898,
+          "warm_p95_seconds": 0.0017835292033851146,
+          "maximum_seconds": 0.00548481399891898,
+          "repeated_median_max_difference": 0.0
+        },
+        "lightgbm_C1": {
+          "first_seconds": 0.0011656559945549816,
+          "warm_p95_seconds": 0.0016987053997581823,
+          "maximum_seconds": 0.0018456609977874905,
+          "repeated_median_max_difference": 0.0
+        },
+        "lightgbm_C2": {
+          "first_seconds": 0.001221300000906922,
+          "warm_p95_seconds": 0.0018500430014682932,
+          "maximum_seconds": 0.001995111000724137,
+          "repeated_median_max_difference": 0.0
+        }
+      },
+      "resources": {
+        "elapsed_seconds": 18.37185294298979,
+        "process_cpu_seconds": 18.75,
+        "process_rss_start_bytes": 38592512,
+        "process_rss_end_bytes": 995184640,
+        "sampled_process_peak_rss_bytes": 995205120,
+        "sampled_cgroup_peak_bytes": 970178560,
+        "kernel_cgroup_lifetime_peak_bytes": 970178560,
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "samples": 740,
+        "sampling_errors": 0,
+        "requested_interval_seconds": 0.02,
+        "maximum_observed_gap_seconds": 0.437873306000256,
+        "sampler_thread_stopped": true,
+        "scope": "Current process RSS; whole cgroup includes cache/runtime. Sampled peaks are lower bounds. Kernel peak covers this container lifetime, not just the measured region."
+      },
+      "failed_predictions": 0,
+      "provider_calls": 0,
+      "database_calls": 0,
+      "clinical_rows_read": 0,
+      "models_fitted": 0,
+      "app_admitted": false,
+      "accuracy": "NOT_EVALUATED",
+      "limitation": "Single fresh process; first predictions include lazy initialization. Empirical warm p95 has few samples. Authored workload is not population latency, concurrency capacity or a serving-profile admission."
+    },
+    "quarantine-twelve": {
+      "result": "PASS_AUTHORED_OFFLINE_RESOURCES",
+      "family": "quarantine-twelve",
+      "process_cold": true,
+      "repetitions": 6,
+      "variants": 12,
+      "predictions": 72,
+      "load_seconds": 3.3234595590038225,
+      "timings": {
+        "fold-0-C0": {
+          "first_seconds": 0.0008126739994622767,
+          "warm_p95_seconds": 0.00020238159922882914,
+          "maximum_seconds": 0.0008126739994622767,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-0-C1": {
+          "first_seconds": 0.0004700519930338487,
+          "warm_p95_seconds": 0.00020774759468622506,
+          "maximum_seconds": 0.0004700519930338487,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-0-C2": {
+          "first_seconds": 0.00029321000329218805,
+          "warm_p95_seconds": 0.000274444799288176,
+          "maximum_seconds": 0.00029321000329218805,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-0-C3": {
+          "first_seconds": 0.00023265599156729877,
+          "warm_p95_seconds": 0.00029716679709963496,
+          "maximum_seconds": 0.0003197089972672984,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-1-C0": {
+          "first_seconds": 0.00022733600053470582,
+          "warm_p95_seconds": 0.00025253780477214606,
+          "maximum_seconds": 0.00026655000692699105,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-1-C1": {
+          "first_seconds": 0.0002248719974886626,
+          "warm_p95_seconds": 0.000216100990655832,
+          "maximum_seconds": 0.0002248719974886626,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-1-C2": {
+          "first_seconds": 0.0002902049891417846,
+          "warm_p95_seconds": 0.00020242220489308238,
+          "maximum_seconds": 0.0002902049891417846,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-1-C3": {
+          "first_seconds": 0.00024743399990256876,
+          "warm_p95_seconds": 0.0002087288041366264,
+          "maximum_seconds": 0.00024743399990256876,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-2-C0": {
+          "first_seconds": 0.0002177580026909709,
+          "warm_p95_seconds": 0.00019871040130965413,
+          "maximum_seconds": 0.0002177580026909709,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-2-C1": {
+          "first_seconds": 0.00028670800384134054,
+          "warm_p95_seconds": 0.00030287419795058665,
+          "maximum_seconds": 0.00032675299735274166,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-2-C2": {
+          "first_seconds": 0.00022658499074168503,
+          "warm_p95_seconds": 0.000231039198115468,
+          "maximum_seconds": 0.0002357119956286624,
+          "repeated_median_max_difference": 0.0
+        },
+        "fold-2-C3": {
+          "first_seconds": 0.0002051839983323589,
+          "warm_p95_seconds": 0.0002186495956266299,
+          "maximum_seconds": 0.00022148499556351453,
+          "repeated_median_max_difference": 0.0
+        }
+      },
+      "resources": {
+        "elapsed_seconds": 3.3827875050046714,
+        "process_cpu_seconds": 3.21,
+        "process_rss_start_bytes": 39063552,
+        "process_rss_end_bytes": 157270016,
+        "sampled_process_peak_rss_bytes": 157270016,
+        "sampled_cgroup_peak_bytes": 108277760,
+        "kernel_cgroup_lifetime_peak_bytes": 108277760,
+        "cgroup_memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cgroup_memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "samples": 131,
+        "sampling_errors": 0,
+        "requested_interval_seconds": 0.02,
+        "maximum_observed_gap_seconds": 0.07072586299909744,
+        "sampler_thread_stopped": true,
+        "scope": "Current process RSS; whole cgroup includes cache/runtime. Sampled peaks are lower bounds. Kernel peak covers this container lifetime, not just the measured region."
+      },
+      "failed_predictions": 0,
+      "provider_calls": 0,
+      "database_calls": 0,
+      "clinical_rows_read": 0,
+      "models_fitted": 0,
+      "app_admitted": false,
+      "accuracy": "NOT_EVALUATED",
+      "limitation": "Single fresh process; first predictions include lazy initialization. Empirical warm p95 has few samples. Authored workload is not population latency, concurrency capacity or a serving-profile admission."
+    }
+  },
+  "app_configuration_changed": false,
+  "scope": "Local authored engineering benchmark; quarantine family is offline only.",
+  "tool_sha256": {
+    "run_context_resource_checks.py": "05240936a750bdd03e9b68a9681204df92ec5bc803c67a98b4db3574205e11d5",
+    "profile_context_resources.py": "c291fef7bc054567ee8fc77364d3f2474631227e756907444b35646f7e252748",
+    "resource_sampler.py": "6fe4d452e433d1a88a3fb1ad219ce9bc0f94557bfcac2ec8840d255db5e2a547"
+  }
+}

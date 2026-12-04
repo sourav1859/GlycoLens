@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 4: local engineering hardening delivered
+
+No UI/runtime changes accompany local validation hardening. Existing saved comparisons and research viewers remain unchanged. The future-source contract is assessment-only and not exposed as a user capability. Chrome remains blocked at launch; four confirmed human checks stay passed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 Packaging work is offline only: the existing separately trained application-profile option remains unavailable and no new UI flow is added. The available UOM artifacts are held-out-fold research models, not final serving models. Their aggregate engineering receipt/report is separate from the existing per-meal result and research evaluation viewers; no user-visible accuracy/admission badge is added. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

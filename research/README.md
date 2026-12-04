@@ -4,6 +4,15 @@ This area will contain reproducible preprocessing, model-comparison, context-abl
 
 Downloaded datasets and derived health-data files belong under `data/` and are excluded from Git. Commit code, small sanitized fixtures, configurations, and aggregate non-sensitive results only.
 
+## Local engineering validation without new data
+
+[Source-context contracts](evaluation/source_context_contract.py) prepare future
+evidence checks using authored tests; they never enable forecasting or fill
+missing insulin/nutrients. Separate offline resource probes and externally
+anchored authored backup/restore checks are documented in the
+[local hardening report](../docs/reports/context-local-hardening-2026-12-04.md).
+They change neither the frozen retrospective studies nor app admission.
+
 ## Retrospective Manchester C0–C3 study
 
 The [completed study](../docs/reports/uom-retrospective-context-study-2026-12-04.md)

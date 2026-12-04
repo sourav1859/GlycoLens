@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 4: local engineering hardening delivered
+
+Local resource/integrity/source-contract checks are engineering evidence, not additional accuracy evaluation or source transfer validation. Existing retrospective results are now referenced in original case observations without promoting independent-data gates. No clinical rows, fitting, recalibration or new outcome analysis is performed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 Packaging parity is engineering evidence: 7,456 same-cohort LightGBM stress requests reproduce features and all 536,832 median/lower/upper values exactly, with original max-curve radii. It is not another accuracy estimate, new independent holdout or calibration validation. No best fold is promoted; qualified prospective/source-independent evidence, sufficient precision and final-fit/calibration design remain necessary. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: local engineering hardening delivered
+
+Hardening checks are authored/offline. Unknown insulin/nutrients remain absent, dose/rate units cannot be interchanged, availability/person/source identity is checked, and every draft context remains non-executable pending admission. Backup integrity is not encryption or whole-project/off-device recovery. The local pilot and four confirmed human checks remain unchanged. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 Staged artifacts explicitly remain offline-validation-only and reject self-declared app admission even with recomputed digests. Hashes prove byte identity under an external trust anchor, not scientific eligibility. Unknown data is NaN/presence=0; zero, source units and signed intervals are preserved. No clinical claims, source conversion, new cloud state or expanded pilot. Private weights/calibration/records remain excluded from Git, images and Graphify. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

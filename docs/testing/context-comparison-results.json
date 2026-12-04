@@ -109,7 +109,7 @@
       "title": "Frozen LightGBM information withholding",
       "count": 7,
       "status": "PARTIAL",
-      "implementation": "FROZEN_DIAGNOSTIC_ENGINEERING_AND_BOUNDED_DEVELOPMENT_STUDY_COMPLETE_SCIENTIFIC_ACCEPTANCE_PARTIAL",
+      "implementation": "EIGHT_REGIME_RETROSPECTIVE_STRESS_COMPLETE_NATURAL_AND_INDEPENDENT_EVIDENCE_PENDING",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md",
         "../reports/context-comparison-completion-2026-12-03.md",
@@ -125,7 +125,7 @@
       "title": "Separately trained LightGBM profiles",
       "count": 8,
       "status": "PARTIAL",
-      "implementation": "TOOLING_IMPLEMENTED_REAL_DATA_FITTING_BLOCKED",
+      "implementation": "RETROSPECTIVE_FOLDS_AND_QUARANTINE_PACKAGING_COMPLETE_INTENDED_SERVING_PROFILES_BLOCKED",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md",
         "../reports/context-comparison-completion-2026-12-03.md"
@@ -140,7 +140,7 @@
       "title": "Accuracy and scientific reporting",
       "count": 8,
       "status": "PARTIAL",
-      "implementation": "METRIC_TOOLING_IMPLEMENTED_CONFIRMATION_BLOCKED",
+      "implementation": "RETROSPECTIVE_EVALUATIONS_COMPLETE_INDEPENDENT_CONFIRMATION_BLOCKED",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md",
         "../reports/context-comparison-completion-2026-12-03.md",
@@ -1003,10 +1003,17 @@
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
         "../reports/context-comparison-completion-2026-12-03.md",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/uom-missing-input-study-2026-12-04.md"
       ],
-      "observed": "V2 predeclared consumed-development diagnostic completed 36 meals/18 subjects/324 predictions, no final failures or promotion. C0/C1/C2 and native artificial sparse25/recent60 event regimes report errors, coverage/width and explicit matched populations. Four descriptive incremental MAE intervals include zero. Full scientific acceptance remains partial for broader prespecified regimes, independent replication and calibrated/per-horizon evidence; private v1 harness corrections are disclosed.",
-      "required_variants_complete": false
+      "observed": "Earlier 36-meal diagnostic is superseded for expanded retrospective evidence by 233 meals/15 reused people, eight frozen availability regimes and 14,912 scored rows, zero failures. All endpoints/horizon metrics are retained and independently recomputed without refit/recalibration. Natural missingness/arrival evidence, independent replication and new-regime calibration remain unmet.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "V2 predeclared consumed-development diagnostic completed 36 meals/18 subjects/324 predictions, no final failures or promotion. C0/C1/C2 and native artificial sparse25/recent60 event regimes report errors, coverage/width and explicit matched populations. Four descriptive incremental MAE intervals include zero. Full scientific acceptance remains partial for broader prespecified regimes, independent replication and calibrated/per-horizon evidence; private v1 harness corrections are disclosed."
+        }
+      ]
     },
     {
       "id": "CA-P7-001",
@@ -1031,10 +1038,17 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md"
       ],
-      "observed": "Authored training tests fit four distinct schemas with the frozen 24-fold/four-refit budget; no new real-data model is fitted or admitted.",
-      "required_variants_complete": false
+      "observed": "Four source-specific retrospective UOM C0-C3 profiles are fitted in three participant outer folds under the separate approved reused-data protocol. Original intended final-serving/fresh-cohort training remains unavailable; fold models are not admitted serving models.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Authored training tests fit four distinct schemas with the frozen 24-fold/four-refit budget; no new real-data model is fitted or admitted."
+        }
+      ]
     },
     {
       "id": "CA-P7-003",
@@ -1045,10 +1059,17 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md"
       ],
-      "observed": "Role/alias/holdout exclusion and train-only subject folds pass; real split-before-window/temporal-purge qualification is not complete.",
-      "required_variants_complete": false
+      "observed": "Retrospective UOM subject-separated inner/outer/calibration roles and leakage guards are executed. This does not supply the original qualified independent population, verified cross-study aliases/access or fresh-role freeze.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Role/alias/holdout exclusion and train-only subject folds pass; real split-before-window/temporal-purge qualification is not complete."
+        }
+      ]
     },
     {
       "id": "CA-P7-004",
@@ -1058,10 +1079,17 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md"
       ],
-      "observed": "Fixed candidate budgets, participant weights and common authored examples are implemented; qualified real development selection remains blocked.",
-      "required_variants_complete": false
+      "observed": "Retrospective UOM fixed-budget train-only subject CV/participant weighting and common meals are executed. Independent qualified development/confirmation for intended serving profiles remains unmet.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Fixed candidate budgets, participant weights and common authored examples are implemented; qualified real development selection remains blocked."
+        }
+      ]
     },
     {
       "id": "CA-P7-005",
@@ -1072,10 +1100,18 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md",
+        "../reports/uom-missing-input-study-2026-12-04.md"
       ],
-      "observed": "No eligible newly trained configuration or independent calibration subjects are available; old calibration is not borrowed.",
-      "required_variants_complete": false
+      "observed": "Retrospective UOM folds use four separate calibration subjects per fold and fixed representative-meal marginal/max-curve radii; the expanded stress study retains them unchanged. This weak reused-cohort calibration is not independent final-serving or natural-missingness calibration.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "No eligible newly trained configuration or independent calibration subjects are available; old calibration is not borrowed."
+        }
+      ]
     },
     {
       "id": "CA-P7-006",
@@ -1086,10 +1122,17 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-profile-packaging-2026-12-04.md"
       ],
-      "observed": "The application fails closed for all new profile artifacts; reproducible real native packaging/parity/admission awaits qualified models.",
-      "required_variants_complete": false
+      "observed": "Twelve private UOM fold packages pass native export/contracts, cold reload, exact feature/endpoint parity and externally anchored integrity checks. All remain quarantined; intended final-serving data/input semantics, final-fit/calibration and reviewed application admission are still blocked.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "The application fails closed for all new profile artifacts; reproducible real native packaging/parity/admission awaits qualified models."
+        }
+      ]
     },
     {
       "id": "CA-P7-007",
@@ -1100,10 +1143,18 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md",
+        "../reports/uom-missing-input-study-2026-12-04.md"
       ],
-      "observed": "C3 feature names/counts and nutrient capture pass authored tests; actual qualified C3 model sensitivity/flatness remains unmeasured.",
-      "required_variants_complete": false
+      "observed": "Retrospective UOM C0-C3 feature use and actual sensitivity/null/negative findings are measured, including eight missingness regimes. Frozen original event-model C3 remains unsupported; independently qualified final-serving sensitivity is not established.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "C3 feature names/counts and nutrient capture pass authored tests; actual qualified C3 model sensitivity/flatness remains unmeasured."
+        }
+      ]
     },
     {
       "id": "CA-P7-008",
@@ -1114,10 +1165,17 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-profile-packaging-2026-12-04.md"
       ],
-      "observed": "Old digests/defaults/readers are preserved; no newly validated profile artifact exists for the full coexistence/rollout matrix.",
-      "required_variants_complete": false
+      "observed": "Existing defaults/readers/digests remain preserved; all twelve quarantined UOM packages are rejected by the legacy app loader and registry/config tests. Final eligible-serving coexistence/rollout remains unexecuted.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Old digests/defaults/readers are preserved; no newly validated profile artifact exists for the full coexistence/rollout matrix."
+        }
+      ]
     },
     {
       "id": "CA-P8-001",
@@ -1156,10 +1214,18 @@
       ],
       "status": "PARTIAL",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/uom-retrospective-context-study-2026-12-04.md",
+        "../reports/uom-missing-input-study-2026-12-04.md"
       ],
-      "observed": "Metric helpers require identical event cohorts and report exclusions; a real common-eligible C0–C3 cohort is not established.",
-      "required_variants_complete": false
+      "observed": "The approved reused-UOM protocol establishes a common 233-meal/15-person retrospective population with explicit exclusions and matched outcomes. No qualified new independent C0-C3 confirmation cohort exists; hypothetical app meals still have no matched outcome.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Metric helpers require identical event cohorts and report exclusions; a real common-eligible C0–C3 cohort is not established."
+        }
+      ]
     },
     {
       "id": "CA-P8-004",
@@ -1212,10 +1278,18 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/uom-retrospective-context-study-2026-12-04.md",
+        "../reports/uom-missing-input-study-2026-12-04.md"
       ],
-      "observed": "Interval arithmetic oracles pass. New consumed-development study reports marginal point and whole-curve coverage/width per regime, with no recalibration or simultaneous-curve guarantee. Legacy native masked-regime transfer and Chronos scenario coverage remain unvalidated; independent and per-horizon evidence incomplete.",
-      "required_variants_complete": false
+      "observed": "Retrospective UOM errors, per-horizon point coverage and whole-curve coverage are measured. Expanded stress retains and independently recomputes all 14,912 lower/upper intervals without recalibration. Independent calibration/coverage and natural availability transfer remain unvalidated.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Interval arithmetic oracles pass. New consumed-development study reports marginal point and whole-curve coverage/width per regime, with no recalibration or simultaneous-curve guarantee. Legacy native masked-regime transfer and Chronos scenario coverage remain unvalidated; independent and per-horizon evidence incomplete."
+        }
+      ]
     },
     {
       "id": "CA-P8-008",
@@ -1227,10 +1301,19 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/uom-retrospective-context-study-2026-12-04.md",
+        "../reports/uom-missing-input-study-2026-12-04.md",
+        "../reports/context-profile-packaging-2026-12-04.md"
       ],
-      "observed": "The bounded v2 exploratory protocol/code/config hashes, denominator/failure accounting, null/negative findings and limits are reported publicly as aggregates. Private v1 harness defects retained and superseded. No independent confirmation, new-profile outcomes, all-context resource evidence or app promotion inferred.",
-      "required_variants_complete": false
+      "observed": "Both approved retrospective protocols retain frozen hashes, cohort denominators/failures, bootstrap families, negative/null findings and aggregate read-only UI reports. Quarantine packaging is verified separately. No fresh confirmation, clinical accuracy or model admission is inferred.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "The bounded v2 exploratory protocol/code/config hashes, denominator/failure accounting, null/negative findings and limits are reported publicly as aggregates. Private v1 harness defects retained and superseded. No independent confirmation, new-profile outcomes, all-context resource evidence or app promotion inferred."
+        }
+      ]
     },
     {
       "id": "CA-P9-001",
@@ -1270,10 +1353,18 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-completion-2026-12-03.md"
+        "../reports/context-comparison-completion-2026-12-03.md",
+        "../reports/context-local-hardening-2026-12-04.md",
+        "context-resource-validation.json"
       ],
-      "observed": "Five authored offline seven-executable-variant batches (four Chronos, three frozen LightGBM), 38 predictions including reload parity: sampled process RSS 995024896 bytes, batch p95 2.665s. This is not representative real-data latency, continuous whole-container peak or eight admitted variants; the eighth/new profiles do not exist.",
-      "required_variants_complete": false
+      "observed": "Two fresh offline limited containers complete 42 existing-seven and 72 quarantine-twelve authored predictions, zero failures, exact repeated medians and zero OOM events. Threaded sampled RSS/CPU and kernel whole-cgroup lifetime peak are recorded with actual scheduling gaps. This is not representative population/concurrency or eight-admitted-serving-variant performance.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Five authored offline seven-executable-variant batches (four Chronos, three frozen LightGBM), 38 predictions including reload parity: sampled process RSS 995024896 bytes, batch p95 2.665s. This is not representative real-data latency, continuous whole-container peak or eight admitted variants; the eighth/new profiles do not exist."
+        }
+      ]
     },
     {
       "id": "CA-P9-004",
@@ -1300,10 +1391,18 @@
       "status": "PARTIAL",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-comparison-completion-2026-12-03.md"
+        "../reports/context-comparison-completion-2026-12-03.md",
+        "../reports/context-local-hardening-2026-12-04.md",
+        "context-local-restore-validation.json"
       ],
-      "observed": "Real owned export/fresh-password fixture deletion and local PostgreSQL 17 restore of all six comparison migrations/five tables pass with matching row fingerprints and 43 post-restore checks. Dependency stubs delimit local fixture scope; full managed-project and off-device recovery remain unproven.",
-      "required_variants_complete": false
+      "observed": "Existing managed fixture export/deletion and crash/rollback checks remain valid. Hardened authored local backup verifies an externally anchored manifest/dump before restoring six migrations/five tables into a separate fresh cluster: fingerprints match, 43 checks pass, actual application reader recovers owner result and denies foreign owner. Managed Auth/PostgREST/project/storage and off-device recovery remain unproven.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "Real owned export/fresh-password fixture deletion and local PostgreSQL 17 restore of all six comparison migrations/five tables pass with matching row fingerprints and 43 post-restore checks. Dependency stubs delimit local fixture scope; full managed-project and off-device recovery remain unproven."
+        }
+      ]
     },
     {
       "id": "CA-P9-006",
@@ -1316,10 +1415,18 @@
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
         "../reports/context-comparison-human-acceptance-2026-12-03.md",
-        "../reports/context-device-readiness-2026-12-03.md"
+        "../reports/context-device-readiness-2026-12-03.md",
+        "../reports/context-local-hardening-2026-12-04.md",
+        "context-chrome-launch-validation.json"
       ],
-      "observed": "User confirms Windows PC/Chrome; four earlier named human checks remain PASS_USER_REPORTED. Additional 27 comparison/visualization journeys pass across installed Edge 158.0.4370.45, Firefox 157.0 engine and WebKit 27.2 mobile emulation after a reproduced sign-in readiness fix. Three corrected version/performance receipts pass. Installed Chrome process launch is EACCES; physical-mobile/complete versioned human-device evidence remains absent. No human checks reopened.",
-      "required_variants_complete": false
+      "observed": "Existing Edge/Firefox/mobile-WebKit engine journeys and four user-confirmed human checks remain passed. Installed Chrome 158.0.8127.91 metadata verified; scoped elevated launch still returns spawn EACCES before loading app. Physical-mobile and complete installed-device evidence remain absent; human checks are not reopened.",
+      "required_variants_complete": false,
+      "observation_history": [
+        {
+          "date": "before-2026-12-04-local-hardening",
+          "observed": "User confirms Windows PC/Chrome; four earlier named human checks remain PASS_USER_REPORTED. Additional 27 comparison/visualization journeys pass across installed Edge 158.0.4370.45, Firefox 157.0 engine and WebKit 27.2 mobile emulation after a reproduced sign-in readiness fix. Three corrected version/performance receipts pass. Installed Chrome process launch is EACCES; physical-mobile/complete versioned human-device evidence remains absent. No human checks reopened."
+        }
+      ]
     },
     {
       "id": "CA-P9-007",
@@ -2618,5 +2725,31 @@
     "human_checks_reopened": false,
     "protocol_sha256": "a573bacdc9a4a2ab42473c11495b23694431571b95d56cac0a75f538c8e972d0",
     "completion_sha256": "de7f23be1b292c5bbbf2fb419b655bc9f47575d03884c3de51d9c6bcaf5ab432"
+  },
+  "local_engineering_hardening": {
+    "date": "2026-12-04",
+    "status": "LOCAL_ENGINEERING_COMPLETE_CHROME_LAUNCH_BLOCKED",
+    "evidence": [
+      "../reports/context-local-hardening-2026-12-04.md",
+      "context-resource-validation.json",
+      "context-local-restore-validation.json",
+      "context-chrome-launch-validation.json"
+    ],
+    "focused_tests_passed": 71,
+    "new_authored_tests": 36,
+    "source_contract_tests": 28,
+    "existing_variant_predictions": 42,
+    "quarantined_predictions": 72,
+    "restore_sql_checks": 43,
+    "fresh_model_containers": 2,
+    "fresh_database_containers": 2,
+    "app_or_cloud_changed": false,
+    "new_dataset_opened": false,
+    "app_admission_changed": false,
+    "human_checks_reopened": false,
+    "core_statuses_changed": false,
+    "source_contract_assessment_only": true,
+    "installed_chrome_status": "BLOCKED_SPAWN_EACCES",
+    "off_device_recovery": false
   }
 }

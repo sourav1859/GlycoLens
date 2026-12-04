@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: local engineering hardening delivered
+
+Offline resource probes use fresh cached API containers without network/provider credentials and with read-only mounts/CPU/memory limits. Local authored restore now uses a second fresh PostgreSQL cluster, externally anchored byte checks and the actual app reader over a narrow SQL transport shim. No managed schema, API, environment flags or deployed image changes. Future source validation remains outside app wiring. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 Private native packages use a fixed file allowlist, externally supplied manifest/index digests, bounded resolved paths, strict JSON/dependency/feature contracts and native text loading without pickle/joblib. A separate research-only loader is outside app adapter/registry wiring. No API, schema, worker, environment control or container image changes. Existing app/native loader and profile-identity guards reject staged packages; no backend/web rebuild is needed. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

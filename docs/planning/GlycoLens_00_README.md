@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: local engineering hardening delivered
+
+The user-approved work independent of new data is delivered: acceptance observations reconciled, two offline resource runs (114 authored predictions), externally anchored backup verification and fresh-container restore/application-reader checks, and a strict assessment-only source-context contract. Installed Chrome still fails before app launch with OS EACCES. No runtime/pilot/model admission changes. Core 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS remain; human checks stay closed. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 Quarantine packaging engineering is complete for twelve UOM C0-C3 fold models: strict native manifests, feature/unit/missing-value contracts, retained calibration, 24 cold loads and exact parity across 7,456 requests / 536,832 endpoint values. All source weights remain unchanged and all twelve legacy app loads are rejected. A separate dataset-free recheck verifies completed packages. This does not admit application serving profiles; original core 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS remain unchanged. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

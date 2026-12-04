@@ -13,7 +13,11 @@ import json
 from pathlib import Path
 import subprocess
 import time
+from types import SimpleNamespace
+from unittest.mock import patch
 from uuid import uuid4
+
+from scripts.validation.restore_integrity import verify_backup, write_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 BOOTSTRAP = """
@@ -66,8 +70,12 @@ def main():
     ):
         raise RuntimeError("Explicit authored fixture and ignored report required")
     name = "glycolens-comparison-restore-" + uuid4().hex[:12]
+    target = name + "-target"
+    created_names = []
 
     def command(*parts, data=None):
+        if parts[:3] == ("exec", "-i", name) and "restored" in parts:
+            parts = (*parts[:2], target, *parts[3:])
         result = subprocess.run(["docker", *parts], input=data, capture_output=True, check=False)
         if result.returncode:
             raise RuntimeError(result.stderr.decode("utf-8", errors="replace")[-1800:])
@@ -155,15 +163,13 @@ def main():
         ):
             raise RuntimeError("Concurrent reservation admitted excess combined work")
 
-    created = False
-    try:
-        image = command("image", "inspect", args.image, "--format", "{{.Id}}").decode().strip()
+    def start_container(container):
         command(
             "run",
             "--rm",
             "-d",
             "--name",
-            name,
+            container,
             "--network",
             "none",
             "--memory",
@@ -174,19 +180,23 @@ def main():
             "POSTGRES_HOST_AUTH_METHOD=trust",
             args.image,
         )
-        created = True
+        created_names.append(container)
         deadline = time.monotonic() + 35
         while True:
             ready = subprocess.run(
-                ["docker", "exec", name, "pg_isready", "-h", "127.0.0.1", "-U", "postgres"],
+                ["docker", "exec", container, "pg_isready", "-h", "127.0.0.1", "-U", "postgres"],
                 capture_output=True,
             )
             if ready.returncode == 0:
-                break
+                return
             if time.monotonic() >= deadline:
                 raise RuntimeError("Isolated PostgreSQL did not become ready")
             time.sleep(0.25)
-        sql("postgres", "create database authored; create database restored;")
+
+    try:
+        image = command("image", "inspect", args.image, "--format", "{{.Id}}").decode().strip()
+        start_container(name)
+        sql("postgres", "create database authored;")
         sql("authored", BOOTSTRAP)
         migrations = sorted((ROOT / "supabase/migrations").glob("*context_comparison*.sql"))
         if len(migrations) != 6:
@@ -206,6 +216,30 @@ def main():
         )
         dump_path = args.report.with_suffix(".authored.dump")
         dump_path.write_bytes(dump)
+        manifest_sha = write_manifest(
+            args.report,
+            dump,
+            dict(
+                image_id=image,
+                migrations={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in migrations},
+                source_fingerprints=before,
+            ),
+        )
+        checked_dump, _ = verify_backup(
+            dump_path, args.report.with_suffix(".manifest.json"), manifest_sha
+        )
+        start_container(target)
+        command(
+            "exec",
+            "-i",
+            target,
+            "psql",
+            "-U",
+            "postgres",
+            "-v",
+            "ON_ERROR_STOP=1",
+            data=b"create role anon; create role authenticated; create role service_role bypassrls; create database restored;",
+        )
         command(
             "exec",
             "-i",
@@ -216,13 +250,60 @@ def main():
             "-d",
             "restored",
             "--exit-on-error",
-            data=dump,
+            data=checked_dump,
         )
         if fingerprint("restored") != before:
             raise RuntimeError("Comparison row fingerprints changed on restore")
         assert json.loads(sql("restored", checks)) == validation
         if fingerprint("restored") != before:
             raise RuntimeError("Rolled-back restored constraint test changed fixture rows")
+        # Real application reader over a local SQL transport shim. Managed
+        # PostgREST/Auth is not emulated or claimed by this local fixture.
+        from backend.app.services.inference.context_comparisons import service
+        from fastapi import HTTPException
+
+        ids = json.loads(
+            sql(
+                "restored",
+                """
+        select jsonb_build_object('owner',r.user_id,'sid',s.id,'request',r.id)
+        from public.context_comparison_requests r join auth.sessions s on s.user_id=r.user_id
+        where r.state='SUCCEEDED';
+        """,
+            )
+        )
+
+        def restored_read(session, query):
+            table, params = query.split("?", 1)
+            if table not in TABLES:
+                raise ValueError("unexpected application table")
+            clauses = dict(part.split("=", 1) for part in params.split("&"))
+            column = "id" if table == "context_comparison_requests" else "request_id"
+            if clauses[column] != "eq." + ids["request"]:
+                raise ValueError("unexpected application identity")
+            claims = json.dumps(dict(sub=session.user_id, session_id=ids["sid"]))
+            return json.loads(
+                sql(
+                    "restored",
+                    f"""
+            begin; set local request.jwt.claims = '{claims}'; set local role authenticated;
+            select coalesce(jsonb_agg(to_jsonb(t) order by id),'[]') from public.{table} t
+            where {column}='{ids["request"]}'; rollback;
+            """,
+                )
+            )
+
+        with patch.object(service, "database_call", side_effect=restored_read):
+            restored = service.get_request(SimpleNamespace(user_id=ids["owner"]), ids["request"])
+            try:
+                service.get_request(SimpleNamespace(user_id=str(uuid4())), ids["request"])
+            except HTTPException as error:
+                if error.status_code != 404:
+                    raise
+            else:
+                raise RuntimeError("Restored application reader leaked a foreign request")
+        if restored["state"] != "SUCCEEDED" or not restored["variants"]:
+            raise RuntimeError("Application reader could not recover saved results")
         concurrency_checks()
         version = sql("restored", "select current_setting('server_version');").decode().strip()
         args.report.write_text(
@@ -235,6 +316,12 @@ def main():
                     comparison_table_fingerprints_match=True,
                     sql_checks_before_and_after_restore=check_count,
                     authored_dump_sha256=hashlib.sha256(dump).hexdigest(),
+                    trusted_manifest_sha256=manifest_sha,
+                    backup_verified_before_restore=True,
+                    fresh_independent_postgres_container=True,
+                    application_reader_owner_readable=True,
+                    application_reader_foreign_owner_denied=True,
+                    application_transport="local authenticated SQL shim; not PostgREST/Auth",
                     concurrent_same_key_exactly_once=True,
                     concurrent_capacity_only_one_admitted=True,
                     network="none",
@@ -258,8 +345,8 @@ def main():
             )
         )
     finally:
-        if created:
-            command("stop", "--time", "5", name)
+        for container in reversed(created_names):
+            command("stop", "--time", "5", container)
 
 
 if __name__ == "__main__":

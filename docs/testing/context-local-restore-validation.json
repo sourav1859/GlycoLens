@@ -1,0 +1,22 @@
+{
+  "result": "PASS_AUTHORED_LOCAL_RESTORE",
+  "postgres_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+  "image_id": "sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7",
+  "migration_count": 6,
+  "comparison_table_fingerprints_match": true,
+  "sql_checks_before_and_after_restore": 43,
+  "authored_dump_sha256": "96307912acefe97b9a633227038412a974e0996612e0b5094b329614d67b1ed9",
+  "trusted_manifest_sha256": "717c5204e259488152b33c4bcf86cb86223bb836c01b70143897e56a01a28712",
+  "backup_verified_before_restore": true,
+  "fresh_independent_postgres_container": true,
+  "application_reader_owner_readable": true,
+  "application_reader_foreign_owner_denied": true,
+  "application_transport": "local authenticated SQL shim; not PostgREST/Auth",
+  "concurrent_same_key_exactly_once": true,
+  "concurrent_capacity_only_one_admitted": true,
+  "network": "none",
+  "host_ports": 0,
+  "real_records": 0,
+  "cloud_calls": 0,
+  "scope": "New comparison schema with dependency stubs; not full managed-project or off-device recovery. Generated source/target containers removed after checks."
+}

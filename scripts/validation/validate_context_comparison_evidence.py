@@ -184,6 +184,65 @@ def main():
             )
         )
         assert all((ledger_path.parent / path).is_file() for path in packaging["evidence"])
+    local = ledger.get("local_engineering_hardening")
+    if local:
+        assert local["status"] == "LOCAL_ENGINEERING_COMPLETE_CHROME_LAUNCH_BLOCKED"
+        assert local["focused_tests_passed"] == 71 and local["new_authored_tests"] == 36
+        assert local["source_contract_tests"] == 28 and local["source_contract_assessment_only"]
+        assert not any(
+            local[k]
+            for k in (
+                "app_or_cloud_changed",
+                "new_dataset_opened",
+                "app_admission_changed",
+                "human_checks_reopened",
+                "core_statuses_changed",
+                "off_device_recovery",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in local["evidence"])
+        resources = json.loads(
+            (ledger_path.parent / "context-resource-validation.json").read_text()
+        )
+        assert resources["network"] == "none" and resources["fresh_containers"] == 2
+        for family, count in (("existing-seven", 42), ("quarantine-twelve", 72)):
+            row = resources["families"][family]
+            assert row["predictions"] == count and row["failed_predictions"] == 0
+            assert row["resources"]["samples"] > 0
+            assert row["resources"]["sampler_thread_stopped"] is True
+            assert row["resources"]["kernel_cgroup_lifetime_peak_bytes"] > 0
+            assert not any(
+                row[k]
+                for k in (
+                    "provider_calls",
+                    "database_calls",
+                    "clinical_rows_read",
+                    "models_fitted",
+                    "app_admitted",
+                )
+            )
+            assert all(t["repeated_median_max_difference"] <= 1e-6 for t in row["timings"].values())
+        restored = json.loads(
+            (ledger_path.parent / "context-local-restore-validation.json").read_text()
+        )
+        assert restored["sql_checks_before_and_after_restore"] == 43
+        assert all(
+            restored[k]
+            for k in (
+                "comparison_table_fingerprints_match",
+                "backup_verified_before_restore",
+                "fresh_independent_postgres_container",
+                "application_reader_owner_readable",
+                "application_reader_foreign_owner_denied",
+                "concurrent_same_key_exactly_once",
+                "concurrent_capacity_only_one_admitted",
+            )
+        )
+        chrome = json.loads(
+            (ledger_path.parent / "context-chrome-launch-validation.json").read_text()
+        )
+        assert chrome["status"] == local["installed_chrome_status"] == "BLOCKED_SPAWN_EACCES"
+        assert chrome["app_assertions_executed"] == 0
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -201,6 +260,7 @@ def main():
         ROOT / "docs/reports/uom-retrospective-context-study-2026-12-04.md",
         ROOT / "docs/reports/uom-missing-input-study-2026-12-04.md",
         ROOT / "docs/reports/context-profile-packaging-2026-12-04.md",
+        ROOT / "docs/reports/context-local-hardening-2026-12-04.md",
         ROOT / "docs/decisions/0034-quarantined-context-profile-packages.md",
         ROOT / "docs/decisions/0033-retrospective-uom-context-study.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",

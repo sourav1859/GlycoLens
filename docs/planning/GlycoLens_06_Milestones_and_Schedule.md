@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: local engineering hardening delivered
+
+The five local-work tasks have delivered evidence reconciliation, resource and recovery hardening, and source-contract preparation. Installed Chrome app journeys remain blocked at OS process launch. External storage/provider/device and independent scientific gates retain explicit dependencies; no unsupported completion date is assigned. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 The available retrospective-family quarantine packaging/reload milestone is complete with real export/parity and reusable dataset-free verification. Intended deployable-profile qualification/admission remains conditional on suitable independent data and source/application contracts. Device and provider/off-device gates retain their prior state; no unsupported delivery date is assigned. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 4: local engineering hardening delivered
+
+No app runtime change: local authored resource/restore and source-contract evidence strengthen comparison acceptance subchecks. Original core/visual statuses remain unchanged, and installed Chrome is OS-launch-blocked. Authored SQL dependencies/transport are not managed Auth/PostgREST recovery; physical device/off-device/provider gates remain. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 No application runtime or UI deployment occurs in this offline increment. Focused registry/native-loader tests prove that staged fold packages cannot replace the existing app event model through environment configuration and cannot enable separately trained profiles. Existing frontend/browser/runtime evidence is retained without rerunning or upgrading it. The new offline package/recheck tools are research/developer workflows. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

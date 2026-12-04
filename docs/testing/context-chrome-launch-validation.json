@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-04",
+  "status": "BLOCKED_SPAWN_EACCES",
+  "installed_chrome_version": "158.0.8127.91",
+  "os": "Windows",
+  "os_release": "11",
+  "os_version": "10.0.26300",
+  "channel": "chrome",
+  "tool": "Playwright chromium.launch",
+  "headless": true,
+  "temporary_profile": true,
+  "scoped_elevated_probe": true,
+  "app_assertions_executed": 0,
+  "permissions_or_browser_security_modified": false,
+  "existing_user_profile_accessed": false,
+  "repeated_launch_loop": false
+}

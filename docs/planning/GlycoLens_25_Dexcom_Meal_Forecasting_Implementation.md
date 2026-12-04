@@ -1,5 +1,9 @@
 # Dexcom sandbox forecasting after meal logging
 
+## December 4: local engineering hardening delivered
+
+A strict draft source-evidence contract and synthetic tests prepare future C1-C3 checks: aware occurrence/availability times, source/person identity, separate bolus U/basal-rate U/h, reviewed coverage and same-origin nutrients. It is not a connector/API/adapter change: every context remains non-executable in this assessment, and current sandbox remains C0 only. No source assertions become eligibility merely by carrying a hash or verification flag. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 3: conditional context readiness assessed without activation
 
 Read-only imported aggregates contain 252 EGVs, one fast-acting insulin event, one blood-glucose event and no carbohydrates, with entered/incomplete event coverage. These counts prove neither usable alignment/freshness nor complete basal/insulin/nutrition or matched outcomes. A tested assessment-only helper respects updates/deletes and leaves C1–C3 non-executable; it is not an API/UI or admission change. Source-specific adapters, coverage semantics, paired nutrients and independent transfer/calibration evidence remain prerequisites. Existing Dexcom stays the one-account C0 CGM-only trend and frozen native C3 stays structurally unsupported. [Detailed readiness findings](../reports/context-withholding-exploratory-2026-12-03.md#conditional-dexcom-c1c3).

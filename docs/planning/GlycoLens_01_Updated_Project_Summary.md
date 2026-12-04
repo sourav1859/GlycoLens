@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: local engineering hardening delivered
+
+Local validation now includes whole-cgroup/process resource evidence for existing and quarantined model families, backup integrity and separate-cluster recovery, and synthetic future-source eligibility contracts. Older case observations have been reconciled with completed studies. Chrome launch remains OS-blocked. New independent data, final serving admission, live Dexcom C1-C3 and off-device/provider/device requirements are not waived. [Evidence and remaining work](../reports/context-local-hardening-2026-12-04.md).
+
 ## December 4: quarantined context-profile packages verified
 
 The twelve retrospective UOM fold models now have versioned private native packages and an offline contract loader. Packaging/refeature/reload parity is exact; no weights or calibration are refitted. A completed-package integrity command uses authored inputs without clinical rows. The current app still rejects this family, and independent data/input qualification/final serving admission remain unmet. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).
