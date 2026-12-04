@@ -1,0 +1,1767 @@
+{
+  "effects": {
+    "C0_carbs_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_delay30_nutrition_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_insulin_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_insulin_delay30": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_insulin_sparse50": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_noncarb_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_nutrition_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C0_observed": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_carbs_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_delay30_nutrition_absent": {
+      "affected_meals": 134,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_insulin_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 1824,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_insulin_delay30": {
+      "affected_meals": 134,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_insulin_sparse50": {
+      "affected_meals": 174,
+      "hidden_insulin_observations": 926,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_noncarb_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_nutrition_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C1_observed": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C2_carbs_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 233
+    },
+    "C2_delay30_nutrition_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 233
+    },
+    "C2_insulin_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 1824,
+      "hidden_nutrient_channels": 0
+    },
+    "C2_insulin_delay30": {
+      "affected_meals": 134,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 0
+    },
+    "C2_insulin_sparse50": {
+      "affected_meals": 174,
+      "hidden_insulin_observations": 926,
+      "hidden_nutrient_channels": 0
+    },
+    "C2_noncarb_absent": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C2_nutrition_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 233
+    },
+    "C2_observed": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    },
+    "C3_carbs_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 233
+    },
+    "C3_delay30_nutrition_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 932
+    },
+    "C3_insulin_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 1824,
+      "hidden_nutrient_channels": 0
+    },
+    "C3_insulin_delay30": {
+      "affected_meals": 134,
+      "hidden_insulin_observations": 253,
+      "hidden_nutrient_channels": 0
+    },
+    "C3_insulin_sparse50": {
+      "affected_meals": 174,
+      "hidden_insulin_observations": 926,
+      "hidden_nutrient_channels": 0
+    },
+    "C3_noncarb_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 699
+    },
+    "C3_nutrition_absent": {
+      "affected_meals": 233,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 932
+    },
+    "C3_observed": {
+      "affected_meals": 0,
+      "hidden_insulin_observations": 0,
+      "hidden_nutrient_channels": 0
+    }
+  },
+  "executed_predictions": 8640,
+  "meals": 233,
+  "paired": {
+    "chronos_C0_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C0_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.7038116721536303,
+        1.241152265547459
+      ],
+      "mae_delta": 0.30524900137176714,
+      "maximum_median_change": 46.523895263671875,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -6.865422774124372,
+        0.8622441499123755
+      ],
+      "mae_delta": -2.188765949697306,
+      "maximum_median_change": 549.3612670898438,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.7038116721536303,
+        1.241152265547459
+      ],
+      "mae_delta": 0.30524900137176714,
+      "maximum_median_change": 46.523895263671875,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.5978635074782586,
+        0.9598340289223655
+      ],
+      "mae_delta": 0.13004622613749556,
+      "maximum_median_change": 166.6190185546875,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C1_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.20132786913514003,
+        3.7377123177623477
+      ],
+      "mae_delta": 1.2724089460459687,
+      "maximum_median_change": 422.15435791015625,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.3056040941893905,
+        4.100350508116749
+      ],
+      "mae_delta": 1.5776579474177361,
+      "maximum_median_change": 422.15435791015625,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -4.91917003597235,
+        1.1316516399632994
+      ],
+      "mae_delta": -1.4946515062202637,
+      "maximum_median_change": 267.6527099609375,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.0699374035111483,
+        0.6428159784913167
+      ],
+      "mae_delta": 0.2571152875567406,
+      "maximum_median_change": 43.64777374267578,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.7012731011106178,
+        1.720474566004049
+      ],
+      "mae_delta": 0.44405123970669746,
+      "maximum_median_change": 145.9371337890625,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C2_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.20132786913514003,
+        3.7377123177623477
+      ],
+      "mae_delta": 1.2724089460459687,
+      "maximum_median_change": 422.15435791015625,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.023874593094104814,
+        0.47884127254723513
+      ],
+      "mae_delta": 0.19555967059865356,
+      "maximum_median_change": 32.133514404296875,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.4166991207047542,
+        6.238916168138509
+      ],
+      "mae_delta": 2.3886360826361983,
+      "maximum_median_change": 626.7002258300781,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -1.927006120055006,
+        0.8216955526311367
+      ],
+      "mae_delta": -0.41104144998907494,
+      "maximum_median_change": 49.626800537109375,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.23940630942288546,
+        0.47625857425174156
+      ],
+      "mae_delta": 0.10696089407895105,
+      "maximum_median_change": 26.354034423828125,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.2513130654985508,
+        0.7878388084140067
+      ],
+      "mae_delta": 0.20459854747488107,
+      "maximum_median_change": 66.994384765625,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.19438718944570202,
+        2.2760668480533663
+      ],
+      "mae_delta": 0.810978135218462,
+      "maximum_median_change": 204.54586791992188,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "chronos_C3_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -0.18725738813699214,
+        5.9189854261605825
+      ],
+      "mae_delta": 2.083387081264431,
+      "maximum_median_change": 626.7002258300781,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C0_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -8.284263494138628,
+        1.6511812535238815
+      ],
+      "mae_delta": -1.784311687976833,
+      "maximum_median_change": 82.08750080907704,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -9.166419078718874,
+        0.9145565365048524
+      ],
+      "mae_delta": -2.8437072964338572,
+      "maximum_median_change": 88.02422571723798,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -8.284263494138628,
+        1.6511812535238815
+      ],
+      "mae_delta": -1.784311687976833,
+      "maximum_median_change": 82.08750080907704,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -2.9109674325408603,
+        -0.02433178639266311
+      ],
+      "mae_delta": -1.3226789045637866,
+      "maximum_median_change": 82.08750080907704,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C1_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -6.030328224100251,
+        1.3262997487363575
+      ],
+      "mae_delta": -1.0691910673652592,
+      "maximum_median_change": 40.86861668814626,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -14.10511784253495,
+        1.5596165954571575
+      ],
+      "mae_delta": -2.9029677104076876,
+      "maximum_median_change": 73.60046579472706,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -11.354839916163844,
+        0.0933620610612996
+      ],
+      "mae_delta": -3.6099391594119705,
+      "maximum_median_change": 78.30697399619226,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -10.667156755362429,
+        0.9441925125565458
+      ],
+      "mae_delta": -2.2994374856398982,
+      "maximum_median_change": 71.538642019585,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -3.140975472840316,
+        -0.15091577571371398
+      ],
+      "mae_delta": -1.5485767046599537,
+      "maximum_median_change": 71.538642019585,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        0.0,
+        0.0
+      ],
+      "mae_delta": 0.0,
+      "maximum_median_change": 0.0,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C2_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -6.030328224100251,
+        1.3262997487363575
+      ],
+      "mae_delta": -1.0691910673652592,
+      "maximum_median_change": 40.86861668814626,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_carbs_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -5.20327424472504,
+        2.4075680025817374
+      ],
+      "mae_delta": -0.5566724809560141,
+      "maximum_median_change": 29.23535735030407,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_delay30_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -8.586032279363572,
+        2.2768921477207336
+      ],
+      "mae_delta": -1.6760652723654677,
+      "maximum_median_change": 83.01134609416181,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_insulin_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -7.316062658040048,
+        1.6019773591602167
+      ],
+      "mae_delta": -2.270370171896383,
+      "maximum_median_change": 61.92247000212643,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_insulin_delay30": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -6.536839342709253,
+        0.81191952162776
+      ],
+      "mae_delta": -1.57220194774277,
+      "maximum_median_change": 71.34862009393342,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_insulin_sparse50": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -2.4413631378704634,
+        0.014831504099655123
+      ],
+      "mae_delta": -1.2024728784002245,
+      "maximum_median_change": 71.34862009393342,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_noncarb_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -2.0082417220231235,
+        3.6954348448769734
+      ],
+      "mae_delta": 0.5692037032093022,
+      "maximum_median_change": 66.70019395085077,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    },
+    "lightgbm_C3_nutrition_absent": {
+      "attempted_events": 233,
+      "family_95_ci": [
+        -3.8984891331403073,
+        2.4099590760478087
+      ],
+      "mae_delta": -0.3334368126358906,
+      "maximum_median_change": 60.1924496221677,
+      "paired_events": 233,
+      "paired_subjects": 15,
+      "unpaired_events": 0
+    }
+  },
+  "parent_summary_sha256": "8a512da129873c038a5212055c38bdb47501dbeca0c8168909e407ae2178bef4",
+  "parity_max_difference": {
+    "chronos_C0": 0.0,
+    "chronos_C1": 0.0,
+    "chronos_C2": 0.0,
+    "chronos_C3": 0.0,
+    "lightgbm_C0": 0.0,
+    "lightgbm_C1": 0.0,
+    "lightgbm_C2": 0.0,
+    "lightgbm_C3": 0.0
+  },
+  "private_summary_sha256": "21a4ef58a4b3c97611fa20a2ce8f09a79238f7af4cc7531f2efe69be56ea9d48",
+  "promotion": false,
+  "protocol_sha256": "6f1d347638f17e5cb54b0b54e0bee7871fb206a67bf0bbe188a62ac916530ee0",
+  "regimes": [
+    "observed",
+    "insulin_absent",
+    "insulin_delay30",
+    "insulin_sparse50",
+    "carbs_absent",
+    "noncarb_absent",
+    "nutrition_absent",
+    "delay30_nutrition_absent"
+  ],
+  "reused_predictions": 6272,
+  "runs": {
+    "chronos_C0_carbs_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_delay30_nutrition_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_insulin_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_insulin_delay30": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_insulin_sparse50": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_noncarb_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_nutrition_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C0_observed": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C1_carbs_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C1_delay30_nutrition_absent": {
+      "coverage": 0.4858641975308642,
+      "error_120": 58.80158721803694,
+      "error_30": 29.068581122975868,
+      "error_60": 47.54603258453036,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.33299276462023,
+      "mean_width": 109.03013178289673,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16407407407407407,
+      "within_10": 0.21787037037037038
+    },
+    "chronos_C1_insulin_absent": {
+      "coverage": 0.47285493827160496,
+      "error_120": 54.36525792019849,
+      "error_30": 28.030343990133257,
+      "error_60": 45.704823310500586,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.83897781355115,
+      "mean_width": 72.06661488939214,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16925925925925925,
+      "within_10": 0.22143518518518518
+    },
+    "chronos_C1_insulin_delay30": {
+      "coverage": 0.4858641975308642,
+      "error_120": 58.80158721803694,
+      "error_30": 29.068581122975868,
+      "error_60": 47.54603258453036,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.33299276462023,
+      "mean_width": 109.03013178289673,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16407407407407407,
+      "within_10": 0.21787037037037038
+    },
+    "chronos_C1_insulin_sparse50": {
+      "coverage": 0.4925925925925926,
+      "error_120": 58.659720655938145,
+      "error_30": 29.126532491565097,
+      "error_60": 47.7138088230892,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.15778998938596,
+      "mean_width": 113.97134587287903,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.13777777777777778,
+      "within_10": 0.20858024691358024
+    },
+    "chronos_C1_noncarb_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C1_nutrition_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C1_observed": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C2_carbs_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C2_delay30_nutrition_absent": {
+      "coverage": 0.4858641975308642,
+      "error_120": 58.80158721803694,
+      "error_30": 29.068581122975868,
+      "error_60": 47.54603258453036,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.33299276462023,
+      "mean_width": 109.03013178289673,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16407407407407407,
+      "within_10": 0.21787037037037038
+    },
+    "chronos_C2_insulin_absent": {
+      "coverage": 0.47993827160493824,
+      "error_120": 53.00098780004426,
+      "error_30": 27.876947464178585,
+      "error_60": 44.79808575540426,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.26068331098223,
+      "mean_width": 72.39860924761972,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.20296296296296296,
+      "within_10": 0.22560185185185186
+    },
+    "chronos_C2_insulin_delay30": {
+      "coverage": 0.49070987654320986,
+      "error_120": 55.99895150253727,
+      "error_30": 28.622830357191983,
+      "error_60": 46.391186670109484,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 41.01245010475923,
+      "mean_width": 84.88368630997928,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.19814814814814816,
+      "within_10": 0.2227469135802469
+    },
+    "chronos_C2_insulin_sparse50": {
+      "coverage": 0.495570987654321,
+      "error_120": 57.22540673744678,
+      "error_30": 28.533886837074522,
+      "error_60": 46.80793694859979,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 41.19938605690919,
+      "mean_width": 88.72003476896404,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.18814814814814815,
+      "within_10": 0.21734567901234567
+    },
+    "chronos_C2_noncarb_absent": {
+      "coverage": 0.5057253086419753,
+      "error_120": 56.285942509770216,
+      "error_30": 28.452640847458156,
+      "error_60": 46.056566383845556,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.755334817202495,
+      "mean_width": 86.66324378360936,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.2048148148148148,
+      "within_10": 0.22171296296296297
+    },
+    "chronos_C2_nutrition_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C2_observed": {
+      "coverage": 0.5057253086419753,
+      "error_120": 56.285942509770216,
+      "error_30": 28.452640847458156,
+      "error_60": 46.056566383845556,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.755334817202495,
+      "mean_width": 86.66324378360936,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.2048148148148148,
+      "within_10": 0.22171296296296297
+    },
+    "chronos_C3_carbs_absent": {
+      "coverage": 0.5089043209876544,
+      "error_120": 55.81167523577201,
+      "error_30": 28.058584345916362,
+      "error_60": 45.21532374387928,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.13991635258269,
+      "mean_width": 80.08695076465607,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.21592592592592594,
+      "within_10": 0.223641975308642
+    },
+    "chronos_C3_delay30_nutrition_absent": {
+      "coverage": 0.4858641975308642,
+      "error_120": 58.80158721803694,
+      "error_30": 29.068581122975868,
+      "error_60": 47.54603258453036,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.33299276462023,
+      "mean_width": 109.03013178289673,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.16407407407407407,
+      "within_10": 0.21787037037037038
+    },
+    "chronos_C3_insulin_absent": {
+      "coverage": 0.5015432098765432,
+      "error_120": 54.864955140005584,
+      "error_30": 28.005342334039103,
+      "error_60": 44.6238480883401,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.533315231994955,
+      "mean_width": 76.00117105725371,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.21592592592592594,
+      "within_10": 0.22578703703703704
+    },
+    "chronos_C3_insulin_delay30": {
+      "coverage": 0.497608024691358,
+      "error_120": 55.48552318448746,
+      "error_30": 28.035315707888117,
+      "error_60": 45.23275037029666,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.051317576062985,
+      "mean_width": 77.15489250789454,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.2111111111111111,
+      "within_10": 0.2259104938271605
+    },
+    "chronos_C3_insulin_sparse50": {
+      "coverage": 0.5020061728395062,
+      "error_120": 56.062676022945666,
+      "error_30": 27.92820852017508,
+      "error_60": 45.38190454462482,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.14895522945891,
+      "mean_width": 78.4580582210164,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.21592592592592594,
+      "within_10": 0.22296296296296297
+    },
+    "chronos_C3_noncarb_absent": {
+      "coverage": 0.5057253086419753,
+      "error_120": 56.285942509770216,
+      "error_30": 28.452640847458156,
+      "error_60": 46.056566383845556,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 40.755334817202495,
+      "mean_width": 86.66324378360936,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.2048148148148148,
+      "within_10": 0.22171296296296297
+    },
+    "chronos_C3_nutrition_absent": {
+      "coverage": 0.5047067901234568,
+      "error_120": 58.32695134017182,
+      "error_30": 29.107771855670848,
+      "error_60": 47.41380792540236,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 42.027743763248466,
+      "mean_width": 112.4602095847071,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.1514814814814815,
+      "within_10": 0.2115277777777778
+    },
+    "chronos_C3_observed": {
+      "coverage": 0.5079166666666667,
+      "error_120": 55.680896602645646,
+      "error_30": 27.96709419907934,
+      "error_60": 44.983825640207684,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 39.94435668198403,
+      "mean_width": 78.50516833723327,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.21555555555555556,
+      "within_10": 0.22549382716049382
+    },
+    "lightgbm_C0_carbs_absent": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_delay30_nutrition_absent": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_insulin_absent": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_insulin_delay30": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_insulin_sparse50": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_noncarb_absent": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_nutrition_absent": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C0_observed": {
+      "coverage": 0.797962962962963,
+      "error_120": 46.52791306178551,
+      "error_30": 24.820229571775364,
+      "error_60": 37.96624876473483,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.66098981116933,
+      "mean_width": 120.62504311370779,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.21521604938271605
+    },
+    "lightgbm_C1_carbs_absent": {
+      "coverage": 0.7705092592592593,
+      "error_120": 50.64385337113857,
+      "error_30": 26.441841306767106,
+      "error_60": 41.2810194845782,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.566292348592086,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3548148148148148,
+      "within_10": 0.2034104938271605
+    },
+    "lightgbm_C1_delay30_nutrition_absent": {
+      "coverage": 0.7885339506172839,
+      "error_120": 47.62535689094972,
+      "error_30": 25.66172085269954,
+      "error_60": 39.420160338880464,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.78198066061525,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3811111111111111,
+      "within_10": 0.2121141975308642
+    },
+    "lightgbm_C1_insulin_absent": {
+      "coverage": 0.7961728395061728,
+      "error_120": 45.76307097484147,
+      "error_30": 25.991381289634926,
+      "error_60": 37.58300181758744,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.72258505215822,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.40444444444444444,
+      "within_10": 0.21578703703703703
+    },
+    "lightgbm_C1_insulin_delay30": {
+      "coverage": 0.7885339506172839,
+      "error_120": 47.62535689094972,
+      "error_30": 25.66172085269954,
+      "error_60": 39.420160338880464,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.78198066061525,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3811111111111111,
+      "within_10": 0.2121141975308642
+    },
+    "lightgbm_C1_insulin_sparse50": {
+      "coverage": 0.7826388888888889,
+      "error_120": 48.646860674000834,
+      "error_30": 25.90063972535757,
+      "error_60": 39.58800196192498,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 36.2436134440283,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3674074074074074,
+      "within_10": 0.22266975308641976
+    },
+    "lightgbm_C1_noncarb_absent": {
+      "coverage": 0.7705092592592593,
+      "error_120": 50.64385337113857,
+      "error_30": 26.441841306767106,
+      "error_60": 41.2810194845782,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.566292348592086,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3548148148148148,
+      "within_10": 0.2034104938271605
+    },
+    "lightgbm_C1_nutrition_absent": {
+      "coverage": 0.7705092592592593,
+      "error_120": 50.64385337113857,
+      "error_30": 26.441841306767106,
+      "error_60": 41.2810194845782,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.566292348592086,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3548148148148148,
+      "within_10": 0.2034104938271605
+    },
+    "lightgbm_C1_observed": {
+      "coverage": 0.7705092592592593,
+      "error_120": 50.64385337113857,
+      "error_30": 26.441841306767106,
+      "error_60": 41.2810194845782,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.566292348592086,
+      "mean_width": 119.61771836497766,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.3548148148148148,
+      "within_10": 0.2034104938271605
+    },
+    "lightgbm_C2_carbs_absent": {
+      "coverage": 0.7898456790123457,
+      "error_120": 50.121625075815636,
+      "error_30": 26.624916139487716,
+      "error_60": 41.13059566288472,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.17699453179507,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4488888888888889,
+      "within_10": 0.20462962962962963
+    },
+    "lightgbm_C2_delay30_nutrition_absent": {
+      "coverage": 0.8076234567901235,
+      "error_120": 47.33695728317947,
+      "error_30": 26.019567264162454,
+      "error_60": 38.98539563548882,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.34321788875264,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4177777777777778,
+      "within_10": 0.21260802469135803
+    },
+    "lightgbm_C2_insulin_absent": {
+      "coverage": 0.8067746913580247,
+      "error_120": 46.61799581365797,
+      "error_30": 25.288384090182134,
+      "error_60": 38.05637792156607,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.63624643974836,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.42407407407407405,
+      "within_10": 0.2108641975308642
+    },
+    "lightgbm_C2_insulin_delay30": {
+      "coverage": 0.7967438271604939,
+      "error_120": 48.06497642888519,
+      "error_30": 25.466815770521027,
+      "error_60": 40.05476418467469,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.94674811352043,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4074074074074074,
+      "within_10": 0.20444444444444446
+    },
+    "lightgbm_C2_insulin_sparse50": {
+      "coverage": 0.7909413580246913,
+      "error_120": 49.195469138779046,
+      "error_30": 26.0005898747933,
+      "error_60": 40.82765808254435,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 36.69760889450038,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4288888888888889,
+      "within_10": 0.19787037037037036
+    },
+    "lightgbm_C2_noncarb_absent": {
+      "coverage": 0.7740586419753086,
+      "error_120": 51.52203398605567,
+      "error_30": 26.846782812300233,
+      "error_60": 42.61482149186577,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 38.24618559916033,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4166666666666667,
+      "within_10": 0.19030864197530864
+    },
+    "lightgbm_C2_nutrition_absent": {
+      "coverage": 0.7898456790123457,
+      "error_120": 50.121625075815636,
+      "error_30": 26.624916139487716,
+      "error_60": 41.13059566288472,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 37.17699453179507,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4488888888888889,
+      "within_10": 0.20462962962962963
+    },
+    "lightgbm_C2_observed": {
+      "coverage": 0.7740586419753086,
+      "error_120": 51.52203398605567,
+      "error_30": 26.846782812300233,
+      "error_60": 42.61482149186577,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 38.24618559916033,
+      "mean_width": 121.37057448791133,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4166666666666667,
+      "within_10": 0.19030864197530864
+    },
+    "lightgbm_C3_carbs_absent": {
+      "coverage": 0.8457716049382716,
+      "error_120": 46.36879588671267,
+      "error_30": 25.09233474813476,
+      "error_60": 38.04356541099144,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.44509481964327,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.47555555555555556,
+      "within_10": 0.22138888888888889
+    },
+    "lightgbm_C3_delay30_nutrition_absent": {
+      "coverage": 0.8562962962962963,
+      "error_120": 45.237188465844575,
+      "error_30": 25.32785205372324,
+      "error_60": 36.0650413973712,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 33.32570202823382,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4562962962962963,
+      "within_10": 0.22024691358024692
+    },
+    "lightgbm_C3_insulin_absent": {
+      "coverage": 0.871141975308642,
+      "error_120": 44.211492558984446,
+      "error_30": 24.595203428453896,
+      "error_60": 35.222157855883935,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 32.7313971287029,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.5018518518518519,
+      "within_10": 0.2338888888888889
+    },
+    "lightgbm_C3_insulin_delay30": {
+      "coverage": 0.859645061728395,
+      "error_120": 44.75266688902814,
+      "error_30": 24.584771689264347,
+      "error_60": 36.24461221081318,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 33.429565352856514,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4974074074074074,
+      "within_10": 0.22240740740740741
+    },
+    "lightgbm_C3_insulin_sparse50": {
+      "coverage": 0.8604166666666667,
+      "error_120": 45.64240874911255,
+      "error_30": 24.962833030815418,
+      "error_60": 36.85050206013056,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 33.79929442219906,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4985185185185185,
+      "within_10": 0.21174382716049384
+    },
+    "lightgbm_C3_noncarb_absent": {
+      "coverage": 0.8552469135802468,
+      "error_120": 48.23609771492089,
+      "error_30": 25.86011444219884,
+      "error_60": 38.97977180433362,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.57097100380859,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.4822222222222222,
+      "within_10": 0.20608024691358023
+    },
+    "lightgbm_C3_nutrition_absent": {
+      "coverage": 0.8524382716049382,
+      "error_120": 47.37543389365199,
+      "error_30": 25.37624482823993,
+      "error_60": 37.9353742940992,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 34.668330487963395,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.46555555555555556,
+      "within_10": 0.19612654320987655
+    },
+    "lightgbm_C3_observed": {
+      "coverage": 0.8527932098765432,
+      "error_120": 47.222576262251444,
+      "error_30": 25.466035957489186,
+      "error_60": 38.41184282533676,
+      "failures": 0,
+      "interval_events": 233,
+      "mae": 35.00176730059928,
+      "mean_width": 135.64664807468733,
+      "subjects": 15,
+      "successes": 233,
+      "whole_curve_coverage": 0.5059259259259259,
+      "within_10": 0.20608024691358023
+    }
+  },
+  "status": "RETROSPECTIVE_FROZEN_INPUT_STRESS",
+  "subjects": 15,
+  "version": "uom_missingness_v1",
+  "wall_seconds": 544.0800449999806
+}

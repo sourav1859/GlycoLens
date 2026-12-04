@@ -1,5 +1,7 @@
 # GlycoLens
 
+December 4 follow-up: eight-condition missing-input research is available at `/demo/research-results/retrospective/missing-inputs` (14,912 scored rows, no refit/recalibration or app promotion). [Findings and limits](docs/reports/uom-missing-input-study-2026-12-04.md).
+
 December 4: the approved retrospective Manchester C0-C3 study is completed (15 participants / 233 meals / 2,097 successful forecasts). Open `/demo/research-results` then **View retrospective Manchester evaluation**. These reused-cohort results and newly fitted fold models are separate from app scenario accuracy, independent confirmation and serving admission. [Methods and findings](docs/reports/uom-retrospective-context-study-2026-12-04.md).
 
 December 3 comparison closure: **61 PASS / 14 PARTIAL / 7 BLOCKED** core cases and **20 PASS** visualization cases. Source/security/recovery/UI engineering is completed, with a separate historical evaluation viewer at `/demo/research-results`. Additional dataset, independent new-model accuracy and external recovery/capacity prerequisites remain open. See the [completion evidence](docs/reports/context-comparison-completion-2026-12-03.md) and [current Plan 26 remaining work](docs/planning/GlycoLens_26_Context_Ablation_Comparison_Implementation.md#13-remaining-work-after-engineering-closure).

@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: expanded missing-input study delivered
+
+An offline frozen-weight study adds a static aggregate JSON viewer under the existing research route. Raw endpoints/targets/identities remain private under ignored artifacts. The independent validator checks all 14,912 intervals, source/weight hashes and exact public parity. No API, cloud schema, serving registry or worker changes; only the local web image is rebuilt. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 The approved study runs offline in the research package with pinned source/code/protocol hashes and private fold models/results under ignored evaluation artifacts. A strict aggregate-field exporter supplies a static JSON-backed research route. No API, schema, worker topology, serving artifact, cloud write or inference admission changes. Only the local web image is updated for the read-only viewer; the API remains unchanged. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

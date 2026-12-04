@@ -1,0 +1,16 @@
+{
+  "version": "uom_missingness_v1",
+  "purpose": "retrospective_frozen_input_stress_test",
+  "parent_summary_sha256": "8a512da129873c038a5212055c38bdb47501dbeca0c8168909e407ae2178bef4",
+  "seed": 20261204,
+  "bootstrap_draws": 20000,
+  "family_size": 56,
+  "parity_tolerance_mg_dl": 0.001,
+  "regimes": ["observed", "insulin_absent", "insulin_delay30", "insulin_sparse50", "carbs_absent", "noncarb_absent", "nutrition_absent", "delay30_nutrition_absent"],
+  "delay_policy": "Hide recorded insulin events in (origin-30 minutes, origin]; preserve original event times. No arrival times are available: artificial availability stress only.",
+  "sparse_policy": "Hide insulin observations when SHA256(seed|event|channel|timestamp) is even; independent of values/targets; expected 50%, not exactly half per meal.",
+  "unknown_policy": "Remove unavailable covariate observations/channels, never insert a dose/nutrient zero. Fixed LightGBM nutrient features become NaN with presence=0; unmodified observed zero stays zero/present=1.",
+  "population_policy": "Exact original 233 events/15 participants and fold assignments; no outcome-based selection, replacements, refitting or recalibration. C0 and unused-context inputs are invariance controls.",
+  "interval_policy": "Chronos native q10/q90 under each request; LightGBM retains original observed-context calibration radii. Explicitly unvalidated transfer under missingness; retain all raw endpoints privately.",
+  "promotion": false
+}

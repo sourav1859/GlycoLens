@@ -28,6 +28,24 @@ consistency validator deliberately pins that published 15-subject/233-meal study
 Never substitute a different dataset or publish private event records/fold weights.
 The UI is `/demo/research-results/retrospective`, linked from historical research.
 
+### Frozen missing-input continuation
+
+The [missing-input study](../docs/reports/uom-missing-input-study-2026-12-04.md)
+retains the exact cohort/weights and adds eight artificial availability conditions,
+with no fitting or recalibration. Set the same offline/thread environment above.
+Use a new ignored output directory; private fold models from the completed parent
+are required and checked against their hashes.
+
+```powershell
+python -m research.pipelines.run_uom_missingness --parent artifacts/evaluation-results/uom-retrospective-v1-repaired --archive $env:GLYCOLENS_UOM_ARCHIVE --output artifacts/evaluation-results/uom-missingness-new
+python -m scripts.validation.validate_uom_missingness artifacts/evaluation-results/uom-missingness-new artifacts/evaluation-results/uom-retrospective-v1-repaired
+```
+
+The published completed run is `uom-missingness-v1`. Only aggregate fields are
+exported; raw predictions/references/endpoints stay private. UI:
+`/demo/research-results/retrospective/missing-inputs`. Input absence is not zero;
+the original LightGBM calibration is deliberately retained to test transfer.
+
 ## Implemented Milestone 1 slice
 
 The repository includes a dependency-free T1D-UOM V1.0.4 adapter, aggregate audit, meal-window

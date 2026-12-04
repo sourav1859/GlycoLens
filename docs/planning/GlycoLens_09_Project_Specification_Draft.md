@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 4: expanded missing-input study delivered
+
+The approved missing-input deliverable now has actual retrospective evidence for both models/C0-C3 across eight availability conditions, with matched errors, coverage, failures and a separate read-only UI. Frozen-source/weight/replay and endpoint checks pass. This does not complete independent scientific validation, intended serving admission or natural missingness/arrival capture. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 The approved retrospective extension now supplies actual C0-C3 outcomes for frozen Chronos and separately fitted source-specific LightGBM profiles, with persistence, disjoint fitting/calibration/evaluation participants, errors/coverage/failures and an aggregate research viewer. This is a labelled exploratory deliverable using already-consumed Manchester data. Independent confirmation, intended serving artifact qualification and conditional Dexcom inputs remain unfinished scientific requirements. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

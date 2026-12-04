@@ -1,0 +1,16 @@
+{
+  "failed_rows": 0,
+  "fold_weights_unchanged": 12,
+  "identical_input_rows_reused": 6272,
+  "independent_confirmation": false,
+  "meals": 233,
+  "paired_contrasts": 56,
+  "private_summary_sha256": "21a4ef58a4b3c97611fa20a2ce8f09a79238f7af4cc7531f2efe69be56ea9d48",
+  "promotion": false,
+  "protocol_sha256": "6f1d347638f17e5cb54b0b54e0bee7871fb206a67bf0bbe188a62ac916530ee0",
+  "retained_intervals_recomputed": 14912,
+  "runs": 64,
+  "scored_rows": 14912,
+  "status": "PASS_SAVED_STRESS_CONSISTENCY",
+  "subjects": 15
+}

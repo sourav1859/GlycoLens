@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 4: expanded missing-input study delivered
+
+The Manchester research page now links to **View missing-input evaluation**. A separate read-only page offers model/context selectors, eight-condition MAE bars, compact errors/coverage/failure and matched-delta tables, and expandable horizon/family intervals. C0 explains invariant predictions. Loading and selection make no inference requests. Missingness evidence is cohort-level retrospective research, not personal snack accuracy or enabled serving profiles. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 A read-only `/demo/research-results/retrospective` page is linked by the visible **View retrospective Manchester evaluation** button on historical research results. It presents context-colored MAE bars, compact errors/coverage/failure tables, participant roles and six paired contrasts, with reused-data and source limitations. Loading the page starts no inference and changes no saved comparison or meal result. Newly trained serving profiles stay unavailable; these are offline fold results. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

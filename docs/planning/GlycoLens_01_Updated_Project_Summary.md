@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: expanded missing-input study delivered
+
+Eight artificial missing/delayed/sparse insulin/nutrition conditions are now evaluated against recorded context on the exact original cohort and frozen models. No fitting/recalibration occurs. The study records negative and positive findings, C0 controls, all failures/paired denominators and retained endpoints. Some missing-input conditions lower descriptive error, so reliable physiological context use is not established. The separate research viewer changes no saved-meal accuracy or app model availability. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 Actual retrospective C0-C3 outcomes are now available for 15 Manchester participants / 233 meals. The study trains four source-specific LightGBM profiles with participant-separated nested evaluation and separate calibration, while Chronos stays frozen. It completes the approved exploratory study, not independent validation or app model admission. Cohort results are available outside the meal modal at `/demo/research-results/retrospective`; current saved-meal accuracy remains unmeasured. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

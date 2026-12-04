@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 4: expanded missing-input study delivered
+
+A frozen 56-contrast exploratory family compares seven availability interventions against recorded context within each model/C0-C3 level. Participant bootstrap uses 20,000 draws and explicit successful/paired counts; all 14,912 rows succeed. Calibration radii stay fixed to measure missingness transfer; native endpoints are retained and independently checked. Two LightGBM sparse-insulin contrasts favour missing inputs descriptively, but this reused small cohort establishes neither prospective benefit nor valid missingness calibration. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 A separate retrospective analysis now scores 233 meals / 15 previously used Manchester participants in three outer folds. Primary errors are participant averages; six incremental paired contrasts use 20,000 participant bootstrap draws and a simultaneous family interval. LightGBM C3 improves over C2 descriptively (delta -3.244 mg/dL; family interval [-6.549,-1.114]), but C0 remains better on MAE. Chronos nominal 80% intervals cover 47.3-50.8% of points. Four-subject calibration yields weak LightGBM evidence. Reuse, resampled targets and retrospective event availability prevent fresh/clinical confirmation. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

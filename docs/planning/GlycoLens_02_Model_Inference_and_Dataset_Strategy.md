@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 4: expanded missing-input study delivered
+
+The expanded retrospective runner reuses the original 12 LightGBM fold models and frozen Chronos, verifying original weights, parent code/cohort and exact observed replay. Missing insulin observations are removed, while fixed-schema nutrient features use NaN/presence=0; recorded zero stays distinct. No training, calibration or original feature schema is changed. Eight regimes and C0-C3 produce 64 options; unchanged-input controls are explicitly reused rather than counted as fresh inference. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 ADR 0033 freezes a separate reused-UOM protocol: common two-hour CGM / six-hour recorded-insulin history, C0-C3 source-specific LightGBM features (30/49/51/57 plus horizon), three outer participant folds and three inner tuning folds. Within each outer fold six fit/tune, four calibrate and five evaluate. The 233 hashed meal windows produce 2,097 successful forecasts. New fold models stay private research artifacts; original MetaboNet schema, frozen diagnostic, serving-admission and fresh-data rules are unchanged. Ambiguous basal observations remain raw typed values, with missing-vs-zero markers and no delivered-dose integration. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: expanded missing-input study delivered
+
+The approved missing-input continuation is complete: eight frozen availability regimes, both models and C0-C3, 14,912 scored rows / 233 meals / 15 reused participants, zero failures. Recorded-context medians replay exactly and all 12 LightGBM weight hashes are unchanged. Every retained interval is independently recomputed. The read-only viewer is `/demo/research-results/retrospective/missing-inputs`. This extends retrospective P6 evidence without independent confirmation or model admission; original 61 PASS / 15 PARTIAL / 6 BLOCKED and visual 20 PASS stay unchanged. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 The user-approved retrospective Manchester increment is completed: 2,097 forecasts / 233 sampled meals / 15 previously used participants, frozen Chronos C0-C3 and four separately fitted LightGBM profiles plus persistence. All forecasts succeed. LightGBM C0 has the lowest descriptive MAE; additional context does not consistently help and native Chronos intervals substantially undercover. The read-only research viewer is at `/demo/research-results/retrospective`. This is a separate reused-data protocol; core acceptance remains 61 PASS / 15 PARTIAL / 6 BLOCKED and visualization 20 PASS. Independent confirmation, serving-profile admission and conditional Dexcom remain gated. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

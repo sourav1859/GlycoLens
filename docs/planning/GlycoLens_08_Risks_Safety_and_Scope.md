@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: expanded missing-input study delivered
+
+Unavailable records are absent/NaN with observation markers, never invented zero doses/nutrients or shifted event times. Sparse removal is value/target independent. The study preserves the same cohort/targets and frozen model/calibration, reports limited/unstable context effects and unvalidated interval transfer, and exports no individual records. No broader pilot, Dexcom C1-C3, clinical claim or reopened human acceptance. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 User-authorized reuse is isolated under ADR 0033 and cannot satisfy strict unopened-data confirmation. The study reports negative and positive findings, scarce calibration, uncertain basal semantics, resampled references and retrospective input availability. Private clinical rows, event identities and fold weights remain ignored; an allowlisted aggregate export feeds a read-only UI. No app/Dexcom model is promoted, no broader pilot is enabled and no dosing claim is made. Four confirmed human checks remain closed. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

@@ -141,6 +141,24 @@ def main():
             )
         )
         assert all((ledger_path.parent / path).is_file() for path in retrospective["evidence"])
+    stress = ledger.get("uom_missingness_extension")
+    if stress:
+        assert stress["status"] == "COMPLETED_RETROSPECTIVE_NO_REFIT"
+        assert stress["scored_rows"] == 64 * 233
+        assert (
+            stress["executed_predictions"] + stress["reused_predictions"] == stress["scored_rows"]
+        )
+        assert stress["fold_weights_unchanged"] == 12
+        assert not any(
+            stress[k]
+            for k in (
+                "promotion",
+                "independent_confirmation",
+                "api_or_cloud_changed",
+                "human_checks_reopened",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in stress["evidence"])
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -156,6 +174,7 @@ def main():
         ROOT / "docs/reports/context-device-readiness-2026-12-03.md",
         ROOT / "docs/reports/context-data-qualification-2026-12-03.md",
         ROOT / "docs/reports/uom-retrospective-context-study-2026-12-04.md",
+        ROOT / "docs/reports/uom-missing-input-study-2026-12-04.md",
         ROOT / "docs/decisions/0033-retrospective-uom-context-study.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]

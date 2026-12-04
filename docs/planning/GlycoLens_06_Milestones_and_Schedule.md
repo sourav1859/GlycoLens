@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: expanded missing-input study delivered
+
+The approved expanded retrospective missingness increment is delivered with actual model execution, aggregate viewer and endpoint/weight consistency evidence. P6 now covers eight prespecified artificial availability conditions; natural missingness/arrival provenance and independent replication remain. No original independent/profile-admission milestone is silently marked complete or assigned an unsupported date. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 The explicitly approved retrospective study is complete, including real C0-C3 LightGBM fold fitting, matched outcomes, calibration/coverage, aggregate export and a separate UI viewer. This closes the revised exploratory increment, not the original fresh independent milestone. Original core counts and pending external/data/model-admission gates are preserved; no date is invented for unavailable prerequisites. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).

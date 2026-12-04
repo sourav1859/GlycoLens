@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 4: expanded missing-input study delivered
+
+Added a discoverable read-only missing-input research viewer with native model/context controls, compact score/coverage tables and MAE bars. Data is aggregate-only; selection/reload makes no inference calls. Original saved meal comparisons and app admissions remain unchanged. Actual frontend/browser/local deployment checks are recorded in the report. [Methods/results](../reports/uom-missing-input-study-2026-12-04.md).
+
 ## December 4: retrospective Manchester study completed
 
 The historical research page now links to a separate static Manchester retrospective viewer showing C0-C3 errors, interval limitations and failed/scored denominators. Offline fold results do not enable any unavailable app profile. No API or managed database changes; only the local web is rebuilt. Actual frontend/browser evidence is recorded in the linked report; prior user-confirmed accessibility checks remain closed. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
