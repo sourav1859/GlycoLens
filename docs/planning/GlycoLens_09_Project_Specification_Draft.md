@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 3: ordered data qualification completed with blocked admission
+
+The data-first follow-up now confirms historical aggregate exposure for the 649 MetaboNet candidates and identifies the supplied Manchester archive as the consumed UOM release, despite useful licensed full-nutrition documentation. Qualification code and 41 focused checks pass; no new cohort satisfies the current unopened requirement. Fresh accuracy/calibration and newly trained profiles remain scientific deliverables requiring appropriate rights, identity/access provenance and eligible data. Existing app capability and pilot scope are unchanged. [Evidence and next dependencies](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: exploratory context evidence added
 
 The C0–C2 frozen-model development diagnostic now has 36 matched meal outcomes from 18 previously used subjects, including artificial event-missingness and descriptive coverage. It does not demonstrate an incremental accuracy benefit, qualify a fresh cohort or complete intended LightGBM C0–C3 training. Independent scientific deliverables and conditional Dexcom contexts remain open; P1–P5/visualization engineering stays complete. Additional browser evidence and the local sign-in readiness correction do not establish physical-phone or installed Chrome acceptance. [Research report](../reports/context-withholding-exploratory-2026-12-03.md), [browser report](../reports/context-device-readiness-2026-12-03.md).

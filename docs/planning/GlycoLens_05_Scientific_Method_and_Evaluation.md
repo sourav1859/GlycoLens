@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 3: historical source QA is not unopened confirmation
+
+The candidate qualification audit corroborates earlier source-wide CGM aggregate access for all 649 unselected IDs. Aggregate QA is distinct from individual error inspection or model fitting, but prevents a literal never-opened claim under the current frozen gate. No policy relaxation or automatic fresh-role assignment is made. Repeated bare identifiers across studies are not person matches; global aliases remain unverified. The already-used UOM archive cannot supply a new cohort simply by being found again. Fresh evaluation, independent calibration and intended new-profile advancement remain conditional. [Detailed decision](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: exploratory withheld-input outcomes measured
 
 The frozen v2 bounded diagnostic completed 324 predictions across 36 meals/18 previously used validation subjects, with own-population and explicit matched-cohort summaries. It measures participant-macro errors, marginal/whole-curve coverage and width, with descriptive 20,000-draw participant bootstrap intervals; all four incremental C1/C2 MAE intervals include zero. These are unadjusted exploratory intervals, not confirmatory tests in the planned six-comparison family. Native legacy bands and Chronos q10–q90 estimates show limited coverage; no recalibration was fitted. The report preserves the superseded v1 harness defects and corrected denominators. Independent confirmation, paired C3 outcomes and app meal accuracy remain unestablished. [Full methods/results](../reports/context-withholding-exploratory-2026-12-03.md).

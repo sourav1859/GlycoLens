@@ -102,6 +102,27 @@ def main():
             )
         )
         assert all((ledger_path.parent / path).is_file() for path in followup["evidence"])
+    qualification = ledger.get("data_qualification_followup")
+    if qualification:
+        assert (
+            qualification["prior_numeric_aggregate_exposure_count"]
+            <= qualification["candidate_count"]
+        )
+        assert qualification["strict_unopened_confirmation_count"] == 0
+        assert not any(
+            qualification[key]
+            for key in (
+                "bare_id_collision_proves_shared_person",
+                "aggregate_access_proves_all_candidates_fitted",
+                "new_candidate_measurements_read",
+                "new_roles_frozen",
+                "fresh_evaluation_started",
+                "new_weights_fitted",
+                "app_or_pilot_changed",
+                "archive_clinical_csvs_opened",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in qualification["evidence"])
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -115,6 +136,7 @@ def main():
         ROOT / "docs/reports/context-comparison-completion-2026-12-03.md",
         ROOT / "docs/reports/context-withholding-exploratory-2026-12-03.md",
         ROOT / "docs/reports/context-device-readiness-2026-12-03.md",
+        ROOT / "docs/reports/context-data-qualification-2026-12-03.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]
     checked = 0

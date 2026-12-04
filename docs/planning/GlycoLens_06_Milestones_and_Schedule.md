@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 3: ordered qualification audit complete; dependent stages gated
+
+Data qualification now has a reproducible decision: no cohort admitted under the current unopened-data requirement. Historical MetaboNet aggregate exposure and the consumed UOM archive are documented; rights/alias/access and paired-new-nutrient dependencies remain. The next ordered stages—fresh evaluation, new LightGBM profiles and conditional Dexcom contexts—are not started by pretending those dependencies passed. No new dates or release expansion are promised. [Audit and exact next-stage requirements](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: bounded follow-up completed within current data limits
 
 The ordered metadata audit, consumed-development withholding/coverage diagnostic, additional browser journeys and Dexcom readiness assessment are delivered. P6 now has an exploratory observed-outcome result, while formal scientific acceptance stays partial. New profiles/independent confirmation need qualified data; Dexcom C1–C3 needs source context/adapters. Installed Chrome launch/physical-device evidence, provider physical/WAL telemetry and full managed/off-device recovery remain open. No new completion date or model promotion is inferred. [Findings](../reports/context-withholding-exploratory-2026-12-03.md), [device evidence](../reports/context-device-readiness-2026-12-03.md).

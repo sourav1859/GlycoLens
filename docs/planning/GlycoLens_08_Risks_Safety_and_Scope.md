@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 3: candidate-access and document audit safeguards
+
+The hash-bound metadata audit now distinguishes no new reads from historical numeric aggregate access. All 649 candidates have prior source QA exposure; no fresh confirmation is admitted under the current gate. Full-nutrition UOM documentation is licensed but belongs to the already-used release. Authorized archive/Downloads inspection left clinical rows unopened and published no unrelated content. Rights acceptance, global aliases and missing C3 context are not inferred from metadata; no raw source, model, app admission or external account was changed. [Decision and limits](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: exploratory evidence does not waive independent gates
 
 The bounded previously used validation diagnostic found no demonstrated incremental input benefit and measured limited interval coverage; original weights/calibration and uncertainty warnings remain unchanged. Candidate identities are unqualified, not proven fresh. Dexcom's imported entered dose does not establish basal/full insulin or matched meal coverage; the new read-only helper grants no eligibility. Private rows remain ignored; no unused/test outcomes or cloud writes were used in this follow-up. Installed Chrome permission failure and physical-device gaps are documented without bypass or fabricated passes. All four user-reported human checks stay closed; same-computer vault/off-device and provider telemetry limitations remain. [Research limits](../reports/context-withholding-exploratory-2026-12-03.md), [device limits](../reports/context-device-readiness-2026-12-03.md).

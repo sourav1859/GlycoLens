@@ -54,6 +54,8 @@ def inventory(path):
             rights_attestations=0,
             outcome_access_attestations=0,
             candidate_outcomes_opened=False,
+            historical_outcome_access_audited=False,
+            access_scope_note="No new outcomes opened by this inventory; historical source-wide profiles require the separate qualification audit.",
             eligible_fresh_confirmation_subjects=0,
             zero_eligible_means_unqualified_not_proven_unsuitable=True,
         ),

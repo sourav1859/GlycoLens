@@ -1,5 +1,9 @@
 # GlycoLens Literature and Market Survey
 
+## December 3: source terms and archive provenance rechecked
+
+The current MetaboNet publisher description and original JAEB Loop/ReplaceBG terms were reviewed as primary documentation. Public access is not a blanket licence or proof of an exact download's permission history. The user's local Manchester V1.0.4 root licence identifies CC BY 4.0, with README/citation hashes retained; its release marker matches the already-used project source. These findings do not establish new model accuracy or unused participants. [Sources, hashes and qualification decision](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: saved comparison visualizations installed
 
 The delivered visualization work follows the already reviewed primary SVG and W3C guidance. Native SVG/React was retained with no chart-library dependency; measured production-build interaction checks meet the provisional 100ms p95 target on the named local workstation. This engineering evidence does not validate forecast accuracy, uncertainty coverage or human accessibility. [Delivery evidence](../reports/context-comparison-visualizations-2026-12-03.md).

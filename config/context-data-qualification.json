@@ -1,0 +1,20 @@
+{
+  "version": "context-data-qualification-1",
+  "purpose": "metadata_and_retained_aggregate_access_audit_only",
+  "evidence": {
+    "manifest": {
+      "path": "artifacts/evaluation-results/metabonet-phase2-v1/subject-manifest.json",
+      "sha256": "e2927b56401bf449bcac03c01910e9dbd0f191efcd25dfb4e8489862b678ee2e"
+    },
+    "intake": {
+      "path": "artifacts/evaluation-results/metabonet-audit/audit.json",
+      "sha256": "137ce763e7e2b742015038689ca8797114bf8c3660d29f61ccc8f7a11f25c7fc"
+    },
+    "preparation": {
+      "path": "artifacts/evaluation-results/metabonet-phase2-v1/frozen-protocol.json",
+      "sha256": "a4e976b788c2a3324dcbc9f6b742c582d6f0548806db3948290f8eab95ed2e6f"
+    }
+  },
+  "gate": "No fresh confirmation after prior numeric aggregate exposure under the current literal unopened-data requirement.",
+  "outcome_access": "No raw Parquet, subject quality, predictions, targets or candidate windows may be opened by this audit."
+}

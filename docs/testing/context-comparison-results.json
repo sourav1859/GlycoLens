@@ -25,7 +25,8 @@
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md",
         "../reports/context-comparison-completion-2026-12-03.md",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/context-data-qualification-2026-12-03.md"
       ],
       "actual_counts": {
         "PASS": 3,
@@ -143,7 +144,8 @@
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md",
         "../reports/context-comparison-completion-2026-12-03.md",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/context-data-qualification-2026-12-03.md"
       ],
       "actual_counts": {
         "BLOCKED": 2,
@@ -208,9 +210,10 @@
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
         "../reports/context-comparison-completion-2026-12-03.md",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/context-data-qualification-2026-12-03.md"
       ],
-      "observed": "Metadata-only audit: 649 candidate source-qualified IDs, all in publisher training metadata, 13 raw-ID reuses across source namespaces; rights/alias/outcome-access attestations absent. Zero qualified fresh confirmation subjects, not proof of unsuitability. No candidate outcomes opened; no additional dataset available.",
+      "observed": "Pinned qualification binds the original numeric intake profiles to the same 761 Loop/188 ReplaceBG population; all 649 later-unselected candidates have prior source-wide numeric aggregate exposure. This is not proof of individual model fitting. No literal-unopened cohort is admitted. Rights/identity/access/source semantics and new full-nutrient evidence remain incomplete. The authorized Manchester archive has CC BY 4.0 but is the used UOM V1.0.4 release; targeted Downloads search found no further pertinent documents.",
       "required_variants_complete": false
     },
     {
@@ -221,9 +224,10 @@
       ],
       "status": "BLOCKED",
       "evidence": [
-        "../reports/context-comparison-implementation-2026-12-03.md#validation"
+        "../reports/context-comparison-implementation-2026-12-03.md#validation",
+        "../reports/context-data-qualification-2026-12-03.md"
       ],
-      "observed": "Authored manifest guards pass, but no new real untouched cohort or adequate precision justification has been established.",
+      "observed": "Strict source-qualified/fresh-role freeze guards pass on authored metadata. New real-data qualification correctly admits no cohort under the current literal unopened gate; aggregate QA access cannot be relabelled never-opened. Cross-study identity/access provenance and a qualifying new cohort remain absent; no source roles were frozen.",
       "required_variants_complete": false
     },
     {
@@ -1192,9 +1196,10 @@
       "status": "BLOCKED",
       "evidence": [
         "../reports/context-comparison-implementation-2026-12-03.md#validation",
-        "../reports/context-withholding-exploratory-2026-12-03.md"
+        "../reports/context-withholding-exploratory-2026-12-03.md",
+        "../reports/context-data-qualification-2026-12-03.md"
       ],
-      "observed": "Metadata guard and consumed-development protocol/code snapshots are frozen; candidate/reserved/test outcomes were not opened. Candidate identity/rights/access histories remain unqualified, so no fresh one-shot confirmation is claimed. The exploratory study cannot substitute for it.",
+      "observed": "Existing metadata holdout guards plus pinned historical-access audit pass. All 649 candidates were part of earlier source-wide numeric profiling, so none receives literal-unopened confirmation status. No candidate measurements or private predictions were reopened in this audit; no revision silently permits prior aggregate access or performs adaptive confirmation.",
       "required_variants_complete": false
     },
     {
@@ -2461,5 +2466,43 @@
       "semantic_extraction_requested": false,
       "graphify_result": "REPORTED_AT_DELIVERY_AFTER_FINAL_SUPPORTED_EDITS"
     }
+  },
+  "data_qualification_followup": {
+    "date": "2026-12-03",
+    "status": "AUDIT_COMPLETED_NO_FRESH_COHORT_ADMITTED",
+    "evidence": [
+      "../reports/context-data-qualification-2026-12-03.md"
+    ],
+    "protocol_sha256": "2b31559fa9fbe9413742426015fd6e9b201101117bc52f14a5e2848d43f79de5",
+    "summary_sha256": "6f1a8ad85f94a0d32c2eb6d2de9d28b960e7143f6c621e4018b75bf6bfcef173",
+    "candidate_count": 649,
+    "prior_numeric_aggregate_exposure_count": 649,
+    "strict_unopened_confirmation_count": 0,
+    "candidate_bare_id_strings_reused_across_sources": 13,
+    "candidate_bare_id_strings_in_other_reference_sources": 130,
+    "bare_id_collision_proves_shared_person": false,
+    "aggregate_access_proves_all_candidates_fitted": false,
+    "new_candidate_measurements_read": false,
+    "new_roles_frozen": false,
+    "fresh_evaluation_started": false,
+    "new_weights_fitted": false,
+    "app_or_pilot_changed": false,
+    "manchester_archive": "LICENSED_DOCUMENTATION_SAME_USED_UOM_V1_0_4_RELEASE",
+    "manchester_archive_sha256": "f9725405a0761e4e6f51be7a0ea0a221e58afe8eda96ecedb213998cf382526c",
+    "archive_clinical_csvs_opened": false,
+    "downloads_files_indexed": 26785,
+    "downloads_archives_indexed": 139,
+    "downloads_targeted_text_docs_read": 54,
+    "downloads_relevant_document_matches": 0,
+    "downloads_scope": "Recursive filename/ZIP inventory and targeted text docs <=1MiB; dependency/build dirs excluded; no clinical values",
+    "focused_tests_passed": 41,
+    "python_lint_format": "PASS",
+    "ordered_stages": {
+      "qualification": "COMPLETED_NO_FRESH_ADMISSION",
+      "fresh_evaluation": "BLOCKED",
+      "new_profiles": "BLOCKED",
+      "dexcom_expansion": "BLOCKED"
+    },
+    "semantic_extraction_requested": false
   }
 }

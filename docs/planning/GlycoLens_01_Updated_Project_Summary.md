@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 3: fresh-data qualification decision
+
+All 649 unselected MetaboNet candidates were included in earlier source-wide numeric profiling; they cannot be called never-opened under the current gate. This does not establish that all were fitted on or universally unusable. The supplied Manchester archive has a CC BY 4.0 licence and full nutrition, but identifies the already-used UOM release. The scoped Downloads search found no further relevant rights/identity/access evidence. Qualification tooling and 41 focused tests are delivered; no fresh cohort, new weights or broader Dexcom context is admitted. [Decision and remaining dependencies](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: exploratory evidence and browser follow-up
 
 A frozen development-only diagnostic now records C0–C2 withholding plus artificial sparse/recent-event missingness: **36 meals / 18 previously used subjects / 324 successful predictions**. Descriptive paired intervals include zero; this does not establish added-input benefit, independent accuracy or calibrated interval transfer. Metadata-only audit qualifies no fresh subjects yet; new profiles and Dexcom C1–C3 stay unavailable. The local sign-in readiness fix passes 248 frontend tests and 27 additional Edge/Firefox/mobile-WebKit journeys. Installed Chrome launch and physical-phone evidence remain incomplete; the four user-confirmed human checks remain passed. [Research report](../reports/context-withholding-exploratory-2026-12-03.md) and [device report](../reports/context-device-readiness-2026-12-03.md) supersede earlier unstarted-development-study wording without closing independent gates.

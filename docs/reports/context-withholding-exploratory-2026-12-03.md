@@ -1,5 +1,7 @@
 # Exploratory input withholding and source readiness
 
+Later qualification follow-up: the retained October intake aggregates establish prior source-wide numeric access for all 649 later-unselected candidates. The inventory's no-new-outcome-read flag did not attest historical non-access. The [qualification decision](context-data-qualification-2026-12-03.md) supersedes that earlier unknown-access finding, records the already-used Manchester archive and authorized Downloads search, and retains zero fresh admissions. The exploratory results below are unchanged.
+
 Date: December 3, 2026 (America/New_York). Status: **DEVELOPMENT DIAGNOSTIC COMPLETED; INDEPENDENT CONFIRMATION BLOCKED**.
 
 The authorized order was: audit data readiness without opening unused outcomes, evaluate withheld/missing inputs on previously used development data, broaden browser evidence, and assess conditional Dexcom contexts. This report records the first, second and fourth items; [device evidence](context-device-readiness-2026-12-03.md) records the third. No weights, calibration, app admission, pilot scope or database schema changed.

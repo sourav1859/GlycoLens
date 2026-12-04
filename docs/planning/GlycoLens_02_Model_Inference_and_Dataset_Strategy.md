@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 3: unselected candidates have prior aggregate exposure
+
+Pinned intake/preparation hashes bind the earlier full Loop/ReplaceBG numeric profiles to the same candidate population: 649 prior aggregate exposures, zero literal-unopened confirmation subjects. Namespace cautions identify repeated strings, not verified shared people. MetaboNet still lacks full C3 nutrients and source/identity/access qualification. The Manchester V1.0.4 archive confirms documented nutrition and CC BY 4.0 but matches the consumed UOM release. No candidate values were reopened and no training/role assignment occurred. [Evidence and reproducible metadata audit](../reports/context-data-qualification-2026-12-03.md).
+
 ## December 3: consumed-development withholding diagnostic
 
 The bounded frozen-model study now measures C0–C2 and two artificial LightGBM event-missingness regimes on 36 validation meals from 18 previously used subjects. Chronos retains two-hour history, native LightGBM 24-hour history, fixed targets and explicit observation masks. No weights/calibration changed, no unused outcomes were opened, no app option was promoted and C3 paired outcomes remain unavailable. Metadata audit found 649 candidate IDs, all in publisher training metadata, with rights/alias/access attestations absent; none is qualified fresh confirmation yet. [Protocol, results and limits](../reports/context-withholding-exploratory-2026-12-03.md).
