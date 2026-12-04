@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 4: retrospective Manchester study completed
+
+The approved retrospective extension now supplies actual C0-C3 outcomes for frozen Chronos and separately fitted source-specific LightGBM profiles, with persistence, disjoint fitting/calibration/evaluation participants, errors/coverage/failures and an aggregate research viewer. This is a labelled exploratory deliverable using already-consumed Manchester data. Independent confirmation, intended serving artifact qualification and conditional Dexcom inputs remain unfinished scientific requirements. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: ordered data qualification completed with blocked admission
 
 The data-first follow-up now confirms historical aggregate exposure for the 649 MetaboNet candidates and identifies the supplied Manchester archive as the consumed UOM release, despite useful licensed full-nutrition documentation. Qualification code and 41 focused checks pass; no new cohort satisfies the current unopened requirement. Fresh accuracy/calibration and newly trained profiles remain scientific deliverables requiring appropriate rights, identity/access provenance and eligible data. Existing app capability and pilot scope are unchanged. [Evidence and next dependencies](../reports/context-data-qualification-2026-12-03.md).

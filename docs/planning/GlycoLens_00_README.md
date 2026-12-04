@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 4: retrospective Manchester study completed
+
+The user-approved retrospective Manchester increment is completed: 2,097 forecasts / 233 sampled meals / 15 previously used participants, frozen Chronos C0-C3 and four separately fitted LightGBM profiles plus persistence. All forecasts succeed. LightGBM C0 has the lowest descriptive MAE; additional context does not consistently help and native Chronos intervals substantially undercover. The read-only research viewer is at `/demo/research-results/retrospective`. This is a separate reused-data protocol; core acceptance remains 61 PASS / 15 PARTIAL / 6 BLOCKED and visualization 20 PASS. Independent confirmation, serving-profile admission and conditional Dexcom remain gated. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: candidate access history and local documents qualified
 
 The ordered qualification investigation is complete: retained October source-wide numeric profiles include all 649 later-unselected MetaboNet candidates, so none meets the current literal unopened-data gate. This is aggregate access, not proof that every candidate trained our models. The user-specified Manchester archive confirms CC BY 4.0 and full-nutrition documentation but matches the already-consumed UOM V1.0.4 release. The authorized Downloads document/metadata search found no relevant permission, identity mapping or access log. A pinned metadata-only audit and 41 focused tests pass; fresh evaluation/new profiles/Dexcom expansion remain gated. Counts stay **61 PASS / 15 PARTIAL / 6 BLOCKED**, visualization **20 PASS**. [Qualification decision and exact next requirements](../reports/context-data-qualification-2026-12-03.md).

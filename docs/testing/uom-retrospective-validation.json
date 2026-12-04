@@ -1,0 +1,13 @@
+{
+  "status": "PASS_AGGREGATE_CONSISTENCY",
+  "independent_confirmation": false,
+  "source_hashes_checked": 11,
+  "models": 9,
+  "scored_forecasts": 2097,
+  "lightgbm_interval_forecasts_recomputed": 932,
+  "disjoint_outer_folds": 3,
+  "participants": 15,
+  "meals": 233,
+  "native_chronos_bounds": "scored by tested runner; raw endpoints not retained for this independent recomputation",
+  "private_summary_sha256": "8a512da129873c038a5212055c38bdb47501dbeca0c8168909e407ae2178bef4"
+}

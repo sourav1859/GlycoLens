@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 4: retrospective Manchester study completed
+
+The historical research page now links to a separate static Manchester retrospective viewer showing C0-C3 errors, interval limitations and failed/scored denominators. Offline fold results do not enable any unavailable app profile. No API or managed database changes; only the local web is rebuilt. Actual frontend/browser evidence is recorded in the linked report; prior user-confirmed accessibility checks remain closed. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: form initialization regression and browser expansion
 
 An isolated WebKit test reproduced loss of early email input during sign-in. AuthForm now disables credential fields/submit until the existing AccountProvider initialization finishes and ignores early/duplicate submit. Synthetic unit/browser regressions pass; the local production web was rebuilt/recreated on 3001. Latest checks: 248 frontend tests, focused lint/TypeScript and 27 comparison/visualization journeys across installed Edge, Firefox engine and touch/mobile WebKit, plus three corrected browser-version/performance receipts. Chrome launch remains EACCES and no physical-phone evidence is claimed. No auth provider/API/schema/pilot change occurred. [Actual evidence and limits](../reports/context-device-readiness-2026-12-03.md).

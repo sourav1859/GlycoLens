@@ -1,5 +1,9 @@
 # GlycoLens Model Inference and Dataset Strategy
 
+## December 4: retrospective Manchester study completed
+
+ADR 0033 freezes a separate reused-UOM protocol: common two-hour CGM / six-hour recorded-insulin history, C0-C3 source-specific LightGBM features (30/49/51/57 plus horizon), three outer participant folds and three inner tuning folds. Within each outer fold six fit/tune, four calibrate and five evaluate. The 233 hashed meal windows produce 2,097 successful forecasts. New fold models stay private research artifacts; original MetaboNet schema, frozen diagnostic, serving-admission and fresh-data rules are unchanged. Ambiguous basal observations remain raw typed values, with missing-vs-zero markers and no delivered-dose integration. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: unselected candidates have prior aggregate exposure
 
 Pinned intake/preparation hashes bind the earlier full Loop/ReplaceBG numeric profiles to the same candidate population: 649 prior aggregate exposures, zero literal-unopened confirmation subjects. Namespace cautions identify repeated strings, not verified shared people. MetaboNet still lacks full C3 nutrients and source/identity/access qualification. The Manchester V1.0.4 archive confirms documented nutrition and CC BY 4.0 but matches the consumed UOM release. No candidate values were reopened and no training/role assignment occurred. [Evidence and reproducible metadata audit](../reports/context-data-qualification-2026-12-03.md).

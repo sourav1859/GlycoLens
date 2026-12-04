@@ -9,6 +9,7 @@ const cohorts = [
 export function HistoricalResearch() {
   return <section aria-label="Historical research evidence" className="surface">
     <h2>Historical research results</h2>
+    <Link className="button secondary" href="/demo/research-results/retrospective">View retrospective Manchester evaluation</Link>
     <p className="notice-panel">These are published project research aggregates from October 16, 2026. They are separate from your saved meals, Dexcom sandbox and current C0–C3 sensitivity curves. They do not measure the accuracy of your selected meal or establish treatment reliability.</p>
     <section aria-labelledby="historical-chronos"><h3 id="historical-chronos">Frozen Chronos development study</h3>
       <p>MetaboNet validation data: 48 source-qualified identities and 1,509 matched meal events. Each forecast covers two hours. These outcomes were already reviewed; they are unavailable as an untouched confirmation cohort.</p>

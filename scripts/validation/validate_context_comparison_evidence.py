@@ -123,6 +123,24 @@ def main():
             )
         )
         assert all((ledger_path.parent / path).is_file() for path in qualification["evidence"])
+    retrospective = ledger.get("retrospective_uom_extension")
+    if retrospective:
+        assert retrospective["status"] == "COMPLETED_RETROSPECTIVE_NOT_PROMOTED"
+        assert retrospective["successful_forecasts"] == 233 * 9
+        assert retrospective["separately_fitted_lightgbm_contexts"] == ["C0", "C1", "C2", "C3"]
+        assert not any(
+            retrospective[k]
+            for k in (
+                "independent_confirmation",
+                "new_models_admitted_to_app",
+                "dexcom_expanded",
+                "api_or_cloud_changed",
+                "core_case_statuses_changed",
+                "human_checks_reopened",
+                "private_rows_or_weights_committed",
+            )
+        )
+        assert all((ledger_path.parent / path).is_file() for path in retrospective["evidence"])
     visual_catalog_ids = re.findall(r"^\| (CA-VIS-\d{3})\b", catalog, re.M)
     assert len(visual_catalog_ids) == 20 and set(visual_catalog_ids) == visual_ids
     observed_run = ledger["observed_completed_comparison_review"]
@@ -137,6 +155,8 @@ def main():
         ROOT / "docs/reports/context-withholding-exploratory-2026-12-03.md",
         ROOT / "docs/reports/context-device-readiness-2026-12-03.md",
         ROOT / "docs/reports/context-data-qualification-2026-12-03.md",
+        ROOT / "docs/reports/uom-retrospective-context-study-2026-12-04.md",
+        ROOT / "docs/decisions/0033-retrospective-uom-context-study.md",
         ROOT / "docs/decisions/0032-research-context-comparisons.md",
     ]
     checked = 0

@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 4: retrospective Manchester study completed
+
+Actual retrospective C0-C3 outcomes are now available for 15 Manchester participants / 233 meals. The study trains four source-specific LightGBM profiles with participant-separated nested evaluation and separate calibration, while Chronos stays frozen. It completes the approved exploratory study, not independent validation or app model admission. Cohort results are available outside the meal modal at `/demo/research-results/retrospective`; current saved-meal accuracy remains unmeasured. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: fresh-data qualification decision
 
 All 649 unselected MetaboNet candidates were included in earlier source-wide numeric profiling; they cannot be called never-opened under the current gate. This does not establish that all were fitted on or universally unusable. The supplied Manchester archive has a CC BY 4.0 licence and full nutrition, but identifies the already-used UOM release. The scoped Downloads search found no further relevant rights/identity/access evidence. Qualification tooling and 41 focused tests are delivered; no fresh cohort, new weights or broader Dexcom context is admitted. [Decision and remaining dependencies](../reports/context-data-qualification-2026-12-03.md).

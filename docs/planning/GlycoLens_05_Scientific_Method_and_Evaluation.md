@@ -1,5 +1,9 @@
 # GlycoLens Scientific Method and Evaluation Plan
 
+## December 4: retrospective Manchester study completed
+
+A separate retrospective analysis now scores 233 meals / 15 previously used Manchester participants in three outer folds. Primary errors are participant averages; six incremental paired contrasts use 20,000 participant bootstrap draws and a simultaneous family interval. LightGBM C3 improves over C2 descriptively (delta -3.244 mg/dL; family interval [-6.549,-1.114]), but C0 remains better on MAE. Chronos nominal 80% intervals cover 47.3-50.8% of points. Four-subject calibration yields weak LightGBM evidence. Reuse, resampled targets and retrospective event availability prevent fresh/clinical confirmation. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: historical source QA is not unopened confirmation
 
 The candidate qualification audit corroborates earlier source-wide CGM aggregate access for all 649 unselected IDs. Aggregate QA is distinct from individual error inspection or model fitting, but prevents a literal never-opened claim under the current frozen gate. No policy relaxation or automatic fresh-role assignment is made. Repeated bare identifiers across studies are not person matches; global aliases remain unverified. The already-used UOM archive cannot supply a new cohort simply by being found again. Fresh evaluation, independent calibration and intended new-profile advancement remain conditional. [Detailed decision](../reports/context-data-qualification-2026-12-03.md).

@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 4: retrospective Manchester study completed
+
+The approved study runs offline in the research package with pinned source/code/protocol hashes and private fold models/results under ignored evaluation artifacts. A strict aggregate-field exporter supplies a static JSON-backed research route. No API, schema, worker topology, serving artifact, cloud write or inference admission changes. Only the local web image is updated for the read-only viewer; the API remains unchanged. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: offline diagnostic and form-readiness follow-up
 
 The new bounded offline runner freezes consumed-development protocol/source metadata before outcome iteration and keeps private rows under ignored evaluation artifacts. A pure Dexcom context-readiness helper reports blockers but is not exposed through an API or connected to eligibility. No schema, SDK or model-admission change occurred. AuthForm uses the existing AccountProvider initialization state to guard early input/submit; only the local web image was rebuilt/recreated on 3001, with API 8000 unchanged and healthy. [Research](../reports/context-withholding-exploratory-2026-12-03.md) and [browser evidence](../reports/context-device-readiness-2026-12-03.md).

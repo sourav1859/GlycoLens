@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 4: retrospective Manchester study completed
+
+User-authorized reuse is isolated under ADR 0033 and cannot satisfy strict unopened-data confirmation. The study reports negative and positive findings, scarce calibration, uncertain basal semantics, resampled references and retrospective input availability. Private clinical rows, event identities and fold weights remain ignored; an allowlisted aggregate export feeds a read-only UI. No app/Dexcom model is promoted, no broader pilot is enabled and no dosing claim is made. Four confirmed human checks remain closed. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: candidate-access and document audit safeguards
 
 The hash-bound metadata audit now distinguishes no new reads from historical numeric aggregate access. All 649 candidates have prior source QA exposure; no fresh confirmation is admitted under the current gate. Full-nutrition UOM documentation is licensed but belongs to the already-used release. Authorized archive/Downloads inspection left clinical rows unopened and published no unrelated content. Rights acceptance, global aliases and missing C3 context are not inferred from metadata; no raw source, model, app admission or external account was changed. [Decision and limits](../reports/context-data-qualification-2026-12-03.md).

@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 4: retrospective Manchester study completed
+
+A read-only `/demo/research-results/retrospective` page is linked by the visible **View retrospective Manchester evaluation** button on historical research results. It presents context-colored MAE bars, compact errors/coverage/failure tables, participant roles and six paired contrasts, with reused-data and source limitations. Loading the page starts no inference and changes no saved comparison or meal result. Newly trained serving profiles stay unavailable; these are offline fold results. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: sign-in readiness and wider browser evidence
 
 The sign-in form now waits for account initialization before enabling credentials/submit, preventing the reproduced early-input loss in mobile WebKit. No forecast calculation, source authority or result layout changed. The rebuilt local web passes 248 frontend tests and 27 additional Edge/Firefox/mobile-WebKit comparison/visualization journeys. The study remains a report, not a per-meal accuracy badge. Installed Chrome launch and physical-mobile observations remain incomplete; the four previously user-confirmed human checks remain closed. [Device evidence](../reports/context-device-readiness-2026-12-03.md).

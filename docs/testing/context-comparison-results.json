@@ -2504,5 +2504,51 @@
       "dexcom_expansion": "BLOCKED"
     },
     "semantic_extraction_requested": false
+  },
+  "retrospective_uom_extension": {
+    "date": "2026-12-04",
+    "status": "COMPLETED_RETROSPECTIVE_NOT_PROMOTED",
+    "evidence": [
+      "../reports/uom-retrospective-context-study-2026-12-04.md",
+      "uom-retrospective-validation.json"
+    ],
+    "protocol_sha256": "bd225dccf41133ecb0661a623a767ca68abf12f98ab5c02d1505c40b17b61b29",
+    "private_summary_sha256": "8a512da129873c038a5212055c38bdb47501dbeca0c8168909e407ae2178bef4",
+    "subjects": 15,
+    "sampled_meals": 233,
+    "successful_forecasts": 2097,
+    "failed_forecasts": 0,
+    "chronos_contexts": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "separately_fitted_lightgbm_contexts": [
+      "C0",
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "outer_folds": 3,
+    "calibration_subjects_per_fold": 4,
+    "history_minutes": 120,
+    "research_tests_passed": 65,
+    "frontend_tests_passed": 250,
+    "new_browser_journeys_passed": 3,
+    "browser_evidence": [
+      "installed Edge",
+      "Firefox engine",
+      "mobile WebKit emulation"
+    ],
+    "independent_confirmation": false,
+    "new_models_admitted_to_app": false,
+    "dexcom_expanded": false,
+    "api_or_cloud_changed": false,
+    "core_case_statuses_changed": false,
+    "human_checks_reopened": false,
+    "private_rows_or_weights_committed": false,
+    "retained_native_chronos_bounds_for_independent_recomputation": false,
+    "local_ui_route": "/demo/research-results/retrospective"
   }
 }

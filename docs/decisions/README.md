@@ -39,3 +39,5 @@ Use this directory for concise records of important technical decisions. Name re
 - [0021 - One-command local Compose runtime](0021-local-compose-runtime.md)
 - [0022 - Opt-in LightGBM research integration](0022-opt-in-lightgbm-research-integration.md)
 - [0032 - Owned research input comparisons](0032-research-context-comparisons.md)
+
+- [0033 - Separate retrospective UOM context study (ACCEPTED; no independent/app promotion)](0033-retrospective-uom-context-study.md)

@@ -3,7 +3,7 @@ import { defineConfig } from "@playwright/test";
 // Actual installed desktop channels + named engine emulation, never physical-phone evidence.
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: ["context-comparison.spec.ts", "context-visualizations.spec.ts"],
+  testMatch: ["context-comparison.spec.ts", "context-visualizations.spec.ts", "retrospective-research.spec.ts"],
   outputDir: "../.cache/device-evidence/playwright",
   reporter: [["line"], ["json", { outputFile: "../.cache/device-evidence/results.json" }]],
   workers: 1, retries: 0, timeout: 60000,

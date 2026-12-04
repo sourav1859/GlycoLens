@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 4: retrospective Manchester study completed
+
+The explicitly approved retrospective study is complete, including real C0-C3 LightGBM fold fitting, matched outcomes, calibration/coverage, aggregate export and a separate UI viewer. This closes the revised exploratory increment, not the original fresh independent milestone. Original core counts and pending external/data/model-admission gates are preserved; no date is invented for unavailable prerequisites. [Retrospective methods/results](../reports/uom-retrospective-context-study-2026-12-04.md).
+
 ## December 3: ordered qualification audit complete; dependent stages gated
 
 Data qualification now has a reproducible decision: no cohort admitted under the current unopened-data requirement. Historical MetaboNet aggregate exposure and the consumed UOM archive are documented; rights/alias/access and paired-new-nutrient dependencies remain. The next ordered stages—fresh evaluation, new LightGBM profiles and conditional Dexcom contexts—are not started by pretending those dependencies passed. No new dates or release expansion are promised. [Audit and exact next-stage requirements](../reports/context-data-qualification-2026-12-03.md).

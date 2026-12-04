@@ -4,6 +4,30 @@ This area will contain reproducible preprocessing, model-comparison, context-abl
 
 Downloaded datasets and derived health-data files belong under `data/` and are excluded from Git. Commit code, small sanitized fixtures, configurations, and aggregate non-sensitive results only.
 
+## Retrospective Manchester C0–C3 study
+
+The [completed study](../docs/reports/uom-retrospective-context-study-2026-12-04.md)
+uses explicitly reused data under [ADR 0033](../docs/decisions/0033-retrospective-uom-context-study.md).
+It does not satisfy fresh independent validation or admit serving models. The
+runner requires the pinned private archive, offline cached Chronos weights and a
+new ignored output directory; it refuses to overwrite an existing run.
+
+```powershell
+$env:HF_HUB_OFFLINE='1'
+$env:OMP_NUM_THREADS='2'
+$env:MKL_NUM_THREADS='2'
+$env:NUMBA_NUM_THREADS='2'
+python -m research.pipelines.run_uom_retrospective --archive $env:GLYCOLENS_UOM_ARCHIVE --output artifacts/evaluation-results/uom-retrospective-new --previously-used-retrospective
+python -m research.pipelines.export_uom_retrospective artifacts/evaluation-results/uom-retrospective-new/summary.json
+python -m scripts.validation.validate_uom_retrospective artifacts/evaluation-results/uom-retrospective-new
+```
+
+Use the explicit study identifier/configuration for a new approved analysis;
+the retained completed run is `uom-retrospective-v1-repaired`. The aggregate
+consistency validator deliberately pins that published 15-subject/233-meal study.
+Never substitute a different dataset or publish private event records/fold weights.
+The UI is `/demo/research-results/retrospective`, linked from historical research.
+
 ## Implemented Milestone 1 slice
 
 The repository includes a dependency-free T1D-UOM V1.0.4 adapter, aggregate audit, meal-window
