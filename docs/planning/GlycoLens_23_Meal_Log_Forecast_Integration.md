@@ -1,5 +1,9 @@
 # Meal log forecast integration implementation plan
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 reuses the saved-meal launcher from Forecasts and meal shortcuts, adds source/task discovery, request progress and late-intent guards, and retains combined/independent semantics and durable native request IDs. Saving/reading is still separate from computation. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 3: retain comparison preferences during source preparation
 
 Preparing the comparison's 48-hour virtual source preserves selected foods, original personal meal dates and chosen model/context preferences. It clears the old source-specific review and acknowledgement, requiring another input review before saving. Preferences remain scoped to the existing account/timezone/workspace. Saved charts now explain axis fitting and provide an explicit glucose-scale lock. [Follow-up evidence](../reports/context-comparison-selection-scale-followup-2026-12-03.md).

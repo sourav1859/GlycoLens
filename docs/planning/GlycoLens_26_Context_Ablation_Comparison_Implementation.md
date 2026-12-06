@@ -1,5 +1,9 @@
 # GlycoLens Context Comparison Implementation Plan
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 adds app-theme simulation navigation and descriptive comparison history/detail summaries. Explicit save versus Run/resume, sequential scheduling, model/context gates, charts and frozen predictions are preserved. New UI acceptance is not silently inherited from the prior four human checks. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 3: ordered data qualification audit completed
 
 The data-first audit corroborates earlier numeric aggregate access for all 649 later-unselected MetaboNet identities. None satisfies the current literal unopened gate; this does not prove fitting exposure or universal statistical unusability. The user's Manchester archive has licensed full-nutrition documentation but matches consumed UOM V1.0.4. A scoped Downloads search found no further relevant rights/identity/access record. Pinned metadata-only qualification and 41 focused tests pass. No fresh cohort is admitted, so fresh evaluation/new profiles/Dexcom expansion remain gated. Current counts stay **61 PASS / 15 PARTIAL / 6 BLOCKED**, visualization **20 PASS**. [Full decision and requested evidence](../reports/context-data-qualification-2026-12-03.md).

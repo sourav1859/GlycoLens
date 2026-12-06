@@ -1,5 +1,9 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 6: unified Forecasts workspace implemented
+
+A shared Forecasts entry does not merge personal and synthetic data. Dexcom remains CGM-only, comparisons remain research sensitivity results, and saved GETs never compute. Scope tickets and immutable summaries preserve privacy/time/provenance; the external test-account smoke was rejected before execution. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 Readiness is assessment-only with literal-false execution/admission fields. Wrong owner/connection, unavailable revisions, future context events and conflicting identities do not count. No dose/rate conversion, zero filling, patient-meal assumption or privacy-sensitive rows are returned. Existing medical/research limits and pilot scope remain intact. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

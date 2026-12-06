@@ -14,6 +14,14 @@ const meal:Meal={id:"one",name:"Rice",workspace:"personal",source_session_id:nul
 function Harness(){const s=useForecastSelection();return <><button disabled={!s.enabled} onClick={()=>s.toggle(meal)}>Toggle rice</button><button onClick={()=>void s.addIds(["one"],true)}>Open saved rice</button><button onClick={()=>void s.selectDay("2026-01-01","lunch")}>Select lunch</button><span data-testid="count">{s.meals.length}</span></>;}
 function mount(owner="a"){return render(<MealForecastSelectionProvider owner={owner} zone="UTC"><Harness/></MealForecastSelectionProvider>);}
 
+it("a route change closes review without losing selected meal membership",async()=>{
+ const view=mount();fireEvent.click(screen.getByText("Open saved rice"));const dialog=await screen.findByRole("dialog");view.rerender(<MealForecastSelectionProvider owner="a" zone="UTC" routeKey="/forecasts"><Harness/></MealForecastSelectionProvider>);await waitFor(()=>expect(dialog).not.toHaveAttribute("open"));expect(screen.getByTestId("count")).toHaveTextContent("1");
+});
+it("closing a slow simulation preparation cannot select its late source",async()=>{
+ const original=vi.mocked(api).getMockImplementation()!;let finish!:(value:unknown)=>void;vi.mocked(api).mockImplementation((path,options)=>path==="/simulation/scenario"?new Promise(r=>{finish=r;}):original(path,options));
+ mount();fireEvent.click(screen.getByText("Open saved rice"));const d=await screen.findByRole("dialog");await waitFor(()=>expect(within(d).getByRole("button",{name:"Prepare a new virtual patient"})).toBeEnabled());fireEvent.click(within(d).getByRole("button",{name:"Prepare a new virtual patient"}));await waitFor(()=>expect(finish).toBeDefined());fireEvent.click(within(d).getByRole("button",{name:"Close dialog"}));await act(async()=>finish({source_session_id:"late-source",forecast_origin:"2026-01-02T12:00:00Z"}));fireEvent.click(screen.getByText("Open saved rice"));const reopened=await screen.findByRole("dialog");expect(within(reopened).queryByRole("option",{name:/late-source/})).not.toBeInTheDocument();expect(navigation.push).not.toHaveBeenCalled();
+});
+
 it("preparing a long source preserves comparison choices but invalidates the old review",async()=>{
  const original=vi.mocked(api).getMockImplementation()!;
  vi.mocked(api).mockImplementation(async(path,options)=>{

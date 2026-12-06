@@ -13,6 +13,7 @@ import { ForecastModelPicker, type ModelKey } from "../forecast/ForecastModelPic
 
 import { useWorkspace } from "../simulation/Workspace";
 import { useForecastSelection } from "../forecast/MealForecastSelection";
+import { ForecastProgress } from "../forecast/ForecastProgress";
 
 function valid(value:unknown):value is Meal[] {return Array.isArray(value)&&value.every(isMeal);}
 export function MealDetail({id}:{id:string}) {
@@ -22,6 +23,8 @@ export function MealDetail({id}:{id:string}) {
   const {account}=useAccount();const zone=account?.preferences.timezone??"UTC";
   const cancelKey=useRef(""), forecastKey=useRef(""),router=useRouter();
   const {simulation,base}=useWorkspace();
+  const alive=useRef(true),forecastLock=useRef(false),operation=useRef(0);
+  useEffect(()=>{alive.current=true;const token=++operation.current;return()=>{alive.current=false;operation.current=token+1;};},[id]);
   const moveToDemo=!!data?.[0]&&data[0].workspace!=="personal"&&!simulation;
   const moveToPersonal=!!data?.[0]&&data[0].workspace==="personal"&&simulation;
   useEffect(()=>{if(moveToDemo||moveToPersonal)router.replace(`${moveToDemo?"/demo":""}/meals/${id}`);},[moveToDemo,moveToPersonal,router,id]);
@@ -31,7 +34,7 @@ export function MealDetail({id}:{id:string}) {
   const meal=data[0]; if(!meal)return <AsyncState title="Meal not found"/>;
   return <><PageIntro eyebrow={`Revision ${meal.revision} · ${meal.state}`} title={meal.name} description={`${new Date(meal.recorded_at).toLocaleString(undefined,{timeZone:zone})} · reviewed food facts`}>
     {meal.state!=="cancelled"&&meal.workspace!=="legacy_unclassified"&&<Link href={`${base}/meals/${id}/edit`} className="button secondary">Edit meal</Link>}{meal.workspace!=="legacy_unclassified"&&<Link href={`${base}/meals/new?copy=${id}`} className="button secondary">Copy as new draft</Link>}</PageIntro>
-    {failure&&<p role="alert" className="error-message">{failure}</p>}<section className="surface"><h2>Reviewed nutrition</h2><dl className="nutrition-totals">{nutrientFields.map(f=><div key={f}><dt>{f.replace("_g","")}</dt><dd>{displayNutrient(meal[f])} {f==="calories"?"kcal":"g"}</dd></div>)}</dl>
+    {busy&&<ForecastProgress stage="Processing meal request…"/>}{failure&&<p role="alert" className="error-message">{failure}</p>}<section className="surface"><h2>Reviewed nutrition</h2><dl className="nutrition-totals">{nutrientFields.map(f=><div key={f}><dt>{f.replace("_g","")}</dt><dd>{displayNutrient(meal[f])} {f==="calories"?"kcal":"g"}</dd></div>)}</dl>
     {meal.nutrition_provenance.food_snapshots.map((f,i)=><p key={i}>{f.name??"Saved food"} · {f.grams} g · {f.source} · facts per {f.nutrient_basis_g} g</p>)}
     {(meal.nutrition_provenance.catalog_snapshots??[]).map((s,i)=><p key={`catalog:${i}`}>{s.entry.name} · {s.amount} {s.unit} · source catalog · {s.entry.basis} · saved release {s.release_id.slice(0,8)}</p>)}
     {(meal.nutrition_provenance.customization_snapshots??[]).map((s,i)=><p key={`custom:${i}`}>{s.parent_entry.name} (customized) · {s.consumed_servings} servings from a {s.batch_yield}-serving batch · nutrition recalculated from the included ingredients.</p>)}
@@ -41,7 +44,7 @@ export function MealDetail({id}:{id:string}) {
     </>}
     {meal.workspace!=="simulation"&&<p className="notice-panel">{meal.workspace==="personal"?"Real personal CGM is not enabled. This meal contributes to your personal log; review forecast options for virtual-patient or sandbox research when available.":"Legacy record with unverified origin. Read-only; excluded from personal totals."}</p>}
     <div className="intro-actions">{selection.enabled&&meal.workspace!=="legacy_unclassified"&&<button className="button" disabled={busy||meal.state==="cancelled"} onClick={()=>void selection.addIds([id],true).catch(e=>setFailure(e.message))}>Review forecast for this meal</button>}{meal.workspace==="simulation"&&<button className="button" disabled={busy||meal.state==="cancelled"||!meal.source_session_id||nutrientFields.filter(f=>f!=="calories").some(f=>meal[f]===null)} onClick={()=>{
-      setBusy(true);setFailure("");if(!forecastKey.current)forecastKey.current=crypto.randomUUID();void api("/forecasts",{method:"POST",body:JSON.stringify({meal_id:id,idempotency_key:forecastKey.current,model_key:modelKey})}).then(result=>router.push(`/demo/forecasts/${result.forecast_id}`)).catch(e=>setFailure(e instanceof Error?e.message:"Forecast unavailable")).finally(()=>setBusy(false));
+      if(forecastLock.current)return;forecastLock.current=true;const ticket=operation.current;setBusy(true);setFailure("");if(!forecastKey.current)forecastKey.current=crypto.randomUUID();void api("/forecasts",{method:"POST",body:JSON.stringify({meal_id:id,idempotency_key:forecastKey.current,model_key:modelKey})}).then(result=>{if(alive.current&&ticket===operation.current&&typeof result.forecast_id==="string")router.push(`/demo/forecasts/${result.forecast_id}`);}).catch(e=>{if(alive.current&&ticket===operation.current)setFailure(e instanceof Error?e.message:"Forecast unavailable");}).finally(()=>{forecastLock.current=false;if(alive.current&&ticket===operation.current)setBusy(false);});
     }}>{busy?"Working…":"Run selected forecast"}</button>}{meal.state!=="cancelled"&&meal.workspace!=="legacy_unclassified"&&<button className="button secondary" onClick={()=>setDialog(true)}>Cancel meal</button>}</div><p className="small muted">Forecasting requires a source session and complete macro/fiber facts. Research estimates must not guide dosing or treatment.</p></section>
     <AdaptiveDialog open={dialog} onClose={()=>setDialog(false)} title="Cancel this meal?"><p>It will be removed from eaten totals. Revision history and any forecasts remain available.</p><button className="button" disabled={busy} onClick={()=>{setBusy(true);setFailure("");if(!cancelKey.current)cancelKey.current=crypto.randomUUID();void api(`/meals/${id}`,{method:"DELETE",body:JSON.stringify({revision:meal.revision,idempotency_key:cancelKey.current})}).then(()=>{setDialog(false);window.dispatchEvent(new Event("glycolens:meals-changed"));reload();}).catch(e=>setFailure(e instanceof Error?e.message:"Cancellation failed")).finally(()=>setBusy(false));}}>Confirm cancellation</button></AdaptiveDialog>
   </>;

@@ -1,5 +1,9 @@
 # Dexcom sandbox forecasting after meal logging
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 adds Forecasts entry, compact frozen history, progress and validated saved-result navigation for Dexcom. The saved detail supports explicit resume/reconciliation. C0/CGM-only semantics, native leases/idempotency and C1-C3 non-executable readiness remain intact. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 Existing CGM-only trend execution is unchanged. An additive readiness GET and Connections/meal-review panel explain why insulin/nutrition contexts remain blocked, using current owned imported records and account-local times. A completed glucose history does not admit Chronos event contexts or either LightGBM path. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

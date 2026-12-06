@@ -1,5 +1,9 @@
 # Responsive web application and UI architecture
 
+## December 6: unified Forecasts and shared simulation frame
+
+The shared AppFrame now configures personal and simulation navigation, source-clock identity and scoped Add actions. Both Forecasts routes host source/task selection, meal review and compact activity history; canonical saved detail URLs remain. A read-only activity API merges existing owned records with keyset pagination and no new schema. Progress and stale-intent guards keep native execution semantics. [Implementation and validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md).
+
 ## November 30: Figma UI refresh implemented in development
 
 The [Plan 22 follow-up](../planning/GlycoLens_22_Figma_UI_Refresh_Implementation.md#11-november-30-follow-up-meal-logging-and-calories-per-serving)

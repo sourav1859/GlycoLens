@@ -362,9 +362,10 @@ def forecast_history(
     # Owner reads survive removal from the compute pilot; RLS checks the active session.
     values = database_call(
         session,
-        f"sandbox_forecast_requests?select=id,state,created_at,error_code&order=created_at.desc,id&limit=21&offset={offset}",
+        f"sandbox_forecast_requests?select=id,state,created_at,error_code,groups:review->groups,interpretation:review->>interpretation,origin:review->>origin,captured_at:review->>captured_at,model:review->model_identity&order=created_at.desc,id&limit=21&offset={offset}",
     )
-    return dict(requests=values[:20], has_more=len(values) > 20)
+    from backend.app.services.inference.activity import summarize
+    return dict(requests=[{**{k: r.get(k) for k in ("id", "state", "created_at", "error_code")}, "summary": summarize("dexcom", r)} for r in values[:20]], has_more=len(values) > 20)
 
 
 @router.get("/forecast-requests/{request_id}", response_model=TrendStatus)

@@ -16,6 +16,7 @@ type State = { session: Session | null; account: Account | null; initializing: b
 const Context = createContext<State | null>(null);
 
 export function AccountProvider({ children }: { children: ReactNode }) {
+  const routeKey=usePathname();
   const [session, setSession] = useState<Session | null>(null);
   const [account, setAccount] = useState<Account | null>(null);
   const [initializing, setInitializing] = useState(true);
@@ -70,7 +71,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (failure && after.data.session) throw new Error("Your account was deleted. Close this window and sign out to clear this browser.");
     setAccount(null); setSession(null); setError(""); setRecovery(false);
   }
-  return <Context.Provider value={{ session, account: visibleAccount, initializing, error, recovery, applyAccount, reload, signOut, clearDeletedAccount }}><RecoveryRedirect active={!!session && recovery}/><WorkspaceProvider key={userId??"guest"}><MealDrafts><MealForecastSelectionProvider owner={userId??""} zone={visibleAccount?.preferences.timezone??"UTC"}>{children}</MealForecastSelectionProvider></MealDrafts></WorkspaceProvider></Context.Provider>;
+  return <Context.Provider value={{ session, account: visibleAccount, initializing, error, recovery, applyAccount, reload, signOut, clearDeletedAccount }}><RecoveryRedirect active={!!session && recovery}/><WorkspaceProvider key={userId??"guest"}><MealDrafts><MealForecastSelectionProvider routeKey={routeKey} owner={userId??""} zone={visibleAccount?.preferences.timezone??"UTC"}>{children}</MealForecastSelectionProvider></MealDrafts></WorkspaceProvider></Context.Provider>;
 }
 
 export function useAccount() { const state = useContext(Context); if (!state) throw new Error("Account provider missing"); return state; }

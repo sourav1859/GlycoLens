@@ -6,6 +6,7 @@ from pydantic import Field
 from backend.app.db.client import UserSession, user_session, database_call
 from backend.app.db.trusted import trusted_call
 from backend.app.services.inference import selections as s
+from backend.app.services.inference.activity import summarize
 
 router = APIRouter(prefix="/api/v1", tags=["meal-forecast-selections"])
 
@@ -64,7 +65,12 @@ def history(
         session,
         f"forecast_requests?select=id,created_at,selection&order=created_at.desc,id.desc&limit={limit + 1}&offset={offset}",
     )
-    return {"requests": rows[:limit], "has_more": len(rows) > limit}
+    visible = rows[:limit]
+    if visible:
+        ids = ",".join(r["id"] for r in visible)
+        groups = database_call(session, f"forecast_request_groups?request_id=in.({ids})&select=request_id,origin,state,meals:input->meals,model:input->model_identity&order=ordinal")
+        visible = [{**r, "summary": summarize("selection", r, groups=[g for g in groups if g["request_id"] == r["id"]])} for r in visible]
+    return {"requests": visible, "has_more": len(rows) > limit}
 
 
 @router.get("/forecast-requests/{request_id}")

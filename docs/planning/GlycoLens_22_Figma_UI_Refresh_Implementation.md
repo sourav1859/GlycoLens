@@ -1,5 +1,9 @@
 # Figma-informed GlycoLens UI refresh implementation plan
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 extends the existing teal/plain-CSS frame to simulation and improves Quick Add scrolling and account-local time inputs. Invalid eaten time blocks saving; food serving, preview, catalog admission and immutable nutrition rules are unchanged. No new Figma assets or writes were needed. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 Date: November 30, 2026 (America/New_York).
 Status: **IMPLEMENTED IN DEVELOPMENT; EXPANDED ACCEPTANCE PARTIAL**.
 

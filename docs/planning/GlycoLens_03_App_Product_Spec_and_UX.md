@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 6: unified Forecasts workspace implemented
+
+The approved Plan 27 shared frame and Forecasts source/task/meal workflow are implemented, with frozen recipe/model/source history, progress and local-time dialogs. Personal food, virtual glucose and Dexcom CGM-only meanings stay explicit. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 Connections and Dexcom meal review now show Additional input readiness (C1–C3), with expandable source requirements and a visible read-only refresh. Source/check times use the saved account timezone. Counts and blocked reasons are separated from existing CGM-only capability; owner/source changes discard stale responses and refresh failures clear previous evidence. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

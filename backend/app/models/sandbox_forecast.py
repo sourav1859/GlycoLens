@@ -162,6 +162,7 @@ class CreatedTrend(Strict):
 
 
 class TrendHistoryItem(Strict):
+    summary: dict | None = None
     id: UUID
     state: Literal[
         "READY", "RUNNING", "SUCCEEDED", "FAILED_RETRYABLE", "FAILED_FINAL", "INVALIDATED"

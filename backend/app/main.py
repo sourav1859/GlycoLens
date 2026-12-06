@@ -18,6 +18,7 @@ from backend.app.api.privacy import router as privacy_router
 from backend.app.api.catalog import router as catalog_router
 from backend.app.api.integrations import router as integrations_router
 from backend.app.api.context_comparisons import router as context_comparisons_router
+from backend.app.api.forecast_activity import router as forecast_activity_router
 from backend.app.core.settings import load_local_configuration
 from backend.app.core.config import cors_origins
 from backend.app.models.forecast import HealthResponse
@@ -61,6 +62,7 @@ app.include_router(privacy_router)
 app.include_router(catalog_router)
 app.include_router(integrations_router)
 app.include_router(context_comparisons_router)
+app.include_router(forecast_activity_router)
 
 
 @app.middleware("http")

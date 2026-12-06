@@ -62,9 +62,9 @@ test("saved dinner selection produces one shared CGM trend with durable separate
  await expect(f.dialog.getByText(/Latest source origin:/)).toContainText("(UTC)");
  await f.dialog.getByRole("checkbox",{name:/I reviewed these saved portions/}).check();
  await f.dialog.getByRole("button",{name:"Run glucose trend"}).click();
- await expect(f.dialog.getByRole("heading",{name:"Simulated CGM-only glucose trend"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Simulated CGM-only glucose trend"})).toBeVisible();
  expect(f.calls()).toBe(1);
- await f.dialog.getByRole("link",{name:"Open saved request status"}).click();
+ await expect(f.dialog).not.toBeVisible();
  await expect(page).toHaveURL(/\/research\/dexcom\/forecast-requests\//);
  await page.reload();await expect(page.getByText(/Request state: SUCCEEDED/)).toBeVisible();
  await page.getByText("Read forecast values as a table",{exact:true}).click();
@@ -80,6 +80,13 @@ test("saved dinner selection produces one shared CGM trend with durable separate
  expect(f.calls()).toBe(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.screenshot({path:`../.cache/gl25-${test.info().project.name}-result.png`,fullPage:true});
+});
+
+test("Forecasts launches the Dexcom workflow and opens its saved result",async({page})=>{
+ const f=await setup(page);await page.keyboard.press("Escape");await page.goto("/forecasts?source=dexcom");
+ await page.getByRole("checkbox",{name:/Synthetic dinner/}).check();await page.getByRole("button",{name:"Review glucose trend",exact:true}).click();
+ const dialog=page.getByRole("dialog",{name:"Review selected meals for forecasting"});await dialog.getByLabel(/I confirm these entries/).check();await dialog.getByRole("button",{name:"Review glucose trend inputs"}).click();await dialog.getByRole("checkbox",{name:/I reviewed these saved portions/}).check();await dialog.getByRole("button",{name:"Run glucose trend",exact:true}).click();
+ await expect(page).toHaveURL(/\/research\/dexcom\/forecast-requests\//);await expect(dialog).not.toBeVisible();await expect(page.getByRole("heading",{name:"Simulated CGM-only glucose trend"})).toBeVisible();expect(f.calls()).toBe(1);
 });
 
 test("dinner removal refreshes totals and clears exact-input confirmation",async({page})=>{

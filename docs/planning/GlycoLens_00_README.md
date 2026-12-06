@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 6: unified Forecasts and simulation redesign implemented
+
+[Plan 27](GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) is approved and implemented: shared frame, Forecasts source/task/meal entry, immutable recipe/model/source history, progress and scoped navigation/recovery. [ADR 0036](../decisions/0036-unified-forecast-workspace.md), [execution evidence](../reports/unified-forecast-workspace-implementation-2026-12-06.md) and the [72-case ledger](../testing/unified-forecast-workspace-results.json) record actual checks and qualifications. No schema, model/source admission, execution controls or earlier acceptance results changed.
+
 ## December 4: Dexcom source readiness implemented
 
 The approved Dexcom observation/timing adapter and owner-scoped read-only readiness API/UI are implemented. Connections and meal review explain C1–C3 history, insulin and source-nutrition blockers in account time. Every context remains non-executable; existing C0, independent scientific gates and the scoped pilot are unchanged. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

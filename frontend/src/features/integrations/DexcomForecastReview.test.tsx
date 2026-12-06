@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act,fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import { api } from "../../lib/application-api";
 import type { Meal } from "../../lib/meal-facts";
@@ -22,6 +22,16 @@ function authoredSavedResult(){
  forecast:Array.from({length:24},(_,i)=>({minute:(i+1)*5,q10_mg_dl:90,q50_mg_dl:110,q90_mg_dl:130})),limitations:["Independently authored software fixture"]};
 }
 beforeEach(()=>{mocked.mockReset();mocked.mockImplementation(async path=>path.endsWith("/forecast-capabilities")?caps:path.endsWith("/forecast-previews")?preview:path.endsWith("/forecast-requests")?{request_id:ready.id}:ready);});
+
+test("validated success hands off the existing saved request to navigation",async()=>{
+ const complete=vi.fn();mocked.mockImplementation(async path=>path.endsWith("/execute")?{...ready,state:"SUCCEEDED",result:authoredSavedResult()}:path.endsWith("/forecast-capabilities")?caps:path.endsWith("/forecast-previews")?preview:path.endsWith("/forecast-requests")?{request_id:ready.id}:ready);
+ render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined onCompleted={complete}/>);
+ await waitFor(()=>expect(screen.getByRole("button",{name:"Review glucose trend inputs"})).toBeEnabled());fireEvent.click(screen.getByRole("button",{name:"Review glucose trend inputs"}));await screen.findByLabelText(/I reviewed these saved portions/);fireEvent.click(screen.getByLabelText(/I reviewed these saved portions/));fireEvent.click(screen.getByRole("button",{name:"Run glucose trend"}));await waitFor(()=>expect(complete).toHaveBeenCalledWith(ready.id));expect(complete).toHaveBeenCalledTimes(1);
+});
+test("leaving a slow Dexcom execution withdraws completion navigation",async()=>{
+ let finish!:(value:unknown)=>void;const complete=vi.fn();mocked.mockImplementation(async path=>path.endsWith("/execute")?new Promise(r=>{finish=r;}):path.endsWith("/forecast-capabilities")?caps:path.endsWith("/forecast-previews")?preview:path.endsWith("/forecast-requests")?{request_id:ready.id}:ready);
+ const view=render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined onCompleted={complete}/>);await waitFor(()=>expect(screen.getByRole("button",{name:"Review glucose trend inputs"})).toBeEnabled());fireEvent.click(screen.getByRole("button",{name:"Review glucose trend inputs"}));await screen.findByLabelText(/I reviewed these saved portions/);fireEvent.click(screen.getByLabelText(/I reviewed these saved portions/));fireEvent.click(screen.getByRole("button",{name:"Run glucose trend"}));await waitFor(()=>expect(finish).toBeDefined());view.unmount();await act(async()=>finish({...ready,state:"SUCCEEDED",result:authoredSavedResult()}));expect(complete).not.toHaveBeenCalled();
+});
 
 test("source/model limits are visible before preview and no personal effect is claimed",async()=>{
  render(<DexcomForecastReview meals={[meal]} mode="combined_meal" combined/>);

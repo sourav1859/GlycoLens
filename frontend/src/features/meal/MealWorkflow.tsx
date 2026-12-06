@@ -13,6 +13,7 @@ import { SourceAdvance } from "../forecast/SourceAdvance";
 import { useAccount } from "../auth/AccountProvider";
 import { ForecastModelPicker, type ModelKey } from "../forecast/ForecastModelPicker";
 
+import { ForecastProgress } from "../forecast/ForecastProgress";
 type Food = Omit<GroundedFood,"nutrient_basis_g"> & {nutrient_basis_g?:number};
 type Item = { food: Food; grams: number };
 type Ingredient = { name: string; quantity: number; unit: string; needs_review: boolean };
@@ -128,7 +129,7 @@ function Workflow({ready,enter,initialSourceId}:{ready:boolean;enter:()=>Promise
     <h2 id="workflow-title">Plan a meal with a virtual patient</h2>
     <p>Research and education only. Forecasts are uncertain estimates and must not guide insulin dosing or treatment.</p>
     {error && <p role="alert" className="error-message">{error}</p>}
-    <p role="status" aria-live="polite">{busy || notice}</p>
+    {busy&&<ForecastProgress stage={busy}/>}<p role="status" aria-live="polite">{busy || notice}</p>
     {!ready ? <button disabled={!hydrated || !!busy} onClick={() => void action("Entering demo", enter)}>Choose virtual patient</button> : <>
       <section className="workflow-panel">
         <h3>Glucose context</h3>

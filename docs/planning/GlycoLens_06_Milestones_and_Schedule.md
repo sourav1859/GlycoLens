@@ -1,5 +1,9 @@
 # GlycoLens Milestones and Course-Aligned Schedule
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 engineering and automated validation are delivered locally. Formal acceptance retains explicit human/device and hosted-owner variants; no research/model/recovery milestone or course deadline is promoted by this UI increment. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 The conditional Dexcom preparation increment is delivered: source/timing observation adapter, strict read-only API, visible C1–C3 blockers and regressions. Activation remains dependent on verified source insulin/basal/nutrition and reviewed model transfer; independent data, device and recovery tasks retain their gates. Chrome remains deferred. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

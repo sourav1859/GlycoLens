@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/application-api";
 import { COMPARISON_BASE, isSavedComparison, type SavedComparison } from "./contracts";
+import { ForecastProgress } from "../forecast/ForecastProgress";
 
 export async function readComparison(id:string,signal?:AbortSignal):Promise<SavedComparison>{
  const value:unknown=await api(`${COMPARISON_BASE}/${id}`,{signal});
@@ -30,6 +31,7 @@ export function ComparisonRun({request,onChange}:{request:SavedComparison;onChan
  }
  return <section aria-label="Comparison execution">
   <h2>Run comparison</h2>
+  {busy&&<ForecastProgress stage="Computing or checking saved comparison…" completed={completed} total={total}/>}
   {unfinished&&request.variants.every(v=>["READY","BLOCKED"].includes(v.state))&&<p className="notice-panel">Comparison saved. The curves have not been generated yet. Choose Run or resume comparison to start.</p>}
   <p role="status">{completed} of {total} results saved. Results appear below as each context finishes.</p>
   <div className="intro-actions"><button className="button" disabled={busy||!unfinished} onClick={()=>void run()}>{busy?"Computing next context…":"Run or resume comparison"}</button><button className="button secondary" disabled={busy} onClick={()=>void reconcile()}>Refresh saved comparison status</button>{busy&&<button className="button secondary" onClick={()=>{stop.current=true;}}>Stop scheduling next contexts</button>}</div>

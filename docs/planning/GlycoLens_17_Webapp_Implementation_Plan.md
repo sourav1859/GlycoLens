@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 delivers the shared simulation/app frame, Forecasts hub, additive activity API, progress/recovery and workspace-aware dialogs. Existing account gates, saved routes and native source/model restrictions are preserved; actual new tests and gaps are recorded separately. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 The additive Dexcom readiness API and reusable Connections/meal-review panel are implemented and tested independently of existing C0 execution. Existing 24/48-hour sync remains the only importer. No managed schema, model serving or pilot expansion; formal scientific/operational acceptance and deferred Chrome retain their status. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

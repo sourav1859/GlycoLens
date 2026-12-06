@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 adds a shared AppFrame, source-aware Forecasts UI and read-only owner/RLS activity projection over existing native records. Keyset paging and strict summary contracts require no schema migration or new worker; native executors/adapters remain authoritative. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 Added strict GET /api/v1/integrations/dexcom/sandbox/context-readiness behind existing configured owner/RLS and trusted disposable-tag checks. A separate retrospective adapter returns aggregates only, rechecks connection identity/revision/state and cannot express execution. No provider call, model load, persistence, schema, dependency or permission change. API/web are rebuilt for the local app only. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

@@ -1,2 +1,2 @@
-import { ForecastHistory } from "../../../features/forecast/ForecastHistory";
-export default function Page() { return <ForecastHistory/>; }
+import { ForecastWorkspace } from "../../../features/forecast/ForecastWorkspace";
+export default function Page() { return <ForecastWorkspace/>; }

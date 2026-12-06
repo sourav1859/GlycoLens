@@ -2,7 +2,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Icon } from "./Icon";
 
-export function AdaptiveDialog({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: ReactNode }) {
+export function AdaptiveDialog({ open, title, onClose, children,wide=false,onNavigate }: { open: boolean; title: string; onClose: () => void; children: ReactNode;wide?:boolean;onNavigate?:()=>void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -19,8 +19,8 @@ export function AdaptiveDialog({ open, title, onClose, children }: { open: boole
     };
   }, [open]);
   function close(){if(ref.current?.open)ref.current.close();}
-  return <dialog ref={ref} className="adaptive-dialog" aria-label={title} onCancel={event=>{if(event.target!==event.currentTarget)return;event.preventDefault();close();}} onClose={event=>{if(event.target===event.currentTarget)onClose();}} onClick={event => { if (event.target === ref.current) close(); }}>
+  return <dialog ref={ref} className={`adaptive-dialog${wide?" dialog-wide":""}`} aria-label={title} onCancel={event=>{if(event.target!==event.currentTarget)return;event.preventDefault();close();}} onClose={event=>{if(event.target===event.currentTarget)onClose();}} onClick={event => { if (event.target === ref.current) close(); }}>
     <div className="dialog-heading"><h2>{title}</h2><button className="icon-button" type="button" onClick={close} aria-label="Close dialog"><Icon name="close" /></button></div>
-    {children}
+    <div className="dialog-body" onClickCapture={event=>{if(event.target instanceof Element&&event.target.closest("a[href]"))onNavigate?.();}}>{children}</div>
   </dialog>;
 }

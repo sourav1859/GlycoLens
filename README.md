@@ -1,5 +1,9 @@
 # GlycoLens
 
+## December 6: unified Forecasts workspace implemented
+
+[Plan 27](docs/planning/GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) delivers the shared simulation/app frame, source-aware Forecasts hub, descriptive frozen history and progress/recovery feedback. [Implementation and checks](docs/reports/unified-forecast-workspace-implementation-2026-12-06.md) and the [72-case ledger](docs/testing/unified-forecast-workspace-results.json) separate automated results from remaining human/hosted variants. UI rollback uses `NEXT_PUBLIC_UNIFIED_FORECASTS_ENABLED=false` followed by a web rebuild. Model/source admission, stored snapshots and prior acceptance results remain unchanged.
+
 ## December 4: Dexcom C1–C3 readiness
 
 Connections and Dexcom meal review now show an assessment-only source-readiness panel. It explains missing insulin/basal/nutrition and model-transfer requirements using saved records; C1–C3 execution stays disabled. [Locations, validation and remaining gates](docs/reports/dexcom-context-readiness-2026-12-04.md).

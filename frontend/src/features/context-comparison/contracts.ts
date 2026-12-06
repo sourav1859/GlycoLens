@@ -34,13 +34,13 @@ export type Point={minute:number;q10_mg_dl:number;q50_mg_dl:number;q90_mg_dl:num
 export type Result={schema_version:"context-comparison-1";context:Level;origin:string;unit:"mg/dL";
   interval_kind:string;history:{at:string;value:number}[];forecast:Point[];latency_ms:number;
   accuracy_status:"NO_MATCHED_OUTCOME";limitations:string[]};
-export type MealSnapshot={id:string;name:string;revision:number;meal_type:string|null;recorded_at:string;consumed_at:string|null;carbs_g:number|null};
+export type MealSnapshot={id:string;name:string;revision:number;meal_type:string|null;recorded_at:string;consumed_at:string|null;carbs_g:number|null;nutrition_provenance?:import("../../lib/meal-facts").Meal["nutrition_provenance"]};
 export type GroupInput={ordinal:number;origin:string;meals:MealSnapshot[];totals:Record<string,number|null>;variant_keys?:string[]};
 export type Preview={digest:string;schema_version:"context-comparison-1";review:{timezone:string;
   source:{id:string;mode:string;clock_at:string};groups:GroupInput[];variants:Definition[];limitations:string[]}};
 export type Variant={id:string;definition:Definition;state:string;error_code:string|null;attempt_count:number;response:Result|null};
 export function orderedVariants(variants:Variant[]):Variant[]{return [...variants].sort((a,b)=>a.definition.option.localeCompare(b.definition.option)||levels.indexOf(a.definition.context)-levels.indexOf(b.definition.context)||a.id.localeCompare(b.id));}
-export type SavedComparison={id:string;state:string;created_at:string;review:{schema_version:"context-comparison-1";timezone:string;source:{id:string;mode:string;clock_at:string};limitations:string[]};
+export type SavedComparison={id:string;state:string;created_at:string;review:{schema_version:"context-comparison-1";timezone:string;source:{id:string;mode:string;clock_at:string};limitations:string[];selection?:{mode:string;input_workspace:string}};
   groups:{id:string;ordinal:number;input:GroupInput}[];variants:Variant[];
   links:{group_id:string;variant_id:string}[]};
 export type Capabilities={schema_version:string;enabled:boolean;models:{key:string;label:string;available:boolean;reason?:string}[];limitations:string[]};

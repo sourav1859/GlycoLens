@@ -1,10 +1,12 @@
-"use client";
-import Link from "next/link";
+﻿"use client";
 import type { ReactNode } from "react";
-import { SignOutButton } from "../auth/SignOutButton";
+import { AppFrame } from "../../components/layout/AppFrame";
+import { UiRefreshProvider } from "../../lib/ui-refresh";
+import Link from "next/link";
 import { useWorkspace } from "./Workspace";
-
+import { SignOutButton } from "../auth/SignOutButton";
 export function SimulationShell({children}:{children:ReactNode}) {
   const {exit}=useWorkspace();
-  return <main className="public-main"><section className="surface simulation-banner" aria-label="Virtual simulation workspace"><div className="surface-heading"><div><strong>Virtual simulation</strong><p className="small muted">Synthetic research data and a virtual clock. Personal meals and current dates stay in your regular app.</p></div><Link className="button" href="/home" onClick={exit}>Exit simulation</Link></div><nav className="intro-actions" aria-label="Simulation navigation"><Link href="/demo">Run simulation</Link><Link href="/demo/sessions">Saved sessions</Link><Link href="/demo/meals">Simulation meals</Link><Link href="/demo/search">Search catalog</Link><Link href="/demo/favorites">Favorites</Link><Link href="/demo/forecasts">Simulation forecasts</Link><Link href="/demo/legacy">Legacy history</Link><Link className="button secondary" href="/demo/context-comparisons">Input comparisons</Link><SignOutButton /></nav></section>{children}</main>;
+  if(process.env.NEXT_PUBLIC_UNIFIED_FORECASTS_ENABLED==="false")return <main className="public-main"><section className="surface simulation-banner"><div className="surface-heading"><strong>Virtual simulation</strong><Link className="button secondary" href="/home" onClick={exit}>Exit simulation</Link></div><nav className="intro-actions" aria-label="Simulation navigation">{[["/demo","Run simulation"],["/demo/sessions","Saved sessions"],["/demo/meals","Simulation meals"],["/demo/search","Search catalog"],["/demo/favorites","Favorites"],["/demo/forecasts","Simulation forecasts"],["/demo/context-comparisons","Input comparisons"],["/demo/legacy","Legacy history"]].map(([href,label])=><Link href={href} key={href}>{label}</Link>)}<SignOutButton/></nav></section>{children}</main>;
+  return <UiRefreshProvider><AppFrame simulation>{children}</AppFrame></UiRefreshProvider>;
 }

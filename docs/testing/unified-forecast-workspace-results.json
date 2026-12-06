@@ -1,0 +1,1022 @@
+{
+  "plan": "27",
+  "date": "2026-12-06",
+  "timezone": "America/New_York",
+  "implementation": "delivered; formal acceptance qualified",
+  "validation": {
+    "frontend_tests": 285,
+    "backend_regression_tests": 249,
+    "activity_tests_latest": 20,
+    "browser_matrix_tests": 88,
+    "installed_browser_smokes": 11,
+    "hosted_zero_row_projections": 7,
+    "live_models_run": 0,
+    "paid_calls": 0,
+    "schema_changes": 0,
+    "installed_dialog_smokes": 4
+  },
+  "counts": {
+    "PASS": 52,
+    "PARTIAL": 17,
+    "BLOCKED": 1,
+    "NOT_APPLICABLE": 2
+  },
+  "cases": [
+    {
+      "id": "NAV-001",
+      "status": "PASS",
+      "scenario": "Open personal Home and a saved demo comparison at 1280px.",
+      "expected": "Same frame tokens/header/sidebar structure; one main landmark and one h1; persistent simulation strip only on the demo page; no giant public hero style on the comparison title.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-002",
+      "status": "PARTIAL",
+      "scenario": "Open demo overview, search, meal detail, forecasts, comparison detail, saved sessions and legacy history.",
+      "expected": "Each link resolves to an existing intended route; correct active navigation and nested title; no accidental `/demo/nutrition` or personal Add action.",
+      "observed": "Representative routes pass; a separate exhaustive sweep of every legacy/source-detail variant remains unobserved.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-003",
+      "status": "PASS",
+      "scenario": "Open Dexcom history/detail under `/research/dexcom`.",
+      "expected": "Forecasts is active; location title identifies saved sandbox trends rather than generic GlycoLens; source label remains visible.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-004",
+      "status": "PARTIAL",
+      "scenario": "Resize demo frame to 320, 390, 768, 1024 and 1440px.",
+      "expected": "Desktop/rail/mobile navigation follows existing breakpoints; long labels wrap; no page-wide horizontal overflow; actions remain reachable above mobile navigation.",
+      "observed": "Shared-frame width checks and demo desktop/mobile/tablet pass; every specified demo width was not separately captured.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-005",
+      "status": "PASS",
+      "scenario": "Start at Forecasts, enter simulation, then Exit, Back and reload.",
+      "expected": "Intended allowed return path works; tab-local simulation selection is cleared on Exit; personal local date/totals restored; saved simulation stays accessible.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-006",
+      "status": "PARTIAL",
+      "scenario": "Open `/demo` as guest, signed-in incomplete-onboarding account and complete account.",
+      "expected": "Preserve existing deliberate demo entry/sign-in behavior; frame refactor does not force the personal gate or expose authenticated actions to a guest.",
+      "observed": "Sign-in/onboarding/guest branches preserved; all guest/demo onboarding combinations were not exercised in a new browser matrix.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-007",
+      "status": "PASS",
+      "scenario": "Use Add simulation meal with no session, then with an owned selected session.",
+      "expected": "First action opens setup; second opens a simulation-scoped draft with virtual time; no `workspace=personal` recent-meal request/save occurs.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "NAV-008",
+      "status": "PARTIAL",
+      "scenario": "Use shared catalog/favorites in personal and simulation quick add.",
+      "expected": "Catalog facts remain authoritative; recent/copy candidates, destinations, draft key and saved meal workspace/source match the active context.",
+      "observed": "Workspace query/link/draft scope and personal catalog dialogs pass; full simulation catalog/copy/save combinations remain unobserved.",
+      "evidence": [
+        "frontend/e2e/forecast-workspace.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/src/features/meal/QuickAddWorkspace.test.tsx",
+        "frontend/src/lib/navigation.test.ts"
+      ]
+    },
+    {
+      "id": "FLOW-001",
+      "status": "PASS",
+      "scenario": "Open Forecasts with no existing selection and choose Virtual.",
+      "expected": "Source/session setup and saved-meal picker are available from the hub; no inference is invoked merely by opening/choosing source.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-002",
+      "status": "PASS",
+      "scenario": "Personal FOOD → virtual source → single forecast → confirm → run.",
+      "expected": "Correct `virtual_scenario` selection, source/origin/model/digest used; one succeeded group reaches its validated saved virtual result; personal meal timestamps/totals unchanged.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-003",
+      "status": "PASS",
+      "scenario": "Choose original simulation meals and independent grouping.",
+      "expected": "Only original owned source accepted; each eligible group retains its actual origin; curves are not concatenated into a day forecast.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-004",
+      "status": "PASS",
+      "scenario": "Choose virtual comparison with Chronos C0–C3 and frozen LightGBM C0–C2.",
+      "expected": "Correct option identities/history requirements; LightGBM C3 remains visibly blocked; no hidden model/context fallback; save and execute remain distinct actions.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-005",
+      "status": "PASS",
+      "scenario": "From Forecasts choose eligible Dexcom, personal meals and CGM-only run.",
+      "expected": "Uses existing sandbox preview/create/execute contract; meal inputs unused is visible; valid success opens its saved Dexcom detail after the modal closes.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-006",
+      "status": "PASS",
+      "scenario": "DEXCOM stale complete / missing / conflict / disconnected variants.",
+      "expected": "Distinct blocker text; complete-but-stale is not called missing; explicit sync/connection action offered where applicable; refresh readiness makes no provider-sync call.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-007",
+      "status": "PASS",
+      "scenario": "Select Dexcom richer context or unavailable LightGBM.",
+      "expected": "Assessment-only C1–C3 cannot run; native incompatible option cannot silently execute Chronos; data readiness alone never enables it.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-008",
+      "status": "PARTIAL",
+      "scenario": "Virtual single capability off; Dexcom eligible. Then inverse and capability-fetch failure variants.",
+      "expected": "Independent source/task availability; virtual flag does not hide eligible Dexcom; unavailable and failed-to-check differ; saved history remains readable.",
+      "observed": "Independent source flags pass; every capability-failure/retry combination has not received a separate browser exercise.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-009",
+      "status": "PASS",
+      "scenario": "Launch from Home, meal row, day/slot selection and meal detail.",
+      "expected": "Each entry reaches the same review/controller with correct saved IDs/revisions; deduplicated membership; no competing run path bypasses review.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "FLOW-010",
+      "status": "PASS",
+      "scenario": "Select 50/51 meals, 10/11 independent groups and 8/9 executable comparison variants; mixed-source and unconfirmed-combined cases.",
+      "expected": "At-limit choices obey current native rules; over-limit/invalid choices fail explicitly without truncation, implicit combining or partial saving.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "frontend/e2e/meal-forecast-selection.spec.ts",
+        "backend/tests/test_context_comparison_contracts.py",
+        "backend/tests/test_forecast_selections.py"
+      ]
+    },
+    {
+      "id": "HIST-001",
+      "status": "PASS",
+      "scenario": "Read comparison history for FOOD whose user title is “Lunch”.",
+      "expected": "Show “Lunch” and frozen “Chicken a La Impress Me”, 1 serving; grouping, source, models and contexts visible without opening every row.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-002",
+      "status": "PASS",
+      "scenario": "Read product, ingredient, manual/provider food and customized recipe summaries.",
+      "expected": "Correct saved source name/basis/amount; customized parent/yield/consumed servings preserved; unsupported fields explicitly unknown.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-003",
+      "status": "PASS",
+      "scenario": "Change current meal name/revision and catalog release, then reread old history.",
+      "expected": "Summary and detail stay tied to frozen snapshots; no current catalog/meal lookup changes old labels or nutrition.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-004",
+      "status": "PARTIAL",
+      "scenario": "Read virtual, replay and Dexcom activities using personal food snapshots.",
+      "expected": "Execution source and food workspace are separate; Dexcom row never says meal nutrition changed the trend; comparison history is not falsely labeled Dexcom.",
+      "observed": "Typed source/workspace summaries pass; populated real replay-family parity was not read from existing account history.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-005",
+      "status": "PASS",
+      "scenario": "Read multi-model C0–C3 comparison with shared variant links.",
+      "expected": "All requested model/context identities appear; group count and unique executable/saved/blocked counts calculated correctly without double-counting shared variants.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-006",
+      "status": "PASS",
+      "scenario": "Read READY/RUNNING/PARTIAL/FAILED/INVALIDATED and all-succeeded variants.",
+      "expected": "Correct action labels/progress; parent result existence does not imply full success; no GET or link activation invokes model execution.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-007",
+      "status": "PASS",
+      "scenario": "Read old snapshots lacking recipe/model-version details.",
+      "expected": "Useful recorded fields remain visible; explicit legacy unknown; no crash, guessed context or fake recipe.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-008",
+      "status": "PASS",
+      "scenario": "Show equal-created-time HISTORY rows with browser timezone differing from account.",
+      "expected": "Created and origin/capture times are separately labeled and use account timezone; stored instants are unchanged.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-009",
+      "status": "PASS",
+      "scenario": "Page across 45 activities with equal timestamps spanning all families.",
+      "expected": "Compare concatenated feed to independently sorted expected tuples: exact set/order, no gaps/duplicates, correct final `has_more`.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-010",
+      "status": "PASS",
+      "scenario": "Insert newer activity between pages; change filters; submit incompatible/tampered cursor.",
+      "expected": "Stable seek continuation; filter change starts fresh; incompatible/malformed cursor rejected; cursor cannot change owner authority.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-011",
+      "status": "PASS",
+      "scenario": "Include selected-meal parent and child forecasts; apply source/model/status/task filters.",
+      "expected": "One parent activity with child links, no duplicate standalone children; filters apply before LIMIT across all native families.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "HIST-012",
+      "status": "PARTIAL",
+      "scenario": "Load 20 worst-case summary rows; fail one family.",
+      "expected": "Proposed ≤128 KiB/≤8 database-read budgets measured; no N+1/detail/curve/raw-history download. Family failure is explicit, never a complete-looking empty history.",
+      "observed": "Authored mixed page meets output/read budgets; maximum retained snapshots and rare-filter operational latency remain unmeasured.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-001",
+      "status": "PARTIAL",
+      "scenario": "Delay dynamic forecast route response by 2 seconds.",
+      "expected": "Route skeleton/pending feedback appears; frame remains usable; destination renders when ready; no artificial timer delays fast navigation.",
+      "observed": "Client loading and production routing pass; no separate delayed server-stream/RSC timing certification was performed.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-002",
+      "status": "PASS",
+      "scenario": "Route mounts immediately, but delay its client API response.",
+      "expected": "Component loading is visible until validated data arrives; route fallback alone is not relied on.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-003",
+      "status": "PASS",
+      "scenario": "Delay virtual source preparation.",
+      "expected": "Immediate disabled/busy action and Preparing simulation status; no false progress percent; remain in review with only the new valid source selected after response.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-004",
+      "status": "PASS",
+      "scenario": "Delay authoritative preview and then change portions/model/source.",
+      "expected": "Loading corresponds to latest review; old preview cannot restore confirmation; changed inputs require fresh review.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-005",
+      "status": "PASS",
+      "scenario": "Run one virtual group with delayed save/execute/read.",
+      "expected": "Stage text follows actual events; known request link available after save; validated success redirects once to correct forecast.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-006",
+      "status": "PASS",
+      "scenario": "Run several virtual groups with one retryable failure.",
+      "expected": "Saved progress counts truthful; succeeded groups retained; destination is request status, not an arbitrary first curve or success screen.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-007",
+      "status": "PASS",
+      "scenario": "Save virtual comparison without choosing Run.",
+      "expected": "Saving feedback then saved detail with ready-to-run message; zero execute calls before explicit Run.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-008",
+      "status": "PASS",
+      "scenario": "Run/resume comparison with each variant delayed.",
+      "expected": "Progress uses real saved counts, results remain available between variants, at most one execute-next request in flight, no second redirect required.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-009",
+      "status": "PASS",
+      "scenario": "Dexcom execute succeeds slowly.",
+      "expected": "Progress remains mounted; validated success closes review then navigates to correct owned saved detail; no inline duplicated result plus unexpected later jump.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-010",
+      "status": "PASS",
+      "scenario": "Lose create response, retry unchanged review.",
+      "expected": "Same body/key reused; exactly one persisted request; changing reviewed body creates a new intent/key rather than reusing mismatched authority.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-011",
+      "status": "PASS",
+      "scenario": "Execute times out but backend succeeds; status GET then succeeds/fails variants.",
+      "expected": "Reconcile known request first; no blind execute/create retry; success can open validated result, failed reconciliation leaves saved-status recovery and no false success.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LOAD-012",
+      "status": "PASS",
+      "scenario": "Return 401/404/409/429/503, malformed saved result, and a 10-second wait.",
+      "expected": "No redirect to unvalidated success; useful session/stale/capacity/service recovery; long wait still has named progress/status action; no fake ETA.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx",
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/src/features/context-comparison/Comparison.test.tsx",
+        "frontend/e2e/forecast-workspace.spec.ts"
+      ]
+    },
+    {
+      "id": "LIFE-001",
+      "status": "PASS",
+      "scenario": "Double-click/press Enter twice during slow create/run.",
+      "expected": "One foreground submission/claim, stable idempotency key; no repeated navigation.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-002",
+      "status": "PASS",
+      "scenario": "Close review while single forecast or Dexcom execute is in flight.",
+      "expected": "Late response cannot reopen dialog or redirect; known saved result may complete; UI never says computation was cancelled.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-003",
+      "status": "PASS",
+      "scenario": "Leave saved comparison/group status during an active computation.",
+      "expected": "No further groups/contexts scheduled after unmount; already active work may complete; reopen offers only native-eligible unfinished work.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-004",
+      "status": "PASS",
+      "scenario": "Switch source/task while availability/preview/source preparation is delayed.",
+      "expected": "Late response cannot select old source or revive old acknowledgement; new scope shows its own loading/errors.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-005",
+      "status": "PASS",
+      "scenario": "Owner A signs out/B signs in during summary/read/preview/run.",
+      "expected": "A's data never appears in B's view; pending redirect and private selection cleared; old status is not reconciled under B.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-006",
+      "status": "PASS",
+      "scenario": "Meal edit/cancel event from another tab during review or execution.",
+      "expected": "Exact review invalidates; native stale checks reject invalid finish/retry as appropriate; original saved successes remain unchanged.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-007",
+      "status": "PASS",
+      "scenario": "Virtual simulation opens in another tab while personal draft/forecast view remains open.",
+      "expected": "Personal clock, draft and selected food scope unchanged; no global source pointer is used as request authority.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-008",
+      "status": "PASS",
+      "scenario": "Run attempt loses response, reload detail, attempt resume with active and expired lease variants.",
+      "expected": "Saved status/attempt policy controls recovery; no re-execution of SUCCEEDED; no assumption that client elapsed time kills worker; existing lock/lease denial is respected.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-009",
+      "status": "PARTIAL",
+      "scenario": "Browser Back/route failure during pending navigation, then reopen result.",
+      "expected": "Pending indicator clears with scoped navigation intent; no permanently blocked app or redirect loop; owned saved URL remains readable.",
+      "observed": "Back/reload and stale-intent handling pass; all interrupted server-navigation failures were not separately injected.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "LIFE-010",
+      "status": "NOT_APPLICABLE",
+      "scenario": "Hide tab during GET polling and then foreground/unmount.",
+      "expected": "Bounded polling pauses/cleans up, resumes with fresh status where appropriate, does not poll another owner or trigger POST execute.",
+      "observed": "No background status poller was introduced. Status recovery is explicit and manual; native foreground scheduling retains its stop/unmount guards.",
+      "evidence": [
+        "frontend/src/features/forecast/MealForecastSelection.test.tsx",
+        "frontend/src/features/integrations/DexcomForecastReview.test.tsx",
+        "frontend/e2e/context-comparison.spec.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "frontend/e2e/dexcom-forecasting.spec.ts",
+        "backend/tests/test_context_comparison_execution.py"
+      ]
+    },
+    {
+      "id": "API-001",
+      "status": "PARTIAL",
+      "scenario": "Anonymous/expired session requests summary/feed; A requests B's IDs.",
+      "expected": "Existing 401/non-enumerating inaccessible-record behavior; no foreign meal/source/model details disclosed.",
+      "observed": "Installed anonymous 401 and scoped offline identity checks pass; populated two-owner hosted reads were not executed.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-002",
+      "status": "BLOCKED",
+      "scenario": "A and B have same timestamp/filter/query shapes.",
+      "expected": "User-session/RLS query scope prevents cross-owner list/cursor contamination; no service-role unscoped union.",
+      "observed": "Automatic approval review rejected the temporary hosted-account create/delete smoke. It did not execute; read-only zero-row schema checks passed.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-003",
+      "status": "PASS",
+      "scenario": "Request history with execution flags off or Dexcom disconnected.",
+      "expected": "Owned saved copies still readable; capabilities/admission not required to read; zero model load/provider sync/trusted writes.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-004",
+      "status": "PASS",
+      "scenario": "Supply unknown filter enums, oversized names/cursor, invalid timestamp/id and conflicting query modes.",
+      "expected": "Strict bounded validation and stable errors; no raw database/error payload leakage.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-005",
+      "status": "PASS",
+      "scenario": "Return missing/malformed summary model/source/progress fields and unknown schema version.",
+      "expected": "Runtime validator rejects unsafe shape or applies documented nullable legacy fallback; existing result validators remain strict.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-006",
+      "status": "PASS",
+      "scenario": "Native history old client without compact-summary option, and new client with it.",
+      "expected": "Backward-compatible response behavior; Dexcom response model exposes declared summary fields; old readers continue working.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-007",
+      "status": "NOT_APPLICABLE",
+      "scenario": "Add query helper/view/index only if implementation requires it.",
+      "expected": "Reviewed additive migration, explicit target, least privilege; view does not bypass RLS; old readers and grants preserved; measured reserve stays acceptable.",
+      "observed": "No SQL helper, view, index or schema migration was required or applied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "API-008",
+      "status": "PASS",
+      "scenario": "Inspect summary response, diagnostic events and navigation URL on all paths.",
+      "expected": "No credentials/raw source data/model paths/private event payloads in summaries/logs/URLs; no new public cache or persistent health-data browser store.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "backend/tests/test_forecast_activity.py",
+        "backend/contracts/openapi.json",
+        "scripts/validation/validate_forecast_activity_schema.py",
+        "frontend/src/features/forecast/ForecastWorkspace.test.tsx"
+      ]
+    },
+    {
+      "id": "A11Y-001",
+      "status": "PARTIAL",
+      "scenario": "Keyboard-only source/task selection, meal picking, Run, Close, Exit and status recovery.",
+      "expected": "Logical focus order, named controls, visible focus, no focus trap outside modal, focus returned to valid trigger or destination heading.",
+      "observed": "Automated keyboard/focus checks pass; new human keyboard acceptance remains separate.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "A11Y-002",
+      "status": "PARTIAL",
+      "scenario": "Progress stages and partial results with screen reader.",
+      "expected": "Named status and busy region; informative announcements without continuous repetition; error announces and is reachable.",
+      "observed": "Named status/busy/error regions pass DOM checks; no new human screen-reader result is claimed.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "A11Y-003",
+      "status": "PARTIAL",
+      "scenario": "200% browser zoom and long recipe/model/timezone text at narrow widths.",
+      "expected": "Titles, summary cards, dropdowns and sticky actions remain usable; horizontal scrolling confined to intended data tables.",
+      "observed": "Narrow layouts and long-title geometry pass; no new human 200-percent zoom result is claimed.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "A11Y-004",
+      "status": "PARTIAL",
+      "scenario": "Reduced motion; grayscale/color differentiation.",
+      "expected": "Progress understandable without animation; source/status not conveyed by color alone; existing context texture/key retained.",
+      "observed": "Reduced-motion CSS and text/color labels are present; new human grayscale/color-perception review remains separate.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "A11Y-005",
+      "status": "PARTIAL",
+      "scenario": "Open Quick Add/forecast review, nested portion dialog, Escape/backdrop and mobile virtual keyboard.",
+      "expected": "Only owning dialog closes; single intentional scroll area; sticky header/actions and close remain reachable; no nested-modal event regression.",
+      "observed": "Dialog close/focus/scroll and nested controls pass; physical mobile virtual-keyboard coverage remains unobserved.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "A11Y-006",
+      "status": "PASS",
+      "scenario": "Enter local meal/eaten time under TIME fixture, including DST gaps/repetition.",
+      "expected": "Friendly local controls; profile timezone visible; exact UTC round-trip for valid times; DST errors explicit; old saved timestamps preserved until deliberate edit.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/components/ui/AdaptiveDialog.test.tsx",
+        "frontend/src/components/ui/AccountDateTimeInput.test.tsx",
+        "frontend/e2e/ui-refresh-followup.spec.ts",
+        "frontend/e2e/responsive-shell.spec.ts",
+        "frontend/src/app/forecast-workspace.css"
+      ]
+    },
+    {
+      "id": "REG-001",
+      "status": "PASS",
+      "scenario": "Render retained virtual v1/v2, comparison and Dexcom v3 saved fixtures before/after UI refactor.",
+      "expected": "Same canonical endpoint values/model/interval/source identity; no result-schema weakening or reinterpretation; compare canonical saved hashes.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    },
+    {
+      "id": "REG-002",
+      "status": "PASS",
+      "scenario": "Exercise fixed-scale chart, Curves/Differences/Matrix/Values, bands and tables.",
+      "expected": "Existing numeric/visibility/axis behavior unchanged; native history differences remain disclosed.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    },
+    {
+      "id": "REG-003",
+      "status": "PASS",
+      "scenario": "Log personal meal without CGM; enter/replay/exit short and long simulation.",
+      "expected": "Personal today/consumption unaffected; original simulation history remains under original sessions; planned/logged and unknown/zero semantics preserved.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    },
+    {
+      "id": "REG-004",
+      "status": "PASS",
+      "scenario": "Run eligible authored adapter fixture and ineligible source/context through existing executors.",
+      "expected": "Exact requested channels/history and existing capability denials preserved; no new artifact/holdout access or model default change.",
+      "observed": "Scoped automated fixture oracles passed in the referenced suites; no live model, provider or new human acceptance is implied.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    },
+    {
+      "id": "REG-005",
+      "status": "PARTIAL",
+      "scenario": "Turn off new UI control after creating/reading synthetic requests.",
+      "expected": "Old routes/readers still work; no lost history, deleted rows, stuck reservations or changed execution admission; return navigation remains internal.",
+      "observed": "UI rollback switch and old-reader compatibility implemented; an operator false-build/restore rehearsal was not performed.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    },
+    {
+      "id": "REG-006",
+      "status": "PARTIAL",
+      "scenario": "Existing export/delete contract fixtures with all activity families.",
+      "expected": "Summary/feed introduces no independently retained health copy; owner deletion/export semantics unchanged; no actual account deletion during this plan.",
+      "observed": "No new retained activity storage exists; full live export/account-deletion exercise was not repeated.",
+      "evidence": [
+        "frontend/src/features/context-comparison/ComparisonVisuals.test.tsx",
+        "frontend/src/types/forecast.test.ts",
+        "frontend/e2e/workspace-separation.spec.ts",
+        "backend/tests/test_context_comparison_boundaries.py",
+        "backend/tests/test_dexcom_forecasting.py"
+      ]
+    }
+  ]
+}

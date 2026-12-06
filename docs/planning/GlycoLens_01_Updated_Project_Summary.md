@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 6: unified Forecasts workspace implemented
+
+The approved [Plan 27](GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) now provides a shared personal/simulation frame, one source-aware Forecasts entry, descriptive frozen history and consistent progress/navigation. [Actual implementation and validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md) qualify remaining human and hosted-owner checks. Existing workspace clocks, Dexcom CGM-only, model admission and comparison execution boundaries remain in force.
+
 ## December 4: Dexcom source readiness implemented
 
 Dexcom now has a visible assessment-only C1–C3 readiness panel in Connections and meal review. Source occurrence and capture availability are preserved separately; recorded doses never prove basal coverage, and personal food is not assumed to belong to the sandbox patient. C1–C3 execution remains disabled. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

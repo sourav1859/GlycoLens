@@ -24,10 +24,10 @@ test("UI22F picker is single-row at every viewport and retains selected date/slo
   expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
  }
  await page.screenshot({path:`../.cache/ui-refresh/followup/${info.project.name}-picker.png`});
- await dialog.getByRole("button",{name:"Add to log",exact:true}).first().click();await expect(dialog.getByLabel("Meal slot")).toHaveValue("breakfast");await expect(dialog.getByLabel("Meal time with timezone")).toHaveValue("2026-11-30T12:00:00.000Z");await expect(dialog.locator("dd").filter({hasText:/^200 kcal/})).toBeVisible();
+ await dialog.getByRole("button",{name:"Add to log",exact:true}).first().click();await expect(dialog.getByLabel("Meal slot")).toHaveValue("breakfast");await expect(dialog.getByLabel("Meal time with timezone")).toHaveValue("2026-11-30T12:00");await expect(dialog.locator("dd").filter({hasText:/^200 kcal/})).toBeVisible();
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});expect(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);}
  await page.screenshot({path:`../.cache/ui-refresh/followup/${info.project.name}-review.png`});
- await page.keyboard.press("Escape");await page.getByLabel("Local day",{exact:true}).fill("2026-11-01");await page.getByRole("button",{name:"Add dinner",exact:true}).click();await dialog.getByRole("button",{name:"Add to log",exact:true}).first().click();await expect(dialog.getByLabel("Meal slot")).toHaveValue("dinner");await expect(dialog.getByLabel("Meal time with timezone")).toHaveValue("2026-11-01T12:00:00.000Z");
+ await page.keyboard.press("Escape");await page.getByLabel("Local day",{exact:true}).fill("2026-11-01");await page.getByRole("button",{name:"Add dinner",exact:true}).click();await dialog.getByRole("button",{name:"Add to log",exact:true}).first().click();await expect(dialog.getByLabel("Meal slot")).toHaveValue("dinner");await expect(dialog.getByLabel("Meal time with timezone")).toHaveValue("2026-11-01T12:00");
 });
 
 test("UI22F picker controls, nested filters, empty results and search failure recover",async({page})=>{
@@ -78,4 +78,9 @@ test("UI22F source-only recipe shows qualified 620 kcal per serving and stays bl
  });
  await login(page);await page.goto(`/recipes/${sid}?release=${rid}&target=discovery`);await expect(page.locator(".at-glance")).toContainText("620 kcal per serving");await expect(page.locator(".at-glance")).toContainText("Source-reported; requires review");await expect(page.locator(".at-glance")).toContainText("1 serving");await expect(page.getByRole("button",{name:"Meal logging unavailable"})).toBeDisabled();await expect(page.locator(".nutrition-calories dd")).toHaveText("620 kcal");
  await page.setViewportSize({width:320,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await page.screenshot({path:`../.cache/ui-refresh/followup/${info.project.name}-source-calories.png`,fullPage:true});
+});
+
+
+test("UI27 invalid eaten time stays invalid and cannot silently use the planned time",async({page})=>{
+ await fixture(page);await login(page);await page.goto("/meals");await page.getByRole("button",{name:"Add dinner",exact:true}).click();const dialog=page.getByRole("dialog",{name:"Quick add meal"});await dialog.getByRole("button",{name:"Add to log",exact:true}).first().click();await dialog.getByLabel("Status",{exact:true}).selectOption("logged");await dialog.getByLabel("Eaten time with timezone").fill("");await expect(dialog.getByLabel("Eaten time with timezone")).toHaveValue("");await expect(dialog.getByRole("alert")).toContainText("Choose a complete local date and time");await dialog.getByRole("checkbox",{name:/I reviewed the food matches/}).check();await expect(dialog.getByRole("button",{name:"Save reviewed meal",exact:true})).toBeDisabled();const save=dialog.getByRole("button",{name:"Save reviewed meal",exact:true});await save.scrollIntoViewIfNeeded();const labelBox=await dialog.getByRole("checkbox",{name:/I reviewed the food matches/}).locator("..").boundingBox();const saveBox=await save.boundingBox();expect(labelBox!.y+labelBox!.height).toBeLessThanOrEqual(saveBox!.y);await page.keyboard.press("Escape");
 });

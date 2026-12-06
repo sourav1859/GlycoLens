@@ -7,6 +7,7 @@ import { api } from "../../lib/application-api";
 import { displayNutrient, nutrientFields, type Meal } from "../../lib/meal-facts";
 import { FrozenMealFacts } from "../forecast/FrozenMealFacts";
 import { DexcomContextReadiness } from "./DexcomContextReadiness";
+import { ForecastProgress } from "../forecast/ForecastProgress";
 
 export const TREND_BASE = "/integrations/dexcom/sandbox";
 type Option = {key:string;label:string;available:boolean;reasons:string[]};
@@ -47,10 +48,11 @@ export function SandboxTrendAvailability({zone="UTC"}:{zone?:string}){
  return <section aria-label="Sandbox trend availability"><h3>Glucose-trend availability</h3><p>CGM-only trends associate your saved food with simulated glucose. They do not estimate meal effects.</p>{value&&<><p>{value.usable_samples}/{value.required_samples} usable aligned readings.</p>{value.options.map(o=><div key={o.key}><strong>{o.label}</strong><p>{o.available?"Available for source-time research.":o.reasons.map(reason).join(" ")}</p></div>)}</>}{failed&&<p>Trend availability could not be checked. Review saved meals to retry.</p>}<div className="intro-actions"><Link className="button" href="/research/dexcom/forecast-requests">Saved sandbox trends</Link></div><DexcomContextReadiness zone={zone} scopeKey="connections"/></section>;
 }
 
-type Props={meals:Meal[];mode:"combined_meal"|"independent";combined:boolean;zone?:string};
+type Props={meals:Meal[];mode:"combined_meal"|"independent";combined:boolean;zone?:string;onCompleted?:(id:string)=>void;onNavigate?:()=>void};
 export function DexcomForecastReview(props:Props){return <TrendReview key={JSON.stringify([props.meals.map(m=>[m.id,m.revision]),props.mode,props.combined,props.zone])} {...props}/>;}
 
-function TrendReview({meals,mode,combined,zone="UTC"}:Props){
+function TrendReview({meals,mode,combined,zone="UTC",onCompleted,onNavigate}:Props){
+ const [stage,setStage]=useState("Checking saved trend status…");
  const [caps,setCaps]=useState<TrendCapabilities>(),[option,setOption]=useState("chronos_dexcom_trend_v1"),[preview,setPreview]=useState<Preview>(),[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[saved,setSaved]=useState<TrendRequest>(),[savedId,setSavedId]=useState(""),[checkedAt,setCheckedAt]=useState(0);
  const active=useRef(true),lock=useRef(false),key=useRef(""),requestId=useRef("");
  const selected=caps?.options.find(o=>o.key===option);
@@ -62,21 +64,24 @@ function TrendReview({meals,mode,combined,zone="UTC"}:Props){
  async function read(id:string){const value=await api(TREND_BASE+`/forecast-requests/${id}`);if(!isTrendRequest(value))throw new Error("Saved sandbox result failed validation");if(active.current){setSaved(value);setCheckedAt(Date.now());}return value;}
  async function run(){if(!preview||!confirmed||!selected?.available)return;
   try{
-   if(!requestId.current){key.current||=crypto.randomUUID();const value=await api(TREND_BASE+"/forecast-requests",{method:"POST",body:JSON.stringify({...selection,context_id:preview.context_id,expected_digest:preview.digest,idempotency_key:key.current,confirmed_hypothetical:true})});requestId.current=value.request_id;if(active.current)setSavedId(value.request_id);}
+   if(!requestId.current){setStage("Saving reviewed glucose trend…");key.current||=crypto.randomUUID();const value=await api(TREND_BASE+"/forecast-requests",{method:"POST",body:JSON.stringify({...selection,context_id:preview.context_id,expected_digest:preview.digest,idempotency_key:key.current,confirmed_hypothetical:true})});if(typeof value.request_id!=="string")throw new Error("Saved request confirmation failed validation");requestId.current=value.request_id;if(active.current)setSavedId(value.request_id);}
    const current=await read(requestId.current);
    if(!active.current)return;
    if(["READY","FAILED_RETRYABLE"].includes(current.state)||(current.state==="RUNNING"&&current.lease_until&&Date.parse(current.lease_until)<Date.now())){
+    setStage("Computing simulated CGM-only trend…");
     const value=await api(TREND_BASE+`/forecast-requests/${requestId.current}/execute`,{method:"POST",body:"{}"});
     if(!isTrendRequest(value))throw new Error("Saved sandbox result failed validation");
-    if(active.current){setSaved(value);setCheckedAt(Date.now());}
+    if(active.current){setSaved(value);setCheckedAt(Date.now());if(value.state==="SUCCEEDED"){setStage("Opening saved result…");onCompleted?.(value.id);}}
    }
+   else if(current.state==="SUCCEEDED"&&active.current)onCompleted?.(current.id);
   }catch(e){if(requestId.current&&active.current){try{await read(requestId.current);}catch{/* Keep the known request link for reconciliation. */}}throw e;}
  }
  return <section aria-label="Dexcom glucose trend review">
+  {busy&&<ForecastProgress stage={stage} savedHref={savedId?`/research/dexcom/forecast-requests/${savedId}`:undefined}/>}
   <p className="notice-panel">Dexcom sandbox · simulated glucose. This CGM-only trend does not use meal composition or portions. It does not estimate meal effects on glucose. Research and education only; no treatment or dosing use.</p>
   <p className="small">Account timezone: {zone}. All times below use this timezone.</p>
   <p>Your selected food remains associated context. Its original dates and personal nutrition totals stay unchanged. All groups in this request share one glucose trend.</p>
-  <Link href="/settings/connections">Manage sandbox connection</Link>{" · "}<Link href="/research/dexcom/forecast-requests">Saved sandbox trends</Link>
+  <Link href="/settings/connections" onClick={onNavigate}>Manage sandbox connection</Link>{" · "}<Link href="/research/dexcom/forecast-requests" onClick={onNavigate}>Saved sandbox trends</Link>
   {error&&<p role="alert">{error}. If a request was sent, check saved status before retrying.</p>}
   {!caps&&!error&&<p role="status">Checking source and model availability…</p>}
   <button className="button secondary" disabled={busy||saved?.state==="RUNNING"} onClick={()=>void action(refresh)}>Refresh trend availability</button>
@@ -95,7 +100,7 @@ function TrendReview({meals,mode,combined,zone="UTC"}:Props){
    <label className="filter-check"><input type="checkbox" checked={confirmed} disabled={busy||!!saved} onChange={e=>setConfirmed(e.target.checked)}/>I reviewed these saved portions and the source time. I understand this is a simulated CGM-only trend and meal changes will not change its curve.</label>
    <button className="button" disabled={busy||!confirmed||!selected?.available||!!saved&&!["READY","FAILED_RETRYABLE"].includes(saved.state)&&!(saved.state==="RUNNING"&&!!saved.lease_until&&Date.parse(saved.lease_until)<checkedAt)} onClick={()=>void action(run)}>{busy?"Preparing glucose trend…":saved?.state==="RUNNING"?"Resume after expired lease":saved?"Retry saved trend":"Run glucose trend"}</button>
   </>}
-  {savedId&&<p><Link href={`/research/dexcom/forecast-requests/${savedId}`}>Open saved request status</Link></p>}
+  {savedId&&<p><Link href={`/research/dexcom/forecast-requests/${savedId}`} onClick={onNavigate}>Open saved request status</Link></p>}
   {saved&&<><p role="status">Saved trend: {saved.state}. {saved.error_code}</p><button className="button secondary" disabled={busy} onClick={()=>void action(async()=>{await read(saved.id);})}>Reconcile saved status</button><p className="small">A client timeout does not cancel model computation. Check this saved status; avoid starting a separate request.</p>{saved.result&&<TrendResultView result={saved.result} zone={zone}/>}</>}
  </section>;
 }

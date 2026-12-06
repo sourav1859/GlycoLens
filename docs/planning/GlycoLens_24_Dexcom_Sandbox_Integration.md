@@ -1,5 +1,9 @@
 # GlycoLens 24: Dexcom sandbox integration implementation plan
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 makes sandbox readiness and the CGM-only trend discoverable from Forecasts. Connection/sync remain explicit; no connector, token, observation, source-age, allowlist or provider behavior changed. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: Dexcom source readiness implemented
 
 Saved Dexcom records now feed a separate versioned retrospective assessment adapter and visible C1–C3 readiness. It preserves source and capture clocks, typed dose/carbohydrate units and revision/deletion semantics without a duplicate importer or provider request. No C1–C3 execution is enabled. [Implementation, validation and remaining gates](../reports/dexcom-context-readiness-2026-12-04.md).

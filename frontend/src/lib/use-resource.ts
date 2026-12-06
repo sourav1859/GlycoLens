@@ -11,11 +11,12 @@ export function useResource<T>(path: string, validate: (value: unknown) => value
   const [version, setVersion] = useState(0);
   useEffect(() => {
     let active = true;
-    void api(path).then(value => {
+    const controller=new AbortController();
+    void api(path,{signal:controller.signal}).then(value => {
       if (!validate(value)) throw new Error("The returned data could not be validated");
       if (active) setResult({path:identity,data:value});
     }).catch(reason => { if (active) setResult({path:identity,error:reason instanceof Error ? reason.message : "Data unavailable"}); });
-    return () => { active=false; };
+    return () => { active=false;controller.abort(); };
   }, [path,validate,version,identity]);
   return {data:result?.path===identity ? result.data : undefined,error:result?.path===identity ? result.error : undefined,reload:()=>setVersion(v=>v+1)};
 }

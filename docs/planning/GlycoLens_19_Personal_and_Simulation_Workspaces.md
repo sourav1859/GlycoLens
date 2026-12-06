@@ -1,5 +1,9 @@
 # Personal application and virtual simulation separation
 
+## December 6: unified Forecasts workspace implemented
+
+Plan 27 shares frame components while retaining route-derived workspace authority, personal/virtual clocks and immutable source history. Simulation Quick Add scopes recent meals/drafts/links to its owned session. Exit retains Home; result pages remain source-specific. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 3: engineering acceptance closure
 
 Comparison preview/database commit now explicitly reject personal/Dexcom source modes, while overlapping owned simulation queries and mixed-workspace/session rejection are tested. Original meal instants and personal totals remain intact. All-view account/tab isolation passes; guest simulation routes clear private results to Sign in to continue. Historical aggregate evaluation has its separate `/demo/research-results` route. No pilot expansion or personal-CGM meal-response path is enabled. [Completion evidence](../reports/context-comparison-completion-2026-12-03.md). This latest checkpoint supersedes earlier dated open engineering lists below.

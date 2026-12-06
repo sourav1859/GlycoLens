@@ -1,5 +1,9 @@
 # GlycoLens Project Specification Draft
 
+## December 6: unified Forecasts workspace implemented
+
+The approved Plan 27 increment unifies discovery/review/progress/history for existing research flows. Shared app styling and clearer saved provenance are implemented without new model, dataset, real-CGM or clinical capability. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).
+
 ## December 4: quarantined context-profile packages verified
 
 The approved packaging increment now exports twelve unchanged UOM fold models with versioned contracts and exact feature/endpoint parity, followed by an authored-only integrity recheck. It closes quarantine engineering for that family, while intended serving models, independent scientific confirmation and conditional Dexcom remain incomplete. Current application controls remain unchanged. [Packaging evidence and remaining gates](../reports/context-profile-packaging-2026-12-04.md).

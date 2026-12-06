@@ -11,6 +11,7 @@ from backend.app.models.context_comparison import (
     InvalidateComparison,
 )
 from backend.app.services.inference.context_comparisons import service
+from backend.app.services.inference.activity import summarize
 
 router = APIRouter(prefix="/api/v1/research/context-comparisons", tags=["research-comparisons"])
 
@@ -42,12 +43,34 @@ def create(body: CreateComparison, request: Request, session: UserSession = Depe
 
 
 @router.get("")
-def history(offset: int = Query(0, ge=0, le=10000), session: UserSession = Depends(user_session)):
+def history(
+    offset: int = Query(0, ge=0, le=10000),
+    compact: bool = False,
+    session: UserSession = Depends(user_session),
+):
     rows = database_call(
         session,
-        f"context_comparison_requests?select=id,created_at,state,review&order=created_at.desc,id&limit=21&offset={offset}",
+        f"context_comparison_requests?select=id,created_at,state,review,groups:context_comparison_groups(origin:input->>origin,meals:input->meals),variants:context_comparison_variants(state,definition)&order=created_at.desc,id&limit=21&offset={offset}",
     )
-    return dict(requests=rows[:20], has_more=len(rows) > 20)
+    visible = rows[:20]
+    if visible:
+        visible = [
+            {
+                **{k: v for k, v in r.items() if k not in {"groups", "variants"}},
+                "summary": summarize(
+                    "comparison",
+                    {
+                        **r,
+                        "selection": r.get("review", {}).get("selection"),
+                        "source_mode": r.get("review", {}).get("source", {}).get("mode"),
+                    },
+                ),
+            }
+            for r in visible
+        ]
+    if compact:
+        visible = [{k: v for k, v in r.items() if k != "review"} for r in visible]
+    return dict(requests=visible, has_more=len(rows) > 20)
 
 
 @router.get("/{request_id}")

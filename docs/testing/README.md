@@ -1,5 +1,7 @@
 # Testing Documentation
 
+- [Unified Forecasts and simulation workspace test design](unified-forecast-workspace-test-cases.md): Plan 27 traceability/fixtures and [actual 72-case ledger](unified-forecast-workspace-results.json), with 52 PASS / 17 PARTIAL / 1 BLOCKED / 2 NOT_APPLICABLE. [Execution evidence](../reports/unified-forecast-workspace-implementation-2026-12-06.md) records 285 frontend tests, 249 backend regressions, an 88-case browser matrix, installed-build smoke checks and read-only hosted schema validation. Human/hosted-owner variants remain separately qualified.
+
 - [Figma UI refresh test design](figma-ui-refresh-test-cases.md): 78 Plan 22 cases
   across U0-U9 with fixtures, actions, expected outcomes and implementation targets.
   [Original result ledger](figma-ui-refresh-results.json): 12 PASS / 66 PARTIAL.
