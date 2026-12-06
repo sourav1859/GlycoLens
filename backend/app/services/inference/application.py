@@ -126,6 +126,23 @@ def forecast_meal(session: UserSession, meal_id: UUID, key: UUID, model_key: str
                     409, "This request key belongs to a different meal or model configuration"
                 )
             return {"forecast_id": existing[0]["id"], "reused": True}
+        if meal.get("state") == "logged":
+            # The legacy commit contract fixes origin to recorded_at. New eaten
+            # events at another time must use the shared selection executor;
+            # never rewrite the original meal or reinterpret a saved receipt.
+            try:
+                consumed = datetime.fromisoformat(meal["consumed_at"].replace("Z", "+00:00"))
+                same_origin = consumed.tzinfo is not None and consumed == datetime.fromisoformat(
+                    origin.replace("Z", "+00:00")
+                )
+            except (KeyError, AttributeError, TypeError, ValueError):
+                same_origin = False
+            if not same_origin:
+                raise HTTPException(
+                    422,
+                    "REVIEW_REQUIRED: Use the shared forecast review to forecast this meal "
+                    "from its eaten time instead of its original meal time.",
+                )
         cgm = database_call(
             session,
             "cgm_readings?recorded_at=lte."

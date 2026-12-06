@@ -29,7 +29,7 @@ async function selections(page:Page,count=3,failSecond=false){
 test("GL23 complete day selection, dynamic removal, explicit virtual review and responsive geometry",async({page},info)=>{
  const f=await selections(page,45);await page.getByRole("button",{name:"Select meals for this day"}).click();await page.getByRole("button",{name:"Review forecast (45)"}).click();const d=page.getByRole("dialog",{name:"Review selected meals for forecasting"});await expect(d.locator(".forecast-selected-list li")).toHaveCount(45);await d.getByRole("button",{name:/Remove Saved meal 45/}).click();await expect(d.locator(".forecast-selected-list li")).toHaveCount(44);await d.getByLabel("Virtual source",{exact:true}).selectOption(f.source);await d.getByLabel(/I confirm these entries/).check();await expect(d.getByRole("heading",{name:"1 forecast group(s)"})).toBeVisible();await expect(d.getByRole("button",{name:"Run single forecast"})).toBeDisabled();
  await expect(d.getByLabel("Simulation forecast start time")).toHaveValue("2026-01-01T12:00");
- await expect(d.getByText(/Simulation start:/)).toContainText("(UTC)");
+ await expect(d.getByText(/Forecast starts at:/)).toContainText("(UTC)");
  for(const width of [320,390,768,1024,1440]){await page.setViewportSize({width,height:850});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(await d.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);}
  await page.screenshot({path:`../.cache/meal-forecast/selection-${info.project.name}.png`,fullPage:true});expect(f.created()).toBe(0);expect(f.executions).toEqual([]);await page.keyboard.press("Escape");await expect(d).not.toBeVisible();
 });
@@ -43,6 +43,34 @@ test("GL23 clearing date scope never changes copy selection semantics",async({pa
 });
 
 for(const state of ["planned","logged"]){
+ test(`meal detail ${state} uses shared review and the correct original simulation time`,async({page})=>{
+  const flow=await selections(page,1);let directRuns=0;
+  const at=state==="logged"?"2026-01-01T12:30:00Z":"2026-01-01T12:00:00Z";
+  const meal={id:mid,workspace:"simulation",source_session_id:flow.source,name:"Timing regression lunch",state,revision:1,
+   recorded_at:"2026-01-01T12:00:00Z",consumed_at:state==="logged"?at:null,meal_type:"lunch",calories:200,carbs_g:30,
+   protein_g:10,fat_g:5,fiber_g:2,nutrition_provenance:{food_snapshots:[]}};
+  await page.route("**/api/v1/**",async route=>{
+   const p=new URL(route.request().url()).pathname;
+   if(p===`/api/v1/meals/${mid}`)return route.fulfill({json:[meal]});
+   if(p==="/api/v1/forecast-selections/resolve")return route.fulfill({json:{meals:[meal]}});
+   if(p===`/api/v1/simulation/sources/${flow.source}`)return route.fulfill({json:{id:flow.source,clock_at:"2026-01-01T13:00:00Z",mode:"simulation"}});
+   if(p==="/api/v1/forecast-selections/preview"){
+    expect(route.request().postDataJSON().source_policy).toBe("original_simulation");
+    return route.fulfill({json:{digest:"a".repeat(64),groups:[{ordinal:0,origin:at,meals:[meal],totals:{calories:200,carbs_g:30,protein_g:10,fat_g:5,fiber_g:2}}]}});
+   }
+   if(p==="/api/v1/forecasts"&&route.request().method()==="POST"){directRuns++;return route.fulfill({status:500,json:{detail:"Unexpected direct computation"}});}
+   return route.fallback();
+  });
+  await page.goto(`/demo/meals/${mid}`);
+  await expect(page.getByRole("button",{name:"Review forecast for this meal",exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:"Run selected forecast",exact:true})).toHaveCount(0);
+  await expect(page.getByText(/Forecast time for this meal:/)).toContainText(state==="logged"?"12:30":"12:00");
+  await page.getByRole("button",{name:"Review forecast for this meal",exact:true}).click();
+  const review=page.getByRole("dialog",{name:"Review selected meals for forecasting"});
+  await review.getByLabel(/I confirm these entries/).check();
+  await expect(review.getByText(/Forecast starts at:/)).toContainText(state==="logged"?"12:30":"12:00");
+  expect(directRuns).toBe(0);expect(flow.created()).toBe(0);
+ });
  test(`GL23 quick add ${state} meal saves before opening shared forecast review`,async({page})=>{
   const f=await selections(page,1);const calls:string[]=[];
   page.on("request",r=>{if(r.method()==="POST")calls.push(new URL(r.url()).pathname);});

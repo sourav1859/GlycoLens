@@ -1,5 +1,9 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 6: meal forecast time consistency correction
+
+The legacy direct forecast contract retains its recorded-time persistence boundary. New mismatched eaten-time requests are rejected before history/model/write operations; the shared selection executor remains the correct execution path. No schema migration is needed. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 Plan 27 adds a shared AppFrame, source-aware Forecasts UI and read-only owner/RLS activity projection over existing native records. Keyset paging and strict summary contracts require no schema migration or new worker; native executors/adapters remain authoritative. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

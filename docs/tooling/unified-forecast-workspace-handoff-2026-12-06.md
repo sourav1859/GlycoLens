@@ -1,5 +1,12 @@
 # Unified Forecasts implementation handoff
 
+December 6 timing follow-up: after the main implementation commit, the user asked
+to fix the meal-detail forecast-time inconsistency. The shared review is now the
+single action when available; unsafe direct requests require review. Local services
+are updated and healthy. [Correction, tests and compatibility boundaries](../reports/meal-forecast-time-consistency-2026-12-06.md)
+record 290 frontend tests, 157 backend tests, 14 browser journeys and four installed
+checks. This follow-up remains separate from the earlier implementation commit.
+
 ## Goal
 
 Implement the user-approved Plan 27: shared simulation/app theme, Forecasts entry

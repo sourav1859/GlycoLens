@@ -1,5 +1,9 @@
 # GlycoLens phased web application implementation plan
 
+## December 6: meal forecast time consistency correction
+
+Meal-detail forecast entry and direct-executor timing are corrected with failing-before/passing-after regression tests, source-aware shared review, and compatible saved receipts. This bounded bug fix does not promote earlier acceptance results. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 Plan 27 delivers the shared simulation/app frame, Forecasts hub, additive activity API, progress/recovery and workspace-aware dialogs. Existing account gates, saved routes and native source/model restrictions are preserved; actual new tests and gaps are recorded separately. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

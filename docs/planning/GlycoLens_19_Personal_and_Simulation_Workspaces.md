@@ -1,5 +1,9 @@
 # Personal application and virtual simulation separation
 
+## December 6: meal forecast time consistency correction
+
+Original simulation meals use their consumed time when Eaten and meal time when Planned through shared review. Personal food reuse keeps its separately chosen virtual origin. Saved timestamps, independent clocks and workspace partitions are preserved. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 Plan 27 shares frame components while retaining route-derived workspace authority, personal/virtual clocks and immutable source history. Simulation Quick Add scopes recent meals/drafts/links to its owned session. Exit retains Home; result pages remain source-specific. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

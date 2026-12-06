@@ -1,5 +1,9 @@
 # Meal log forecast integration implementation plan
 
+## December 6: meal forecast time consistency correction
+
+The planned/eaten original-simulation time policy is now enforced at the meal-detail entry. Shared review replaces the duplicate direct action when available. A new legacy request with a different eaten time requires shared review; matching old receipts remain reusable without rewriting their snapshots. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 Plan 27 reuses the saved-meal launcher from Forecasts and meal shortcuts, adds source/task discovery, request progress and late-intent guards, and retains combined/independent semantics and durable native request IDs. Saving/reading is still separate from computation. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

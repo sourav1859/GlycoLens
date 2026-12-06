@@ -1,5 +1,9 @@
 # Unified Forecasts and simulation workspace implementation plan
 
+## December 6: meal forecast time consistency correction
+
+The meal-detail shortcut now uses one shared forecast review when available, displaying the event time and authoritative forecast start. The direct compatibility executor cannot silently use a different eaten time. Existing saved inputs and rollback-compatible equal-time requests remain intact. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 Date: December 6, 2026 (America/New_York). Status: **APPROVED AND IMPLEMENTED; ACCEPTANCE QUALIFIED**.
 
 The user approved complete implementation after the initial analysis. The shared

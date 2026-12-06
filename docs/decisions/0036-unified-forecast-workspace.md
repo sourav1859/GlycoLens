@@ -41,3 +41,9 @@ Any later query helper/index needs additive migration review and ownership/budge
 validation. Actual tests and remaining variants are recorded in the implementation
 report/ledger. Pilot settings, model admission and previous acceptance ledgers remain
 unchanged.
+
+December 6 timing correction: simulation meal detail uses the shared review as its
+single forecast action when available. The compatibility direct executor rejects
+new Eaten events at another time before computation, while reusing matching saved
+receipts. This avoids changing its recorded-time database contract or historical
+snapshots. [Validation and fallback policy](../reports/meal-forecast-time-consistency-2026-12-06.md).

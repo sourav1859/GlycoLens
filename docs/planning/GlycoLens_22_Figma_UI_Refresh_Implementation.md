@@ -1,5 +1,9 @@
 # Figma-informed GlycoLens UI refresh implementation plan
 
+## December 6: meal forecast time consistency correction
+
+Meal detail now shows the relevant forecast time in the account timezone and removes the duplicate direct action while shared review is available. The authoritative preview labels its start time explicitly; the incompatible fallback is disabled with an explanation. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 Plan 27 extends the existing teal/plain-CSS frame to simulation and improves Quick Add scrolling and account-local time inputs. Invalid eaten time blocks saving; food serving, preview, catalog admission and immutable nutrition rules are unchanged. No new Figma assets or writes were needed. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

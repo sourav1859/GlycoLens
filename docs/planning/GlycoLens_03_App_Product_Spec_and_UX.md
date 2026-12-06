@@ -1,5 +1,9 @@
 # GlycoLens App Product Specification and UX
 
+## December 6: meal forecast time consistency correction
+
+Simulation meal detail shows the account-local forecast event time and one shared review action when available. Model choice remains inside review; an unavailable review cannot silently fall back to a different eaten time. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 The approved Plan 27 shared frame and Forecasts source/task/meal workflow are implemented, with frozen recipe/model/source history, progress and local-time dialogs. Personal food, virtual glucose and Dexcom CGM-only meanings stay explicit. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

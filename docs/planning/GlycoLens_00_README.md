@@ -1,5 +1,9 @@
 # GlycoLens Capstone Planning Pack
 
+## December 6: meal forecast time consistency correction
+
+Simulation meal detail now enters one shared forecast review when available. Planned uses meal time; Eaten uses consumed time. Unsafe direct fallback is blocked, and saved results retain their original inputs. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts and simulation redesign implemented
 
 [Plan 27](GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) is approved and implemented: shared frame, Forecasts source/task/meal entry, immutable recipe/model/source history, progress and scoped navigation/recovery. [ADR 0036](../decisions/0036-unified-forecast-workspace.md), [execution evidence](../reports/unified-forecast-workspace-implementation-2026-12-06.md) and the [72-case ledger](../testing/unified-forecast-workspace-results.json) record actual checks and qualifications. No schema, model/source admission, execution controls or earlier acceptance results changed.

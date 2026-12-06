@@ -1,5 +1,9 @@
 # GlycoLens: Updated Project Summary
 
+## December 6: meal forecast time consistency correction
+
+The meal-detail timing mismatch is corrected through one shared forecast review. The old direct executor rejects new requests that would use the wrong eaten time; equivalent offset times and matching saved receipts remain compatible. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 The approved [Plan 27](GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) now provides a shared personal/simulation frame, one source-aware Forecasts entry, descriptive frozen history and consistent progress/navigation. [Actual implementation and validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md) qualify remaining human and hosted-owner checks. Existing workspace clocks, Dexcom CGM-only, model admission and comparison execution boundaries remain in force.
