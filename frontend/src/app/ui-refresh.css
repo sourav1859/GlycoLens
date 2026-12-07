@@ -141,6 +141,8 @@
 #calorie-target .target-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 #calorie-target>label{max-width:580px}
 .calendar-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.calendar-controls .segmented-control{flex-shrink:0}
+.calendar-controls .segmented-control button{flex:0 0 auto;white-space:nowrap}
 .date-navigation{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .date-navigation label{display:grid;font-size:.75rem;gap:5px}
 .date-navigation .icon-button{font-size:1.6rem}

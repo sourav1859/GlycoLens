@@ -1,5 +1,12 @@
 # Figma-informed GlycoLens UI refresh implementation plan
 
+## December 6: meal-log tab label fix
+
+Meal-log Daily, Weekly and Monthly tabs now retain single-line labels without shrinking. The date controls can wrap below on narrow screens. This is a CSS-only layout correction; selection and date behavior are unchanged.
+
+Validation: production web image built and installed at localhost:3001; four existing desktop/mobile responsive browser checks passed with 320/390/768/1280 geometry coverage. The mobile meal-log capture confirms unbroken labels. No data/API behavior changed.
+
+
 ## December 6: dynamic Profile macro references
 
 The later explicit macro request extends the earlier calorie-only/no-computed-macro UI: missing gram goals now use labelled adult references from saved calories. Custom grams remain fixed and are never overwritten; no automatic calorie target is assigned. Profile and Nutrition share live preview, dated save and source labels. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md) and [validation](../reports/profile-macro-targets-2026-12-06.md).

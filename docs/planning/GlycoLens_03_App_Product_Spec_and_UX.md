@@ -1,5 +1,10 @@
 # GlycoLens App Product Specification and UX
 
+## December 6: meal-log tab label fix
+
+Meal-log Daily, Weekly and Monthly tabs now retain single-line labels without shrinking. The date controls can wrap below on narrow screens. This is a CSS-only layout correction; selection and date behavior are unchanged.
+
+
 ## December 6: dynamic Profile macro references
 
 Profile exposes calories/carbohydrate/protein/fat/fibre in the shared target editor. Missing gram fields preview adult example values live; editing and saving a gram value creates a custom override. Daily progress labels calculated versus custom sources. [Behavior, references and checks](../reports/profile-macro-targets-2026-12-06.md).

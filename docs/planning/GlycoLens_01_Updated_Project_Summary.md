@@ -1,5 +1,10 @@
 # GlycoLens: Updated Project Summary
 
+## December 6: meal-log tab label fix
+
+Meal-log Daily, Weekly and Monthly tabs now retain single-line labels without shrinking. The date controls can wrap below on narrow screens. This is a CSS-only layout correction; selection and date behavior are unchanged.
+
+
 ## December 6: dynamic Profile macro references
 
 The user-requested Profile extension derives missing personal macro references from chosen calories using a labelled adult 50/20/30 example plus fibre density. Custom grams remain fixed. No calculated calorie goal, schema change or model input is added. [Implementation and validation](../reports/profile-macro-targets-2026-12-06.md).

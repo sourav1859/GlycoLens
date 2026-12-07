@@ -1,5 +1,10 @@
 # GlycoLens Capstone Planning Pack
 
+## December 6: meal-log tab label fix
+
+Meal-log Daily, Weekly and Monthly tabs now retain single-line labels without shrinking. The date controls can wrap below on narrow screens. This is a CSS-only layout correction; selection and date behavior are unchanged.
+
+
 ## December 6: dynamic Profile macro references
 
 Profile now includes dynamic adult macro reference values and editable custom grams. Missing personal gram goals follow the applicable calorie target; saved custom goals keep priority. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md) and [actual implementation](../reports/profile-macro-targets-2026-12-06.md).
