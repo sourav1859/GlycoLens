@@ -1,5 +1,13 @@
 # GlycoLens
 
+December 6 macro targets: Profile previews calorie-based adult reference values and accepts custom gram targets. Personal progress distinguishes calculated references from saved custom goals. [Implementation and validation](docs/reports/profile-macro-targets-2026-12-06.md).
+
+
+December 6 Profile update: save an optional daily calorie target or choose the unsaved 2,000 kcal reference preset. Personal daily progress uses the applicable dated goal. [Implementation and validation](docs/reports/profile-calorie-targets-2026-12-06.md).
+
+
+December 6 meal-log update: active personal/simulation entries now offer Edit and Delete from log, with retained forecast history, safe editor returns and scoped refresh. [Implementation and validation](docs/reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 [Plan 27](docs/planning/GlycoLens_27_Unified_Forecast_Workspace_Implementation.md) delivers the shared simulation/app frame, source-aware Forecasts hub, descriptive frozen history and progress/recovery feedback. [Implementation and checks](docs/reports/unified-forecast-workspace-implementation-2026-12-06.md) and the [72-case ledger](docs/testing/unified-forecast-workspace-results.json) separate automated results from remaining human/hosted variants. UI rollback uses `NEXT_PUBLIC_UNIFIED_FORECASTS_ENABLED=false` followed by a web rebuild. Model/source admission, stored snapshots and prior acceptance results remain unchanged.

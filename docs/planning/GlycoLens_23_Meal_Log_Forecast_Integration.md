@@ -1,5 +1,9 @@
 # Meal log forecast integration implementation plan
 
+## December 6: meal log Edit and Delete from log
+
+Meal edits invalidate reviewed forecast inputs; deleted IDs are removed from selection, with owned cross-tab invalidation. Saved forecasts retain exact prior meal revisions. Meal-log actions reuse existing revision/cancellation contracts. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 The planned/eaten original-simulation time policy is now enforced at the meal-detail entry. Shared review replaces the duplicate direct action when available. A new legacy request with a different eaten time requires shared review; matching old receipts remain reusable without rewriting their snapshots. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

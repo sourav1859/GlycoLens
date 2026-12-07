@@ -1,5 +1,19 @@
 # GlycoLens Risks, Safety Boundaries, and Scope Controls
 
+## December 6: dynamic Profile macro references
+
+The user explicitly requested dynamic macro references. The app labels 50/20/30 as an adult example within AMDR ranges, with fibre 14 g/1,000 kcal; this is not a universal split, individual prescription or diabetes meal plan. Custom grams override references. No calorie goal, body metrics, simulation overlay or scientific/model admission is inferred. [Decision and qualifications](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+The optional 2,000 kcal reference fills an input only; no goal is persisted until explicit Save. It is labelled general guidance, not a personalised prescription. Custom targets preserve dated history, missing nutrition facts and personal/simulation boundaries. Notifications omit target values; no forecast or medical advice changes. [Safety and checks](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Delete from log explicitly means cancellation: nutrition exclusion with retained revisions/forecasts, rather than permanent erasure. Pending actions are locked, conflicts require reload, late responses are scoped and cancelled-history date semantics are disclosed. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: unified Forecasts workspace implemented
 
 A shared Forecasts entry does not merge personal and synthetic data. Dexcom remains CGM-only, comparisons remain research sensitivity results, and saved GETs never compute. Scope tickets and immutable summaries preserve privacy/time/provenance; the external test-account smoke was rejected before execution. [Implementation and actual validation](../reports/unified-forecast-workspace-implementation-2026-12-06.md); [72-case ledger](../testing/unified-forecast-workspace-results.json).

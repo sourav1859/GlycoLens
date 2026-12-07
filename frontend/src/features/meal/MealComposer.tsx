@@ -19,13 +19,16 @@ import { useMealPreview } from "./useMealPreview";
 import { SourceImage } from "../../components/ui/SourceImage";
 import { useForecastSelection } from "../forecast/MealForecastSelection";
 import { AccountDateTimeInput } from "../../components/ui/AccountDateTimeInput";
+import { mealLogReturnPath } from "./meal-log-navigation";
+import { announceMealChange } from "./meal-changes";
 
 type Ingredient = { name:string; quantity:number; unit:string; needs_review:boolean };
-export function MealComposer({ initialMode="search", mealId, copyId, initialCatalog, initialSlot="",initialAt="",onSaved,draftNamespace="",compact=false }: { compact?:boolean; initialMode?:string; mealId?:string; copyId?:string; initialCatalog?:DiscoveryInitial;initialSlot?:string;initialAt?:string;onSaved?:(id:string)=>void;draftNamespace?:string }) {
-  const { account } = useAccount(), router=useRouter();
+export function MealComposer({ initialMode="search", mealId, copyId, initialCatalog, initialSlot="",initialAt="",onSaved,draftNamespace="",compact=false,returnTo,onReload }: { compact?:boolean; initialMode?:string; mealId?:string; copyId?:string; initialCatalog?:DiscoveryInitial;initialSlot?:string;initialAt?:string;onSaved?:(id:string)=>void;draftNamespace?:string;returnTo?:string;onReload?:()=>void }) {
+  const { account,session } = useAccount(), router=useRouter();
   const {workspace,simulation,base,source}=useWorkspace();
   const drafts=useMealDrafts(),draftKey=`${account?.user_id}:${workspace}:${mealId?`edit:${mealId}`:copyId?`copy:${copyId}`:simulation?source?.id??"none":"new"}${draftNamespace?`:${draftNamespace}`:""}`;
   const [initialDraft]=useState(()=>drafts.read(draftKey));
+  const [existingLoaded,setExistingLoaded]=useState(!(mealId||copyId)||!!initialDraft);
   const [mode,setMode]=useState(initialDraft?.mode??initialMode), [query,setQuery]=useState(initialDraft?.query??""), [code,setCode]=useState(initialDraft?.code??""), [recipe,setRecipe]=useState(initialDraft?.recipe??"");
   const [items,setItems]=useState<DraftItem[]>(initialDraft?.items??[]), [foods,setFoods]=useState<Food[]>(initialDraft?.foods??[]), [ingredients,setIngredients]=useState<Ingredient[]>(initialDraft?.ingredients??[]);
   const [name,setName]=useState(initialDraft?.name??"My meal"), [servings,setServings]=useState(initialDraft?.servings??1), [portion,setPortion]=useState(initialDraft?.portion??1), [at,setAt]=useState(initialDraft?.at??""),[consumedAt,setConsumedAt]=useState(initialDraft?.consumedAt??"");
@@ -38,6 +41,8 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
   const [selectionRetry,setSelectionRetry]=useState(0);
   const [image,setImage]=useState<string|null>(null);
   const saveLock=useRef(false);
+  const alive=useRef(true),operation=useRef(0);const [conflict,setConflict]=useState(false);
+  useEffect(()=>{alive.current=true;const ticket=++operation.current;return()=>{alive.current=false;operation.current=ticket+1;};},[draftKey]);
   const [consumedTimeInvalid,setConsumedTimeInvalid]=useState(false);
   const invalidTimes=!at||(state==="logged"&&consumedTimeInvalid);
   const forecast=useForecastSelection(),[forecastAfterSave,setForecastAfterSave]=useState(false);
@@ -74,7 +79,7 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
         const copied=copyId?(original.meal_items??[]).map(row=>({food:row.foods,grams:row.grams})):original.nutrition_provenance.food_snapshots.map(f=>({food:{...f,id:f.food_id},grams:f.grams}));if(!copied?.every(i=>isFood(i.food)&&i.food.id))throw new Error("Current food facts are unavailable; review the foods again");setItems(copied);
         setMealType(initialSlot||original.meal_type||"");setAt(copyId&&!simulation?(initialAt||new Date().toISOString()):original.recorded_at); setConsumedAt(copyId?"":original.consumed_at??original.recorded_at); setState(mealId && original.state==="logged" ? "logged" : "planned");
       } else if(simulation) {if(!source||!value.clock_at)throw new Error("Open a saved simulation session before adding a virtual meal");setAt(value.clock_at);} else setAt(initialAt||new Date().toISOString());
-    }).catch(reason=>{if(active)setError(reason instanceof Error?reason.message:"Meal unavailable");});
+    }).catch(reason=>{if(active)setError(reason instanceof Error?reason.message:"Meal unavailable");}).finally(()=>{if(active)setExistingLoaded(true);});
     return ()=>{active=false;};
   }, [mealId,copyId,initialDraft,simulation,source,workspace,router,initialAt,initialSlot,compact]);
   useEffect(()=>{if(items.length||catalogItems.length||customizedItems.length||recipe||query||code||name!=="My meal")drafts.write(draftKey,{mode,query,code,recipe,items,catalogItems,customizedItems,foods,ingredients,name,servings,portion,at,consumedAt,state,meal,requestKey:requestKey.current,mealType});},[drafts,draftKey,mode,query,code,recipe,items,catalogItems,customizedItems,foods,ingredients,name,servings,portion,at,consumedAt,state,meal,mealType]);
@@ -82,7 +87,7 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
   function changed() { setConfirmed(false); requestKey.current=""; }
   function saveItems(){return [...items.map(i=>({food_id:i.food.id,grams:i.grams/servings*portion,expected_facts:expectedFacts(i.food)})),...catalogItems.map(catalogItem),...customizedItems.map(customizedItem)];}
   async function action(label:string, work:()=>Promise<void>) {
-    setBusy(label); setError(""); try { await work(); } catch(reason) { setError(reason instanceof Error?reason.message:"Request failed"); } finally { setBusy(""); }
+    const ticket=operation.current;setBusy(label); setError(""); try { await work(); } catch(reason) { if(alive.current&&ticket===operation.current){setError(reason instanceof Error?reason.message:"Request failed");if(mealId&&(reason as {status?:number}).status===409)setConflict(true);} } finally { if(alive.current&&ticket===operation.current)setBusy(""); }
   }
   async function barcode(value:string) {
     if (!/^\d{8,14}$/.test(value)) throw new Error("Enter an 8–14 digit product barcode");
@@ -106,9 +111,11 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
   const portionValid=itemCount>0&&itemCount<=100&&Number.isFinite(servings)&&servings>0&&Number.isFinite(portion)&&portion>0&&items.every(i=>i.food.id&&Number.isFinite(i.grams)&&i.grams>0&&i.grams/servings*portion<=10000)&&catalogItems.every(i=>Number.isFinite(Number(i.amount))&&Number(i.amount)>0&&Number(i.amount)<=10000)&&customizedItems.every(c=>Number(c.batch_yield)>0&&Number(c.consumed_servings)>0&&c.components.filter(v=>v.included).every(v=>Number(v.grams)>0&&Number(v.grams)<=10000));
   const preview=useMealPreview(saveItems(),portionValid,mealId,meal?.revision??0),reviewedTotals=preview.totals;
   const valid=portionValid&&reviewedTotals&&Number.isFinite(Date.parse(at))&&/(?:Z|[+-]\d\d:\d\d)$/.test(at);
+  if(!existingLoaded)return <AsyncState title="Loading saved meal…"/>;
+  if(mealId&&!meal)return <AsyncState title="Meal unavailable" message={error||"Reload the saved meal before editing."} error retry={onReload?()=>{drafts.clear(draftKey);onReload();}:undefined}/>;
   if(meal?.state==="cancelled")return <AsyncState title="This meal was cancelled" message="Use Copy as new draft on the meal detail page."/>;
   return <div className={compact?"compact-meal-review":"meal-composer"}>{!compact&&<PageIntro eyebrow="Review before saving" title={mealId?"Edit meal":"Add a meal"} description="Search provider food facts, scan a product, or review recipe ingredients. Saved totals are calculated by the server."/>}
-    {error&&<p role="alert" className="error-message">{error}</p>}<p role="status">{busy||notice}</p>
+    {error&&<p role="alert" className="error-message">{error}</p>}{(conflict||!!preview.error)&&onReload&&<p>Reload the saved meal to review its latest details before editing again. <button className="button secondary" disabled={!!busy} onClick={()=>{drafts.clear(draftKey);onReload();}}>Reload saved meal</button></p>}<p role="status">{busy||notice}</p>
     <div className="dashboard-grid">{!compact&&<section className="surface"><h2>Find food facts</h2><p className="muted small">Choose catalog facts or a provider lookup, then review quantities and source nutrition.</p>
       <div className="intro-actions" role="group" aria-label="Entry method">{["catalog","search","barcode","recipe"].map(m=><button className="button secondary compact" key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{m==="catalog"?"Catalog":m==="search"?"Food search":m==="barcode"?"Product scan":"Recipe draft"}</button>)}</div>
       {mode==="catalog"&&<CatalogBrowser initial={initialCatalog} onAdd={draft=>{setCatalogItems([...catalogItems,draft]);changed();}} onCustom={draft=>{setCustomizedItems([...customizedItems,draft]);setName(`${draft.entry.name} (customized)`.slice(0,200));changed();}} onCustomize={(drafts,title)=>{setCatalogItems([...catalogItems,...drafts]);setName(title);changed();}}/>}
@@ -139,13 +146,13 @@ export function MealComposer({ initialMode="search", mealId, copyId, initialCata
       {state==="logged"&&<AccountDateTimeInput label="Eaten time with timezone" value={consumedTimeInvalid?"":consumedAt||at} zone={account?.preferences.timezone??"UTC"} onChange={value=>{setConsumedTimeInvalid(!value);setConsumedAt(value);changed();}}/>}
       <p className="small muted">Unsaved drafts stay in memory during app navigation. Reloading or closing the browser discards them. Personal and simulation drafts are separate. Signing out clears private drafts.</p>
       <label className="confirmation"><input type="checkbox" disabled={!reviewedTotals||!!busy} checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>I reviewed the food matches, portions, calculated totals, yield, time, status and sources.</label>
-      <button className="button" disabled={!!busy||!confirmed||!valid||!name.trim()||invalidTimes} onClick={()=>void action("Saving reviewed meal",async()=>{
-        if(saveLock.current)return;saveLock.current=true;
+      <button className="button" disabled={!!busy||conflict||!!mealId&&!meal||!confirmed||!valid||!name.trim()||invalidTimes} onClick={()=>void action("Saving reviewed meal",async()=>{
+        if(saveLock.current)return;saveLock.current=true;const ticket=operation.current;
         try {
         if(!requestKey.current)requestKey.current=crypto.randomUUID();
         drafts.write(draftKey,{mode,query,code,recipe,items,catalogItems,customizedItems,foods,ingredients,name,servings,portion,at,consumedAt,state,meal,requestKey:requestKey.current,mealType});
-        const result=await api(mealId?`/meals/${mealId}`:"/meals",{method:mealId?"PATCH":"POST",body:JSON.stringify({workspace,source_session_id:meal?.source_session_id??(simulation?source?.id:null),name,recorded_at:at,state,meal_type:mealType||null,consumed_at:state==="logged"?(consumedAt||at):null,confirmed:true,idempotency_key:requestKey.current,items:saveItems(),expected_totals:reviewedTotals,input_snapshot:{entry_method:mode,servings,portion,confirmed:true},...(mealId?{revision:meal?.revision}:{})})});drafts.clear(draftKey);window.dispatchEvent(new Event("glycolens:meals-changed"));if(forecastAfterSave){try{await forecast.addIds([result.meal_id],true);}catch{setNotice("Meal saved. Open the meal detail to retry forecast review.");}}if(onSaved)onSaved(result.meal_id);else if(!forecastAfterSave){router.push(`${base}/meals/${result.meal_id}`);router.refresh();}
+        const result=await api(mealId?`/meals/${mealId}`:"/meals",{method:mealId?"PATCH":"POST",body:JSON.stringify({workspace,source_session_id:meal?.source_session_id??(simulation?source?.id:null),name,recorded_at:at,state,meal_type:mealType||null,consumed_at:state==="logged"?(consumedAt||at):null,confirmed:true,idempotency_key:requestKey.current,items:saveItems(),expected_totals:reviewedTotals,input_snapshot:{entry_method:mode,servings,portion,confirmed:true},...(mealId?{revision:meal?.revision}:{})})});drafts.clear(draftKey);announceMealChange({owner:account?.user_id??session?.user.id??"guest",workspace,action:"saved",id:result.meal_id,name});if(!alive.current||ticket!==operation.current)return;if(forecastAfterSave){try{await forecast.addIds([result.meal_id],true);}catch{setNotice("Meal saved. Open the meal detail to retry forecast review.");}}if(!alive.current||ticket!==operation.current)return;if(onSaved)onSaved(result.meal_id);else if(!forecastAfterSave){router.push(mealLogReturnPath(returnTo,workspace)??`${base}/meals/${result.meal_id}`);router.refresh();}
         } finally {saveLock.current=false;}
-      })}>{mealId?"Save new revision":"Save reviewed meal"}</button>
+      })}>{mealId?"Save new revision":"Save reviewed meal"}</button>{mealId&&<button className="button secondary" disabled={!!busy} onClick={()=>{drafts.clear(draftKey);router.push(mealLogReturnPath(returnTo,workspace)??`${base}/meals/${mealId}`);}}>Cancel editing</button>}
     </section></div></div>;
 }

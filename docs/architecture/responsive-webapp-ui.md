@@ -261,3 +261,21 @@ Migration 14 adds private usage cascade, bounded attempt reservations and a
 source-UUID-only cleanup outbox. The API retries failed files every 30 seconds.
 See [ADR 0020](../decisions/0020-immediate-account-deletion.md) for role boundaries,
 filesystem scope, MFA refusal and provider backup/log/restore release gates.
+
+## December 6: Profile calorie targets
+
+The subsequent macro request extends this card with live adult reference grams
+and custom editing. Personal daily summaries use a read-only missing-goal overlay,
+with source labels and saved-custom priority. Derived goals never enter write
+baselines or simulation totals. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md)
+and [implementation/validation](../reports/profile-macro-targets-2026-12-06.md).
+
+Profile calorie-target follow-up: the shared optional target editor now has a
+calories-only Profile card. Active dated goals and exact-date write baselines are
+separate; the 2,000 kcal reference requires an explicit Save. Personal summary
+consumers use owner-scoped target invalidation with no nutrition facts sent across
+tabs. [Implementation and validation](../reports/profile-calorie-targets-2026-12-06.md).
+
+## December 6: meal-log row actions
+
+Active meal logs use shared row controls and one named cancellation confirmation. The existing editor loads saved facts before interaction and validates same-workspace list returns. An owner-keyed metadata-only channel refreshes matching logs; cancelled records and retained forecast snapshots remain read-only. Nutrition views keep read-only row usage. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).

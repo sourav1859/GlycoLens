@@ -5,7 +5,7 @@ import { useResource } from "../../lib/use-resource";
 import { api } from "../../lib/application-api";
 import { displayNutrient, isMeal, nutrientFields, type Meal } from "../../lib/meal-facts";
 import { AsyncState } from "../../components/ui/AsyncState";
-import { AdaptiveDialog } from "../../components/ui/AdaptiveDialog";
+import { MealDeleteDialog } from "./MealDeleteDialog";
 import { PageIntro } from "../../components/layout/PageIntro";
 import { useAccount } from "../auth/AccountProvider";
 import { useRouter } from "next/navigation";
@@ -21,8 +21,8 @@ export function MealDetail({id}:{id:string}) {
   const selection=useForecastSelection();
   const {data,error,reload}=useResource(`/meals/${id}`,valid); const [dialog,setDialog]=useState(false),[busy,setBusy]=useState(false),[failure,setFailure]=useState("");
   const [modelKey,setModelKey]=useState<ModelKey>("chronos");
-  const {account}=useAccount();const zone=account?.preferences.timezone??"UTC";
-  const cancelKey=useRef(""), forecastKey=useRef(""),router=useRouter();
+  const {account,session}=useAccount();const zone=account?.preferences.timezone??"UTC";
+  const forecastKey=useRef(""),router=useRouter();
   const {simulation,base}=useWorkspace();
   const alive=useRef(true),forecastLock=useRef(false),operation=useRef(0);
   useEffect(()=>{alive.current=true;const token=++operation.current;return()=>{alive.current=false;operation.current=token+1;};},[id]);
@@ -50,7 +50,7 @@ export function MealDetail({id}:{id:string}) {
     {meal.workspace!=="simulation"&&<p className="notice-panel">{meal.workspace==="personal"?"Real personal CGM is not enabled. This meal contributes to your personal log; review forecast options for virtual-patient or sandbox research when available.":"Legacy record with unverified origin. Read-only; excluded from personal totals."}</p>}
     <div className="intro-actions">{selection.enabled&&meal.workspace!=="legacy_unclassified"&&<button className="button" disabled={busy||meal.state==="cancelled"} onClick={()=>void selection.addIds([id],true).catch(e=>setFailure(e.message))}>Review forecast for this meal</button>}{meal.workspace==="simulation"&&!selection.enabled&&<button className="button" disabled={busy||!legacyTimeSupported||meal.state==="cancelled"||!meal.source_session_id||nutrientFields.filter(f=>f!=="calories").some(f=>meal[f]===null)} onClick={()=>{
       if(forecastLock.current)return;forecastLock.current=true;const ticket=operation.current;setBusy(true);setFailure("");if(!forecastKey.current)forecastKey.current=crypto.randomUUID();void api("/forecasts",{method:"POST",body:JSON.stringify({meal_id:id,idempotency_key:forecastKey.current,model_key:modelKey})}).then(result=>{if(alive.current&&ticket===operation.current&&typeof result.forecast_id==="string")router.push(`/demo/forecasts/${result.forecast_id}`);}).catch(e=>{if(alive.current&&ticket===operation.current)setFailure(e instanceof Error?e.message:"Forecast unavailable");}).finally(()=>{forecastLock.current=false;if(alive.current&&ticket===operation.current)setBusy(false);});
-    }}>{busy?"Working…":"Run selected forecast"}</button>}{meal.state!=="cancelled"&&meal.workspace!=="legacy_unclassified"&&<button className="button secondary" onClick={()=>setDialog(true)}>Cancel meal</button>}</div><p className="small muted">Forecasting requires a source session and complete macro/fiber facts. Research estimates must not guide dosing or treatment.</p></section>
-    <AdaptiveDialog open={dialog} onClose={()=>setDialog(false)} title="Cancel this meal?"><p>It will be removed from eaten totals. Revision history and any forecasts remain available.</p><button className="button" disabled={busy} onClick={()=>{setBusy(true);setFailure("");if(!cancelKey.current)cancelKey.current=crypto.randomUUID();void api(`/meals/${id}`,{method:"DELETE",body:JSON.stringify({revision:meal.revision,idempotency_key:cancelKey.current})}).then(()=>{setDialog(false);window.dispatchEvent(new Event("glycolens:meals-changed"));reload();}).catch(e=>setFailure(e instanceof Error?e.message:"Cancellation failed")).finally(()=>setBusy(false));}}>Confirm cancellation</button></AdaptiveDialog>
+    }}>{busy?"Working…":"Run selected forecast"}</button>}{meal.state!=="cancelled"&&meal.workspace!=="legacy_unclassified"&&<button className="button secondary" onClick={()=>setDialog(true)}>Delete from log</button>}</div><p className="small muted">Forecasting requires a source session and complete macro/fiber facts. Research estimates must not guide dosing or treatment.</p></section>
+    {dialog&&<MealDeleteDialog key={meal.id} owner={account?.user_id??session?.user.id??"guest"} meal={meal} onClose={()=>setDialog(false)} onDeleted={()=>{setDialog(false);reload();}}/>}
   </>;
 }

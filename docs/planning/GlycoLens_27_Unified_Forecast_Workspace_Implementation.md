@@ -1,5 +1,9 @@
 # Unified Forecasts and simulation workspace implementation plan
 
+## December 6: meal log Edit and Delete from log
+
+Meal-log Edit/Delete from log actions now accompany shared forecast entry. Changes invalidate forecast review and refresh matching logs/totals without computing or rewriting saved forecasts. Nutrition-page read-only rows do not display inactive mutation controls. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 The meal-detail shortcut now uses one shared forecast review when available, displaying the event time and authoritative forecast start. The direct compatibility executor cannot silently use a different eaten time. Existing saved inputs and rollback-compatible equal-time requests remain intact. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

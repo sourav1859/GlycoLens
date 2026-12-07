@@ -1,5 +1,19 @@
 # GlycoLens: Updated Project Summary
 
+## December 6: dynamic Profile macro references
+
+The user-requested Profile extension derives missing personal macro references from chosen calories using a labelled adult 50/20/30 example plus fibre density. Custom grams remain fixed. No calculated calorie goal, schema change or model input is added. [Implementation and validation](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+The approved Profile calorie card reuses optional dated nutrition goals, displays inherited active values, and refreshes personal daily progress across tabs. Saving is explicit; no default prescription or forecast input is added. [Implementation and validation](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Meal-log row editing/removal uses the existing reviewed editor and cancellation endpoint. Same-workspace return filters, stale-record reload, scoped cross-tab invalidation and nutrition/calendar refresh are implemented. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 The meal-detail timing mismatch is corrected through one shared forecast review. The old direct executor rejects new requests that would use the wrong eaten time; equivalent offset times and matching saved receipts remain compatible. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

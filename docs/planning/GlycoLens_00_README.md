@@ -1,5 +1,19 @@
 # GlycoLens Capstone Planning Pack
 
+## December 6: dynamic Profile macro references
+
+Profile now includes dynamic adult macro reference values and editable custom grams. Missing personal gram goals follow the applicable calorie target; saved custom goals keep priority. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md) and [actual implementation](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+Profile now offers an explicit 2,000 kcal reference preset and user-chosen daily calorie targets using existing effective-dated goals. No automatic goal is assigned. [Implementation and validation](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Personal and simulation meal logs now expose per-entry Edit and Delete from log, using saved revisions and existing cancellation. Source facts and forecast history remain immutable. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 Simulation meal detail now enters one shared forecast review when available. Planned uses meal time; Eaten uses consumed time. Unsafe direct fallback is blocked, and saved results retain their original inputs. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

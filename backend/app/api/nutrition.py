@@ -13,6 +13,7 @@ from backend.app.api.catalog import ui_refresh_enabled
 
 from backend.app.db.client import UserSession, database_call, user_session
 from backend.app.services.nutrition.windows import day_bounds
+from backend.app.services.nutrition.targets import resolve_targets
 
 from backend.app.services.workspaces import owned_source, meal_partition
 from typing import Literal
@@ -82,11 +83,24 @@ class GoalSave(BaseModel):
 @router.get("/nutrition/targets")
 def targets(day: date, session: UserSession = Depends(user_session)):
     require_refresh()
+    if not 1970 <= day.year <= 2100:
+        raise HTTPException(422, "Choose a local day between 1970 and 2100")
+    rows = database_call(
+        session,
+        f"nutrition_goals?effective_date=lte.{day.isoformat()}&select=nutrient,target,unit,effective_date&order=effective_date.desc,nutrient.asc",
+    )
+    active = {}
+    for row in rows:
+        active.setdefault(row["nutrient"], row)
     return {
-        "values": database_call(
-            session,
-            f"nutrition_goals?effective_date=eq.{day.isoformat()}&select=nutrient,target,unit&order=nutrient.asc",
-        )
+        # The write RPC compares only rows on this exact date, not inherited goals.
+        "values": sorted(
+            [{k: row[k] for k in ("nutrient", "target", "unit")}
+             for row in rows if row["effective_date"] == day.isoformat()],
+            key=lambda row: row["nutrient"],
+        ),
+        "active": sorted(active.values(), key=lambda row: row["nutrient"]),
+        "references": [row for row in resolve_targets(active.values()) if row["source"] == "calorie_reference"],
     }
 
 
@@ -156,7 +170,7 @@ def nutrition_summary(session, day=None, workspace="personal", source_session_id
         session,
         f"nutrition_goals?effective_date=lte.{selected.isoformat()}&select=nutrient,target,unit,effective_date&order=effective_date.desc",
     )
-    # The newest applicable value wins per nutrient. No default prescriptions.
+    # The newest saved value wins. Only personal missing macros receive labelled references.
     active_goals = {row["nutrient"]: row for row in reversed(goals)}
     return {
         "available": True,
@@ -166,7 +180,7 @@ def nutrition_summary(session, day=None, workspace="personal", source_session_id
         "source": source,
         "day": selected.isoformat(),
         "days": days,
-        "goals": list(active_goals.values()),
+        "goals": resolve_targets(active_goals.values()) if workspace == "personal" else list(active_goals.values()),
         "meals": meals,
         "meals_display_limit": 100,
     }

@@ -1,5 +1,7 @@
 # Architecture Decision Records
 
+- [0037 - Calorie-based adult macro references with custom overrides](0037-adult-macro-reference-overlay.md)
+
 - [0036 - Shared Forecasts entry with explicit research-source adapters (ACCEPTED; implemented, acceptance qualified)](0036-unified-forecast-workspace.md)
 
 - [0031 - Source-aware sandbox forecasting (ACCEPTED: default-off core; one-account local pilot exception)](0031-source-aware-sandbox-forecasting.md)

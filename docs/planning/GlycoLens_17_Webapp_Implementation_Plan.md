@@ -1,5 +1,19 @@
 # GlycoLens phased web application implementation plan
 
+## December 6: dynamic Profile macro references
+
+The Profile macro extension reuses dated goal editing, adds a read-only personal reference resolver and exposes source labels in progress. [Actual implementation and validation](../reports/profile-macro-targets-2026-12-06.md) separates synthetic checks from hosted persistence/human acceptance. No database or provider mutation is required.
+
+
+## December 6: Profile calorie targets
+
+The approved Profile calorie-target increment reuses shared target editing, adds inherited-goal reads and scoped personal summary refresh. No migration, model admission or provider mutation is required. [Actual implementation and validation](../reports/profile-calorie-targets-2026-12-06.md) records synthetic checks separately from managed persistence and human acceptance.
+
+
+## December 6: meal log Edit and Delete from log
+
+Per-entry edit/delete controls reuse native meal contracts with focused navigation/loading/mutation tests and authored desktop/mobile browser validation. Earlier scientific, hosted and human acceptance results are not promoted. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 Meal-detail forecast entry and direct-executor timing are corrected with failing-before/passing-after regression tests, source-aware shared review, and compatible saved receipts. This bounded bug fix does not promote earlier acceptance results. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

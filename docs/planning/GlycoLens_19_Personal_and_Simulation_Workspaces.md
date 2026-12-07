@@ -1,5 +1,9 @@
 # Personal application and virtual simulation separation
 
+## December 6: meal log Edit and Delete from log
+
+Meal edits preserve workspace/source identity; return links reject cross-workspace destinations. Personal and simulation history refresh through scoped invalidation, while unclassified records stay read-only. Deletion does not import or erase physiological source history. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 Original simulation meals use their consumed time when Eaten and meal time when Planned through shared review. Personal food reuse keeps its separately chosen virtual origin. Saved timestamps, independent clocks and workspace partitions are preserved. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

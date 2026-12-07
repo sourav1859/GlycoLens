@@ -1,5 +1,19 @@
 # Figma-informed GlycoLens UI refresh implementation plan
 
+## December 6: dynamic Profile macro references
+
+The later explicit macro request extends the earlier calorie-only/no-computed-macro UI: missing gram goals now use labelled adult references from saved calories. Custom grams remain fixed and are never overwritten; no automatic calorie target is assigned. Profile and Nutrition share live preview, dated save and source labels. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md) and [validation](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+Shared optional target editing now appears as a calories-only Profile card as well as the Nutrition editor. Use 2,000 kcal reference is an explicit unsaved preset; the no-automatic-target rule remains. Active inherited goals are distinct from exact-date write baselines; only changed nonblank values are posted. [Implementation and validation](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Shared meal-log rows now expose responsive Edit/Delete from log controls outside the meal link, preserving Forecast. The existing editor waits for saved data, supports conflict reload and returns to list filters. Confirmation is shared with detail and preserves retained history. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 Meal detail now shows the relevant forecast time in the account timezone and removes the duplicate direct action while shared review is available. The authoritative preview labels its start time explicitly; the incompatible fallback is disabled with an explanation. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

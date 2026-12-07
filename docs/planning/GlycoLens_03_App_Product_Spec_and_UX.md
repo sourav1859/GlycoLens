@@ -1,5 +1,19 @@
 # GlycoLens App Product Specification and UX
 
+## December 6: dynamic Profile macro references
+
+Profile exposes calories/carbohydrate/protein/fat/fibre in the shared target editor. Missing gram fields preview adult example values live; editing and saving a gram value creates a custom override. Daily progress labels calculated versus custom sources. [Behavior, references and checks](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+Profile includes a Daily calorie target card with effective local date, a user-entered value, explicit Save and an optional 2,000 kcal reference button. Empty personal rings link to Profile. Existing Nutrition editing is shared; history is read-only and unsaved edits survive external invalidation until reload. [Behavior and checks](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Active meal-log rows offer Edit, Forecast when available and Delete from log. Edit returns to the selected date/view; named deletion confirmation explains retained history and focuses Keep meal. Cancelled/unclassified entries remain read-only. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 Simulation meal detail shows the account-local forecast event time and one shared review action when available. Model choice remains inside review; an unavailable review cannot silently fall back to a different eaten time. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).

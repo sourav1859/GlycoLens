@@ -1,5 +1,19 @@
 # GlycoLens Tech Stack and System Architecture
 
+## December 6: dynamic Profile macro references
+
+A pure personal-only read resolver fills missing macro goals from the applicable calorie goal, tagging source/basis/policy. GET targets adds separate references while retaining saved active rows and exact-date values. Existing atomic writes persist only edited user fields; no migration or mode table. [ADR 0037](../decisions/0037-adult-macro-reference-overlay.md) and [implementation](../reports/profile-macro-targets-2026-12-06.md).
+
+
+## December 6: Profile calorie targets
+
+GET /nutrition/targets preserves exact-date values for write concurrency and adds active targets with effective dates. Existing owned reads, POST/trusted writes and storage are reused. A separate owner-keyed metadata channel invalidates personal summaries without sending nutrition values. No schema or provider change. [Implementation and validation](../reports/profile-calorie-targets-2026-12-06.md).
+
+
+## December 6: meal log Edit and Delete from log
+
+Client meal-log actions reuse PATCH/DELETE and existing revision/idempotency contracts, with a shared confirmation and same-workspace return validator. An owner-keyed metadata-only channel invalidates matching log views across tabs. No database/schema or provider change is needed. [Implementation and validation](../reports/meal-log-edit-delete-2026-12-06.md).
+
 ## December 6: meal forecast time consistency correction
 
 The legacy direct forecast contract retains its recorded-time persistence boundary. New mismatched eaten-time requests are rejected before history/model/write operations; the shared selection executor remains the correct execution path. No schema migration is needed. [Actual correction and validation](../reports/meal-forecast-time-consistency-2026-12-06.md).
